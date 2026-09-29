@@ -1,0 +1,1 @@
+import{h as e,i as a}from"./index-BekCwdt4.js";function n(){const s=e(a.exams.getAccessState);return{state:s,signedIn:s?.signedIn??!1,appRole:s?.appRole,isAdmin:s?.isAdmin??!1,hasAccess:s?.hasAccess??!1,accessUntil:s?.accessUntil??null}}export{n as u};
