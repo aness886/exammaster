@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { useI18n, interpolate } from "@/i18n/i18n";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import logo from "@/assets/logo.svg";
 import {
   ArrowLeft,
@@ -79,6 +80,7 @@ export default function Result() {
           </Link>
           <div className="flex items-center gap-2">
             <LanguageSwitcher compact />
+            <ThemeToggle />
             <Button asChild variant="outline" size="sm" className="gap-2">
               <Link to="/dashboard">
                 <ArrowLeft className="size-4" />

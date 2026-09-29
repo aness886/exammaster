@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { useAccess } from "@/hooks/use-access";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { useI18n, formatDZD } from "@/i18n/i18n";
 import logo from "@/assets/logo.svg";
 import { ArrowLeft, CheckCircle2, CreditCard, Loader2 } from "lucide-react";
@@ -63,6 +64,7 @@ export default function Billing() {
           </Link>
           <div className="flex items-center gap-2">
             <LanguageSwitcher compact />
+            <ThemeToggle />
             <Button asChild variant="outline" size="sm" className="gap-2">
               <Link to="/dashboard">
                 <ArrowLeft className="size-4" />

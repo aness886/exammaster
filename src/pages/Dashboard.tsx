@@ -17,6 +17,7 @@ import {
 import { useAuth } from "@/hooks/use-auth";
 import { useAccess } from "@/hooks/use-access";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { useI18n, formatDZD } from "@/i18n/i18n";
 import logo from "@/assets/logo.svg";
 import {
@@ -437,6 +438,7 @@ function HeaderBar({
         <div className="flex items-center gap-2">
           {roleBadge}
           <LanguageSwitcher compact />
+          <ThemeToggle />
           <Button variant="ghost" onClick={onSignOut} className="gap-2">
             {email ?? t.account}
           </Button>

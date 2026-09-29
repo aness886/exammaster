@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/hooks/use-auth";
 import { useAccess } from "@/hooks/use-access";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { useI18n, formatDZD } from "@/i18n/i18n";
 import logo from "@/assets/logo.svg";
 import { Check, Loader2, Lock, ShieldCheck, Sparkles, Timer, TrendingUp } from "lucide-react";
@@ -52,6 +53,7 @@ export default function Pricing() {
           </Link>
           <div className="flex items-center gap-2">
             <LanguageSwitcher compact />
+            <ThemeToggle />
             <Button asChild variant="outline" size="sm">
               <Link to="/dashboard">{t.dashboardShort}</Link>
             </Button>

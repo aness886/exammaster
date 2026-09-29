@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/hooks/use-auth";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { useI18n } from "@/i18n/i18n";
 import logo from "@/assets/logo.svg";
 
@@ -55,6 +56,7 @@ export default function Landing() {
           </nav>
           <div className="flex items-center gap-2">
             <LanguageSwitcher compact />
+            <ThemeToggle />
             {!isLoading && isAuthenticated ? (
               <Button asChild>
                 <a href="/dashboard">

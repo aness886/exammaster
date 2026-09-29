@@ -17,8 +17,8 @@ export default function NotFound() {
         <div className="max-w-5xl mx-auto relative px-4">
           <div className="flex items-center justify-center min-h-[200px]">
             <div className="text-center">
-              <h1 className="text-4xl font-bold text-gray-900 mb-4">{t.notFoundTitle}</h1>
-              <p className="text-lg text-gray-600">{t.notFoundBody}</p>
+              <h1 className="text-4xl font-bold text-foreground mb-4">{t.notFoundTitle}</h1>
+              <p className="text-lg text-muted-foreground">{t.notFoundBody}</p>
             </div>
           </div>
         </div>

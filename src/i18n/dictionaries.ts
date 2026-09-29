@@ -30,6 +30,10 @@ const en = {
   getStarted: "Get started",
   goToDashboard: "Go to dashboard",
   language: "Language",
+  theme: "Theme",
+  themeLight: "Light",
+  themeDark: "Dark",
+  themeSystem: "System",
   notFoundTitle: "404",
   notFoundBody: "Page Not Found",
 
@@ -316,6 +320,10 @@ const fr: Dict = {
   getStarted: "Commencer",
   goToDashboard: "Aller au tableau de bord",
   language: "Langue",
+  theme: "Thème",
+  themeLight: "Clair",
+  themeDark: "Sombre",
+  themeSystem: "Système",
   notFoundTitle: "404",
   notFoundBody: "Page introuvable",
 
@@ -606,6 +614,10 @@ const ar: Dict = {
   getStarted: "ابدأ الآن",
   goToDashboard: "اذهب إلى لوحة التحكم",
   language: "اللغة",
+  theme: "المظهر",
+  themeLight: "فاتح",
+  themeDark: "داكن",
+  themeSystem: "حسب النظام",
   notFoundTitle: "404",
   notFoundBody: "الصفحة غير موجودة",
 

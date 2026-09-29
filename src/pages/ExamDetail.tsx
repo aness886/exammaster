@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { useAccess } from "@/hooks/use-access";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { useI18n, interpolate } from "@/i18n/i18n";
 import logo from "@/assets/logo.svg";
 import { ArrowLeft, Clock, FileText, Lock, Play } from "lucide-react";
@@ -76,6 +77,7 @@ export default function ExamDetail() {
           </Link>
           <div className="flex items-center gap-2">
             <LanguageSwitcher compact />
+            <ThemeToggle />
             <Button asChild variant="outline" size="sm" className="gap-2">
               <Link to="/dashboard">
                 <ArrowLeft className="size-4" />
