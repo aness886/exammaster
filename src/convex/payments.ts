@@ -1,7 +1,7 @@
 import Stripe from "stripe";
 import { v } from "convex/values";
 import { action, httpAction } from "./_generated/server";
-import { internal, api } from "./_generated/api";
+import { api, internal } from "./_generated/api";
 import { getAuthUserId } from "@convex-dev/auth/server";
 
 const SEMESTER_PRICE = 4900; // $49.00 semester pass, in cents
@@ -14,10 +14,48 @@ function stripeClient() {
   return new Stripe(key);
 }
 
+function siteUrl() {
+  // The URL students are returned to after paying / cancelling.
+  return (process.env.VLY_APP_URL ?? process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:5173").replace(/\/$/, "");
+}
+
 /**
  * Create a Stripe Checkout session (hosted page) for the semester pass.
  * Called from the client when the student clicks "Buy semester pass".
  */
+/**
+ * Success-return fallback: verify a completed Checkout session directly with
+ * Stripe, then fulfill. Used when the webhook hasn't landed yet. Idempotent —
+ * fulfillment itself de-dupes, so calling this after the webhook is harmless.
+ */
+export const verifyAndFulfillSession = action({
+  args: { stripeSessionId: v.string() },
+  handler: async (ctx, { stripeSessionId }) => {
+    const userId = await getAuthUserId(ctx);
+    if (!userId) throw new Error("Not signed in");
+
+    const stripe = stripeClient();
+    const session = await stripe.checkout.sessions.retrieve(stripeSessionId);
+
+    // Only the buyer may trigger verification for their own session.
+    if (session.metadata?.userId !== userId) {
+      throw new Error("This checkout session does not belong to you.");
+    }
+    if (session.payment_status !== "paid") {
+      throw new Error("Payment has not completed yet.");
+    }
+
+    const paymentIntentId =
+      typeof session.payment_intent === "string" ? session.payment_intent : undefined;
+    await ctx.runMutation(internal.exams.fulfillPayment, {
+      stripeSessionId,
+      stripePaymentIntentId: paymentIntentId,
+      paidAt: Date.now(),
+    });
+    return true;
+  },
+});
+
 export const createCheckoutSession = action({
   args: {},
   handler: async (ctx) => {
@@ -27,7 +65,7 @@ export const createCheckoutSession = action({
     const email = user?.email ?? undefined;
 
     const stripe = stripeClient();
-    const siteUrl = process.env.VLY_APP_URL ?? "http://localhost:5173";
+    const site = siteUrl();
 
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
@@ -46,8 +84,8 @@ export const createCheckoutSession = action({
         },
       ],
       metadata: { userId },
-      success_url: `${siteUrl}/billing?paid=1`,
-      cancel_url: `${siteUrl}/pricing`,
+      success_url: `${site}/billing?paid=1&session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${site}/pricing`,
     });
 
     // Record the pending payment so the webhook can find and fulfill it.

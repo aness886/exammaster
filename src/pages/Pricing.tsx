@@ -139,7 +139,7 @@ export default function Pricing() {
           ].map((f) => (
             <div key={f.title} className="rounded-xl border border-border/70 bg-card p-4 text-center">
               <div className="mx-auto flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <f.icon className="size-4.5" />
+                <f.icon className="size-4" />
               </div>
               <p className="mt-2.5 text-sm font-semibold">{f.title}</p>
               <p className="mt-0.5 text-xs text-muted-foreground">{f.body}</p>

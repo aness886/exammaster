@@ -74,11 +74,12 @@ export default function Dashboard() {
   const { user, signOut } = useAuth();
   const access = useAccess();
   const adminExists = useQuery(api.admin.adminExists);
+  const overview = useQuery(api.admin.getOverview);
   const exams = useQuery(api.exams.listExams);
   const attempts = useQuery(api.exams.listMyAttempts);
-  const payments = useQuery(api.exams.listMyPayments);
   const users = useQuery(api.admin.listUsers);
   const removeExam = useMutation(api.exams.removeExam);
+  const grantPass = useMutation(api.admin.grantPass);
   const claimAdmin = useMutation(api.admin.claimAdmin);
   const navigate = useNavigate();
   const [deleteId, setDeleteId] = useState<string | null>(null);
@@ -112,13 +113,6 @@ export default function Dashboard() {
         }
       : null;
 
-  const studentCount = users?.filter((u) => u.appRole !== "admin").length;
-  const revenue =
-    payments
-      ?.filter((p) => p.status === "paid")
-      .reduce((s, p) => s + p.amountPaid, 0)
-      ?? 0;
-
   // ---------------------------------------------------------------- admin view
   if (access.isAdmin) {
     return (
@@ -142,10 +136,14 @@ export default function Dashboard() {
           </div>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-4">
-            <StatCard icon={BookOpen} label="Exams" value={exams?.length ?? 0} />
-            <StatCard icon={Users} label="Students" value={studentCount ?? 0} />
-            <StatCard icon={History} label="Attempts" value={done.length} />
-            <StatCard icon={Target} label="Revenue" value={`$${(revenue / 100).toFixed(2)}`} />
+            <StatCard icon={BookOpen} label="Exams" value={overview?.examCount ?? 0} />
+            <StatCard icon={Users} label="Students" value={overview?.studentCount ?? 0} />
+            <StatCard icon={History} label="Attempts" value={overview?.attemptCount ?? 0} />
+            <StatCard
+              icon={Target}
+              label="Revenue"
+              value={`$${((overview?.revenueCents ?? 0) / 100).toFixed(2)}`}
+            />
           </div>
 
           <div className="mt-10">
@@ -216,6 +214,84 @@ export default function Dashboard() {
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
+
+          {/* Students & passes */}
+          <div className="mt-10">
+            <h2 className="text-lg font-semibold tracking-tight">Students & passes</h2>
+            <div className="mt-4 overflow-hidden rounded-xl border border-border/70">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-border/70 bg-muted/50 text-left text-xs uppercase tracking-wide text-muted-foreground">
+                    <th className="px-4 py-2.5 font-semibold">Student</th>
+                    <th className="px-4 py-2.5 font-semibold">Pass status</th>
+                    <th className="px-4 py-2.5 text-right font-semibold">Grant</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {users === undefined && (
+                    <tr>
+                      <td colSpan={3} className="px-4 py-8 text-center text-muted-foreground">
+                        Loading…
+                      </td>
+                    </tr>
+                  )}
+                  {users?.filter((u) => u.appRole !== "admin").length === 0 && (
+                    <tr>
+                      <td colSpan={3} className="px-4 py-8 text-center text-muted-foreground">
+                        No students have signed up yet.
+                      </td>
+                    </tr>
+                  )}
+                  {users
+                    ?.filter((u) => u.appRole !== "admin")
+                    .map((u) => {
+                      const active =
+                        typeof u.accessUntil === "number" && u.accessUntil > Date.now();
+                      return (
+                        <tr key={u._id} className="border-b border-border/60 last:border-0">
+                          <td className="px-4 py-3">
+                            <p className="font-medium">{u.email}</p>
+                            {u.name && <p className="text-xs text-muted-foreground">{u.name}</p>}
+                          </td>
+                          <td className="px-4 py-3">
+                            {active ? (
+                              <span className="text-xs font-medium text-chart-2">
+                                Active · until{" "}
+                                {new Date(u.accessUntil!).toLocaleDateString(undefined, {
+                                  month: "short",
+                                  day: "numeric",
+                                  year: "numeric",
+                                })}
+                              </span>
+                            ) : (
+                              <span className="text-xs text-muted-foreground">No active pass</span>
+                            )}
+                          </td>
+                          <td className="px-4 py-3 text-right">
+                            <div className="flex justify-end gap-1.5">
+                              {[30, 150].map((d) => (
+                                <Button
+                                  key={d}
+                                  variant="outline"
+                                  size="sm"
+                                  className="h-7 px-2.5 text-xs"
+                                  onClick={() => void grantPass({ userId: u._id, days: d })}
+                                >
+                                  +{d}d
+                                </Button>
+                              ))}
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Grant days to comp a pass (e.g. for support). Payments extend passes automatically.
+            </p>
+          </div>
         </main>
       </div>
     );

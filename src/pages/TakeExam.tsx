@@ -128,13 +128,21 @@ export default function TakeExam() {
   }, [attempt, attemptId, navigate]);
 
   if (startError) {
+    const needsPass = startError.toLowerCase().includes("pass");
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-6 text-center">
         <h1 className="text-2xl font-bold">Couldn't start the exam</h1>
-        <p className="text-sm text-muted-foreground">{startError}</p>
-        <Button asChild variant="outline">
-          <Link to="/dashboard">Back to dashboard</Link>
-        </Button>
+        <p className="max-w-sm text-sm text-muted-foreground">{startError}</p>
+        <div className="flex gap-2">
+          {needsPass && (
+            <Button asChild>
+              <Link to="/pricing">Get the semester pass</Link>
+            </Button>
+          )}
+          <Button asChild variant="outline">
+            <Link to="/dashboard">Back to dashboard</Link>
+          </Button>
+        </div>
       </div>
     );
   }

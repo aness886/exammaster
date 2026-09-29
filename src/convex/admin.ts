@@ -14,6 +14,36 @@ export const adminExists = query({
   },
 });
 
+/** Whole-site overview for the admin console. */
+export const getOverview = query({
+  args: {},
+  handler: async (ctx) => {
+    const adminId = await getAuthUserId(ctx);
+    if (adminId === null) return null;
+    const admin = await ctx.db.get(adminId);
+    if (admin?.appRole !== "admin") return null;
+
+    const now = Date.now();
+    const users = await ctx.db.query("users").collect();
+    const payments = await ctx.db.query("payments").collect();
+    const exams = await ctx.db.query("exams").collect();
+    const attempts = await ctx.db.query("attempts").collect();
+
+    const paid = payments.filter((p) => p.status === "paid");
+    return {
+      examCount: exams.length,
+      publishedCount: exams.filter((e) => e.published !== false).length,
+      studentCount: users.filter((u) => u.appRole !== "admin").length,
+      activePasses: users.filter(
+        (u) => u.appRole !== "admin" && typeof u.accessUntil === "number" && u.accessUntil > now,
+      ).length,
+      attemptCount: attempts.filter((a) => a.status === "submitted").length,
+      revenueCents: paid.reduce((s, p) => s + p.amountPaid, 0),
+      paymentCount: paid.length,
+    };
+  },
+});
+
 /** List all users with access state (admin only). */
 export const listUsers = query({
   args: {},
