@@ -1,17 +1,23 @@
-import Stripe from "stripe";
 import { v } from "convex/values";
 import { action, httpAction } from "./_generated/server";
 import { api, internal } from "./_generated/api";
 import { getAuthUserId } from "@convex-dev/auth/server";
 
-const SEMESTER_PRICE = 4900; // $49.00 semester pass, in cents
-const CURRENCY = "usd";
+// 350 DZD semester pass — Chargily Pay amounts are in centimes (DZD × 100).
+const SEMESTER_PRICE = 35000; // 350.00 DZD in centimes
+const CURRENCY = "dzd";
 const SEMESTER_DAYS = 150; // ~ one semester of access
 
-function stripeClient() {
-  const key = process.env.STRIPE_SECRET_KEY;
-  if (!key) throw new Error("Stripe is not configured (missing STRIPE_SECRET_KEY).");
-  return new Stripe(key);
+function chargilySecret() {
+  const key = process.env.CHARGILY_SECRET_KEY;
+  if (!key) throw new Error("Chargily Pay is not configured (missing CHARGILY_SECRET_KEY).");
+  return key;
+}
+
+function chargilyBase() {
+  // Test keys → https://pay.chargily.net/test/api/v2
+  // Live keys → https://pay.chargily.net/live/api/v2
+  return process.env.CHARGILY_API_BASE ?? "https://pay.chargily.net/test/api/v2";
 }
 
 function siteUrl() {
@@ -19,43 +25,27 @@ function siteUrl() {
   return (process.env.VLY_APP_URL ?? process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:5173").replace(/\/$/, "");
 }
 
+/** HMAC-SHA256 over the raw webhook body, hex-encoded (Chargily's signature). */
+async function hmacSha256Hex(secret: string, payload: string): Promise<string> {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    "raw",
+    enc.encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const sig = await crypto.subtle.sign("HMAC", key, enc.encode(payload));
+  return Array.from(new Uint8Array(sig))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
 /**
- * Create a Stripe Checkout session (hosted page) for the semester pass.
+ * Create a Chargily Pay checkout (hosted page) for the semester pass.
+ * Students pay with their CIB / Edahabia card — the same rails as Baridi Mob.
  * Called from the client when the student clicks "Buy semester pass".
  */
-/**
- * Success-return fallback: verify a completed Checkout session directly with
- * Stripe, then fulfill. Used when the webhook hasn't landed yet. Idempotent —
- * fulfillment itself de-dupes, so calling this after the webhook is harmless.
- */
-export const verifyAndFulfillSession = action({
-  args: { stripeSessionId: v.string() },
-  handler: async (ctx, { stripeSessionId }) => {
-    const userId = await getAuthUserId(ctx);
-    if (!userId) throw new Error("Not signed in");
-
-    const stripe = stripeClient();
-    const session = await stripe.checkout.sessions.retrieve(stripeSessionId);
-
-    // Only the buyer may trigger verification for their own session.
-    if (session.metadata?.userId !== userId) {
-      throw new Error("This checkout session does not belong to you.");
-    }
-    if (session.payment_status !== "paid") {
-      throw new Error("Payment has not completed yet.");
-    }
-
-    const paymentIntentId =
-      typeof session.payment_intent === "string" ? session.payment_intent : undefined;
-    await ctx.runMutation(internal.exams.fulfillPayment, {
-      stripeSessionId,
-      stripePaymentIntentId: paymentIntentId,
-      paidAt: Date.now(),
-    });
-    return true;
-  },
-});
-
 export const createCheckoutSession = action({
   args: {},
   handler: async (ctx) => {
@@ -64,78 +54,118 @@ export const createCheckoutSession = action({
     const user = await ctx.runQuery(api.users.currentUser);
     const email = user?.email ?? undefined;
 
-    const stripe = stripeClient();
+    const secret = chargilySecret();
     const site = siteUrl();
-
-    const session = await stripe.checkout.sessions.create({
-      mode: "payment",
-      customer_email: email,
-      line_items: [
-        {
-          quantity: 1,
-          price_data: {
-            currency: CURRENCY,
-            unit_amount: SEMESTER_PRICE,
-            product_data: {
-              name: "QuizHall Semester Pass",
-              description: "Unlimited access to every exam for the full semester.",
-            },
-          },
-        },
-      ],
-      metadata: { userId },
-      success_url: `${site}/billing?paid=1&session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${site}/pricing`,
+    const res = await fetch(`${chargilyBase()}/checkouts`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${secret}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        amount: SEMESTER_PRICE,
+        currency: CURRENCY,
+        success_url: `${site}/billing?paid=1&checkout_id={CHECKOUT_ID}`,
+        failure_url: `${site}/pricing`,
+        description: "QuizHall Semester Pass",
+        metadata: { userId },
+      }),
     });
+    const checkout = await res.json();
+    if (!res.ok) {
+      throw new Error(`Chargily checkout failed: ${checkout?.message ?? res.status}`);
+    }
+    const checkoutId = checkout.id as string;
+    const checkoutUrl = checkout.checkout_url as string;
+    if (!checkoutId || !checkoutUrl) throw new Error("Chargily returned an invalid checkout.");
 
     // Record the pending payment so the webhook can find and fulfill it.
     await ctx.runMutation(api.exams.recordPendingPayment, {
-      stripeSessionId: session.id,
+      chargilyCheckoutId: checkoutId,
       amountPaid: SEMESTER_PRICE,
       currency: CURRENCY,
       accessUntil: Date.now() + SEMESTER_DAYS * 24 * 60 * 60 * 1000,
     });
 
-    return session.url;
+    return checkoutUrl;
   },
 });
 
 /**
- * Stripe webhook receiver. Verifies the signature and fulfills the payment by
- * marking it paid and extending the buyer's semester access.
+ * Success-return fallback: fetch a completed checkout directly from Chargily,
+ * confirm it is paid, then fulfill. Used when the webhook hasn't landed yet.
+ * Idempotent — fulfillment itself de-dupes, so calling this after the webhook
+ * is harmless. Only the buyer (metadata.userId) may trigger verification.
  */
-const handleStripeWebhook = httpAction(async (ctx, request) => {
-  const secret = process.env.STRIPE_WEBHOOK_SECRET;
-  const webhookKey = process.env.STRIPE_SECRET_KEY;
-  if (!secret || !webhookKey) {
-    return new Response("Stripe not configured", { status: 500 });
-  }
+export const verifyAndFulfillCheckout = action({
+  args: { chargilyCheckoutId: v.string() },
+  handler: async (ctx, { chargilyCheckoutId }) => {
+    const userId = await getAuthUserId(ctx);
+    if (!userId) throw new Error("Not signed in");
 
-  const signature = request.headers.get("stripe-signature");
+    const res = await fetch(`${chargilyBase()}/checkouts/${chargilyCheckoutId}`, {
+      headers: { Authorization: `Bearer ${chargilySecret()}` },
+    });
+    const checkout = await res.json();
+    if (!res.ok) throw new Error(`Could not verify checkout: ${checkout?.message ?? res.status}`);
+
+    // Only the buyer may trigger verification for their own checkout.
+    const meta = checkout.metadata;
+    const ownerUserId =
+      typeof meta?.userId === "string"
+        ? meta.userId
+        : Array.isArray(meta)
+          ? meta.find((m: { userId?: string }) => m?.userId)?.userId
+          : undefined;
+    if (ownerUserId !== userId) {
+      throw new Error("This checkout does not belong to you.");
+    }
+    if (checkout.status !== "paid") {
+      throw new Error("Payment has not completed yet.");
+    }
+
+    await ctx.runMutation(internal.exams.fulfillPayment, {
+      chargilyCheckoutId,
+      chargilyPaymentId: typeof checkout.invoice_id === "string" ? checkout.invoice_id : undefined,
+      paidAt: Date.now(),
+    });
+    return true;
+  },
+});
+
+/**
+ * Chargily webhook receiver. Verifies the HMAC-SHA256 signature (header
+ * "signature", computed over the raw body with the secret key) and fulfills
+ * the payment by marking it paid and extending the buyer's semester access.
+ */
+const handleChargilyWebhook = httpAction(async (ctx, request) => {
+  const secret = process.env.CHARGILY_SECRET_KEY;
+  if (!secret) return new Response("Chargily not configured", { status: 500 });
+
+  const signature = request.headers.get("signature");
   if (!signature) return new Response("Missing signature", { status: 400 });
 
   const payload = await request.text();
-  const stripe = new Stripe(webhookKey);
-
-  let event: Stripe.Event;
-  try {
-    event = await stripe.webhooks.constructEventAsync(payload, signature, secret);
-  } catch (err) {
-    console.error("Stripe webhook signature verification failed", err);
+  const computed = await hmacSha256Hex(secret, payload);
+  if (computed !== signature) {
+    console.error("Chargily webhook signature verification failed");
     return new Response("Invalid signature", { status: 400 });
   }
 
-  if (event.type === "checkout.session.completed") {
-    const session = event.data.object as Stripe.Checkout.Session;
-    if (session.payment_status === "paid" || session.status === "complete") {
-      const paymentIntentId =
-        typeof session.payment_intent === "string" ? session.payment_intent : undefined;
-      await ctx.runMutation(internal.exams.fulfillPayment, {
-        stripeSessionId: session.id,
-        stripePaymentIntentId: paymentIntentId,
-        paidAt: Date.now(),
-      });
-    }
+  let event: { type?: string; data?: { id?: string; invoice_id?: string | null } };
+  try {
+    event = JSON.parse(payload);
+  } catch {
+    return new Response("Invalid payload", { status: 400 });
+  }
+
+  if (event.type === "checkout.paid" && event.data?.id) {
+    await ctx.runMutation(internal.exams.fulfillPayment, {
+      chargilyCheckoutId: event.data.id,
+      chargilyPaymentId:
+        typeof event.data.invoice_id === "string" ? event.data.invoice_id : undefined,
+      paidAt: Date.now(),
+    });
   }
 
   return new Response(JSON.stringify({ received: true }), {
@@ -144,4 +174,4 @@ const handleStripeWebhook = httpAction(async (ctx, request) => {
   });
 });
 
-export { handleStripeWebhook };
+export { handleChargilyWebhook };

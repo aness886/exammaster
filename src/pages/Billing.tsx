@@ -22,10 +22,10 @@ function formatDate(ms: number | null) {
 export default function Billing() {
   const access = useAccess();
   const payments = useQuery(api.exams.listMyPayments);
-  const fulfill = useAction(api.payments.verifyAndFulfillSession);
+  const fulfill = useAction(api.payments.verifyAndFulfillCheckout);
   const [searchParams, setSearchParams] = useSearchParams();
   const paid = searchParams.get("paid") === "1";
-  const sessionId = searchParams.get("session_id");
+  const checkoutId = searchParams.get("checkout_id");
   const [fulfilling, setFulfilling] = useState(false);
   const [fulfilled, setFulfilled] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -33,9 +33,9 @@ export default function Billing() {
   // Success return: confirm with Stripe server-side, then grant access.
   // This is the fallback path when the webhook hasn't landed yet.
   useEffect(() => {
-    if (!paid || !sessionId || fulfilled || fulfilling) return;
+    if (!paid || !checkoutId || fulfilled || fulfilling) return;
     setFulfilling(true);
-    fulfill({ stripeSessionId: sessionId })
+    fulfill({ chargilyCheckoutId: checkoutId })
       .then(() => {
         setFulfilled(true);
         // Clean the query string so refresh doesn't re-trigger.
@@ -45,7 +45,7 @@ export default function Billing() {
         setError(err instanceof Error ? err.message : "Verification failed.");
         setFulfilling(false);
       });
-  }, [paid, sessionId, fulfilled, fulfilling, fulfill, setSearchParams]);
+  }, [paid, checkoutId, fulfilled, fulfilling, fulfill, setSearchParams]);
 
   const hasActivePass = access.hasAccess;
   const history = payments ?? [];
@@ -147,7 +147,12 @@ export default function Billing() {
                 <CardContent className="flex items-center justify-between py-4">
                   <div>
                     <p className="text-sm font-semibold">
-                      ${(p.amountPaid / 100).toFixed(2)} · Semester pass
+                      {new Intl.NumberFormat("fr-DZ", {
+                        style: "currency",
+                        currency: "DZD",
+                        maximumFractionDigits: 0,
+                      }).format(p.amountPaid / 100)}{" "}
+                      · Semester pass
                     </p>
                     <p className="mt-0.5 text-xs text-muted-foreground">
                       {new Date(p.paidAt).toLocaleDateString(undefined, {

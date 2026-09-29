@@ -142,7 +142,11 @@ export default function Dashboard() {
             <StatCard
               icon={Target}
               label="Revenue"
-              value={`$${((overview?.revenueCents ?? 0) / 100).toFixed(2)}`}
+              value={new Intl.NumberFormat("fr-DZ", {
+                style: "currency",
+                currency: "DZD",
+                maximumFractionDigits: 0,
+              }).format((overview?.revenueCents ?? 0) / 100)}
             />
           </div>
 

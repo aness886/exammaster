@@ -78,7 +78,7 @@ export default function Pricing() {
               All-access pass
             </p>
             <div className="mt-3 flex items-end justify-center gap-1">
-              <span className="text-6xl font-extrabold tracking-tight">$49</span>
+              <span className="text-6xl font-extrabold tracking-tight">350 DZD</span>
               <span className="mb-2 text-muted-foreground">/ semester</span>
             </div>
             <p className="mt-1 text-xs text-muted-foreground">
@@ -118,13 +118,14 @@ export default function Pricing() {
                   ) : (
                     <>
                       <Lock className="size-4" />
-                      Buy semester pass — $49
+                      Buy semester pass — 350 DZD
                     </>
                   )}
                 </Button>
                 {error && <p className="text-sm text-destructive">{error}</p>}
                 <p className="text-xs text-muted-foreground">
-                  Secure checkout via Stripe. Access unlocks automatically after payment.
+                  Pay securely with your CIB or Edahabia card (Baridi Mob).
+                  Access unlocks automatically after payment.
                 </p>
               </div>
             )}

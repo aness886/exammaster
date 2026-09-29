@@ -283,20 +283,20 @@ export const getAccessState = query({
   },
 });
 
-/** Record a pending payment when a Stripe Checkout session is created. */
+/** Record a pending payment when a Chargily checkout is created. */
 export const recordPendingPayment = mutation({
   args: {
-    stripeSessionId: v.string(),
+    chargilyCheckoutId: v.string(),
     amountPaid: v.number(),
     currency: v.string(),
     accessUntil: v.number(),
   },
-  handler: async (ctx, { stripeSessionId, amountPaid, currency, accessUntil }) => {
+  handler: async (ctx, { chargilyCheckoutId, amountPaid, currency, accessUntil }) => {
     const me = await currentUserDoc(ctx);
     if (!me) throw new Error("Not signed in");
     return await ctx.db.insert("payments", {
       userId: me.userId,
-      stripeSessionId,
+      chargilyCheckoutId,
       amountPaid,
       currency,
       paidAt: Date.now(),
@@ -307,27 +307,27 @@ export const recordPendingPayment = mutation({
 });
 
 /**
- * Mark a payment paid and extend the buyer's access (called by the Stripe
+ * Mark a payment paid and extend the buyer's access (called by the Chargily
  * webhook handler). Idempotent: re-deliveries are no-ops.
  */
 export const fulfillPayment = internalMutation({
   args: {
-    stripeSessionId: v.string(),
-    stripePaymentIntentId: v.optional(v.string()),
+    chargilyCheckoutId: v.string(),
+    chargilyPaymentId: v.optional(v.string()),
     paidAt: v.number(),
   },
-  handler: async (ctx, { stripeSessionId, stripePaymentIntentId, paidAt }) => {
+  handler: async (ctx, { chargilyCheckoutId, chargilyPaymentId, paidAt }) => {
     const payment = await ctx.db
       .query("payments")
-      .withIndex("by_session", (q) => q.eq("stripeSessionId", stripeSessionId))
+      .withIndex("by_session", (q) => q.eq("chargilyCheckoutId", chargilyCheckoutId))
       .unique();
-    if (!payment) throw new Error(`No pending payment for session ${stripeSessionId}`);
+    if (!payment) throw new Error(`No pending payment for checkout ${chargilyCheckoutId}`);
     if (payment.status === "paid") return payment._id; // idempotent
 
     await ctx.db.patch(payment._id, {
       status: "paid",
       paidAt,
-      stripePaymentIntentId,
+      chargilyPaymentId,
     });
 
     // Extend the student's pass from the later of now / current expiry.

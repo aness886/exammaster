@@ -1,15 +1,15 @@
 import { httpRouter } from "convex/server";
 import { auth } from "./auth";
-import { handleStripeWebhook } from "./payments";
+import { handleChargilyWebhook } from "./payments";
 
 const http = httpRouter();
 
 auth.addHttpRoutes(http);
 
 http.route({
-  path: "/stripe/webhook",
+  path: "/chargily/webhook",
   method: "POST",
-  handler: handleStripeWebhook,
+  handler: handleChargilyWebhook,
 });
 
 export default http;

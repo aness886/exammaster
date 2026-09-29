@@ -73,10 +73,10 @@ const schema = defineSchema(
     // Semester pass purchases.
     payments: defineTable({
       userId: v.id("users"),
-      // Stripe identifiers for reconciliation with the dashboard.
-      stripeSessionId: v.optional(v.string()),
-      stripePaymentIntentId: v.optional(v.string()),
-      amountPaid: v.number(), // in the smallest currency unit (e.g. cents)
+      // Chargily Pay identifiers for reconciliation with the dashboard.
+      chargilyCheckoutId: v.optional(v.string()),
+      chargilyPaymentId: v.optional(v.string()),
+      amountPaid: v.number(), // in the smallest currency unit (e.g. centimes for DZD)
       currency: v.string(),
       paidAt: v.number(),
       // Access window granted by this payment.
@@ -84,7 +84,7 @@ const schema = defineSchema(
       status: v.union(v.literal("pending"), v.literal("paid")),
     })
       .index("by_user", ["userId"])
-      .index("by_session", ["stripeSessionId"]),
+      .index("by_session", ["chargilyCheckoutId"]),
   },
   {
     schemaValidation: false,

@@ -269,7 +269,7 @@ export default function Landing() {
               <div>
                 <h3 className="text-lg font-bold">One pass, every exam</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-primary-foreground/80">
-                  $49 once per semester. Unlimited attempts across the whole
+                  350 DZD once per semester. Unlimited attempts across the whole
                   bank — cheaper than a single textbook.
                 </p>
               </div>
@@ -303,7 +303,7 @@ export default function Landing() {
               {
                 step: "2",
                 title: "Buy the semester pass",
-                body: "One payment of $49 unlocks every exam for the whole semester. No subscription.",
+                body: "One payment of 350 DZD unlocks every exam for the whole semester. Pay with your CIB or Edahabia card.",
               },
               {
                 step: "3",
