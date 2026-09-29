@@ -20,6 +20,7 @@ import {
   ArrowLeft,
   CheckCircle2,
   FileUp,
+  Loader2,
   Plus,
   Trash2,
   TriangleAlert,
@@ -27,6 +28,7 @@ import {
 import { useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { parseQuestionText, SAMPLE_QUESTIONS, type ParsedQuestion } from "@/lib/parse-questions";
+import { extractTextFromFile, IMPORT_ACCEPT } from "@/lib/extract-text";
 
 const LETTERS = ["A", "B", "C", "D", "E", "F"] as const;
 
@@ -45,6 +47,8 @@ export default function CreateExam() {
   const [parseErrors, setParseErrors] = useState<string[]>([]);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [importing, setImporting] = useState(false);
+  const [importError, setImportError] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const applyParsed = (text: string) => {
@@ -54,9 +58,26 @@ export default function CreateExam() {
   };
 
   const handleFile = async (file: File) => {
-    const text = await file.text();
-    applyParsed(text);
-    setPasteOpen(true);
+    setImporting(true);
+    setImportError(null);
+    try {
+      const text = await extractTextFromFile(file);
+      if (!text.trim()) {
+        setImportError(
+          `No readable text found in "${file.name}". Scanned PDFs (images) can't be read — try a text-based file.`,
+        );
+      } else {
+        applyParsed(text);
+        setPasteOpen(true);
+      }
+    } catch (err) {
+      console.error("Import failed:", err);
+      setImportError(
+        `Couldn't read "${file.name}". Supported formats: Word (.docx), PDF and plain text.`,
+      );
+    } finally {
+      setImporting(false);
+    }
   };
 
   const addBlankQuestion = () => {
@@ -136,14 +157,23 @@ export default function CreateExam() {
               <div>
                 <h2 className="font-semibold">Import questions</h2>
                 <p className="mt-0.5 text-sm text-muted-foreground">
-                  Paste a question list or upload a text file — the parser reads
-                  options and answer keys automatically.
+                  Paste a question list or import a Word, PDF or text file —
+                  the parser reads options and answer keys automatically.
                 </p>
               </div>
               <div className="flex shrink-0 gap-2">
-                <Button variant="outline" onClick={() => fileRef.current?.click()} className="gap-2">
-                  <FileUp className="size-4" />
-                  Upload file
+                <Button
+                  variant="outline"
+                  onClick={() => fileRef.current?.click()}
+                  disabled={importing}
+                  className="gap-2"
+                >
+                  {importing ? (
+                    <Loader2 className="size-4 animate-spin" />
+                  ) : (
+                    <FileUp className="size-4" />
+                  )}
+                  {importing ? "Reading file…" : "Import file"}
                 </Button>
                 <Button onClick={() => setPasteOpen((o) => !o)} className="gap-2">
                   <Plus className="size-4" />
@@ -154,14 +184,14 @@ export default function CreateExam() {
             <input
               ref={fileRef}
               type="file"
-              accept=".txt,.md,.csv"
+              accept={IMPORT_ACCEPT}
               className="hidden"
               onChange={(e) => {
                 const f = e.target.files?.[0];
                 if (f) void handleFile(f);
                 e.target.value = "";
               }}
-            />
+ />
 
             {pasteOpen && (
               <div className="mt-5">
@@ -186,6 +216,15 @@ export default function CreateExam() {
                     Formats: "Answer: B", "*B) option", or a bare "B" line.
                   </span>
                 </div>
+              </div>
+            )}
+
+            {importError && (
+              <div className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 p-3">
+                <p className="flex items-center gap-2 text-sm font-medium text-destructive">
+                  <TriangleAlert className="size-4" />
+                  {importError}
+                </p>
               </div>
             )}
 
