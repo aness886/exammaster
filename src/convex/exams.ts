@@ -315,12 +315,37 @@ export const fulfillPayment = internalMutation({
     chargilyCheckoutId: v.string(),
     chargilyPaymentId: v.optional(v.string()),
     paidAt: v.number(),
+    // Safety net: if the pending row was never recorded (e.g. the create
+    // action failed after the gateway created the checkout), insert it here.
+    ensureFor: v.optional(
+      v.object({
+        userId: v.id("users"),
+        amountPaid: v.number(),
+        currency: v.string(),
+        accessUntil: v.number(),
+      }),
+    ),
   },
-  handler: async (ctx, { chargilyCheckoutId, chargilyPaymentId, paidAt }) => {
-    const payment = await ctx.db
+  handler: async (ctx, { chargilyCheckoutId, chargilyPaymentId, paidAt, ensureFor }) => {
+    let payment = await ctx.db
       .query("payments")
       .withIndex("by_session", (q) => q.eq("chargilyCheckoutId", chargilyCheckoutId))
       .unique();
+    if (!payment && ensureFor) {
+      await ctx.db.insert("payments", {
+        userId: ensureFor.userId,
+        chargilyCheckoutId,
+        amountPaid: ensureFor.amountPaid,
+        currency: ensureFor.currency,
+        paidAt,
+        accessUntil: ensureFor.accessUntil,
+        status: "pending",
+      });
+      payment = await ctx.db
+        .query("payments")
+        .withIndex("by_session", (q) => q.eq("chargilyCheckoutId", chargilyCheckoutId))
+        .unique();
+    }
     if (!payment) throw new Error(`No pending payment for checkout ${chargilyCheckoutId}`);
     if (payment.status === "paid") return payment._id; // idempotent
 
@@ -337,6 +362,28 @@ export const fulfillPayment = internalMutation({
       await ctx.db.patch(user._id, { accessUntil: Math.max(base, payment.accessUntil) });
     }
     return payment._id;
+  },
+});
+
+/** The caller's pending payments, oldest first (for success-return verification). */
+export const listMyPendingPayments = query({
+  args: {},
+  handler: async (ctx) => {
+    const userId = await getAuthUserId(ctx);
+    if (userId === null) return [];
+    const rows = await ctx.db
+      .query("payments")
+      .withIndex("by_user", (q) => q.eq("userId", userId))
+      .order("asc")
+      .collect();
+    return rows
+      .filter((p) => p.status === "pending" && typeof p.chargilyCheckoutId === "string")
+      .map((p) => ({
+        chargilyCheckoutId: p.chargilyCheckoutId as string,
+        amountPaid: p.amountPaid,
+        currency: p.currency,
+        accessUntil: p.accessUntil,
+      }));
   },
 });
 

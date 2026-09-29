@@ -17,20 +17,19 @@ export default function Billing() {
   const access = useAccess();
   const { t, locale } = useI18n();
   const payments = useQuery(api.exams.listMyPayments);
-  const fulfill = useAction(api.payments.verifyAndFulfillCheckout);
+  const fulfill = useAction(api.payments.verifyLatestPendingCheckout);
   const [searchParams, setSearchParams] = useSearchParams();
   const paid = searchParams.get("paid") === "1";
-  const checkoutId = searchParams.get("checkout_id");
   const [fulfilling, setFulfilling] = useState(false);
   const [fulfilled, setFulfilled] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Success return: confirm with Stripe server-side, then grant access.
-  // This is the fallback path when the webhook hasn't landed yet.
+  // Success return: verify the buyer's latest pending checkout server-side,
+  // then grant access. Safety net for when the webhook hasn't landed yet.
   useEffect(() => {
-    if (!paid || !checkoutId || fulfilled || fulfilling) return;
+    if (!paid || fulfilled || fulfilling) return;
     setFulfilling(true);
-    fulfill({ chargilyCheckoutId: checkoutId })
+    fulfill({})
       .then(() => {
         setFulfilled(true);
         // Clean the query string so refresh doesn't re-trigger.
@@ -40,7 +39,7 @@ export default function Billing() {
         setError(err instanceof Error ? err.message : "Verification failed.");
         setFulfilling(false);
       });
-  }, [paid, checkoutId, fulfilled, fulfilling, fulfill, setSearchParams]);
+  }, [paid, fulfilled, fulfilling, fulfill, setSearchParams]);
 
   const hasActivePass = access.hasAccess;
   const history = payments ?? [];

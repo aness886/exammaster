@@ -127,14 +127,13 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
     setIsGoogleLoading(true);
     setError(null);
     try {
-      // The browser redirects to Google; sign-in completes on return.
-      await signIn("google");
+      // Redirect to Google; the client completes the flow on return and the
+      // auth state effect above then navigates to `redirect`.
+      await signIn("google", { redirectTo: redirect });
     } catch (error) {
       console.error("Google sign-in error:", error);
       setError(
-        error instanceof Error
-          ? error.message
-          : "Failed to sign in with Google. Please try again.",
+        error instanceof Error ? error.message : t.authFailedGoogle,
       );
       setIsGoogleLoading(false);
     }

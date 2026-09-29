@@ -65,7 +65,7 @@ export const createCheckoutSession = action({
       body: JSON.stringify({
         amount: SEMESTER_PRICE,
         currency: CURRENCY,
-        success_url: `${site}/billing?paid=1&checkout_id={CHECKOUT_ID}`,
+        success_url: `${site}/billing?paid=1`,
         failure_url: `${site}/pricing`,
         description: "QuizHall Semester Pass",
         metadata: { userId },
@@ -92,44 +92,61 @@ export const createCheckoutSession = action({
 });
 
 /**
- * Success-return fallback: fetch a completed checkout directly from Chargily,
- * confirm it is paid, then fulfill. Used when the webhook hasn't landed yet.
- * Idempotent — fulfillment itself de-dupes, so calling this after the webhook
- * is harmless. Only the buyer (metadata.userId) may trigger verification.
+ * Success-return fallback: looks up the signed-in buyer's most recent pending
+ * checkout with Chargily and fulfills it if the gateway reports it paid.
+ *
+ * This avoids depending on query-string placeholders in success_url (which
+ * Chargily may not expand), and it can even recover the pending row if it was
+ * never recorded. Idempotent — fulfillment itself de-dupes, so calling this
+ * after the webhook has landed is harmless.
  */
-export const verifyAndFulfillCheckout = action({
-  args: { chargilyCheckoutId: v.string() },
-  handler: async (ctx, { chargilyCheckoutId }) => {
+export const verifyLatestPendingCheckout = action({
+  args: {},
+  handler: async (ctx) => {
     const userId = await getAuthUserId(ctx);
     if (!userId) throw new Error("Not signed in");
 
-    const res = await fetch(`${chargilyBase()}/checkouts/${chargilyCheckoutId}`, {
-      headers: { Authorization: `Bearer ${chargilySecret()}` },
-    });
-    const checkout = await res.json();
-    if (!res.ok) throw new Error(`Could not verify checkout: ${checkout?.message ?? res.status}`);
-
-    // Only the buyer may trigger verification for their own checkout.
-    const meta = checkout.metadata;
-    const ownerUserId =
-      typeof meta?.userId === "string"
-        ? meta.userId
-        : Array.isArray(meta)
-          ? meta.find((m: { userId?: string }) => m?.userId)?.userId
-          : undefined;
-    if (ownerUserId !== userId) {
-      throw new Error("This checkout does not belong to you.");
-    }
-    if (checkout.status !== "paid") {
-      throw new Error("Payment has not completed yet.");
+    const pending = await ctx.runQuery(api.exams.listMyPendingPayments);
+    if (pending.length === 0) {
+      throw new Error("No pending payment found for your account.");
     }
 
-    await ctx.runMutation(internal.exams.fulfillPayment, {
-      chargilyCheckoutId,
-      chargilyPaymentId: typeof checkout.invoice_id === "string" ? checkout.invoice_id : undefined,
-      paidAt: Date.now(),
-    });
-    return true;
+    const site = siteUrl();
+    const headers = { Authorization: `Bearer ${chargilySecret()}` };
+
+    for (const { chargilyCheckoutId, amountPaid, currency, accessUntil } of pending) {
+      const res = await fetch(`${chargilyBase()}/checkouts/${chargilyCheckoutId}`, { headers });
+      const checkout = await res.json();
+      if (!res.ok) continue; // missing/unknown checkout — try the next one
+
+      const paid = checkout.status === "paid";
+      const amountMatches =
+        typeof checkout.amount === "number" ? checkout.amount === amountPaid : true;
+      const currencyMatches =
+        typeof checkout.currency === "string"
+          ? checkout.currency.toLowerCase() === currency.toLowerCase()
+          : true;
+      const fromOurSite =
+        typeof checkout.success_url === "string"
+          ? checkout.success_url.startsWith(`${site}/billing`)
+          : true;
+
+      if (paid && amountMatches && currencyMatches && fromOurSite) {
+        await ctx.runMutation(internal.exams.fulfillPayment, {
+          chargilyCheckoutId,
+          chargilyPaymentId:
+            typeof checkout.invoice_id === "string" ? checkout.invoice_id : undefined,
+          paidAt: Date.now(),
+          ensureFor: { userId, amountPaid, currency, accessUntil },
+        });
+        return true;
+      }
+      if (paid) {
+        throw new Error("Payment verification failed (gateway mismatch).");
+      }
+    }
+
+    throw new Error("Payment has not completed yet.");
   },
 });
 
