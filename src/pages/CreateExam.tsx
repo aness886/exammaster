@@ -15,6 +15,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useAuth } from "@/hooks/use-auth";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { useI18n } from "@/i18n/i18n";
 import logo from "@/assets/logo.svg";
 import {
   ArrowLeft,
@@ -35,6 +37,7 @@ const LETTERS = ["A", "B", "C", "D", "E", "F"] as const;
 export default function CreateExam() {
   const { user } = useAuth();
   const access = useAccess();
+  const { t, locale } = useI18n();
   const navigate = useNavigate();
   const createExam = useMutation(api.exams.createExam);
 
@@ -63,18 +66,14 @@ export default function CreateExam() {
     try {
       const text = await extractTextFromFile(file);
       if (!text.trim()) {
-        setImportError(
-          `No readable text found in "${file.name}". Scanned PDFs (images) can't be read — try a text-based file.`,
-        );
+        setImportError(t.importEmptyError);
       } else {
         applyParsed(text);
         setPasteOpen(true);
       }
     } catch (err) {
       console.error("Import failed:", err);
-      setImportError(
-        `Couldn't read "${file.name}". Supported formats: Word (.docx), PDF and plain text.`,
-      );
+      setImportError(t.importError);
     } finally {
       setImporting(false);
     }
@@ -132,34 +131,32 @@ export default function CreateExam() {
             <img src={logo} alt="QuizHall" className="size-8 rounded-lg" />
             <span className="text-[17px] font-bold tracking-tight">QuizHall</span>
           </Link>
-          <Button asChild variant="outline" size="sm" className="gap-2">
-            <Link to="/dashboard">
-              <ArrowLeft className="size-4" />
-              Back to dashboard
-            </Link>
-          </Button>
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher compact />
+            <Button asChild variant="outline" size="sm" className="gap-2">
+              <Link to="/dashboard">
+                <ArrowLeft className="size-4" />
+                {t.backToDashboard}
+              </Link>
+            </Button>
+          </div>
         </div>
       </header>
 
       <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
         <Badge variant="outline" className="border-chart-2/30 bg-chart-2/10 text-chart-2">
-          Admin upload
+          {t.adminUpload}
         </Badge>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight">Create a new exam</h1>
-        <p className="mt-1 text-muted-foreground">
-          Import your MCQs or add them one by one, then set the clock.
-        </p>
+        <h1 className="mt-3 text-3xl font-bold tracking-tight">{t.createExamTitle}</h1>
+        <p className="mt-1 text-muted-foreground">{t.createExamBody}</p>
 
         {/* Import panel */}
         <Card className="mt-8 border-border/70 py-0">
           <CardContent className="py-5">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h2 className="font-semibold">Import questions</h2>
-                <p className="mt-0.5 text-sm text-muted-foreground">
-                  Paste a question list or import a Word, PDF or text file —
-                  the parser reads options and answer keys automatically.
-                </p>
+                <h2 className="font-semibold">{t.importQuestions}</h2>
+                <p className="mt-0.5 text-sm text-muted-foreground">{t.importQuestionsBody}</p>
               </div>
               <div className="flex shrink-0 gap-2">
                 <Button
@@ -173,11 +170,11 @@ export default function CreateExam() {
                   ) : (
                     <FileUp className="size-4" />
                   )}
-                  {importing ? "Reading file…" : "Import file"}
+                  {importing ? t.readingFile : t.importFile}
                 </Button>
                 <Button onClick={() => setPasteOpen((o) => !o)} className="gap-2">
                   <Plus className="size-4" />
-                  {pasteOpen ? "Hide paste box" : "Paste questions"}
+                  {pasteOpen ? t.hidePasteBox : t.pasteQuestions}
                 </Button>
               </div>
             </div>
@@ -203,18 +200,16 @@ export default function CreateExam() {
                 />
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                   <Button size="sm" onClick={() => applyParsed(rawText)} disabled={!rawText.trim()}>
-                    Parse & add
+                    {t.parseAdd}
                   </Button>
                   <Button
                     size="sm"
                     variant="outline"
                     onClick={() => setRawText(SAMPLE_QUESTIONS)}
                   >
-                    Load sample
+                    {t.loadSample}
                   </Button>
-                  <span className="text-xs text-muted-foreground">
-                    Formats: "Answer: B", "*B) option", or a bare "B" line.
-                  </span>
+                  <span className="text-xs text-muted-foreground">{t.formatsHint}</span>
                 </div>
               </div>
             )}
@@ -232,7 +227,7 @@ export default function CreateExam() {
               <div className="mt-4 rounded-lg border border-chart-3/40 bg-chart-3/10 p-3">
                 <p className="flex items-center gap-2 text-sm font-medium text-chart-3">
                   <TriangleAlert className="size-4" />
-                  Some questions were skipped:
+                  {t.skippedQuestions}
                 </p>
                 <ul className="mt-1.5 list-inside list-disc text-xs text-muted-foreground">
                   {parseErrors.map((e) => (
@@ -247,27 +242,27 @@ export default function CreateExam() {
         {/* Exam meta */}
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           <div className="sm:col-span-2">
-            <Label htmlFor="exam-title">Exam title</Label>
+            <Label htmlFor="exam-title">{t.examTitleLabel}</Label>
             <Input
               id="exam-title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="e.g. Cell Biology Midterm Practice"
+              placeholder={t.examTitlePlaceholder}
               className="mt-1.5"
             />
           </div>
           <div>
-            <Label htmlFor="exam-subject">Subject (optional)</Label>
+            <Label htmlFor="exam-subject">{t.subjectOptional}</Label>
             <Input
               id="exam-subject"
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              placeholder="e.g. Biology"
+              placeholder={t.subjectPlaceholder}
               className="mt-1.5"
             />
           </div>
           <div className="sm:col-span-3">
-            <Label>Duration</Label>
+            <Label>{t.duration}</Label>
             <Select value={duration} onValueChange={setDuration}>
               <SelectTrigger className="mt-1.5 w-full sm:w-56">
                 <SelectValue />
@@ -275,7 +270,7 @@ export default function CreateExam() {
               <SelectContent>
                 {["5", "10", "15", "20", "30", "45", "60", "90", "120"].map((m) => (
                   <SelectItem key={m} value={m}>
-                    {m} minutes
+                    {m} {t.minutes}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -287,22 +282,20 @@ export default function CreateExam() {
         <div className="mt-8">
           <div className="flex items-center justify-between">
             <h2 className="font-semibold">
-              Questions{" "}
-              <span className="ml-1 text-sm font-normal text-muted-foreground">
+              {t.questionCountLabel}{" "}
+              <span className="ms-1 text-sm font-normal text-muted-foreground">
                 ({questions.length})
               </span>
             </h2>
             <Button variant="outline" size="sm" onClick={addBlankQuestion} className="gap-2">
               <Plus className="size-4" />
-              Add blank question
+              {t.addBlankQuestion}
             </Button>
           </div>
 
           {questions.length === 0 ? (
             <div className="mt-4 rounded-xl border border-dashed border-border bg-card/50 py-12 text-center">
-              <p className="text-sm text-muted-foreground">
-                No questions yet. Import them above or add a blank question.
-              </p>
+              <p className="text-sm text-muted-foreground">{t.noQuestionsYet}</p>
             </div>
           ) : (
             <div className="mt-4 space-y-4">
@@ -320,7 +313,7 @@ export default function CreateExam() {
                           {valid ? (
                             <CheckCircle2 className="size-4 text-chart-2" />
                           ) : (
-                            <span className="text-xs text-chart-3">Needs prompt + 2 options</span>
+                            <span className="text-xs text-chart-3">{t.needsPromptAndOptions}</span>
                           )}
                         </div>
                         <Button
@@ -337,7 +330,7 @@ export default function CreateExam() {
                       <Textarea
                         value={q.prompt}
                         onChange={(e) => updateQuestion(qi, { prompt: e.target.value })}
-                        placeholder="Question text"
+                        placeholder={t.questionText}
                         className="mt-3 min-h-16"
                       />
 
@@ -352,7 +345,7 @@ export default function CreateExam() {
                                   ? "flex size-8 shrink-0 items-center justify-center rounded-md bg-chart-2 text-xs font-bold text-white"
                                   : "flex size-8 shrink-0 items-center justify-center rounded-md border border-border bg-muted text-xs font-semibold text-muted-foreground hover:border-chart-2/60"
                               }
-                              title={q.correctIndex === oi ? "Correct answer" : "Mark as correct"}
+                              title={q.correctIndex === oi ? t.correct : `${t.option} ${LETTERS[oi]}`}
                             >
                               {LETTERS[oi]}
                             </button>
@@ -363,11 +356,11 @@ export default function CreateExam() {
                                 options[oi] = e.target.value;
                                 updateQuestion(qi, { options });
                               }}
-                              placeholder={`Option ${LETTERS[oi]}`}
+                              placeholder={`${t.option} ${LETTERS[oi]}`}
                             />
                             {q.correctIndex === oi && (
                               <Badge variant="outline" className="shrink-0 border-chart-2/40 bg-chart-2/10 text-chart-2">
-                                Correct
+                                {t.correct}
                               </Badge>
                             )}
                           </div>
@@ -382,19 +375,19 @@ export default function CreateExam() {
                             className="gap-1.5 text-xs text-muted-foreground"
                           >
                             <Plus className="size-3.5" />
-                            Add option
+                            {t.addOption}
                           </Button>
                         )}
                       </div>
 
                       <div className="mt-3">
                         <Label className="text-xs text-muted-foreground">
-                          Explanation (optional, shown in review)
+                          {t.explanationOptional}
                         </Label>
                         <Input
                           value={q.explanation ?? ""}
                           onChange={(e) => updateQuestion(qi, { explanation: e.target.value })}
-                          placeholder="Why is this answer correct?"
+                          placeholder={t.explanationPlaceholder}
                           className="mt-1.5"
                         />
                       </div>
@@ -415,10 +408,10 @@ export default function CreateExam() {
           <div className="card-soft flex items-center justify-between px-5 py-3.5">
             <p className="text-sm text-muted-foreground">
               <span className="font-semibold text-foreground">{validQuestions.length}</span>{" "}
-              valid question{validQuestions.length === 1 ? "" : "s"} · {duration} min
+              {validQuestions.length === 1 ? t.validQuestions : t.validQuestionsPlural} · {duration} {t.min}
             </p>
             <Button onClick={handleSave} disabled={!canSave} className="gap-2">
-              {saving ? "Saving…" : "Create exam"}
+              {saving ? t.saving : t.createExamBtn}
             </Button>
           </div>
         </div>

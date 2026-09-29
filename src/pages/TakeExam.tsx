@@ -2,6 +2,7 @@ import { useMutation, useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 import { useAccess } from "@/hooks/use-access";
+import { useI18n, interpolate } from "@/i18n/i18n";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -35,6 +36,7 @@ export default function TakeExam() {
   const { examId } = useParams<{ examId: string }>();
   const navigate = useNavigate();
   const { hasAccess, state } = useAccess();
+  const { t } = useI18n();
   const startAttempt = useMutation(api.exams.startAttempt);
   const [attemptId, setAttemptId] = useState<Id<"attempts"> | null>(null);
   const [startError, setStartError] = useState<string | null>(null);
@@ -61,7 +63,7 @@ export default function TakeExam() {
         if (!cancelled) setAttemptId(id);
       })
       .catch((err) => {
-        if (!cancelled) setStartError(err instanceof Error ? err.message : "Failed to start exam.");
+        if (!cancelled) setStartError(err instanceof Error ? err.message : t.couldntStart);
       });
     return () => {
       cancelled = true;
@@ -131,16 +133,16 @@ export default function TakeExam() {
     const needsPass = startError.toLowerCase().includes("pass");
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-6 text-center">
-        <h1 className="text-2xl font-bold">Couldn't start the exam</h1>
+        <h1 className="text-2xl font-bold">{t.couldntStart}</h1>
         <p className="max-w-sm text-sm text-muted-foreground">{startError}</p>
         <div className="flex gap-2">
           {needsPass && (
             <Button asChild>
-              <Link to="/pricing">Get the semester pass</Link>
+              <Link to="/pricing">{t.getSemesterPass}</Link>
             </Button>
           )}
           <Button asChild variant="outline">
-            <Link to="/dashboard">Back to dashboard</Link>
+            <Link to="/dashboard">{t.backToDashboard}</Link>
           </Button>
         </div>
       </div>
@@ -151,10 +153,8 @@ export default function TakeExam() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background">
         <div className="text-center">
-          <p className="text-sm text-muted-foreground">Preparing your exam…</p>
-          <p className="mt-1 text-xs text-muted-foreground/70">
-            Don't refresh — the clock is about to start.
-          </p>
+          <p className="text-sm text-muted-foreground">{t.preparingExam}</p>
+          <p className="mt-1 text-xs text-muted-foreground/70">{t.dontRefresh}</p>
         </div>
       </div>
     );
@@ -171,7 +171,7 @@ export default function TakeExam() {
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold">{examData.exam.title}</p>
             <p className="text-xs text-muted-foreground">
-              Question {current + 1} of {questions.length}
+              {interpolate(t.questionOf, { i: current + 1, n: questions.length })}
             </p>
           </div>
           <div className="flex items-center gap-3">
@@ -186,7 +186,7 @@ export default function TakeExam() {
             </div>
             <Button size="sm" onClick={() => setConfirmSubmit(true)} className="gap-1.5">
               <Send className="size-3.5" />
-              Submit
+              {t.submit}
             </Button>
           </div>
         </div>
@@ -212,7 +212,7 @@ export default function TakeExam() {
                   {flagged.has(current) && (
                     <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-chart-3">
                       <Flag className="size-3.5" />
-                      Flagged for review
+                      {t.flaggedForReview}
                     </p>
                   )}
                 </div>
@@ -254,7 +254,7 @@ export default function TakeExam() {
                   className="mt-4 text-muted-foreground"
                   onClick={() => handleSelect(null)}
                 >
-                  Clear answer
+                  {t.clearAnswer}
                 </Button>
               )}
             </CardContent>
@@ -269,20 +269,20 @@ export default function TakeExam() {
               className="gap-1.5"
             >
               <ChevronLeft className="size-4" />
-              Previous
+              {t.previous}
             </Button>
             {current < questions.length - 1 ? (
               <Button
                 onClick={() => setCurrent((c) => Math.min(questions.length - 1, c + 1))}
                 className="gap-1.5"
               >
-                Next
+                {t.next}
                 <ChevronRight className="size-4" />
               </Button>
             ) : (
               <Button onClick={() => setConfirmSubmit(true)} className="gap-1.5">
                 <Send className="size-4" />
-                Finish exam
+                {t.finishExam}
               </Button>
             )}
           </div>
@@ -292,9 +292,9 @@ export default function TakeExam() {
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <div className="card-soft p-4">
             <div className="flex items-center justify-between">
-              <p className="text-sm font-semibold">Navigator</p>
+              <p className="text-sm font-semibold">{t.navigator}</p>
               <span className="text-xs text-muted-foreground">
-                {answeredCount}/{questions.length} answered
+                {answeredCount}/{questions.length} {t.answered}
               </span>
             </div>
             <div className="mt-3 grid grid-cols-6 gap-1.5 lg:grid-cols-5">
@@ -341,20 +341,17 @@ export default function TakeExam() {
               {flagged.has(current) ? (
                 <>
                   <FlagOff className="size-3.5" />
-                  Unflag question
+                  {t.unflagQuestion}
                 </>
               ) : (
                 <>
                   <Flag className="size-3.5" />
-                  Flag for review
+                  {t.flagForReview}
                 </>
               )}
             </Button>
           </div>
-          <p className="mt-3 text-center text-xs text-muted-foreground">
-            Answers save automatically. The exam submits itself when the timer
-            hits zero.
-          </p>
+          <p className="mt-3 text-center text-xs text-muted-foreground">{t.autosaveHint}</p>
         </aside>
       </main>
 
@@ -362,19 +359,24 @@ export default function TakeExam() {
       <AlertDialog open={confirmSubmit} onOpenChange={setConfirmSubmit}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Submit your exam?</AlertDialogTitle>
+            <AlertDialogTitle>{t.submitExamTitle}</AlertDialogTitle>
             <AlertDialogDescription>
-              You've answered {answeredCount} of {questions.length} questions
-              {questions.length - answeredCount > 0
-                ? ` — ${questions.length - answeredCount} will be marked as skipped`
-                : ""}
-              . Once submitted, your score is final.
+              {interpolate(t.submitExamBody, {
+                answered: answeredCount,
+                total: questions.length,
+                extra:
+                  questions.length - answeredCount > 0
+                    ? interpolate(t.submitExamSkippedSuffix, {
+                        n: questions.length - answeredCount,
+                      })
+                    : "",
+              })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Keep working</AlertDialogCancel>
+            <AlertDialogCancel>{t.keepWorking}</AlertDialogCancel>
             <AlertDialogAction onClick={() => void doSubmit()} disabled={submitting}>
-              {submitting ? "Submitting…" : "Submit exam"}
+              {submitting ? t.submitting : t.submitExamBtn}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

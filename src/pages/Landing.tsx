@@ -11,35 +11,9 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/hooks/use-auth";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { useI18n } from "@/i18n/i18n";
 import logo from "@/assets/logo.svg";
-
-const features = [
-  {
-    icon: FileUp,
-    title: "Curated exam bank",
-    body: "Past papers and practice sets, uploaded and maintained by your course admins — always exam-relevant.",
-  },
-  {
-    icon: Clock,
-    title: "True exam timing",
-    body: "Every attempt runs on a countdown that auto-submits when time is up — exactly like the real thing.",
-  },
-  {
-    icon: ListChecks,
-    title: "Question navigator",
-    body: "Jump between questions, mark ones to revisit, and track answered vs. unanswered at a glance.",
-  },
-  {
-    icon: Target,
-    title: "Instant grading",
-    body: "Scores land the second you submit, with a per-question breakdown of what you got right and wrong.",
-  },
-  {
-    icon: TrendingUp,
-    title: "Attempt history",
-    body: "Revisit every past attempt and review the answer key with explanations for missed questions.",
-  },
-];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -52,6 +26,15 @@ const fadeUp = {
 
 export default function Landing() {
   const { isAuthenticated, isLoading } = useAuth();
+  const { t } = useI18n();
+
+  const features = [
+    { icon: FileUp, title: t.featureBankTitle, body: t.featureBankBody },
+    { icon: Clock, title: t.featureTimerTitle, body: t.featureTimerBody },
+    { icon: ListChecks, title: t.featureNavTitle, body: t.featureNavBody },
+    { icon: Target, title: t.featureGradeTitle, body: t.featureGradeBody },
+    { icon: TrendingUp, title: t.featureHistoryTitle, body: t.featureHistoryBody },
+  ];
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -64,27 +47,28 @@ export default function Landing() {
           </a>
           <nav className="hidden items-center gap-8 text-sm font-medium text-muted-foreground md:flex">
             <a href="#features" className="transition-colors hover:text-foreground">
-              Features
+              {t.landingFeatures}
             </a>
             <a href="#how" className="transition-colors hover:text-foreground">
-              How it works
+              {t.landingHowNav}
             </a>
           </nav>
           <div className="flex items-center gap-2">
+            <LanguageSwitcher compact />
             {!isLoading && isAuthenticated ? (
               <Button asChild>
                 <a href="/dashboard">
-                  Go to dashboard
+                  {t.goToDashboard}
                   <ArrowRight className="size-4" />
                 </a>
               </Button>
             ) : (
               <>
                 <Button asChild variant="ghost" className="hidden sm:inline-flex">
-                  <a href="/auth">Sign in</a>
+                  <a href="/auth">{t.signIn}</a>
                 </Button>
                 <Button asChild>
-                  <a href="/auth">Get started</a>
+                  <a href="/auth">{t.getStarted}</a>
                 </Button>
               </>
             )}
@@ -102,7 +86,7 @@ export default function Landing() {
               className="gap-1.5 border-primary/25 bg-primary/5 px-3 py-1 text-primary"
             >
               <Sparkles className="size-3.5" />
-              For university students
+              {t.landingBadge}
             </Badge>
           </motion.div>
 
@@ -113,9 +97,9 @@ export default function Landing() {
             custom={1}
             className="mt-6 max-w-3xl text-balance text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl"
           >
-            Practice your MCQs{" "}
+            {t.landingHeroTitle1}{" "}
             <span className="bg-gradient-to-r from-primary to-chart-2 bg-clip-text text-transparent">
-              under real exam pressure
+              {t.landingHeroTitle2}
             </span>
           </motion.h1>
 
@@ -126,9 +110,7 @@ export default function Landing() {
             custom={2}
             className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
           >
-            One semester pass unlocks every timed MCQ exam in the bank. Sit
-            real, clocked simulations of your uni exams with navigation,
-            flagging, auto-submit and instant grading.
+            {t.landingHeroBody}
           </motion.p>
 
           <motion.div
@@ -140,12 +122,12 @@ export default function Landing() {
           >
             <Button size="lg" asChild className="h-12 px-7 text-[15px]">
               <a href="/auth">
-                Get the semester pass
+                {t.landingCta}
                 <ArrowRight className="size-4" />
               </a>
             </Button>
             <Button size="lg" variant="outline" asChild className="h-12 px-7 text-[15px]">
-              <a href="#how">See how it works</a>
+              <a href="#how">{t.landingHow}</a>
             </Button>
           </motion.div>
 
@@ -160,7 +142,7 @@ export default function Landing() {
               <div className="flex items-center justify-between border-b border-border/70 bg-muted/40 px-5 py-3">
                 <div className="flex items-center gap-2">
                   <span className="size-2.5 rounded-full bg-chart-3" />
-                  <span className="text-sm font-semibold">Midterm Simulation · Cell Biology</span>
+                  <span className="text-sm font-semibold">{t.mockExamTitle}</span>
                 </div>
                 <span className="rounded-md bg-primary/10 px-2 py-0.5 font-mono text-xs font-semibold text-primary">
                   00:12:47
@@ -234,12 +216,9 @@ export default function Landing() {
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              Everything a timed MCQ drill needs
+              {t.landingFeaturesTitle}
             </h2>
-            <p className="mt-3 text-muted-foreground">
-              Version one keeps it focused: your questions, a real clock, and
-              honest grading. Nothing else in the way.
-            </p>
+            <p className="mt-3 text-muted-foreground">{t.landingFeaturesBody}</p>
           </div>
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((f, i) => (
@@ -267,15 +246,14 @@ export default function Landing() {
               className="card-soft flex flex-col justify-between bg-primary p-6 text-primary-foreground"
             >
               <div>
-                <h3 className="text-lg font-bold">One pass, every exam</h3>
+                <h3 className="text-lg font-bold">{t.landingPassCardTitle}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-primary-foreground/80">
-                  350 DZD once per semester. Unlimited attempts across the whole
-                  bank — cheaper than a single textbook.
+                  {t.landingPassCardBody}
                 </p>
               </div>
               <Button asChild variant="secondary" className="mt-5 w-fit bg-white/15 text-primary-foreground hover:bg-white/25">
                 <a href="/auth">
-                  Get the pass
+                  {t.landingGetPass}
                   <ArrowRight className="size-4" />
                 </a>
               </Button>
@@ -288,28 +266,14 @@ export default function Landing() {
       <section id="how" className="py-20 sm:py-24">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">How it works</h2>
-            <p className="mt-3 text-muted-foreground">
-              From question paper to graded attempt in under five minutes.
-            </p>
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{t.howTitle}</h2>
+            <p className="mt-3 text-muted-foreground">{t.howBody}</p>
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {[
-              {
-                step: "1",
-                title: "Create your account",
-                body: "Sign up with your email — takes less than a minute.",
-              },
-              {
-                step: "2",
-                title: "Buy the semester pass",
-                body: "One payment of 350 DZD unlocks every exam for the whole semester. Pay with your CIB or Edahabia card.",
-              },
-              {
-                step: "3",
-                title: "Sit & review",
-                body: "Practice under real exam conditions. Answer, flag, and navigate like the real hall.",
-              },
+              { step: "1", title: t.howStep1Title, body: t.howStep1Body },
+              { step: "2", title: t.howStep2Title, body: t.howStep2Body },
+              { step: "3", title: t.howStep3Title, body: t.howStep3Body },
             ].map((s, i) => (
               <motion.div
                 key={s.step}
@@ -334,15 +298,14 @@ export default function Landing() {
       <section className="px-4 pb-20 sm:px-6 sm:pb-24">
         <div className="mx-auto max-w-6xl overflow-hidden rounded-2xl bg-primary px-6 py-14 text-center text-primary-foreground sm:px-12">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Your next exam starts with practice
+            {t.landingCtaTitle}
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-primary-foreground/80">
-            One semester pass. Every exam. Unlimited attempts. Rehearse the
-            real thing before it counts.
+            {t.landingCtaBody}
           </p>
           <Button asChild size="lg" variant="secondary" className="mt-8 h-12 bg-white px-8 text-[15px] text-primary hover:bg-white/90">
             <a href="/auth">
-              Get the semester pass
+              {t.landingCta}
               <ArrowRight className="size-4" />
             </a>
           </Button>
@@ -355,7 +318,7 @@ export default function Landing() {
             <img src={logo} alt="QuizHall" className="size-5 rounded" />
             <span className="font-semibold text-foreground">QuizHall</span>
           </div>
-          <p>Timed MCQ practice for university students.</p>
+          <p>{t.landingFooterTag}</p>
         </div>
       </footer>
     </div>

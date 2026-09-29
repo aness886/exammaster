@@ -16,6 +16,8 @@ import {
 } from "@/components/ui/alert-dialog";
 import { useAuth } from "@/hooks/use-auth";
 import { useAccess } from "@/hooks/use-access";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { useI18n, formatDZD } from "@/i18n/i18n";
 import logo from "@/assets/logo.svg";
 import {
   BookOpen,
@@ -36,6 +38,7 @@ import { Link, useNavigate } from "react-router";
 type Exam = Doc<"exams">;
 
 function ExamRow({ exam, locked }: { exam: Exam; locked: boolean }) {
+  const { t } = useI18n();
   return (
     <Card className="group border-border/70 py-0 shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-shadow hover:shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_-12px_rgba(16,24,40,0.15)]">
       <CardContent className="flex items-center justify-between gap-4">
@@ -50,18 +53,18 @@ function ExamRow({ exam, locked }: { exam: Exam; locked: boolean }) {
             {locked && (
               <Badge variant="outline" className="shrink-0 gap-1 border-primary/30 bg-primary/5 text-primary">
                 <Lock className="size-3" />
-                Pass required
+                {t.passRequired}
               </Badge>
             )}
           </div>
           <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
             <span className="flex items-center gap-1.5">
               <FileText className="size-3.5" />
-              {exam.questionCount} questions
+              {exam.questionCount} {t.questions}
             </span>
             <span className="flex items-center gap-1.5">
               <Timer className="size-3.5" />
-              {exam.durationMinutes} min
+              {exam.durationMinutes} {t.min}
             </span>
           </div>
         </Link>
@@ -73,6 +76,7 @@ function ExamRow({ exam, locked }: { exam: Exam; locked: boolean }) {
 export default function Dashboard() {
   const { user, signOut } = useAuth();
   const access = useAccess();
+  const { t, locale } = useI18n();
   const adminExists = useQuery(api.admin.adminExists);
   const overview = useQuery(api.admin.getOverview);
   const exams = useQuery(api.exams.listExams);
@@ -129,52 +133,46 @@ export default function Dashboard() {
         />
         <main className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
           <div className="flex flex-col gap-1">
-            <h1 className="text-3xl font-bold tracking-tight">Admin console</h1>
-            <p className="text-muted-foreground">
-              Upload MCQ exams. Students with an active semester pass see every published exam.
-            </p>
+            <h1 className="text-3xl font-bold tracking-tight">{t.adminConsole}</h1>
+            <p className="text-muted-foreground">{t.adminConsoleBody}</p>
           </div>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-4">
-            <StatCard icon={BookOpen} label="Exams" value={overview?.examCount ?? 0} />
-            <StatCard icon={Users} label="Students" value={overview?.studentCount ?? 0} />
-            <StatCard icon={History} label="Attempts" value={overview?.attemptCount ?? 0} />
+            <StatCard icon={BookOpen} label={t.statExams} value={overview?.examCount ?? 0} />
+            <StatCard icon={Users} label={t.statStudents} value={overview?.studentCount ?? 0} />
+            <StatCard icon={History} label={t.statAttempts} value={overview?.attemptCount ?? 0} />
             <StatCard
               icon={Target}
-              label="Revenue"
-              value={new Intl.NumberFormat("fr-DZ", {
-                style: "currency",
-                currency: "DZD",
-                maximumFractionDigits: 0,
-              }).format((overview?.revenueCents ?? 0) / 100)}
+              label={t.statRevenue}
+              value={formatDZD(overview?.revenueCents ?? 0, locale)}
             />
           </div>
 
           <div className="mt-10">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-semibold tracking-tight">Exam bank</h2>
+              <h2 className="text-lg font-semibold tracking-tight">{t.examBank}</h2>
               <Button asChild size="sm" className="gap-2">
                 <Link to="/create">
                   <Plus className="size-4" />
-                  Upload exam
+                  {t.uploadExam}
                 </Link>
               </Button>
             </div>
             <div className="mt-4 space-y-3">
               {exams === undefined && (
-                <p className="py-10 text-center text-sm text-muted-foreground">Loading…</p>
+                <p className="py-10 text-center text-sm text-muted-foreground">{t.loading}</p>
               )}
               {exams && exams.length === 0 && (
                 <Card className="border-dashed bg-card/50 shadow-none">
                   <CardContent className="py-12 text-center">
-                    <p className="font-semibold">No exams yet</p>
+                    <p className="font-semibold">{t.noExamsYet}</p>
                     <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
-                      Upload your first MCQ set — paste a past paper or import a file.
+                      {t.noExamsYetBody}
                     </p>
                     <Button asChild className="mt-5 gap-2">
                       <Link to="/create">
                         <Plus className="size-4" />
-                        Upload exam
+                        {t.uploadExam}
                       </Link>
                     </Button>
                   </CardContent>
@@ -201,48 +199,46 @@ export default function Dashboard() {
 
           <AlertDialog open={!!deleteId} onOpenChange={(open) => !open && setDeleteId(null)}>
             <AlertDialogContent>
-              <AlertDialogHeader>
-                <AlertDialogTitle>Delete this exam?</AlertDialogTitle>
-                <AlertDialogDescription>
-                  This permanently removes the exam, its questions, and all attempts.
-                </AlertDialogDescription>
-              </AlertDialogHeader>
-              <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
-                <AlertDialogAction
-                  onClick={handleDelete}
-                  className="bg-destructive text-white hover:bg-destructive/90"
-                >
-                  Delete
-                </AlertDialogAction>
-              </AlertDialogFooter>
+            <AlertDialogHeader>
+              <AlertDialogTitle>{t.deleteExamTitle}</AlertDialogTitle>
+              <AlertDialogDescription>{t.deleteExamBody}</AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>{t.cancel}</AlertDialogCancel>
+              <AlertDialogAction
+                onClick={handleDelete}
+                className="bg-destructive text-white hover:bg-destructive/90"
+              >
+                {t.delete}
+              </AlertDialogAction>
+            </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
 
           {/* Students & passes */}
           <div className="mt-10">
-            <h2 className="text-lg font-semibold tracking-tight">Students & passes</h2>
+            <h2 className="text-lg font-semibold tracking-tight">{t.studentsPasses}</h2>
             <div className="mt-4 overflow-hidden rounded-xl border border-border/70">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-border/70 bg-muted/50 text-left text-xs uppercase tracking-wide text-muted-foreground">
-                    <th className="px-4 py-2.5 font-semibold">Student</th>
-                    <th className="px-4 py-2.5 font-semibold">Pass status</th>
-                    <th className="px-4 py-2.5 text-right font-semibold">Grant</th>
+                  <tr className="border-b border-border/70 bg-muted/50 text-start text-xs uppercase tracking-wide text-muted-foreground">
+                    <th className="px-4 py-2.5 text-start font-semibold">{t.tableStudent}</th>
+                    <th className="px-4 py-2.5 text-start font-semibold">{t.tablePassStatus}</th>
+                    <th className="px-4 py-2.5 text-end font-semibold">{t.tableGrant}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {users === undefined && (
                     <tr>
                       <td colSpan={3} className="px-4 py-8 text-center text-muted-foreground">
-                        Loading…
+                        {t.loading}
                       </td>
                     </tr>
                   )}
                   {users?.filter((u) => u.appRole !== "admin").length === 0 && (
                     <tr>
                       <td colSpan={3} className="px-4 py-8 text-center text-muted-foreground">
-                        No students have signed up yet.
+                        {t.noStudentsYet}
                       </td>
                     </tr>
                   )}
@@ -260,18 +256,18 @@ export default function Dashboard() {
                           <td className="px-4 py-3">
                             {active ? (
                               <span className="text-xs font-medium text-chart-2">
-                                Active · until{" "}
-                                {new Date(u.accessUntil!).toLocaleDateString(undefined, {
+                                {t.passActiveUntil}{" "}
+                                {new Date(u.accessUntil!).toLocaleDateString(locale, {
                                   month: "short",
                                   day: "numeric",
                                   year: "numeric",
                                 })}
                               </span>
                             ) : (
-                              <span className="text-xs text-muted-foreground">No active pass</span>
+                              <span className="text-xs text-muted-foreground">{t.noActivePass}</span>
                             )}
                           </td>
-                          <td className="px-4 py-3 text-right">
+                          <td className="px-4 py-3 text-end">
                             <div className="flex justify-end gap-1.5">
                               {[30, 150].map((d) => (
                                 <Button
@@ -292,9 +288,7 @@ export default function Dashboard() {
                 </tbody>
               </table>
             </div>
-            <p className="mt-2 text-xs text-muted-foreground">
-              Grant days to comp a pass (e.g. for support). Payments extend passes automatically.
-            </p>
+            <p className="mt-2 text-xs text-muted-foreground">{t.grantDaysHint}</p>
           </div>
         </main>
       </div>
@@ -308,26 +302,29 @@ export default function Dashboard() {
       <main className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">Welcome{user?.name ? `, ${user.name}` : ""}</h1>
+            <h1 className="text-3xl font-bold tracking-tight">
+              {t.welcome}
+              {user?.name ? `, ${user.name}` : ""}
+            </h1>
             <p className="mt-1 text-muted-foreground">
               {access.hasAccess
-                ? `Semester pass active through ${
+                ? `${t.studentPassActive} ${
                     access.accessUntil
-                      ? new Date(access.accessUntil).toLocaleDateString(undefined, {
+                      ? new Date(access.accessUntil).toLocaleDateString(locale, {
                           month: "long",
                           day: "numeric",
                           year: "numeric",
                         })
                       : ""
                   }.`
-                : "Get a semester pass to unlock every exam."}
+                : t.studentNoPass}
             </p>
           </div>
           {!access.hasAccess && (
             <Button asChild size="lg" className="gap-2">
               <Link to="/pricing">
                 <Lock className="size-4" />
-                Buy semester pass
+                {t.buySemesterPass}
               </Link>
             </Button>
           )}
@@ -335,9 +332,9 @@ export default function Dashboard() {
 
         {stats && (
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
-            <StatCard icon={History} label="Attempts completed" value={stats.count} />
-            <StatCard icon={TrendingUp} label="Average score" value={`${stats.avg}%`} />
-            <StatCard icon={Target} label="Best score" value={`${stats.best}%`} />
+            <StatCard icon={History} label={t.attemptsCompleted} value={stats.count} />
+            <StatCard icon={TrendingUp} label={t.averageScore} value={`${stats.avg}%`} />
+            <StatCard icon={Target} label={t.bestScore} value={`${stats.best}%`} />
           </div>
         )}
 
@@ -346,14 +343,12 @@ export default function Dashboard() {
           <Card className="mt-6 border-primary/30 bg-primary/5 py-0">
             <CardContent className="flex flex-col items-start justify-between gap-3 py-4 sm:flex-row sm:items-center">
               <div>
-                <p className="text-sm font-semibold">No admin account exists yet</p>
-                <p className="text-sm text-muted-foreground">
-                  The first account to claim admin becomes the site owner who uploads exams.
-                </p>
+                <p className="text-sm font-semibold">{t.noAdminYet}</p>
+                <p className="text-sm text-muted-foreground">{t.noAdminBody}</p>
               </div>
               <Button onClick={handleClaimAdmin} size="sm" className="gap-2 shrink-0">
                 <ShieldCheck className="size-4" />
-                Claim admin
+                {t.claimAdmin}
               </Button>
             </CardContent>
           </Card>
@@ -361,18 +356,16 @@ export default function Dashboard() {
 
         <div className="mt-10 grid gap-8 lg:grid-cols-5">
           <section className="lg:col-span-3">
-            <h2 className="text-lg font-semibold tracking-tight">Exams</h2>
+            <h2 className="text-lg font-semibold tracking-tight">{t.exams}</h2>
             <div className="mt-4 space-y-3">
               {exams === undefined && (
-                <p className="py-10 text-center text-sm text-muted-foreground">Loading…</p>
+                <p className="py-10 text-center text-sm text-muted-foreground">{t.loading}</p>
               )}
               {exams && exams.length === 0 && (
                 <Card className="border-dashed bg-card/50 shadow-none">
                   <CardContent className="py-12 text-center">
-                    <p className="font-semibold">No exams published yet</p>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      Check back soon — new exam sets are added regularly.
-                    </p>
+                    <p className="font-semibold">{t.noExamsPublished}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">{t.noExamsPublishedBody}</p>
                   </CardContent>
                 </Card>
               )}
@@ -383,12 +376,12 @@ export default function Dashboard() {
           </section>
 
           <section className="lg:col-span-2">
-            <h2 className="text-lg font-semibold tracking-tight">Recent attempts</h2>
+            <h2 className="text-lg font-semibold tracking-tight">{t.recentAttempts}</h2>
             <div className="mt-4 space-y-3">
               {attempts !== undefined && attempts.length === 0 && (
                 <Card className="border-border/70 bg-card/50 shadow-none">
                   <CardContent className="py-8 text-center text-sm text-muted-foreground">
-                    Sit an exam and your results will show up here.
+                    {t.sitAnExam}
                   </CardContent>
                 </Card>
               )}
@@ -398,7 +391,7 @@ export default function Dashboard() {
                     <CardContent className="flex items-center justify-between gap-4">
                       <div className="min-w-0">
                         <p className="text-sm font-semibold">
-                          Score <span className="text-primary">{attempt.score ?? 0}%</span>
+                          {t.score} <span className="text-primary">{attempt.score ?? 0}%</span>
                         </p>
                         <p className="mt-0.5 text-xs text-muted-foreground">
                           {new Date(attempt.submittedAt ?? attempt.startedAt).toLocaleDateString(
@@ -433,6 +426,7 @@ function HeaderBar({
   onSignOut: () => void;
   roleBadge?: React.ReactNode;
 }) {
+  const { t } = useI18n();
   return (
     <header className="border-b border-border/60 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
@@ -442,8 +436,9 @@ function HeaderBar({
         </Link>
         <div className="flex items-center gap-2">
           {roleBadge}
+          <LanguageSwitcher compact />
           <Button variant="ghost" onClick={onSignOut} className="gap-2">
-            {email ?? "Account"}
+            {email ?? t.account}
           </Button>
         </div>
       </div>

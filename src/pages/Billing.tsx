@@ -5,22 +5,16 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { useAccess } from "@/hooks/use-access";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { useI18n, formatDZD } from "@/i18n/i18n";
 import logo from "@/assets/logo.svg";
 import { ArrowLeft, CheckCircle2, CreditCard, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 
-function formatDate(ms: number | null) {
-  if (!ms) return "—";
-  return new Date(ms).toLocaleDateString(undefined, {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  });
-}
-
 export default function Billing() {
   const access = useAccess();
+  const { t, locale } = useI18n();
   const payments = useQuery(api.exams.listMyPayments);
   const fulfill = useAction(api.payments.verifyAndFulfillCheckout);
   const [searchParams, setSearchParams] = useSearchParams();
@@ -50,6 +44,15 @@ export default function Billing() {
   const hasActivePass = access.hasAccess;
   const history = payments ?? [];
 
+  const formatDate = (ms: number | null) => {
+    if (!ms) return "—";
+    return new Date(ms).toLocaleDateString(locale, {
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+    });
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <header className="border-b border-border/60 bg-background/80 backdrop-blur-md">
@@ -58,12 +61,15 @@ export default function Billing() {
             <img src={logo} alt="QuizHall" className="size-8 rounded-lg" />
             <span className="text-[17px] font-bold tracking-tight">QuizHall</span>
           </Link>
-          <Button asChild variant="outline" size="sm" className="gap-2">
-            <Link to="/dashboard">
-              <ArrowLeft className="size-4" />
-              Dashboard
-            </Link>
-          </Button>
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher compact />
+            <Button asChild variant="outline" size="sm" className="gap-2">
+              <Link to="/dashboard">
+                <ArrowLeft className="size-4" />
+                {t.dashboardShort}
+              </Link>
+            </Button>
+          </div>
         </div>
       </header>
 
@@ -80,17 +86,19 @@ export default function Billing() {
               <div>
                 <p className="font-semibold">
                   {fulfilling
-                    ? "Confirming your payment…"
+                    ? t.confirmingPayment
                     : fulfilled
-                      ? "Payment confirmed — your semester pass is active!"
-                      : "Thanks! Your payment is being confirmed."}
+                      ? t.paymentConfirmed
+                      : t.paymentThanks}
                 </p>
                 <p className="mt-0.5 text-sm text-muted-foreground">
-                  {fulfilled
-                    ? "Every exam in the bank is now unlocked for you."
-                    : "This usually takes a few seconds."}
+                  {fulfilled ? t.paymentConfirmedBody : t.paymentThanksBody}
                 </p>
-                {error && <p className="mt-1 text-sm text-destructive">{error}</p>}
+                {error && (
+                  <p className="mt-1 text-sm text-destructive">
+                    {error === "Verification failed." ? t.verificationFailed : error}
+                  </p>
+                )}
               </div>
             </CardContent>
           </Card>
@@ -105,11 +113,11 @@ export default function Billing() {
                   <CreditCard className="size-5" />
                 </div>
                 <div>
-                  <h2 className="font-semibold">Semester pass</h2>
+                  <h2 className="font-semibold">{t.semesterPassCard}</h2>
                   <p className="text-sm text-muted-foreground">
                     {hasActivePass
-                      ? `Active through ${formatDate(access.accessUntil)}`
-                      : "No active pass"}
+                      ? `${t.activeThrough} ${formatDate(access.accessUntil)}`
+                      : t.noActivePassCard}
                   </p>
                 </div>
               </div>
@@ -117,27 +125,26 @@ export default function Billing() {
                 <Badge className="bg-chart-2/15 text-chart-2 hover:bg-chart-2/15">Active</Badge>
               ) : (
                 <Button asChild size="sm">
-                  <Link to="/pricing">Buy pass</Link>
+                  <Link to="/pricing">{t.buyPass}</Link>
                 </Button>
               )}
             </div>
             {hasActivePass && (
               <p className="mt-4 rounded-lg bg-muted/60 px-3.5 py-2.5 text-sm text-muted-foreground">
-                You have unlimited access to every published exam, including new
-                ones added during your semester.
+                {t.unlimitedAccessNote}
               </p>
             )}
           </CardContent>
         </Card>
 
         {/* Payment history */}
-        <h3 className="mt-10 text-lg font-semibold tracking-tight">Payment history</h3>
+        <h3 className="mt-10 text-lg font-semibold tracking-tight">{t.paymentHistory}</h3>
         {payments === undefined ? (
-          <p className="mt-4 text-sm text-muted-foreground">Loading…</p>
+          <p className="mt-4 text-sm text-muted-foreground">{t.loading}</p>
         ) : history.length === 0 ? (
           <Card className="mt-4 border-dashed bg-card/50 shadow-none">
             <CardContent className="py-8 text-center text-sm text-muted-foreground">
-              No payments yet.
+              {t.noPaymentsYet}
             </CardContent>
           </Card>
         ) : (
@@ -147,20 +154,10 @@ export default function Billing() {
                 <CardContent className="flex items-center justify-between py-4">
                   <div>
                     <p className="text-sm font-semibold">
-                      {new Intl.NumberFormat("fr-DZ", {
-                        style: "currency",
-                        currency: "DZD",
-                        maximumFractionDigits: 0,
-                      }).format(p.amountPaid / 100)}{" "}
-                      · Semester pass
+                      {formatDZD(p.amountPaid, locale)}{" "}
+                      · {t.semesterPassItem}
                     </p>
-                    <p className="mt-0.5 text-xs text-muted-foreground">
-                      {new Date(p.paidAt).toLocaleDateString(undefined, {
-                        month: "long",
-                        day: "numeric",
-                        year: "numeric",
-                      })}
-                    </p>
+                    <p className="mt-0.5 text-xs text-muted-foreground">{formatDate(p.paidAt)}</p>
                   </div>
                   <Badge
                     variant="outline"
@@ -170,7 +167,7 @@ export default function Billing() {
                         : "border-border bg-muted text-muted-foreground"
                     }
                   >
-                    {p.status === "paid" ? "Paid" : "Pending"}
+                    {p.status === "paid" ? t.paid : t.pending}
                   </Badge>
                 </CardContent>
               </Card>
@@ -179,9 +176,7 @@ export default function Billing() {
         )}
 
         <Separator className="my-8" />
-        <p className="text-center text-xs text-muted-foreground">
-          Questions about a charge? Contact your course admin with the date and amount.
-        </p>
+        <p className="text-center text-xs text-muted-foreground">{t.billingSupport}</p>
       </main>
     </div>
   );

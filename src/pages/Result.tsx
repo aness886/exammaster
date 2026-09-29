@@ -4,6 +4,8 @@ import type { Id } from "@/convex/_generated/dataModel";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { useI18n, interpolate } from "@/i18n/i18n";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import logo from "@/assets/logo.svg";
 import {
   ArrowLeft,
@@ -21,6 +23,7 @@ const LETTERS = ["A", "B", "C", "D", "E", "F"] as const;
 export default function Result() {
   const { attemptId } = useParams<{ attemptId: string }>();
   const navigate = useNavigate();
+  const { t } = useI18n();
   const data = useQuery(
     api.exams.getResult,
     attemptId ? { attemptId: attemptId as Id<"attempts"> } : "skip",
@@ -29,7 +32,7 @@ export default function Result() {
   if (data === undefined) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background">
-        <p className="text-sm text-muted-foreground">Loading results…</p>
+        <p className="text-sm text-muted-foreground">{t.loadingResults}</p>
       </div>
     );
   }
@@ -37,9 +40,9 @@ export default function Result() {
   if (!data) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-6 text-center">
-        <h1 className="text-2xl font-bold">Result not found</h1>
+        <h1 className="text-2xl font-bold">{t.resultNotFound}</h1>
         <Button asChild variant="outline">
-          <Link to="/dashboard">Back to dashboard</Link>
+          <Link to="/dashboard">{t.backToDashboard}</Link>
         </Button>
       </div>
     );
@@ -59,12 +62,12 @@ export default function Result() {
 
   const grade =
     score >= 80
-      ? { label: "Excellent", tone: "bg-chart-2/15 text-chart-2 border-chart-2/30" }
+      ? { label: t.excellent, tone: "bg-chart-2/15 text-chart-2 border-chart-2/30" }
       : score >= 60
-        ? { label: "Good pass", tone: "bg-primary/10 text-primary border-primary/30" }
+        ? { label: t.goodPass, tone: "bg-primary/10 text-primary border-primary/30" }
         : score >= 40
-          ? { label: "Needs work", tone: "bg-chart-3/15 text-chart-3 border-chart-3/30" }
-          : { label: "Keep practicing", tone: "bg-destructive/10 text-destructive border-destructive/30" };
+          ? { label: t.needsWork, tone: "bg-chart-3/15 text-chart-3 border-chart-3/30" }
+          : { label: t.keepPracticing, tone: "bg-destructive/10 text-destructive border-destructive/30" };
 
   return (
     <div className="min-h-screen bg-background">
@@ -74,12 +77,15 @@ export default function Result() {
             <img src={logo} alt="QuizHall" className="size-8 rounded-lg" />
             <span className="text-[17px] font-bold tracking-tight">QuizHall</span>
           </Link>
-          <Button asChild variant="outline" size="sm" className="gap-2">
-            <Link to="/dashboard">
-              <ArrowLeft className="size-4" />
-              Dashboard
-            </Link>
-          </Button>
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher compact />
+            <Button asChild variant="outline" size="sm" className="gap-2">
+              <Link to="/dashboard">
+                <ArrowLeft className="size-4" />
+                {t.dashboardShort}
+              </Link>
+            </Button>
+          </div>
         </div>
       </header>
 
@@ -92,23 +98,23 @@ export default function Result() {
             </Badge>
             <p className="mt-5 text-6xl font-extrabold tracking-tight">{score}%</p>
             <p className="mt-2 text-muted-foreground">
-              {correctCount} of {questions.length} correct · {exam.title}
+              {correctCount} {t.of} {questions.length} {t.correctStat} · {exam.title}
             </p>
 
             <div className="mt-8 grid w-full max-w-md grid-cols-3 gap-3 text-center">
               <div className="rounded-xl border border-border/70 bg-muted/40 p-3">
                 <p className="text-xl font-bold text-chart-2">{correctCount}</p>
-                <p className="mt-0.5 text-xs text-muted-foreground">Correct</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">{t.correctStat}</p>
               </div>
               <div className="rounded-xl border border-border/70 bg-muted/40 p-3">
                 <p className="text-xl font-bold text-destructive">
                   {answeredCount - correctCount}
                 </p>
-                <p className="mt-0.5 text-xs text-muted-foreground">Wrong</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">{t.wrong}</p>
               </div>
               <div className="rounded-xl border border-border/70 bg-muted/40 p-3">
                 <p className="text-xl font-bold text-muted-foreground">{skipped}</p>
-                <p className="mt-0.5 text-xs text-muted-foreground">Skipped</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">{t.skipped}</p>
               </div>
             </div>
 
@@ -116,13 +122,13 @@ export default function Result() {
               <Button asChild className="gap-2">
                 <Link to={`/exam/${exam._id}`}>
                   <RotateCcw className="size-4" />
-                  Retake exam
+                  {t.retakeExam}
                 </Link>
               </Button>
               <Button asChild variant="outline" className="gap-2">
                 <Link to="/dashboard">
                   <Home className="size-4" />
-                  Dashboard
+                  {t.dashboardShort}
                 </Link>
               </Button>
             </div>
@@ -130,7 +136,7 @@ export default function Result() {
         </Card>
 
         {/* Review */}
-        <h2 className="mt-10 text-xl font-semibold tracking-tight">Answer review</h2>
+        <h2 className="mt-10 text-xl font-semibold tracking-tight">{t.answerReview}</h2>
         <div className="mt-4 space-y-3">
           {questions.map((q, i) => {
             const chosen = attempt.answers[i];
@@ -144,9 +150,8 @@ export default function Result() {
                     ) : (
                       <XCircle className="mt-1 size-5 shrink-0 text-destructive" />
                     )}
-                    <div className="min-w-0 flex-1">
-                      <p className="font-medium leading-relaxed">
-                        <span className="mr-2 text-muted-foreground">{i + 1}.</span>
+                    <div className="min-w-0 flex-1">                        <p className="font-medium leading-relaxed">
+                        <span className="me-2 text-muted-foreground">{i + 1}.</span>
                         {q.prompt}
                       </p>
 
@@ -170,13 +175,13 @@ export default function Result() {
                               </span>
                               <span className={isChosen ? "font-medium" : ""}>{opt}</span>
                               {isKey && (
-                                <span className="ml-auto text-xs font-semibold text-chart-2">
-                                  Correct answer
+                                <span className="ms-auto text-xs font-semibold text-chart-2">
+                                  {t.correctAnswer}
                                 </span>
                               )}
                               {isChosen && !isKey && (
-                                <span className="ml-auto text-xs font-semibold text-destructive">
-                                  Your answer
+                                <span className="ms-auto text-xs font-semibold text-destructive">
+                                  {t.yourAnswer}
                                 </span>
                               )}
                             </div>
@@ -187,13 +192,13 @@ export default function Result() {
                       {chosen === null && (
                         <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">
                           <Circle className="size-3" />
-                          You skipped this question.
+                          {t.youSkipped}
                         </p>
                       )}
 
                       {q.explanation && (
                         <div className="mt-3 rounded-lg border border-border/60 bg-muted/40 px-3.5 py-2.5 text-sm leading-relaxed text-muted-foreground">
-                          <span className="font-semibold text-foreground">Explanation: </span>
+                          <span className="font-semibold text-foreground">{t.explanation} </span>
                           {q.explanation}
                         </div>
                       )}
@@ -207,8 +212,11 @@ export default function Result() {
 
         <div className="mt-8 flex items-center justify-center gap-2 text-xs text-muted-foreground">
           <Clock className="size-3.5" />
-          Time used: {Math.floor(timeTakenSec / 60)}m {timeTakenSec % 60}s of{" "}
-          {exam.durationMinutes}m
+          {interpolate(t.timeUsed, {
+            m: Math.floor(timeTakenSec / 60),
+            s: timeTakenSec % 60,
+            total: exam.durationMinutes,
+          })}
         </div>
       </main>
     </div>

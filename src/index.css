@@ -119,6 +119,10 @@
   html {
     font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   }
+  /* Arabic UI text gets a proper Arabic typeface. */
+  html[lang="ar"] {
+    font-family: "Cairo", "Inter", ui-sans-serif, system-ui, sans-serif;
+  }
   body {
     @apply bg-background text-foreground antialiased;
   }

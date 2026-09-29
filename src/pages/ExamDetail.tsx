@@ -6,6 +6,8 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { useAccess } from "@/hooks/use-access";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { useI18n, interpolate } from "@/i18n/i18n";
 import logo from "@/assets/logo.svg";
 import { ArrowLeft, Clock, FileText, Lock, Play } from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router";
@@ -16,6 +18,7 @@ export default function ExamDetail() {
   const { examId } = useParams<{ examId: string }>();
   const navigate = useNavigate();
   const access = useAccess();
+  const { t } = useI18n();
   const data = useQuery(
     api.exams.getExam,
     examId ? { examId: examId as Id<"exams"> } : "skip",
@@ -29,7 +32,7 @@ export default function ExamDetail() {
   if (data === undefined || access.state === undefined) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background">
-        <p className="text-sm text-muted-foreground">Loading exam…</p>
+        <p className="text-sm text-muted-foreground">{t.loadingExam}</p>
       </div>
     );
   }
@@ -42,21 +45,19 @@ export default function ExamDetail() {
           <Lock className="size-6" />
         </div>
         <h1 className="text-2xl font-bold">
-          {locked ? "This exam needs a semester pass" : "Exam not found"}
+          {locked ? t.lockedExamTitle : t.examNotFound}
         </h1>
         <p className="max-w-sm text-sm text-muted-foreground">
-          {locked
-            ? "Buy the semester pass to unlock every exam in the bank, including this one."
-            : "This exam doesn't exist or isn't published."}
+          {locked ? t.lockedExamBody : t.lockedExamBodyShort}
         </p>
         <div className="flex gap-2">
           {locked && (
             <Button asChild>
-              <Link to="/pricing">Get the pass</Link>
+              <Link to="/pricing">{t.getThePass}</Link>
             </Button>
           )}
           <Button asChild variant="outline">
-            <Link to="/dashboard">Back to dashboard</Link>
+            <Link to="/dashboard">{t.backToDashboard}</Link>
           </Button>
         </div>
       </div>
@@ -73,12 +74,15 @@ export default function ExamDetail() {
             <img src={logo} alt="QuizHall" className="size-8 rounded-lg" />
             <span className="text-[17px] font-bold tracking-tight">QuizHall</span>
           </Link>
-          <Button asChild variant="outline" size="sm" className="gap-2">
-            <Link to="/dashboard">
-              <ArrowLeft className="size-4" />
-              Dashboard
-            </Link>
-          </Button>
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher compact />
+            <Button asChild variant="outline" size="sm" className="gap-2">
+              <Link to="/dashboard">
+                <ArrowLeft className="size-4" />
+                {t.dashboardShort}
+              </Link>
+            </Button>
+          </div>
         </div>
       </header>
 
@@ -90,34 +94,31 @@ export default function ExamDetail() {
               {exam.subject && <Badge variant="secondary">{exam.subject}</Badge>}
               {isAdmin && (
                 <Badge variant="outline" className="border-chart-2/30 bg-chart-2/10 text-chart-2">
-                  Admin preview
+                  {t.adminPreview}
                 </Badge>
               )}
             </div>
             <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted-foreground">
               <span className="flex items-center gap-1.5">
                 <FileText className="size-4" />
-                {exam.questionCount} multiple-choice questions
+                {exam.questionCount} {t.mcQuestions}
               </span>
               <span className="flex items-center gap-1.5">
                 <Clock className="size-4" />
-                {exam.durationMinutes} minute time limit
+                {exam.durationMinutes} {t.minuteLimit}
               </span>
             </div>
           </div>
           <Button size="lg" onClick={startExam} className="h-12 shrink-0 gap-2 px-7 text-[15px]">
             <Play className="size-4 fill-current" />
-            Start exam
+            {t.startExam}
           </Button>
         </div>
 
         <Card className="mt-8 border-primary/20 bg-primary/5 py-0">
           <CardContent className="py-4 text-sm leading-relaxed text-muted-foreground">
-            <span className="font-semibold text-foreground">Exam rules. </span>
-            The timer starts as soon as you begin and won't pause. Move freely
-            between questions and flag any you want to revisit. When time runs
-            out, the exam auto-submits. Progress saves continuously, but the
-            clock keeps running.
+            <span className="font-semibold text-foreground">{t.examRules} </span>
+            {t.examRulesBody}
           </CardContent>
         </Card>
 
@@ -150,12 +151,10 @@ export default function ExamDetail() {
 
         <Separator className="my-8" />
         <div className="flex items-center justify-between">
-          <p className="text-sm text-muted-foreground">
-            Ready? The clock starts when you click the button.
-          </p>
+          <p className="text-sm text-muted-foreground">{t.readyHint}</p>
           <Button size="lg" onClick={startExam} className="gap-2">
             <Play className="size-4 fill-current" />
-            Start {exam.durationMinutes}-minute exam
+            {interpolate(t.startNMinuteExam, { n: exam.durationMinutes })}
           </Button>
         </div>
       </main>
