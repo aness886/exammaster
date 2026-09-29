@@ -275,6 +275,10 @@ const en = {
   buyPass350: "Buy semester pass — 350 DZD",
   checkoutError: "Couldn't start checkout. Please try again.",
   checkoutFailed: "Checkout failed. Please try again.",
+  paymentsNotReady:
+    "Online payments are being set up right now. Please try again in a few minutes.",
+  googleNotReady:
+    "Google sign-in isn't set up yet — use your email or continue as a guest for now.",
   paymentHint:
     "Pay securely with your CIB or Edahabia card (Baridi Mob). Access unlocks automatically after payment.",
   featureRealTiming: "Real exam timing",
@@ -570,6 +574,10 @@ const fr: Dict = {
   buyPass350: "Acheter le pass semestre — 350 DZD",
   checkoutError: "Impossible de démarrer le paiement. Veuillez réessayer.",
   checkoutFailed: "Le paiement a échoué. Veuillez réessayer.",
+  paymentsNotReady:
+    "Le paiement en ligne est en cours de configuration. Réessayez dans quelques minutes.",
+  googleNotReady:
+    "La connexion Google n'est pas encore configurée — utilisez votre e-mail ou continuez en invité.",
   paymentHint:
     "Payez en toute sécurité avec votre carte CIB ou Edahabia (Baridi Mob). L'accès se débloque automatiquement après paiement.",
   featureRealTiming: "Chrono réel",
@@ -862,6 +870,10 @@ const ar: Dict = {
   buyPass350: "شراء باقة الفصل — 350 دج",
   checkoutError: "تعذّر بدء الدفع. يرجى المحاولة مرة أخرى.",
   checkoutFailed: "فشل الدفع. يرجى المحاولة مرة أخرى.",
+  paymentsNotReady:
+    "جارٍ إعداد الدفع الإلكتروني حاليًا. يرجى المحاولة بعد قليل.",
+  googleNotReady:
+    "تسجيل الدخول عبر Google غير مُعدّ بعد — استخدم بريدك الإلكتروني أو تابع كزائر.",
   paymentHint:
     "ادفع بأمان ببطاقتك CIB أو الذهبية (بريدي موب). يُفتح الوصول تلقائيًا بعد الدفع.",
   featureRealTiming: "توقيت حقيقي",

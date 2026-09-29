@@ -132,8 +132,13 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
       await signIn("google", { redirectTo: redirect });
     } catch (error) {
       console.error("Google sign-in error:", error);
+      const msg = error instanceof Error ? error.message : "";
       setError(
-        error instanceof Error ? error.message : t.authFailedGoogle,
+        msg.includes("not configured") || msg.includes("Unrecognized provider")
+          ? t.googleNotReady
+          : error instanceof Error
+            ? error.message
+            : t.authFailedGoogle,
       );
       setIsGoogleLoading(false);
     }

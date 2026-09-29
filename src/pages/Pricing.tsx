@@ -31,7 +31,11 @@ export default function Pricing() {
       if (url) window.location.href = url;
       else setError("Couldn't start checkout. Please try again.");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Checkout failed. Please try again.");
+      console.error("Checkout failed:", err);
+      const msg = err instanceof Error ? err.message : "";
+      setError(
+        msg.includes("not configured") ? t.paymentsNotReady : t.checkoutFailed,
+      );
       setBuying(false);
     }
   };
