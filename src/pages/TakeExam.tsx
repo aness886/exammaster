@@ -1,6 +1,7 @@
 import { useMutation, useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
+import { useAccess } from "@/hooks/use-access";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -33,6 +34,7 @@ function formatTime(ms: number): string {
 export default function TakeExam() {
   const { examId } = useParams<{ examId: string }>();
   const navigate = useNavigate();
+  const { hasAccess, state } = useAccess();
   const startAttempt = useMutation(api.exams.startAttempt);
   const [attemptId, setAttemptId] = useState<Id<"attempts"> | null>(null);
   const [startError, setStartError] = useState<string | null>(null);
@@ -42,13 +44,17 @@ export default function TakeExam() {
     attemptId ? { attemptId } : "skip",
   );
   const examData = useQuery(
-    api.exams.getMine,
+    api.exams.getExam,
     examId ? { examId: examId as Id<"exams"> } : "skip",
   );
 
-  // Start the attempt exactly once on mount.
+  // Start the attempt exactly once on mount — only when the user has access.
   useEffect(() => {
-    if (!examId) return;
+    if (!examId || !state) return;
+    if (!hasAccess) {
+      navigate("/pricing", { replace: true });
+      return;
+    }
     let cancelled = false;
     startAttempt({ examId: examId as Id<"exams"> })
       .then((id) => {
@@ -61,7 +67,7 @@ export default function TakeExam() {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [examId]);
+  }, [examId, state, hasAccess]);
 
   const [current, setCurrent] = useState(0);
   const [flagged, setFlagged] = useState<Set<number>>(new Set());

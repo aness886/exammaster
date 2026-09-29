@@ -16,8 +16,8 @@ import logo from "@/assets/logo.svg";
 const features = [
   {
     icon: FileUp,
-    title: "Upload your own MCQs",
-    body: "Paste questions or import a file. QuizHall parses prompts, options, and answer keys into a clean question bank.",
+    title: "Curated exam bank",
+    body: "Past papers and practice sets, uploaded and maintained by your course admins — always exam-relevant.",
   },
   {
     icon: Clock,
@@ -102,7 +102,7 @@ export default function Landing() {
               className="gap-1.5 border-primary/25 bg-primary/5 px-3 py-1 text-primary"
             >
               <Sparkles className="size-3.5" />
-              Built for uni students
+              For university students
             </Badge>
           </motion.div>
 
@@ -126,9 +126,9 @@ export default function Landing() {
             custom={2}
             className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
           >
-            Upload your multiple-choice questions, set the clock, and sit a timed
-            simulation that mirrors the real exam — navigation, flagging,
-            auto-submit and instant grading included.
+            One semester pass unlocks every timed MCQ exam in the bank. Sit
+            real, clocked simulations of your uni exams with navigation,
+            flagging, auto-submit and instant grading.
           </motion.p>
 
           <motion.div
@@ -140,7 +140,7 @@ export default function Landing() {
           >
             <Button size="lg" asChild className="h-12 px-7 text-[15px]">
               <a href="/auth">
-                Start practicing free
+                Get the semester pass
                 <ArrowRight className="size-4" />
               </a>
             </Button>
@@ -267,15 +267,15 @@ export default function Landing() {
               className="card-soft flex flex-col justify-between bg-primary p-6 text-primary-foreground"
             >
               <div>
-                <h3 className="text-lg font-bold">Ready for your first mock?</h3>
+                <h3 className="text-lg font-bold">One pass, every exam</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-primary-foreground/80">
-                  Create an account, upload one past paper, and sit it against the
-                  clock tonight.
+                  $49 once per semester. Unlimited attempts across the whole
+                  bank — cheaper than a single textbook.
                 </p>
               </div>
               <Button asChild variant="secondary" className="mt-5 w-fit bg-white/15 text-primary-foreground hover:bg-white/25">
                 <a href="/auth">
-                  Get started
+                  Get the pass
                   <ArrowRight className="size-4" />
                 </a>
               </Button>
@@ -297,18 +297,18 @@ export default function Landing() {
             {[
               {
                 step: "1",
-                title: "Upload your questions",
-                body: "Paste an MCQ list or import a file. Answer keys are detected automatically.",
+                title: "Create your account",
+                body: "Sign up with your email — takes less than a minute.",
               },
               {
                 step: "2",
-                title: "Set the clock",
-                body: "Choose how long the exam runs. Start when you're ready — the countdown won't pause.",
+                title: "Buy the semester pass",
+                body: "One payment of $49 unlocks every exam for the whole semester. No subscription.",
               },
               {
                 step: "3",
                 title: "Sit & review",
-                body: "Answer, flag, and navigate like the real hall. Submit and get instant scoring with review.",
+                body: "Practice under real exam conditions. Answer, flag, and navigate like the real hall.",
               },
             ].map((s, i) => (
               <motion.div
@@ -337,12 +337,12 @@ export default function Landing() {
             Your next exam starts with practice
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-primary-foreground/80">
-            QuizHall is free to use. Bring your own questions and rehearse the
+            One semester pass. Every exam. Unlimited attempts. Rehearse the
             real thing before it counts.
           </p>
           <Button asChild size="lg" variant="secondary" className="mt-8 h-12 bg-white px-8 text-[15px] text-primary hover:bg-white/90">
             <a href="/auth">
-              Create your free account
+              Get the semester pass
               <ArrowRight className="size-4" />
             </a>
           </Button>

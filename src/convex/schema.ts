@@ -30,16 +30,20 @@ const schema = defineSchema(
       isAnonymous: v.optional(v.boolean()), // is the user anonymous. do not remove
 
       role: v.optional(roleValidator), // role of the user. do not remove
+      // "student" | "admin" — set on first sign-in. Only admins can upload exams.
+      appRole: v.optional(v.union(v.literal("student"), v.literal("admin"))),
+      // Unix ms when the student's semester pass expires. Absent = no pass.
+      accessUntil: v.optional(v.number()),
     }).index("email", ["email"]), // index for the email. do not remove or modify
 
-    // A question bank entry: one MCQ exam uploaded by a user.
+    // An exam uploaded by the admin.
     exams: defineTable({
-      ownerId: v.id("users"),
       title: v.string(),
       subject: v.optional(v.string()),
       durationMinutes: v.number(),
       questionCount: v.number(),
-    }).index("by_owner", ["ownerId"]),
+      published: v.optional(v.boolean()),
+    }).index("by_published", ["published"]),
 
     // One MCQ inside an exam. `order` is the zero-based position in the exam.
     questions: defineTable({
@@ -65,6 +69,22 @@ const schema = defineSchema(
     })
       .index("by_exam_user", ["examId", "userId"])
       .index("by_user", ["userId"]),
+
+    // Semester pass purchases.
+    payments: defineTable({
+      userId: v.id("users"),
+      // Stripe identifiers for reconciliation with the dashboard.
+      stripeSessionId: v.optional(v.string()),
+      stripePaymentIntentId: v.optional(v.string()),
+      amountPaid: v.number(), // in the smallest currency unit (e.g. cents)
+      currency: v.string(),
+      paidAt: v.number(),
+      // Access window granted by this payment.
+      accessUntil: v.number(),
+      status: v.union(v.literal("pending"), v.literal("paid")),
+    })
+      .index("by_user", ["userId"])
+      .index("by_session", ["stripeSessionId"]),
   },
   {
     schemaValidation: false,

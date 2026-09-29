@@ -1,5 +1,6 @@
 import { useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api";
+import { useAccess } from "@/hooks/use-access";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -31,8 +32,9 @@ const LETTERS = ["A", "B", "C", "D", "E", "F"] as const;
 
 export default function CreateExam() {
   const { user } = useAuth();
+  const access = useAccess();
   const navigate = useNavigate();
-  const createExam = useMutation(api.exams.create);
+  const createExam = useMutation(api.exams.createExam);
 
   const [title, setTitle] = useState("");
   const [subject, setSubject] = useState("");
@@ -119,7 +121,10 @@ export default function CreateExam() {
       </header>
 
       <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
-        <h1 className="text-3xl font-bold tracking-tight">Create a new exam</h1>
+        <Badge variant="outline" className="border-chart-2/30 bg-chart-2/10 text-chart-2">
+          Admin upload
+        </Badge>
+        <h1 className="mt-3 text-3xl font-bold tracking-tight">Create a new exam</h1>
         <p className="mt-1 text-muted-foreground">
           Import your MCQs or add them one by one, then set the clock.
         </p>

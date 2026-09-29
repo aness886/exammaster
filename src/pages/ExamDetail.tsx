@@ -5,8 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { useAccess } from "@/hooks/use-access";
 import logo from "@/assets/logo.svg";
-import { ArrowLeft, Clock, FileText, Play } from "lucide-react";
+import { ArrowLeft, Clock, FileText, Lock, Play } from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router";
 
 const LETTERS = ["A", "B", "C", "D", "E", "F"] as const;
@@ -14,8 +15,9 @@ const LETTERS = ["A", "B", "C", "D", "E", "F"] as const;
 export default function ExamDetail() {
   const { examId } = useParams<{ examId: string }>();
   const navigate = useNavigate();
+  const access = useAccess();
   const data = useQuery(
-    api.exams.getMine,
+    api.exams.getExam,
     examId ? { examId: examId as Id<"exams"> } : "skip",
   );
 
@@ -24,7 +26,7 @@ export default function ExamDetail() {
     navigate(`/take/${examId}`);
   };
 
-  if (data === undefined) {
+  if (data === undefined || access.state === undefined) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background">
         <p className="text-sm text-muted-foreground">Loading exam…</p>
@@ -32,21 +34,36 @@ export default function ExamDetail() {
     );
   }
 
-  if (!data) {
+  if (!data || "locked" in data) {
+    const locked = data ? "locked" in data : false;
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-6 text-center">
-        <h1 className="text-2xl font-bold">Exam not found</h1>
-        <p className="text-sm text-muted-foreground">
-          This exam doesn't exist or belongs to another account.
+        <div className="flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary">
+          <Lock className="size-6" />
+        </div>
+        <h1 className="text-2xl font-bold">
+          {locked ? "This exam needs a semester pass" : "Exam not found"}
+        </h1>
+        <p className="max-w-sm text-sm text-muted-foreground">
+          {locked
+            ? "Buy the semester pass to unlock every exam in the bank, including this one."
+            : "This exam doesn't exist or isn't published."}
         </p>
-        <Button asChild variant="outline">
-          <Link to="/dashboard">Back to dashboard</Link>
-        </Button>
+        <div className="flex gap-2">
+          {locked && (
+            <Button asChild>
+              <Link to="/pricing">Get the pass</Link>
+            </Button>
+          )}
+          <Button asChild variant="outline">
+            <Link to="/dashboard">Back to dashboard</Link>
+          </Button>
+        </div>
       </div>
     );
   }
 
-  const { exam, questions } = data;
+  const { exam, questions, isAdmin } = data;
 
   return (
     <div className="min-h-screen bg-background">
@@ -71,6 +88,11 @@ export default function ExamDetail() {
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-3xl font-bold tracking-tight">{exam.title}</h1>
               {exam.subject && <Badge variant="secondary">{exam.subject}</Badge>}
+              {isAdmin && (
+                <Badge variant="outline" className="border-chart-2/30 bg-chart-2/10 text-chart-2">
+                  Admin preview
+                </Badge>
+              )}
             </div>
             <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted-foreground">
               <span className="flex items-center gap-1.5">
@@ -92,15 +114,13 @@ export default function ExamDetail() {
         <Card className="mt-8 border-primary/20 bg-primary/5 py-0">
           <CardContent className="py-4 text-sm leading-relaxed text-muted-foreground">
             <span className="font-semibold text-foreground">Exam rules. </span>
-            The timer starts as soon as you begin and won't pause. You can move
-            freely between questions and flag any you want to revisit. When time
-            runs out, the exam auto-submits with whatever you've answered. Your
-            progress is saved continuously, so an accidental refresh won't lose
-            your work — but the clock keeps running.
+            The timer starts as soon as you begin and won't pause. Move freely
+            between questions and flag any you want to revisit. When time runs
+            out, the exam auto-submits. Progress saves continuously, but the
+            clock keeps running.
           </CardContent>
         </Card>
 
-        {/* Question overview */}
         <div className="mt-8 space-y-3">
           {questions.map((q, i) => (
             <Card key={q._id} className="border-border/70 py-0">

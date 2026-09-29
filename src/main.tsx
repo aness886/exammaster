@@ -17,6 +17,7 @@ const CreateExam = lazy(() => import("./pages/CreateExam.tsx"));
 const ExamDetail = lazy(() => import("./pages/ExamDetail.tsx"));
 const TakeExam = lazy(() => import("./pages/TakeExam.tsx"));
 const Result = lazy(() => import("./pages/Result.tsx"));
+const Pricing = lazy(() => import("./pages/Pricing.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 
 // Simple loading fallback for route transitions
@@ -165,6 +166,14 @@ createRoot(document.getElementById("root")!).render(
                 element={
                   <RequireAuth>
                     <Result />
+                  </RequireAuth>
+                }
+              />
+              <Route
+                path="/pricing"
+                element={
+                  <RequireAuth>
+                    <Pricing />
                   </RequireAuth>
                 }
               />

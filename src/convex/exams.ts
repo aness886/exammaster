@@ -1,5 +1,6 @@
 import { getAuthUserId } from "@convex-dev/auth/server";
-import { query, mutation } from "./_generated/server";
+import type { Auth } from "convex/server";
+import { query, mutation, internalMutation } from "./_generated/server";
 import { v } from "convex/values";
 
 const examFields = {
@@ -16,51 +17,75 @@ const examFields = {
   ),
 };
 
-/** All exams the signed-in user has uploaded, newest first. */
-export const listMine = query({
+// ---------------------------------------------------------------- helpers
+
+/** Doc for the signed-in user, or null when signed out. */
+async function currentUserDoc(ctx: { auth: Auth; db: any }) {
+  const userId = await getAuthUserId(ctx);
+  if (userId === null) return null;
+  const user = await ctx.db.get(userId);
+  if (!user) return null;
+  return { userId, user };
+}
+
+/** Does this user hold an unexpired semester pass (or is admin)? */
+export function hasActiveAccess(user: any, now = Date.now()): boolean {
+  if (user?.appRole === "admin") return true;
+  return typeof user?.accessUntil === "number" && user.accessUntil > now;
+}
+
+// ---------------------------------------------------------------- exams
+
+/** Exams visible to the caller: admins see all, students see published ones. */
+export const listExams = query({
   args: {},
   handler: async (ctx) => {
-    const userId = await getAuthUserId(ctx);
-    if (userId === null) return [];
-    return await ctx.db
-      .query("exams")
-      .withIndex("by_owner", (q) => q.eq("ownerId", userId))
-      .order("desc")
-      .collect();
+    const me = await currentUserDoc(ctx);
+    if (!me) return [];
+    const isAdmin = me.user.appRole === "admin";
+    const all = await ctx.db.query("exams").order("desc").collect();
+    return isAdmin ? all : all.filter((e) => e.published !== false);
   },
 });
 
-/** One exam (must be owned by the caller). */
-export const getMine = query({
+/** One exam with questions. Students must hold an active pass to view it. */
+export const getExam = query({
   args: { examId: v.id("exams") },
   handler: async (ctx, { examId }) => {
-    const userId = await getAuthUserId(ctx);
-    if (userId === null) return null;
+    const me = await currentUserDoc(ctx);
+    if (!me) return null;
     const exam = await ctx.db.get(examId);
-    if (!exam || exam.ownerId !== userId) return null;
+    if (!exam) return null;
+    const isAdmin = me.user.appRole === "admin";
+    if (!isAdmin && exam.published === false) return null;
+    // Answer keys are withheld from students until their attempt is graded;
+    // students need an active pass to even load the exam.
+    if (!isAdmin && !hasActiveAccess(me.user)) return { locked: true as const };
     const questions = await ctx.db
       .query("questions")
       .withIndex("by_exam", (q) => q.eq("examId", examId))
       .order("asc")
       .collect();
-    return { exam, questions };
+    return { exam, questions, isAdmin };
   },
 });
 
-/** Create an exam with its questions in one transaction. */
-export const create = mutation({
+/** Create an exam (admin only). */
+export const createExam = mutation({
   args: examFields,
   handler: async (ctx, { title, subject, durationMinutes, questions }) => {
-    const userId = await getAuthUserId(ctx);
-    if (userId === null) throw new Error("Not signed in");
+    const me = await currentUserDoc(ctx);
+    if (!me || me.user.appRole !== "admin") {
+      throw new Error("Only the admin can upload exams.");
+    }
     if (questions.length === 0) throw new Error("An exam needs at least one question");
 
     const examId = await ctx.db.insert("exams", {
-      ownerId: userId,
       title: title.trim(),
       subject: subject?.trim() || undefined,
       durationMinutes,
       questionCount: questions.length,
+      published: true,
     });
     for (let i = 0; i < questions.length; i++) {
       const q = questions[i];
@@ -77,15 +102,14 @@ export const create = mutation({
   },
 });
 
-/** Delete an exam, its questions, and its attempts. */
-export const remove = mutation({
+/** Delete an exam (admin only). */
+export const removeExam = mutation({
   args: { examId: v.id("exams") },
   handler: async (ctx, { examId }) => {
-    const userId = await getAuthUserId(ctx);
-    if (userId === null) throw new Error("Not signed in");
-    const exam = await ctx.db.get(examId);
-    if (!exam || exam.ownerId !== userId) throw new Error("Exam not found");
-
+    const me = await currentUserDoc(ctx);
+    if (!me || me.user.appRole !== "admin") {
+      throw new Error("Only the admin can delete exams.");
+    }
     for (const q of await ctx.db
       .query("questions")
       .withIndex("by_exam", (x) => x.eq("examId", examId))
@@ -102,7 +126,21 @@ export const remove = mutation({
   },
 });
 
-/** All of the user's finished attempts, newest first. */
+/** Publish / unpublish an exam (admin only). */
+export const setExamPublished = mutation({
+  args: { examId: v.id("exams"), published: v.boolean() },
+  handler: async (ctx, { examId, published }) => {
+    const me = await currentUserDoc(ctx);
+    if (!me || me.user.appRole !== "admin") {
+      throw new Error("Only the admin can publish exams.");
+    }
+    await ctx.db.patch(examId, { published });
+  },
+});
+
+// ---------------------------------------------------------------- attempts
+
+/** All of the caller's finished attempts, newest first. */
 export const listMyAttempts = query({
   args: {},
   handler: async (ctx) => {
@@ -118,21 +156,24 @@ export const listMyAttempts = query({
 });
 
 /**
- * Start (or resume) an in-progress attempt of an exam. Resuming keeps the
- * original endsAt so a refresh doesn't hand back free time.
+ * Start (or resume) an in-progress attempt. Students need an active pass.
+ * Resuming keeps the original endsAt so a refresh doesn't hand back time.
  */
 export const startAttempt = mutation({
   args: { examId: v.id("exams") },
   handler: async (ctx, { examId }) => {
-    const userId = await getAuthUserId(ctx);
-    if (userId === null) throw new Error("Not signed in");
+    const me = await currentUserDoc(ctx);
+    if (!me) throw new Error("Not signed in");
+    if (!hasActiveAccess(me.user)) {
+      throw new Error("Your semester pass has expired or hasn't been purchased yet.");
+    }
     const exam = await ctx.db.get(examId);
-    if (!exam || exam.ownerId !== userId) throw new Error("Exam not found");
+    if (!exam || exam.published === false) throw new Error("Exam not found");
 
-    // A user may have many attempts per exam (retakes), so take the latest.
+    // A student may retake; take the latest attempt for this exam+user.
     const existing = await ctx.db
       .query("attempts")
-      .withIndex("by_exam_user", (q) => q.eq("examId", examId).eq("userId", userId))
+      .withIndex("by_exam_user", (q) => q.eq("examId", examId).eq("userId", me.userId))
       .order("desc")
       .first();
     if (existing && existing.status === "in_progress" && existing.endsAt > Date.now()) {
@@ -140,19 +181,17 @@ export const startAttempt = mutation({
     }
 
     const now = Date.now();
-    const attemptId = await ctx.db.insert("attempts", {
+    return await ctx.db.insert("attempts", {
       examId,
-      userId,
+      userId: me.userId,
       status: "in_progress",
       startedAt: now,
       endsAt: now + exam.durationMinutes * 60_000,
       answers: new Array(exam.questionCount).fill(null),
     });
-    return attemptId;
   },
 });
 
-/** Fetch the caller's attempt, or null when it doesn't exist or isn't theirs. */
 export const getAttempt = query({
   args: { attemptId: v.id("attempts") },
   handler: async (ctx, { attemptId }) => {
@@ -164,7 +203,6 @@ export const getAttempt = query({
   },
 });
 
-/** Save one answer during a live attempt. Ignored once submitted. */
 export const saveAnswer = mutation({
   args: { attemptId: v.id("attempts"), index: v.number(), choice: v.union(v.number(), v.null()) },
   handler: async (ctx, { attemptId, index, choice }) => {
@@ -182,7 +220,6 @@ export const saveAnswer = mutation({
   },
 });
 
-/** Submit an attempt, auto-grading against stored answer keys. */
 export const submitAttempt = mutation({
   args: { attemptId: v.id("attempts") },
   handler: async (ctx, { attemptId }) => {
@@ -207,7 +244,6 @@ export const submitAttempt = mutation({
   },
 });
 
-/** Full result sheet: attempt, exam, questions (with keys) for review. */
 export const getResult = query({
   args: { attemptId: v.id("attempts") },
   handler: async (ctx, { attemptId }) => {
@@ -223,5 +259,97 @@ export const getResult = query({
       .order("asc")
       .collect();
     return { attempt, exam, questions };
+  },
+});
+
+// ---------------------------------------------------------------- billing
+
+/** The caller's access state, for gating the UI. */
+export const getAccessState = query({
+  args: {},
+  handler: async (ctx) => {
+    const me = await currentUserDoc(ctx);
+    if (!me) return { signedIn: false as const };
+    const now = Date.now();
+    const isAdmin = me.user.appRole === "admin";
+    const accessUntil = me.user.accessUntil;
+    return {
+      signedIn: true as const,
+      appRole: me.user.appRole ?? "student",
+      isAdmin,
+      hasAccess: isAdmin || (typeof accessUntil === "number" && accessUntil > now),
+      accessUntil: accessUntil ?? null,
+    };
+  },
+});
+
+/** Record a pending payment when a Stripe Checkout session is created. */
+export const recordPendingPayment = mutation({
+  args: {
+    stripeSessionId: v.string(),
+    amountPaid: v.number(),
+    currency: v.string(),
+    accessUntil: v.number(),
+  },
+  handler: async (ctx, { stripeSessionId, amountPaid, currency, accessUntil }) => {
+    const me = await currentUserDoc(ctx);
+    if (!me) throw new Error("Not signed in");
+    return await ctx.db.insert("payments", {
+      userId: me.userId,
+      stripeSessionId,
+      amountPaid,
+      currency,
+      paidAt: Date.now(),
+      accessUntil,
+      status: "pending",
+    });
+  },
+});
+
+/**
+ * Mark a payment paid and extend the buyer's access (called by the Stripe
+ * webhook handler). Idempotent: re-deliveries are no-ops.
+ */
+export const fulfillPayment = internalMutation({
+  args: {
+    stripeSessionId: v.string(),
+    stripePaymentIntentId: v.optional(v.string()),
+    paidAt: v.number(),
+  },
+  handler: async (ctx, { stripeSessionId, stripePaymentIntentId, paidAt }) => {
+    const payment = await ctx.db
+      .query("payments")
+      .withIndex("by_session", (q) => q.eq("stripeSessionId", stripeSessionId))
+      .unique();
+    if (!payment) throw new Error(`No pending payment for session ${stripeSessionId}`);
+    if (payment.status === "paid") return payment._id; // idempotent
+
+    await ctx.db.patch(payment._id, {
+      status: "paid",
+      paidAt,
+      stripePaymentIntentId,
+    });
+
+    // Extend the student's pass from the later of now / current expiry.
+    const user = await ctx.db.get(payment.userId);
+    if (user) {
+      const base = Math.max(Date.now(), user.accessUntil ?? 0);
+      await ctx.db.patch(user._id, { accessUntil: Math.max(base, payment.accessUntil) });
+    }
+    return payment._id;
+  },
+});
+
+/** The caller's payment history (for the billing page / support). */
+export const listMyPayments = query({
+  args: {},
+  handler: async (ctx) => {
+    const userId = await getAuthUserId(ctx);
+    if (userId === null) return [];
+    return await ctx.db
+      .query("payments")
+      .withIndex("by_user", (q) => q.eq("userId", userId))
+      .order("desc")
+      .collect();
   },
 });
