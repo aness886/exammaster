@@ -89,7 +89,7 @@ export function printReceipt(data: ReceiptData): void {
 </div>
 <script>
   window.addEventListener("load", function () { window.focus(); window.print(); });
-<\/script>
+</` + `script>
 </body></html>`;
 
   const win = window.open("", "quizpharm-receipt", "width=720,height=900");

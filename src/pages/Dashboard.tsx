@@ -115,6 +115,8 @@ export default function Dashboard() {
   const study = useQuery(api.study.getStudyStats);
   const setPrefs = useMutation(api.study.setPrefs);
   const bookmarkCount = useQuery(api.study.listBookmarkedQuestionIds);
+  const setRemindersOptIn = useMutation(api.study.setRemindersOptIn);
+  const remindersOptIn = study?.remindersOptIn === true;
   const moduleToYear = new Map((years ?? []).map((y) => [y._id as string, y._id]));
 
   return (
@@ -339,6 +341,8 @@ export default function Dashboard() {
               onSetGoal={(goal) => void setPrefs({ weeklyGoal: goal })}
               onSetExamDate={(examDate) => void setPrefs({ examDate })}
               onOpenModule={(moduleId) => navigate(`/module/${moduleId}`)}
+              remindersOptIn={remindersOptIn}
+              onToggleReminders={(optIn) => void setRemindersOptIn({ optIn })}
             />
           </div>
         </section>

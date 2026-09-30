@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import {
+  Bell,
   CalendarDays,
   Flame,
   Target,
@@ -9,6 +10,7 @@ import {
   Activity,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
 import { Progress } from "@/components/ui/progress";
 import {
   Dialog,
@@ -21,6 +23,7 @@ import { StatTile } from "@/components/AppShell";
 import { useI18n, interpolate } from "@/i18n/i18n";
 
 type StudyStats = {
+  remindersOptIn?: boolean;
   totalAttempts: number;
   totalQuestions: number;
   avgScore: number;
@@ -51,12 +54,17 @@ export function StudyPanel({
   onSetGoal,
   onSetExamDate,
   onOpenModule,
+  remindersOptIn,
+  onToggleReminders,
 }: {
   stats: StudyStats;
   onSetGoal?: (goal: number) => void;
   onSetExamDate?: (date: number | null) => void;
   /** Jump straight to a module from the heatmap. */
   onOpenModule?: (moduleId: string) => void;
+  /** Weekly email reminder opt-in state. */
+  remindersOptIn?: boolean;
+  onToggleReminders?: (optIn: boolean) => void;
 }) {
   const { t, locale } = useI18n();
   const [goalOpen, setGoalOpen] = useState(false);
@@ -66,10 +74,13 @@ export function StudyPanel({
     stats.examDate ? new Date(stats.examDate).toISOString().slice(0, 10) : "",
   );
 
+  // Pinned at mount: the countdown and the plan shouldn't shift on re-render.
+  const [now] = useState(() => Date.now());
+
   const daysLeft = useMemo(() => {
     if (!stats.examDate) return null;
-    return Math.ceil((stats.examDate - Date.now()) / (24 * 60 * 60 * 1000));
-  }, [stats.examDate]);
+    return Math.ceil((stats.examDate - now) / (24 * 60 * 60 * 1000));
+  }, [stats.examDate, now]);
 
   const goalPct = Math.min(100, Math.round((stats.thisWeek / Math.max(1, stats.weeklyGoal)) * 100));
   const goalMet = stats.thisWeek >= stats.weeklyGoal;
@@ -265,6 +276,23 @@ export function StudyPanel({
               </li>
             )}
           </ul>
+        )}
+
+        {onToggleReminders && (
+          <div className="mt-4 flex items-center justify-between gap-3 border-t border-border/60 pt-3">
+            <div className="min-w-0">
+              <p className="flex items-center gap-1.5 text-sm font-medium">
+                <Bell className="size-4 text-chart-4" />
+                {t.remindersTitle}
+              </p>
+              <p className="mt-0.5 text-xs text-muted-foreground">{t.remindersBody}</p>
+            </div>
+            <Switch
+              checked={!!remindersOptIn}
+              onCheckedChange={(v) => onToggleReminders(v)}
+              aria-label={t.remindersTitle}
+            />
+          </div>
         )}
       </div>
 

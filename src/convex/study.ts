@@ -86,6 +86,15 @@ export const setLeaderboardOptIn = mutation({
   },
 });
 
+/** Opt in/out of the weekly "you haven't practised" email reminder. */
+export const setRemindersOptIn = mutation({
+  args: { optIn: v.boolean() },
+  handler: async (ctx, { optIn }) => {
+    const userId = await requireUser(ctx);
+    await ctx.db.patch(userId, { remindersOptIn: optIn });
+  },
+});
+
 // ---------------------------------------------------------------- bookmarks
 
 export const toggleBookmark = mutation({
@@ -235,6 +244,8 @@ export const getStudyStats = query({
       .withIndex("by_user", (q) => q.eq("userId", userId))
       .first();
     const weeklyGoal = prefs?.weeklyGoal ?? 3;
+    const me = await ctx.db.get(userId);
+    const remindersOptIn = me?.remindersOptIn === true;
 
     // Score history, oldest first, capped to the last 40 runs.
     const history = [...attempts]
@@ -287,6 +298,7 @@ export const getStudyStats = query({
       : 0;
 
     return {
+      remindersOptIn,
       totalAttempts: attempts.length,
       totalQuestions: attempts.reduce(
         (s, a) => s + (a.perQuestion?.length ?? a.answers.length),
