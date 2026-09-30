@@ -34,13 +34,20 @@ export default function Pricing() {
   const [buying, setBuying] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const price = tiers
-    ? seats >= 10
-      ? { unit: 25000, total: 25000 * seats }
+  const SINGLE = tiers?.single.unit ?? 35000;
+
+  /** Per-seat price for the current seat count, using the server's tiers. */
+  const unit = tiers
+    ? [...tiers.tiers]
+        .sort((a, b) => b.minSeats - a.minSeats)
+        .find((tier) => seats >= tier.minSeats)?.unit ?? tiers.single.unit
+    : seats >= 10
+      ? 25000
       : seats >= 5
-        ? { unit: 30000, total: 30000 * seats }
-        : { unit: tiers.single.unit, total: tiers.single.unit * seats }
-    : null;
+        ? 30000
+        : SINGLE;
+  const total = unit * seats;
+  const saved = SINGLE * seats - total;
 
   const buy = async () => {
     setBuying(true);
@@ -66,8 +73,10 @@ export default function Pricing() {
       year: "numeric",
     });
 
+  const dzd = (centimes: number) => Math.round(centimes / 100);
+
   return (
-    <AppShell width="max-w-4xl" crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: t.semesterPass }]}>
+    <AppShell width="max-w-5xl" crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: t.semesterPass }]}>
       <div className="text-center">
         <Badge variant="outline" className="gap-1.5 border-primary/25 bg-primary/5 px-3 py-1 text-primary">
           <Sparkles className="size-3.5" />
@@ -83,7 +92,7 @@ export default function Pricing() {
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.1, ease: [0.21, 0.47, 0.32, 0.98] }}
-        className="mx-auto mt-10 max-w-md"
+        className="mt-10 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]"
       >
         <Card className="card-lift relative overflow-hidden py-0 glow-primary">
           <div aria-hidden className="grad-bg h-1.5" />
@@ -93,19 +102,13 @@ export default function Pricing() {
               {t.allAccessPass}
             </p>
             <div className="mt-3 flex items-end justify-center gap-1">
-              <span className="text-6xl font-extrabold tracking-tight">
-                {price ? Math.round(price.unit / 100) : "350"}
+              <span className="text-6xl font-extrabold tracking-tight tabular-nums">
+                {dzd(SINGLE)}
               </span>
               <span className="mb-2 text-xl font-bold text-muted-foreground">DZD</span>
-              <span className="mb-2 text-sm text-muted-foreground">
-                {seats > 1 ? `/ ${t.seat}` : t.perSemester}
-              </span>
+              <span className="mb-2 text-sm text-muted-foreground">{t.perSemester}</span>
             </div>
-            <p className="mt-1 text-xs text-muted-foreground">
-              {seats > 1
-                ? interpolate(t.seatsLabel, { n: seats })
-                : t.daysOfAccess}
-            </p>
+            <p className="mt-1 text-xs text-muted-foreground">{t.daysOfAccess}</p>
 
             <ul className="mx-auto mt-7 max-w-xs space-y-2.5 text-start">
               {PERKS.map((perk, i) => (
@@ -139,50 +142,6 @@ export default function Pricing() {
               </div>
             ) : (
               <div className="mt-8 space-y-3">
-                {/* Group seats */}
-                <div className="rounded-xl border border-border bg-muted/40 p-3 text-start">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="flex items-center gap-1.5 text-sm font-semibold">
-                      <Users className="size-4 text-primary" />
-                      {t.groupPricing}
-                    </span>
-                    <div className="flex items-center gap-1">
-                      <Button
-                        variant="outline"
-                        size="icon"
-                        className="size-7"
-                        disabled={seats <= 1}
-                        onClick={() => setSeats((s) => Math.max(1, s - 1))}
-                        aria-label="-"
-                      >
-                        <Minus className="size-3.5" />
-                      </Button>
-                      <span className="w-9 text-center text-sm font-bold tabular-nums">{seats}</span>
-                      <Button
-                        variant="outline"
-                        size="icon"
-                        className="size-7"
-                        disabled={seats >= 100}
-                        onClick={() => setSeats((s) => Math.min(100, s + 1))}
-                        aria-label="+"
-                      >
-                        <Plus className="size-3.5" />
-                      </Button>
-                    </div>
-                  </div>
-                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{t.groupHint}</p>
-                  {seats > 1 && price && (
-                    <p className="mt-2 flex items-center justify-between text-xs">
-                      <span className="text-muted-foreground">
-                        {interpolate(t.perSeat, { n: String(Math.round(price.unit / 100)) })}
-                      </span>
-                      <span className="font-bold text-primary">
-                        {formatDZD(price.total, locale)}
-                      </span>
-                    </p>
-                  )}
-                </div>
-
                 <Button onClick={buy} disabled={buying} className="h-12 w-full gap-2" size="lg">
                   {buying ? (
                     <>
@@ -192,9 +151,7 @@ export default function Pricing() {
                   ) : (
                     <>
                       <Lock className="size-4" />
-                      {seats > 1
-                        ? interpolate(t.buySeats, { n: seats })
-                        : t.buyPass350}
+                      {t.buyPass350}
                     </>
                   )}
                 </Button>
@@ -204,9 +161,125 @@ export default function Pricing() {
             )}
           </CardContent>
         </Card>
+
+        {/* ------------------------------------------------- group purchase */}
+        {!access.hasAccess && (
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2, ease: [0.21, 0.47, 0.32, 0.98] }}
+          >
+            <Card className="card-lift relative overflow-hidden py-0">
+              <div aria-hidden className="grad-bg-soft absolute inset-0" />
+              <CardContent className="relative py-6">
+                <p className="flex items-center gap-1.5 text-sm font-bold">
+                  <Users className="size-4 text-primary" />
+                  {t.groupTitle}
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                  {t.groupSubtitle}
+                </p>
+
+                {/* Seat stepper */}
+                <div className="mt-5 flex items-center justify-between rounded-xl border border-border bg-background/60 p-2">
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="size-8"
+                    disabled={seats <= 1}
+                    onClick={() => setSeats((s) => Math.max(1, s - 1))}
+                    aria-label={`${t.seats} -`}
+                  >
+                    <Minus className="size-3.5" />
+                  </Button>
+                  <div className="text-center">
+                    <span className="block text-2xl font-extrabold tabular-nums leading-none">
+                      {seats}
+                    </span>
+                    <span className="text-[11px] text-muted-foreground">
+                      {seats === 1 ? t.soloLabel : t.seats}
+                    </span>
+                  </div>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="size-8"
+                    disabled={seats >= 100}
+                    onClick={() => setSeats((s) => Math.min(100, s + 1))}
+                    aria-label={`${t.seats} +`}
+                  >
+                    <Plus className="size-3.5" />
+                  </Button>
+                </div>
+
+                {/* Preset jumps */}
+                <div className="mt-2 flex gap-1.5">
+                  {[1, 5, 10, 25].map((n) => (
+                    <button
+                      key={n}
+                      type="button"
+                      onClick={() => setSeats(n)}
+                      className={`flex-1 rounded-lg border px-2 py-1.5 text-xs font-semibold tabular-nums transition-colors ${
+                        seats === n
+                          ? "border-primary bg-primary/10 text-primary"
+                          : "border-border text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                      }`}
+                    >
+                      {n}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Price breakdown */}
+                <dl className="mt-5 space-y-2 border-t border-border/60 pt-4 text-sm">
+                  <div className="flex items-center justify-between">
+                    <dt className="text-muted-foreground">{t.perPassLabel}</dt>
+                    <dd className="font-semibold tabular-nums">
+                      {interpolate(t.perSeat, { n: String(dzd(unit)) })}
+                    </dd>
+                  </div>
+                  {saved > 0 && (
+                    <div className="flex items-center justify-between">
+                      <dt className="text-muted-foreground">{t.totalLabel}</dt>
+                      <dd className="flex items-center gap-2">
+                        <span className="text-xs text-muted-foreground line-through tabular-nums">
+                          {formatDZD(SINGLE * seats, locale)}
+                        </span>
+                        <span className="font-bold text-chart-2 tabular-nums">
+                          {formatDZD(total, locale)}
+                        </span>
+                      </dd>
+                    </div>
+                  )}
+                </dl>
+
+                {saved > 0 ? (
+                  <p className="mt-3 flex items-center justify-center gap-1.5 rounded-lg bg-chart-2/12 px-3 py-2 text-xs font-bold text-chart-2">
+                    <Sparkles className="size-3.5" />
+                    {interpolate(t.savingsLabel, { n: String(dzd(saved)) })}
+                  </p>
+                ) : (
+                  <p className="mt-3 rounded-lg bg-muted/60 px-3 py-2 text-center text-xs text-muted-foreground">
+                    {t.groupHint}
+                  </p>
+                )}
+
+                <Button
+                  onClick={buy}
+                  disabled={buying}
+                  variant="outline"
+                  className="mt-4 h-11 w-full gap-2"
+                >
+                  {buying ? <Loader2 className="size-4 animate-spin" /> : <Users className="size-4" />}
+                  {interpolate(t.buySeats, { n: seats })}
+                </Button>
+              </CardContent>
+            </Card>
+          </motion.div>
+        )}
       </motion.div>
 
-      <div className="mx-auto mt-10 grid max-w-2xl gap-4 sm:grid-cols-3">
+      <div className="mt-8 grid gap-4 sm:grid-cols-3">
         {[
           { icon: Timer, title: t.featureRealTiming, body: t.featureRealTimingBody },
           { icon: TrendingUp, title: t.featureTrackProgress, body: t.featureTrackProgressBody },
