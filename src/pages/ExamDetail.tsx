@@ -1,5 +1,6 @@
-import { useQuery } from "convex/react";
+import { useMutation, useQuery } from "convex/react";
 import { motion } from "framer-motion";
+import { toast } from "sonner";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 import { Button } from "@/components/ui/button";
@@ -12,6 +13,7 @@ import { LockArt } from "@/components/Illustrations";
 import {
   ArrowLeft,
   Clock,
+  Copy,
   Eye,
   EyeOff,
   FileText,
@@ -23,6 +25,7 @@ import {
   Zap,
 } from "lucide-react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
+import { Leaderboard } from "@/components/Leaderboard";
 
 const LETTERS = ["A", "B", "C", "D", "E", "F"] as const;
 
@@ -37,10 +40,14 @@ export default function ExamDetail() {
     api.exams.getExam,
     examId ? { examId: examId as Id<"exams"> } : "skip",
   );
+  const duplicateExam = useMutation(api.content.duplicateExam);
 
-  const startExam = async () => {
+  const startExam = async (mode: "exam" | "practice" = "exam") => {
     if (!examId) return;
-    const suffix = retryWrongParam ? `?retryWrong=${retryWrongParam}` : "";
+    const params = new URLSearchParams();
+    if (retryWrongParam) params.set("retryWrong", retryWrongParam);
+    if (mode === "practice") params.set("mode", "practice");
+    const suffix = params.toString() ? `?${params.toString()}` : "";
     navigate(`/take/${examId}${suffix}`);
   };
 
@@ -135,12 +142,30 @@ export default function ExamDetail() {
               )}
               {exam.subject && <Badge variant="secondary">{exam.subject}</Badge>}
               {isAdmin && (
-                <Badge
-                  variant="outline"
-                  className="border-chart-2/30 bg-chart-2/10 text-chart-2"
-                >
-                  {t.adminPreview}
-                </Badge>
+                <>
+                  <Badge
+                    variant="outline"
+                    className="border-chart-2/30 bg-chart-2/10 text-chart-2"
+                  >
+                    {t.adminPreview}
+                  </Badge>
+                  <Badge
+                    variant="outline"
+                    className="cursor-pointer gap-1 hover:border-primary/40 hover:text-primary"
+                    onClick={async () => {
+                      try {
+                        const id = await duplicateExam({ examId: exam._id });
+                        toast.success(t.duplicated);
+                        navigate(`/edit/${id}`);
+                      } catch (err) {
+                        toast.error(err instanceof Error ? err.message : String(err));
+                      }
+                    }}
+                  >
+                    <Copy className="size-3" />
+                    {t.duplicateExam}
+                  </Badge>
+                </>
               )}
             </div>
             <h1 className="mt-3 text-balance text-2xl font-extrabold tracking-tight sm:text-4xl">
@@ -158,12 +183,11 @@ export default function ExamDetail() {
                   : `${exam.durationMinutes} ${t.minuteLimit}`}
               </span>
             </div>
-          </div>
-          <Button
-            size="lg"
-            onClick={startExam}
-            className="h-12 shrink-0 gap-2 px-7 text-[15px] glow-primary"
-          >
+          </div>            <Button
+              size="lg"
+              onClick={() => startExam("exam")}
+              className="h-12 shrink-0 gap-2 px-7 text-[15px] glow-primary"
+            >
             <Play className="size-4 fill-current" />
             {t.startExam}
           </Button>
@@ -202,9 +226,54 @@ export default function ExamDetail() {
             {t.examRulesBody}
           </p>
         </CardContent>
-      </Card>
+      </Card>        {/* ----------------------------------------------------- mode chooser */}
+        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          {(
+            [
+              {
+                mode: "exam" as const,
+                icon: Play,
+                title: t.examMode,
+                body: t.examRulesBody,
+              },
+              {
+                mode: "practice" as const,
+                icon: Zap,
+                title: t.practiceMode,
+                body: t.practiceModeBody,
+              },
+            ]
+          ).map(({ mode, icon: Icon, title, body }) => (
+            <button
+              key={mode}
+              type="button"
+              onClick={() => startExam(mode)}
+              className="card-lift group flex items-start gap-3 p-4 text-start"
+            >
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/18 to-chart-4/10 text-primary ring-1 ring-inset ring-foreground/10">
+                <Icon className="size-[18px]" />
+              </span>
+              <span className="min-w-0">
+                <span className="flex items-center gap-2 text-sm font-bold">
+                  {title}
+                  {mode === "practice" && (
+                    <Badge className="bg-chart-3/18 text-[10px] text-chart-3 hover:bg-chart-3/18">
+                      {t.instantFeedbackLabel.split(" ")[0]}
+                    </Badge>
+                  )}
+                </span>
+                <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
+                  {body}
+                </span>
+              </span>
+            </button>
+          ))}
+        </div>
 
-      {/* ---------------------------------------------------------- question map */}
+        {/* ---------------------------------------------------------- leaderboard */}
+        {!isAdmin && <Leaderboard examId={exam._id} />}
+
+        {/* ---------------------------------------------------------- question map */}
       <section className="mt-9">
         <PageTitle
           icon={<FileText className="size-5" />}
@@ -259,7 +328,7 @@ export default function ExamDetail() {
               {t.dashboardShort}
             </Link>
           </Button>
-          <Button onClick={startExam} size="lg" className="gap-2">
+          <Button onClick={() => startExam("exam")} size="lg" className="gap-2">
             <Play className="size-4 fill-current" />
             {interpolate(t.startNMinuteExam, { n: exam.durationMinutes })}
           </Button>

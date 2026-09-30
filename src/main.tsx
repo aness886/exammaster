@@ -6,9 +6,11 @@ import { ConvexAuthProvider } from "@convex-dev/auth/react";
 import { LangProvider } from "@/i18n/i18n";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { ConvexReactClient } from "convex/react";
+import { AnimatePresence, motion } from "framer-motion";
 import React, { StrictMode, useEffect, lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router";
+import type { ReactNode } from "react";
 import "./index.css";
 
 // Lazy load route components for better code splitting
@@ -24,6 +26,9 @@ const TakeExam = lazy(() => import("./pages/TakeExam.tsx"));
 const Result = lazy(() => import("./pages/Result.tsx"));
 const Pricing = lazy(() => import("./pages/Pricing.tsx"));
 const Billing = lazy(() => import("./pages/Billing.tsx"));
+const Bookmarks = lazy(() => import("./pages/Bookmarks.tsx"));
+const Flashcards = lazy(() => import("./pages/Flashcards.tsx"));
+const Admin = lazy(() => import("./pages/Admin.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 
 // Simple loading fallback for route transitions
@@ -36,6 +41,24 @@ function RouteLoading() {
       </div>
       <p className="text-sm font-medium text-muted-foreground">Loading…</p>
     </div>
+  );
+}
+
+/** Cross-fades between routes so navigation feels continuous, not a hard cut. */
+function AnimatedRoutes({ children }: { children: ReactNode }) {
+  const location = useLocation();
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.div
+        key={location.pathname}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.18 }}
+      >
+        {children}
+      </motion.div>
+    </AnimatePresence>
   );
 }
 
@@ -109,6 +132,15 @@ function RouteSyncer() {
   }, [location.pathname]);
 
   useEffect(() => {
+    // Register the PWA service worker (offline shell + installability).
+    if ("serviceWorker" in navigator && import.meta.env.PROD) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {
+        /* registration is best-effort */
+      });
+    }
+  }, []);
+
+  useEffect(() => {
     function handleMessage(event: MessageEvent) {
       if (event.data?.type === "navigate") {
         if (event.data.direction === "back") window.history.back();
@@ -135,6 +167,7 @@ createRoot(document.getElementById("root")!).render(
         <BrowserRouter>
           <RouteSyncer />
           <Suspense fallback={<RouteLoading />}>
+            <AnimatedRoutes>
             <Routes>
               <Route path="/" element={<Landing />} />
               <Route
@@ -221,8 +254,33 @@ createRoot(document.getElementById("root")!).render(
                   </RequireAuth>
                 }
               />
+              <Route
+                path="/bookmarks"
+                element={
+                  <RequireAuth>
+                    <Bookmarks />
+                  </RequireAuth>
+                }
+              />
+              <Route
+                path="/flashcards"
+                element={
+                  <RequireAuth>
+                    <Flashcards />
+                  </RequireAuth>
+                }
+              />
+              <Route
+                path="/admin"
+                element={
+                  <RequireAuth>
+                    <Admin />
+                  </RequireAuth>
+                }
+              />
               <Route path="*" element={<NotFound />} />
             </Routes>
+            </AnimatedRoutes>
           </Suspense>
         </BrowserRouter>
         <Toaster />

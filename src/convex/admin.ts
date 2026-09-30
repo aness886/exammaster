@@ -1,6 +1,7 @@
 import { getAuthUserId } from "@convex-dev/auth/server";
 import { query, mutation } from "./_generated/server";
 import { v } from "convex/values";
+import type { Id } from "./_generated/dataModel";
 
 /** Does any admin account exist yet? Used to show the one-time claim button. */
 export const adminExists = query({
@@ -98,5 +99,94 @@ export const grantPass = mutation({
     if (!target) throw new Error("User not found");
     const base = Math.max(Date.now(), target.accessUntil ?? 0);
     await ctx.db.patch(userId, { accessUntil: base + days * 24 * 60 * 60 * 1000 });
+  },
+});
+
+/**
+ * Per-student progress for the admin console: attempts, average score, last
+ * activity and whether they ever failed. Sorted so the ones who need help
+ * (active pass, no attempts) float to the top.
+ */
+export const listStudentProgress = query({
+  args: {},
+  handler: async (ctx) => {
+    const adminId = await getAuthUserId(ctx);
+    if (adminId === null) return null;
+    const admin = await ctx.db.get(adminId);
+    if (admin?.appRole !== "admin") return null;
+
+    const now = Date.now();
+    const users = await ctx.db.query("users").collect();
+    const attempts = await ctx.db
+      .query("attempts")
+      .filter((q) => q.eq(q.field("status"), "submitted"))
+      .collect();
+    const exams = await ctx.db.query("exams").collect();
+    const examById = new Map(exams.map((e) => [e._id, e]));
+    const passMarkFor = (examId: Id<"exams">) =>
+      examById.get(examId)?.settings?.passMark ?? 10;
+
+    return users
+      .filter((u) => u.appRole !== "admin")
+      .map((u) => {
+        const mine = attempts.filter((a) => a.userId === u._id);
+        const scored = mine.filter((a) => typeof a.score === "number");
+        const avg = scored.length
+          ? Math.round(scored.reduce((s, a) => s + (a.score ?? 0), 0) / scored.length)
+          : 0;
+        const failures = mine.filter(
+          (a) => (a.mark20 ?? 0) < passMarkFor(a.examId) && typeof a.score === "number",
+        ).length;
+        const lastAt = mine.length
+          ? Math.max(...mine.map((a) => a.submittedAt ?? a.endsAt))
+          : 0;
+        return {
+          _id: u._id,
+          email: u.email ?? "(no email)",
+          name: u.name,
+          hasPass: typeof u.accessUntil === "number" && u.accessUntil > now,
+          accessUntil: u.accessUntil ?? null,
+          attempts: mine.length,
+          avgScore: avg,
+          failures,
+          lastAt: lastAt || null,
+        };
+      })
+      .sort((a, b) => {
+        // Never-attempted students with a pass are the biggest opportunity.
+        if (a.attempts === 0 && b.attempts !== 0) return -1;
+        if (b.attempts === 0 && a.attempts !== 0) return 1;
+        return b.lastAt! - a.lastAt!;
+      });
+  },
+});
+
+/** Promote or demote another account (admin only). */
+export const setAdminRole = mutation({
+  args: { userId: v.id("users"), isAdmin: v.boolean() },
+  handler: async (ctx, { userId, isAdmin }) => {
+    const adminId = await getAuthUserId(ctx);
+    if (adminId === null) throw new Error("Not signed in");
+    const admin = await ctx.db.get(adminId);
+    if (admin?.appRole !== "admin") throw new Error("Admin only.");
+    if (userId === adminId && !isAdmin) throw new Error("You cannot remove your own admin access.");
+    const target = await ctx.db.get(userId);
+    if (!target) throw new Error("User not found");
+    await ctx.db.patch(userId, { appRole: isAdmin ? "admin" : "student" });
+  },
+});
+
+/** Every account that currently holds admin, so the admin page can list them. */
+export const listAdmins = query({
+  args: {},
+  handler: async (ctx) => {
+    const adminId = await getAuthUserId(ctx);
+    if (adminId === null) return null;
+    const admin = await ctx.db.get(adminId);
+    if (admin?.appRole !== "admin") return null;
+    const users = await ctx.db.query("users").collect();
+    return users
+      .filter((u) => u.appRole === "admin")
+      .map((u) => ({ _id: u._id, email: u.email ?? "(no email)", name: u.name }));
   },
 });

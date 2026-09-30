@@ -1,5 +1,5 @@
 import { v } from "convex/values";
-import { action, httpAction } from "./_generated/server";
+import { action, httpAction, query } from "./_generated/server";
 import { api, internal } from "./_generated/api";
 import { getAuthUserId } from "@convex-dev/auth/server";
 
@@ -7,6 +7,24 @@ import { getAuthUserId } from "@convex-dev/auth/server";
 const SEMESTER_PRICE = 35000; // 350.00 DZD in centimes
 const CURRENCY = "dzd";
 const SEMESTER_DAYS = 150; // ~ one semester of access
+
+/**
+ * Group pricing: buying several passes at once is cheaper per seat.
+ * [minimum seats, price per seat in centimes]
+ */
+const GROUP_TIERS: [number, number][] = [
+  [10, 25000], // 10+ seats → 250 DZD each
+  [5, 30000], // 5–9 seats → 300 DZD each
+];
+
+/** Price for `seats` passes, applying the best qualifying tier. */
+export function priceForSeats(seats: number): { unit: number; total: number; seats: number } {
+  const n = Math.max(1, Math.min(100, Math.round(seats || 1)));
+  for (const [min, unit] of GROUP_TIERS) {
+    if (n >= min) return { unit, total: unit * n, seats: n };
+  }
+  return { unit: SEMESTER_PRICE, total: SEMESTER_PRICE * n, seats: n };
+}
 
 function chargilySecret() {
   const key = process.env.CHARGILY_SECRET_KEY;
@@ -53,12 +71,15 @@ async function hmacSha256Hex(secret: string, payload: string): Promise<string> {
  * Called from the client when the student clicks "Buy semester pass".
  */
 export const createCheckoutSession = action({
-  args: {},
-  handler: async (ctx) => {
+  args: { seats: v.optional(v.number()) },
+  handler: async (ctx, args) => {
     const userId = await getAuthUserId(ctx);
     if (!userId) throw new Error("Not signed in");
     const user = await ctx.runQuery(api.users.currentUser);
     const email = user?.email ?? undefined;
+    void email;
+
+    const { unit, total, seats } = priceForSeats(args.seats ?? 1);
 
     const secret = chargilySecret();
     const site = appUrl();
@@ -69,12 +90,15 @@ export const createCheckoutSession = action({
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        amount: SEMESTER_PRICE,
+        amount: total,
         currency: CURRENCY,
         success_url: `${site}/billing?paid=1`,
         failure_url: `${site}/pricing`,
-        description: "QuizPharm Semester Pass",
-        metadata: { userId },
+        description:
+          seats > 1
+            ? `QuizPharm Semester Pass × ${seats} (group)`
+            : "QuizPharm Semester Pass",
+        metadata: { userId, seats, unit },
       }),
     });
     const checkout = await res.json();
@@ -88,13 +112,27 @@ export const createCheckoutSession = action({
     // Record the pending payment so the webhook can find and fulfill it.
     await ctx.runMutation(api.exams.recordPendingPayment, {
       chargilyCheckoutId: checkoutId,
-      amountPaid: SEMESTER_PRICE,
+      amountPaid: total,
       currency: CURRENCY,
+      seats,
       accessUntil: Date.now() + SEMESTER_DAYS * 24 * 60 * 60 * 1000,
     });
 
     return checkoutUrl;
   },
+});
+
+/** Group pricing table for the pricing page (no secrets involved). */
+export const getPricingTiers = query({
+  args: {},
+  handler: async () => ({
+    single: { seats: 1, unit: SEMESTER_PRICE, total: SEMESTER_PRICE },
+    tiers: GROUP_TIERS.map(([min, unit]) => ({
+      minSeats: min,
+      unit,
+      total: unit * min,
+    })),
+  }),
 });
 
 /**

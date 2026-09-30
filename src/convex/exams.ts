@@ -198,8 +198,10 @@ export const startAttempt = mutation({
   args: {
     examId: v.id("exams"),
     questionIds: v.optional(v.array(v.id("questions"))),
+    // "practice" runs untimed with instant feedback; "exam" is the real thing.
+    mode: v.optional(v.union(v.literal("exam"), v.literal("practice"))),
   },
-  handler: async (ctx, { examId, questionIds }) => {
+  handler: async (ctx, { examId, questionIds, mode }) => {
     const me = await currentUserDoc(ctx);
     if (!me) throw new Error("Not signed in");
     if (!hasActiveAccess(me.user)) {
@@ -208,18 +210,27 @@ export const startAttempt = mutation({
     const exam = await ctx.db.get(examId);
     if (!exam || exam.published === false) throw new Error("Exam not found");
     const settings = exam.settings ?? {};
+    const runMode = mode ?? "exam";
 
     // A student may retake; take the latest attempt for this exam+user.
     // A retry-wrong run (explicit questionIds) always starts fresh instead of
     // resuming an unrelated in-progress attempt. Also start fresh when the
     // snapshotted questions no longer all exist (the editor re-creates question
-    // docs on save, which would otherwise crash the resumed attempt).
+    // docs on save, which would otherwise crash the resumed attempt), and when
+    // the student switches between exam and practice mode mid-run.
     const existing = await ctx.db
       .query("attempts")
       .withIndex("by_exam_user", (q) => q.eq("examId", examId).eq("userId", me.userId))
       .order("desc")
       .first();
-    if (!questionIds && existing && existing.status === "in_progress" && existing.endsAt > Date.now()) {
+    const sameMode = (existing?.mode ?? "exam") === runMode;
+    if (
+      !questionIds &&
+      existing &&
+      existing.status === "in_progress" &&
+      existing.endsAt > Date.now() &&
+      sameMode
+    ) {
       const snapshot = existing.questionIds ?? [];
       let stillValid = snapshot.length > 0;
       for (const id of snapshot) {
@@ -253,9 +264,10 @@ export const startAttempt = mutation({
     }
 
     const now = Date.now();
-    // Timer off → effectively unlimited (24h window as a safety net).
-    const durationMs =
-      settings.timerEnabled === false ? 24 * 60 * 60 * 1000 : exam.durationMinutes * 60_000;
+    // Practice mode and "timer off" both mean effectively unlimited (24h window
+    // as a safety net).
+    const untimed = runMode === "practice" || settings.timerEnabled === false;
+    const durationMs = untimed ? 24 * 60 * 60 * 1000 : exam.durationMinutes * 60_000;
     return await ctx.db.insert("attempts", {
       examId,
       userId: me.userId,
@@ -265,7 +277,37 @@ export const startAttempt = mutation({
       answers: new Array(qs.length).fill(null),
       questionIds: qs.map((q) => q._id),
       answerSets: qs.map(() => [] as number[]),
+      mode: runMode,
     });
+  },
+});
+
+/**
+ * Record how sure the student felt about each answer ("sure" / "guess") so
+ * review can separate knowledge from luck. Sparse: only touched indexes are
+ * stored.
+ */
+export const saveConfidence = mutation({
+  args: {
+    attemptId: v.id("attempts"),
+    index: v.number(),
+    confidence: v.union(v.literal("sure"), v.literal("guess")),
+  },
+  handler: async (ctx, { attemptId, index, confidence }) => {
+    const userId = await getAuthUserId(ctx);
+    if (userId === null) throw new Error("Not signed in");
+    const attempt = await ctx.db.get(attemptId);
+    if (!attempt || attempt.userId !== userId) throw new Error("Attempt not found");
+    if (attempt.status !== "in_progress") return;
+    if (index < 0 || index >= attempt.answers.length) throw new Error("Bad question index");
+
+    const len = attempt.answers.length;
+    const next: ("sure" | "guess" | null)[] = Array.from(
+      { length: len },
+      (_, i) => attempt.confidence?.[i] ?? null,
+    );
+    next[index] = confidence;
+    await ctx.db.patch(attemptId, { confidence: next as ("sure" | "guess")[] });
   },
 });
 
@@ -444,6 +486,7 @@ export const submitAttempt = mutation({
       earnedPoints,
       mark20: Math.round(mark20 * 100) / 100,
       wrongQuestionIds,
+      mode: attempt.mode ?? "exam",
     });
     void correctCount;
   },
@@ -608,6 +651,7 @@ export const saveExamQuestions = mutation({
         explanation: v.optional(v.string()),
         difficulty: v.optional(v.union(v.literal("easy"), v.literal("medium"), v.literal("hard"))),
         points: v.optional(v.number()),
+        tags: v.optional(v.array(v.string())),
       }),
     ),
   },
@@ -636,6 +680,7 @@ export const saveExamQuestions = mutation({
         explanation: q.explanation,
         difficulty: q.difficulty,
         points: q.points,
+        tags: q.tags && q.tags.length ? q.tags : undefined,
       });
     }
     await ctx.db.patch(examId, { questionCount: questions.length });
@@ -739,6 +784,7 @@ export const createExamFromLectures = mutation({
         explanation: src.explanation,
         difficulty: src.difficulty,
         points: src.points,
+        tags: src.tags,
         lectureId: src.lectureId ?? undefined,
       });
     }
@@ -760,7 +806,13 @@ export const getModule = query({
       .query("exams")
       .filter((q: any) => q.eq(q.field("moduleId"), moduleId))
       .collect();
-    const sorted = exams.sort((a: any, b: any) => (b._creationTime ?? 0) - (a._creationTime ?? 0));
+    // Manual `order` first (admin drag & drop), newest-first as the fallback.
+    const sorted = exams.sort((a: any, b: any) => {
+      const ao = typeof a.order === "number" ? a.order : Number.MAX_SAFE_INTEGER;
+      const bo = typeof b.order === "number" ? b.order : Number.MAX_SAFE_INTEGER;
+      if (ao !== bo) return ao - bo;
+      return (b._creationTime ?? 0) - (a._creationTime ?? 0);
+    });
     const visible = isAdmin ? sorted : sorted.filter((e: any) => e.published !== false);
     return {
       module: mod,
@@ -805,6 +857,8 @@ export const getAccessState = query({
       isAdmin,
       hasAccess: isAdmin || (typeof accessUntil === "number" && accessUntil > now),
       accessUntil: accessUntil ?? null,
+      name: me.user.name ?? null,
+      email: me.user.email ?? null,
     };
   },
 });
@@ -816,8 +870,9 @@ export const recordPendingPayment = mutation({
     amountPaid: v.number(),
     currency: v.string(),
     accessUntil: v.number(),
+    seats: v.optional(v.number()),
   },
-  handler: async (ctx, { chargilyCheckoutId, amountPaid, currency, accessUntil }) => {
+  handler: async (ctx, { chargilyCheckoutId, amountPaid, currency, accessUntil, seats }) => {
     const me = await currentUserDoc(ctx);
     if (!me) throw new Error("Not signed in");
     return await ctx.db.insert("payments", {
@@ -827,6 +882,7 @@ export const recordPendingPayment = mutation({
       currency,
       paidAt: Date.now(),
       accessUntil,
+      seats,
       status: "pending",
     });
   },

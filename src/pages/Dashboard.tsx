@@ -1,5 +1,6 @@
 import { useMutation, useQuery } from "convex/react";
 import { motion } from "framer-motion";
+import { History as HistoryIcon } from "lucide-react";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 import { toast } from "sonner";
@@ -29,23 +30,26 @@ import { useAccess } from "@/hooks/use-access";
 import { useI18n, interpolate } from "@/i18n/i18n";
 import { AppShell, PageTitle, StatTile } from "@/components/AppShell";
 import { EmptyShelfArt, EmptyState, LockArt } from "@/components/Illustrations";
+import { StudyPanel } from "@/components/StudyPanel";
 import {
   BookOpen,
+  Bookmark,
   ChevronRight,
   Clock,
   GraduationCap,
-  History,
   Layers,
+  Layers3,
   Lock,
   Pencil,
   Plus,
+  Settings2,
   Sparkles,
   Target,
   Trash2,
   Trophy,
 } from "lucide-react";
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 const yearTones = [
   "from-primary/20 to-primary/5 text-primary",
@@ -65,6 +69,7 @@ export default function Dashboard() {
   const renameYear = useMutation(api.exams.renameYear);
   const removeYear = useMutation(api.exams.removeYear);
   const removeExam = useMutation(api.exams.removeExam);
+  const navigate = useNavigate();
 
   const [yearDialogOpen, setYearDialogOpen] = useState(false);
   const [yearName, setYearName] = useState("");
@@ -107,6 +112,10 @@ export default function Dashboard() {
       : null;
   const legacy = (legacyExams ?? []).filter((e) => !e.moduleId);
   const firstName = (user?.name ?? user?.email ?? "").split(/[\s@.]/)[0];
+  const study = useQuery(api.study.getStudyStats);
+  const setPrefs = useMutation(api.study.setPrefs);
+  const bookmarkCount = useQuery(api.study.listBookmarkedQuestionIds);
+  const moduleToYear = new Map((years ?? []).map((y) => [y._id as string, y._id]));
 
   return (
     <AppShell>
@@ -169,8 +178,8 @@ export default function Dashboard() {
             {stats && (
               <>
                 <StatTile
-                  icon={<History className="size-5" />}
-                  label={t.attemptsCompleted}
+            icon={<HistoryIcon className="size-5" />}
+            label={t.attemptsCompleted}
                   value={stats.count}
                   tone="green"
                 />
@@ -315,6 +324,93 @@ export default function Dashboard() {
           </div>
         )}
       </section>
+
+      {/* ------------------------------------------------ study & shortcuts */}
+      {!access.isAdmin && study && study.totalAttempts > 0 && (
+        <section className="mt-12">
+          <PageTitle
+            icon={<Sparkles className="size-5" />}
+            title={t.studyPanel}
+            subtitle={t.welcome}
+          />
+          <div className="mt-6">
+            <StudyPanel
+              stats={study}
+              onSetGoal={(goal) => void setPrefs({ weeklyGoal: goal })}
+              onSetExamDate={(examDate) => void setPrefs({ examDate })}
+              onOpenModule={(moduleId) => navigate(`/module/${moduleId}`)}
+            />
+          </div>
+        </section>
+      )}
+
+      {!access.isAdmin && (
+        <section className="mt-10 grid gap-3 sm:grid-cols-3">
+          <Button asChild variant="outline" className="h-auto justify-start gap-3 py-4">
+            <Link to="/flashcards">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-chart-3/22 to-chart-3/5 text-chart-3">
+                <Layers3 className="size-4" />
+              </span>
+              <span className="text-start">
+                <span className="block text-sm font-bold">{t.flashcards}</span>
+                <span className="block text-xs font-normal text-muted-foreground">
+                  {t.flashcardsBody}
+                </span>
+              </span>
+            </Link>
+          </Button>
+          <Button asChild variant="outline" className="h-auto justify-start gap-3 py-4">
+            <Link to="/bookmarks">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-chart-4/22 to-chart-4/5 text-chart-4">
+                <Bookmark className="size-4" />
+              </span>
+              <span className="text-start">
+                <span className="block text-sm font-bold">
+                  {t.bookmarks}
+                  {(bookmarkCount?.length ?? 0) > 0 && (
+                    <span className="ms-1.5 text-xs font-normal text-muted-foreground">
+                      {bookmarkCount?.length}
+                    </span>
+                  )}
+                </span>
+                <span className="block text-xs font-normal text-muted-foreground">
+                  {t.bookmarksBody}
+                </span>
+              </span>
+            </Link>
+          </Button>
+          <Button asChild variant="outline" className="h-auto justify-start gap-3 py-4">
+            <Link to="/pricing">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 text-primary">
+                <Trophy className="size-4" />
+              </span>
+              <span className="text-start">
+                <span className="block text-sm font-bold">{t.yourPass}</span>                  <span className="block text-xs font-normal text-muted-foreground">
+                    {t.paymentHistory}
+                  </span>
+              </span>
+            </Link>
+          </Button>
+        </section>
+      )}
+
+      {access.isAdmin && (
+        <section className="mt-10 grid gap-3 sm:grid-cols-2">
+          <Button asChild variant="outline" className="h-auto justify-start gap-3 py-4">
+            <Link to="/admin">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 text-primary">
+                <Settings2 className="size-4" />
+              </span>
+              <span className="text-start">
+                <span className="block text-sm font-bold">{t.adminConsole}</span>
+                <span className="block text-xs font-normal text-muted-foreground">
+                  {t.studentProgress}
+                </span>
+              </span>
+            </Link>
+          </Button>
+        </section>
+      )}
 
       {/* ----------------------------------------------- legacy exam bank */}
       {legacy.length > 0 && (

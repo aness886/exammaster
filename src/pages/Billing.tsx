@@ -6,10 +6,11 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { useAccess } from "@/hooks/use-access";
-import { useI18n, formatDZD } from "@/i18n/i18n";
+import { useI18n, formatDZD, interpolate } from "@/i18n/i18n";
 import { AppShell, PageTitle } from "@/components/AppShell";
 import { EmptyState, TrophyArt } from "@/components/Illustrations";
-import { CheckCircle2, CreditCard, History, Loader2, Sparkles } from "lucide-react";
+import { CheckCircle2, CreditCard, Download, History, Loader2, Sparkles } from "lucide-react";
+import { printReceipt } from "@/lib/receipt";
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 
@@ -52,6 +53,32 @@ export default function Billing() {
       year: "numeric",
     });
   };
+
+  const receipt = (p: (typeof history)[number]) =>
+    printReceipt({
+      receiptNo: p.chargilyPaymentId ?? p.chargilyCheckoutId ?? p._id,
+      paidOn: formatDate(p.paidAt),
+      amount: formatDZD(p.amountPaid, locale),
+      seats: p.seats ?? 1,
+      item: t.semesterPassItem,
+      student: access.name ?? "—",
+      email: access.email ?? "—",
+      accessUntil: formatDate(p.accessUntil),
+      status: p.status === "paid" ? t.paid : t.pending,
+      labels: {
+        title: t.receiptTitle,
+        receiptNo: t.receiptNo,
+        paidOn: t.paidOn,
+        item: t.semesterPassItem,
+        seats: t.seats,
+        amount: t.receiptAmount,
+        status: t.receiptStatus,
+        student: t.receiptStudent,
+        email: t.receiptEmail,
+        accessUntil: t.receiptAccessUntil,
+        thanks: t.receiptThanks,
+      },
+    });
 
   return (
     <AppShell
@@ -163,18 +190,33 @@ export default function Billing() {
                     <p className="text-sm font-bold">
                       {formatDZD(p.amountPaid, locale)} · {t.semesterPassItem}
                     </p>
-                    <p className="mt-0.5 text-xs text-muted-foreground">{formatDate(p.paidAt)}</p>
+                    <p className="mt-0.5 text-xs text-muted-foreground">
+                      {formatDate(p.paidAt)}
+                      {p.seats && p.seats > 1 ? ` · ${interpolate(t.seatsLabel, { n: p.seats })}` : ""}
+                    </p>
                   </div>
-                  <Badge
-                    variant="outline"
-                    className={
-                      p.status === "paid"
-                        ? "border-chart-2/30 bg-chart-2/10 text-chart-2"
-                        : "border-border bg-muted text-muted-foreground"
-                    }
-                  >
-                    {p.status === "paid" ? t.paid : t.pending}
-                  </Badge>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="size-8 text-muted-foreground"
+                      title={t.downloadReceipt}
+                      aria-label={t.downloadReceipt}
+                      onClick={() => receipt(p)}
+                    >
+                      <Download className="size-4" />
+                    </Button>
+                    <Badge
+                      variant="outline"
+                      className={
+                        p.status === "paid"
+                          ? "border-chart-2/30 bg-chart-2/10 text-chart-2"
+                          : "border-border bg-muted text-muted-foreground"
+                      }
+                    >
+                      {p.status === "paid" ? t.paid : t.pending}
+                    </Badge>
+                  </div>
                 </CardContent>
               </Card>
             ))}

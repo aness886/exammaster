@@ -37,7 +37,10 @@ import {
   FileText,
   Plus,
   Save,
+  Search,
+  Tag,
   Trash2,
+  X,
   Upload,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
@@ -52,6 +55,7 @@ type Q = {
   explanation: string;
   difficulty: "easy" | "medium" | "hard" | "";
   points: number;
+  tags: string[];
 };
 
 type QDoc = Doc<"questions">;
@@ -67,6 +71,7 @@ function blankQuestion(): Q {
     explanation: "",
     difficulty: "",
     points: 1,
+    tags: [],
   };
 }
 
@@ -84,6 +89,7 @@ function fromDoc(q: QDoc): Q {
     explanation: q.explanation ?? "",
     difficulty: (q.difficulty as Q["difficulty"]) ?? "",
     points: typeof q.points === "number" ? q.points : 1,
+    tags: [...(q.tags ?? [])],
   };
 }
 
@@ -97,6 +103,7 @@ function extractFromText(raw: string): Q[] {
     explanation: q.explanation ?? "",
     difficulty: "" as const,
     points: 1,
+    tags: [],
   }));
 }
 
@@ -122,6 +129,7 @@ function extractFromJson(raw: string): Q[] {
       explanation: String(obj.explanation ?? ""),
       difficulty: (obj.difficulty as Q["difficulty"]) ?? "",
       points: typeof obj.points === "number" ? obj.points : 1,
+      tags: Array.isArray(obj.tags) ? obj.tags.map((v) => String(v)) : [],
     };
   });
 }
@@ -141,9 +149,62 @@ export default function QuestionEditor() {
   const [confirmDelete, setConfirmDelete] = useState<number | null>(null);
   const [importOpen, setImportOpen] = useState(false);
   const [importText, setImportText] = useState("");
+  const [bankOpen, setBankOpen] = useState(false);
+  const [bankText, setBankText] = useState("");
+  const [pickedIds, setPickedIds] = useState<Set<string>>(new Set());
+  const [tagDraft, setTagDraft] = useState<Record<number, string>>({});
+  const [dragIndex, setDragIndex] = useState<number | null>(null);
 
   const exam = examData?.exam;
   const isAdmin = examData?.isAdmin === true;
+
+  const bankResults = useQuery(
+    api.content.searchQuestions,
+    bankOpen ? { text: bankText, limit: 40 } : "skip",
+  );
+  const allTags = useQuery(api.content.listTags);
+
+  const addFromBank = () => {
+    if (!bankResults || pickedIds.size === 0) return;
+    const byId = new Map(bankResults.map((r) => [r._id as string, r]));
+    const added: Q[] = [];
+    for (const id of pickedIds) {
+      const r = byId.get(id);
+      if (!r) continue;
+      const correct = r.multi
+        ? r.correctIndexes && r.correctIndexes.length > 0
+          ? r.correctIndexes
+          : [r.correctIndex]
+        : [r.correctIndex];
+      added.push({
+        prompt: r.prompt,
+        options: [...r.options],
+        correct,
+        multi: r.multi === true,
+        explanation: r.explanation ?? "",
+        difficulty: (r.difficulty as Q["difficulty"]) ?? "",
+        points: typeof r.points === "number" ? r.points : 1,
+        tags: [...(r.tags ?? [])],
+      });
+    }
+    setQuestions((qs) => [...(qs ?? []), ...added]);
+    toast.success(interpolate(t.copiedN, { n: added.length }));
+    setPickedIds(new Set());
+    setBankOpen(false);
+    setBankText("");
+  };
+
+  /** Move a question to a new index (drag & drop). */
+  const moveQuestion = (from: number, to: number) => {
+    if (from === to) return;
+    setQuestions((qs) => {
+      if (!qs) return qs;
+      const next = [...qs];
+      const [item] = next.splice(from, 1);
+      next.splice(to, 0, item);
+      return next;
+    });
+  };
 
   // Load once when data arrives; afterwards keep local edits.
   useEffect(() => {
@@ -256,6 +317,7 @@ export default function QuestionEditor() {
           explanation: q.explanation || undefined,
           difficulty: q.difficulty || undefined,
           points: q.points,
+          tags: q.tags.length ? q.tags : undefined,
         })),
       });
       toast.success(t.questionsSaved);
@@ -369,10 +431,14 @@ export default function QuestionEditor() {
                     <Plus className="size-4" />
                     {t.addQuestion}
                   </Button>
-                  <Button variant="outline" className="gap-1.5" onClick={() => setImportOpen(true)}>
-                    <Upload className="size-4" />
-                    {t.bulkImportLabel}
-                  </Button>
+          <Button variant="outline" className="gap-1.5" onClick={() => setImportOpen(true)}>
+            <Upload className="size-4" />
+            {t.bulkImportLabel}
+          </Button>
+          <Button variant="outline" className="gap-1.5" onClick={() => setBankOpen(true)}>
+            <Search className="size-4" />
+            {t.searchBank}
+          </Button>
                 </>
               }
             />
@@ -380,16 +446,39 @@ export default function QuestionEditor() {
           {questions.map((q, i) => (
             <motion.div
               key={i}
+              draggable
+              onDragStart={() => setDragIndex(i)}
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={() => {
+                if (dragIndex !== null) moveQuestion(dragIndex, i);
+                setDragIndex(null);
+              }}
+              onDragEnd={() => setDragIndex(null)}
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: Math.min(i, 8) * 0.04 }}
+              className={dragIndex === i ? "opacity-50" : ""}
             >
             <Card className="card-lift py-0">
               <CardContent className="py-5">
                 <div className="flex items-center justify-between">
-                  <span className="flex size-8 items-center justify-center rounded-xl grad-bg text-xs font-extrabold text-white">
-                    {i + 1}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span
+                      title={t.dragToReorder}
+                      className="hidden cursor-grab text-muted-foreground/50 active:cursor-grabbing sm:block"
+                    >
+                      <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden>
+                        {[2, 7, 12].map((y) =>
+                          [2, 7].map((x) => (
+                            <circle key={`${x}-${y}`} cx={x} cy={y} r="1.4" fill="currentColor" />
+                          )),
+                        )}
+                      </svg>
+                    </span>
+                    <span className="flex size-8 items-center justify-center rounded-xl grad-bg text-xs font-extrabold text-white">
+                      {i + 1}
+                    </span>
+                  </div>
                   <div className="flex items-center gap-1">
                     <Button
                       variant="ghost"
@@ -571,11 +660,131 @@ export default function QuestionEditor() {
                   placeholder={t.explanationPlaceholder}
                   className="mt-3 min-h-[54px] text-sm"
                 />
+
+                {/* Tags */}
+                <div className="mt-3 rounded-xl border border-border/60 bg-muted/30 p-3">
+                  <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+                    <Tag className="size-3.5" />
+                    {t.tags}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {q.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="flex items-center gap-1 rounded-full bg-primary/12 px-2 py-0.5 text-[11px] font-medium text-primary"
+                      >
+                        {tag}
+                        <button
+                          type="button"
+                          onClick={() => patch(i, { tags: q.tags.filter((x) => x !== tag) })}
+                          className="rounded-full p-0.5 transition-colors hover:bg-primary/20"
+                          aria-label={t.delete}
+                        >
+                          <X className="size-2.5" />
+                        </button>
+                      </span>
+                    ))}
+                    <input
+                      value={tagDraft[i] ?? ""}
+                      onChange={(e) => setTagDraft((d) => ({ ...d, [i]: e.target.value }))}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          const v = (tagDraft[i] ?? "").trim().toLowerCase();
+                          if (v && !q.tags.includes(v)) patch(i, { tags: [...q.tags, v] });
+                          setTagDraft((d) => ({ ...d, [i]: "" }));
+                        }
+                      }}
+                      placeholder={t.addTag}
+                      className="min-w-[7rem] flex-1 bg-transparent text-xs outline-none placeholder:text-muted-foreground/60"
+                    />
+                  </div>
+                  {allTags && allTags.length > 0 && (
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {allTags
+                        .filter((x) => !q.tags.includes(x.tag))
+                        .slice(0, 6)
+                        .map((x) => (
+                          <button
+                            key={x.tag}
+                            type="button"
+                            onClick={() => patch(i, { tags: [...q.tags, x.tag] })}
+                            className="rounded-full border border-border px-2 py-0.5 text-[11px] text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                          >
+                            {x.tag}
+                          </button>
+                        ))}
+                    </div>
+                  )}
+                </div>
               </CardContent>
             </Card>
             </motion.div>
           ))}
       </div>
+
+      {/* Search the question bank dialog */}
+      <AlertDialog open={bankOpen} onOpenChange={setBankOpen}>
+        <AlertDialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-2xl">
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t.searchBank}</AlertDialogTitle>
+            <AlertDialogDescription>{t.searchBankHint}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <Input
+            value={bankText}
+            onChange={(e) => {
+              setBankText(e.target.value);
+              setPickedIds(new Set());
+            }}
+            placeholder={t.searchBankHint}
+          />
+          {bankResults && bankResults.length > 0 && (
+            <div className="space-y-1.5">
+              {bankResults.map((r) => {
+                const id = r._id as string;
+                const on = pickedIds.has(id);
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() =>
+                      setPickedIds((prev) => {
+                        const next = new Set(prev);
+                        if (next.has(id)) next.delete(id);
+                        else next.add(id);
+                        return next;
+                      })
+                    }
+                    className={`flex w-full items-start gap-3 rounded-xl border p-3 text-start transition-colors ${
+                      on ? "border-primary/50 bg-primary/5" : "border-border hover:bg-muted/50"
+                    }`}
+                  >
+                    <Checkbox checked={on} className="mt-0.5" tabIndex={-1} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm font-medium">{r.prompt}</span>
+                      <span className="mt-1 block truncate text-xs text-muted-foreground">
+                        {r.examTitle}
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+          {bankResults && bankResults.length === 0 && (
+            <p className="py-6 text-center text-sm text-muted-foreground">{t.noBankResults}</p>
+          )}
+          <AlertDialogFooter>
+            <span className="me-auto self-center text-xs text-muted-foreground">
+              {interpolate(t.bankResults, { n: pickedIds.size })}
+            </span>
+            <AlertDialogCancel>{t.cancel}</AlertDialogCancel>
+            <AlertDialogAction disabled={pickedIds.size === 0} onClick={addFromBank}>
+              {t.addSelected}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       {/* Bulk import dialog */}
       <AlertDialog open={importOpen} onOpenChange={setImportOpen}>

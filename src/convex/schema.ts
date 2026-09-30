@@ -34,7 +34,24 @@ const schema = defineSchema(
       appRole: v.optional(v.union(v.literal("student"), v.literal("admin"))),
       // Unix ms when the student's semester pass expires. Absent = no pass.
       accessUntil: v.optional(v.number()),
+      // Opt-in public name shown on the leaderboard (absent = hidden).
+      leaderboardName: v.optional(v.string()),
+      // Opt-in to appear on the leaderboard at all.
+      leaderboardOptIn: v.optional(v.boolean()),
+      // Opt-in to "you haven't practised this week" reminders.
+      remindersOptIn: v.optional(v.boolean()),
     }).index("email", ["email"]), // index for the email. do not remove or modify
+
+    // Per-user study settings: real exam date, weekly goal, practice defaults.
+    userPrefs: defineTable({
+      userId: v.id("users"),
+      // Date of the student's real university exam (ms, any time that day).
+      examDate: v.optional(v.number()),
+      // Target attempts per week for the streak / weekly-goal card.
+      weeklyGoal: v.optional(v.number()),
+      // Default to untimed practice mode when opening an exam.
+      defaultPracticeMode: v.optional(v.boolean()),
+    }).index("by_user", ["userId"]),
 
     // Top level of the content tree: a university year (1st, 2nd, …).
     years: defineTable({
@@ -63,6 +80,8 @@ const schema = defineSchema(
       yearId: v.optional(v.id("years")),
       moduleId: v.optional(v.id("modules")),
       kind: v.optional(v.union(v.literal("lecture"), v.literal("exam"), v.literal("legacy"))),
+      // Position within the module (drag & drop ordering).
+      order: v.optional(v.number()),
       // Start-screen settings (defaults for legacy exams).
       settings: v.optional(
         v.object({
@@ -95,7 +114,11 @@ const schema = defineSchema(
       difficulty: v.optional(v.union(v.literal("easy"), v.literal("medium"), v.literal("hard"))),
       points: v.optional(v.number()),
       lectureId: v.optional(v.id("exams")), // when an exam question was pulled from a lecture
-    }).index("by_exam", ["examId", "order"]),
+      // Free-form topic tags (e.g. "Pharmacology"), lowercase, for filtering.
+      tags: v.optional(v.array(v.string())),
+    })
+      .index("by_exam", ["examId", "order"])
+      .index("by_tags", ["tags"]),
 
     // One student's timed run of an exam.
     attempts: defineTable({
@@ -131,9 +154,36 @@ const schema = defineSchema(
       earnedPoints: v.optional(v.number()),
       mark20: v.optional(v.number()), // final mark out of 20
       wrongQuestionIds: v.optional(v.array(v.id("questions"))), // for "retry wrong only"
+      // Per-question self-rated confidence ("sure" | "guess") so review can
+      // separate what the student actually knew from what they got lucky on.
+      confidence: v.optional(v.array(v.union(v.literal("sure"), v.literal("guess")))),
+      // How the run was taken: exam (clocked, graded at the end) or
+      // practice (untimed, instant feedback).
+      mode: v.optional(v.union(v.literal("exam"), v.literal("practice"))),
     })
       .index("by_exam_user", ["examId", "userId"])
       .index("by_user", ["userId"]),
+
+    // Questions a student starred for later revision.
+    bookmarks: defineTable({
+      userId: v.id("users"),
+      questionId: v.id("questions"),
+      examId: v.id("exams"),
+      createdAt: v.number(),
+    })
+      .index("by_user", ["userId"])
+      .index("by_user_question", ["userId", "questionId"]),
+
+    // A student's private note on a single question.
+    questionNotes: defineTable({
+      userId: v.id("users"),
+      questionId: v.id("questions"),
+      examId: v.id("exams"),
+      text: v.string(),
+      updatedAt: v.number(),
+    })
+      .index("by_user", ["userId"])
+      .index("by_user_question", ["userId", "questionId"]),
 
     // Semester pass purchases.
     payments: defineTable({
@@ -146,6 +196,8 @@ const schema = defineSchema(
       paidAt: v.number(),
       // Access window granted by this payment.
       accessUntil: v.number(),
+      // How many passes this payment bought (group purchase).
+      seats: v.optional(v.number()),
       status: v.union(v.literal("pending"), v.literal("paid")),
     })
       .index("by_user", ["userId"])

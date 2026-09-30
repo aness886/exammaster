@@ -10,5 +10,7 @@ export function useAccess() {
     isAdmin: state?.isAdmin ?? false,
     hasAccess: state?.hasAccess ?? false,
     accessUntil: state?.accessUntil ?? null,
+    name: state?.name ?? null,
+    email: state?.email ?? null,
   };
 }

@@ -7,6 +7,7 @@ import {
   GraduationCap,
   Infinity,
   ListChecks,
+  Quote,
   ShieldCheck,
   Sparkles,
   Star,
@@ -365,6 +366,52 @@ export default function Landing() {
                 <h3 className="mt-4 font-bold">{s.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
               </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------------- testimonials */}
+      <section className="relative py-20 sm:py-24">
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <div className="mx-auto max-w-2xl text-center">
+            <Badge variant="outline" className="border-chart-4/30 bg-chart-4/10 text-chart-4">
+              <Star className="size-3.5" />
+              {t.testimonialsTitle}
+            </Badge>
+            <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">
+              {t.testimonialsBody}
+            </h2>
+          </div>
+
+          <div className="mt-14 grid gap-5 md:grid-cols-3">
+            {[
+              { quote: t.testimonial1Quote, name: t.testimonial1Name, role: t.testimonial1Role },
+              { quote: t.testimonial2Quote, name: t.testimonial2Name, role: t.testimonial2Role },
+              { quote: t.testimonial3Quote, name: t.testimonial3Name, role: t.testimonial3Role },
+            ].map((item, i) => (
+              <motion.figure
+                key={item.name}
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.5, delay: i * 0.09 }}
+                className="card-lift flex flex-col p-6"
+              >
+                <Quote className="size-7 shrink-0 text-primary/35 rtl:-scale-x-100" />
+                <blockquote className="mt-3 flex-1 text-sm leading-relaxed text-foreground/85">
+                  {item.quote}
+                </blockquote>
+                <figcaption className="mt-5 flex items-center gap-3 border-t border-border/60 pt-4">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary to-chart-4 text-sm font-extrabold text-white">
+                    {item.name.charAt(0)}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-sm font-bold">{item.name}</span>
+                    <span className="block truncate text-xs text-muted-foreground">{item.role}</span>
+                  </span>
+                </figcaption>
+              </motion.figure>
             ))}
           </div>
         </div>

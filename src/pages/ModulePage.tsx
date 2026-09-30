@@ -33,7 +33,10 @@ import { EmptyShelfArt, EmptyState, TrophyArt } from "@/components/Illustrations
 import {
   BookOpen,
   ClipboardList,
+  Copy,
+  CopyPlus,
   Eye,
+  GripVertical,
   List,
   Plus,
   Settings2,
@@ -82,6 +85,11 @@ export default function ModulePage() {
   const updateSettings = useMutation(api.exams.updateExamSettings);
   const createFromLectures = useMutation(api.exams.createExamFromLectures);
   const removeExam = useMutation(api.exams.removeExam);
+  const reorderExams = useMutation(api.content.reorderExams);
+  const duplicateExam = useMutation(api.content.duplicateExam);
+  const duplicateModule = useMutation(api.content.duplicateModule);
+  const copyTo = useMutation(api.content.copyQuestionsToExam);
+  const allExams = useQuery(api.exams.listExams, isAdmin ? undefined : "skip");
 
   const [createOpen, setCreateOpen] = useState<null | "lecture" | "exam">(null);
   const [title, setTitle] = useState("");
@@ -92,6 +100,65 @@ export default function ModulePage() {
   const [pullMode, setPullMode] = useState<"manual" | "random">("random");
   const [perLecture, setPerLecture] = useState(2);
   const [deleteId, setDeleteId] = useState<string | null>(null);
+  const [dragId, setDragId] = useState<string | null>(null);
+  const [copyFor, setCopyFor] = useState<Exam | null>(null);
+  const [copyTarget, setCopyTarget] = useState<string>("");
+
+  const moveRow = async (list: Doc<"exams">[], fromId: string, toId: string) => {
+    if (fromId === toId) return;
+    const ids = list.map((e) => e._id as string);
+    const from = ids.indexOf(fromId);
+    const to = ids.indexOf(toId);
+    if (from < 0 || to < 0) return;
+    const next = [...ids];
+    next.splice(to, 0, ...next.splice(from, 1));
+    try {
+      await reorderExams({
+        moduleId: moduleId as Id<"modules">,
+        orderedIds: next as Id<"exams">[],
+      });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const runDuplicateExam = async (exam: Exam) => {
+    try {
+      const id = await duplicateExam({ examId: exam._id, title: `${exam.title} (copy)` });
+      toast.success(t.duplicated);
+      navigate(`/edit/${id}`);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const runDuplicateModule = async () => {
+    if (!moduleId) return;
+    try {
+      const id = await duplicateModule({ moduleId: moduleId as Id<"modules"> });
+      toast.success(t.duplicated);
+      navigate(`/module/${id}`);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const runCopyTo = async () => {
+    if (!copyFor || !copyTarget) return;
+    try {
+      const added = await copyTo({
+        sourceExamId: copyFor._id,
+        targetExamId: copyTarget as Id<"exams">,
+        questionIds: [],
+        all: true,
+      });
+      toast.success(interpolate(t.copiedN, { n: added }));
+      setCopyFor(null);
+      setCopyTarget("");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+    }
+  };
 
   if (data === undefined) {
     return (
@@ -183,14 +250,41 @@ export default function ModulePage() {
   const examList = data.exams;
   const lectureList = data.lectures;
 
-  const ExamRow = ({ exam, kind, index }: { exam: Exam; kind: "lecture" | "exam"; index: number }) => (
+  const ExamRow = ({
+    exam,
+    kind,
+    index,
+    list,
+  }: {
+    exam: Exam;
+    kind: "lecture" | "exam";
+    index: number;
+    list: Doc<"exams">[];
+  }) => (
     <motion.div
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, delay: Math.min(index, 8) * 0.05 }}
+      draggable={isAdmin}
+      onDragStart={() => setDragId(exam._id as string)}
+      onDragOver={(e) => e.preventDefault()}
+      onDrop={() => {
+        if (dragId) void moveRow(list, dragId, exam._id as string);
+        setDragId(null);
+      }}
+      onDragEnd={() => setDragId(null)}
+      className={dragId === exam._id ? "opacity-60" : undefined}
     >
       <Card className="card-lift group py-0">
         <CardContent className="flex flex-wrap items-center justify-between gap-3 py-4">
+          {isAdmin && (
+            <span
+              className="hidden shrink-0 cursor-grab text-muted-foreground/50 sm:block"
+              title={t.dragToReorder}
+            >
+              <GripVertical className="size-4" />
+            </span>
+          )}
           <Link
             to={isAdmin ? `/edit/${exam._id}` : `/exam/${exam._id}`}
             className="flex min-w-0 flex-1 items-start gap-3"
@@ -266,6 +360,29 @@ export default function ModulePage() {
               <Button
                 variant="ghost"
                 size="icon"
+                className="size-8 text-muted-foreground"
+                onClick={() => {
+                  setCopyFor(exam);
+                  setCopyTarget("");
+                }}
+                title={t.copyToExam}
+                aria-label={t.copyToExam}
+              >
+                <CopyPlus className="size-4" />
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="size-8 text-muted-foreground"
+                onClick={() => void runDuplicateExam(exam)}
+                title={t.duplicateExam}
+                aria-label={t.duplicateExam}
+              >
+                <Copy className="size-4" />
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon"
                 className="size-8 text-muted-foreground hover:text-destructive"
                 onClick={() => setDeleteId(exam._id)}
                 aria-label={t.delete}
@@ -295,6 +412,19 @@ export default function ModulePage() {
           t.examsCount,
           { n: examList.length },
         )}`}
+        actions={
+          isAdmin ? (
+            <Button
+              variant="outline"
+              size="sm"
+              className="gap-2"
+              onClick={() => void runDuplicateModule()}
+            >
+              <Copy className="size-4" />
+              {t.duplicateModule}
+            </Button>
+          ) : undefined
+        }
       />
 
       {/* Lectures */}
@@ -333,7 +463,9 @@ export default function ModulePage() {
               }
             />
           ) : (
-            lectureList.map((e, i) => <ExamRow key={e._id} exam={e} kind="lecture" index={i} />)
+            lectureList.map((e, i) => (
+              <ExamRow key={e._id} exam={e} kind="lecture" index={i} list={lectureList} />
+            ))
           )}
         </div>
       </section>
@@ -391,7 +523,9 @@ export default function ModulePage() {
               }
             />
           ) : (
-            examList.map((e, i) => <ExamRow key={e._id} exam={e} kind="exam" index={i} />)
+            examList.map((e, i) => (
+              <ExamRow key={e._id} exam={e} kind="exam" index={i} list={examList} />
+            ))
           )}
         </div>
       </section>
@@ -625,6 +759,45 @@ export default function ModulePage() {
               {t.cancel}
             </Button>
             <Button onClick={() => void submitPull()}>{t.pullCreate}</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Copy all questions into another exam */}
+      <Dialog open={!!copyFor} onOpenChange={(o) => !o && setCopyFor(null)}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>{t.copyToExam}</DialogTitle>
+            <DialogDescription className="truncate">{copyFor?.title}</DialogDescription>
+          </DialogHeader>
+          <div className="max-h-64 space-y-1.5 overflow-y-auto">
+            {(allExams ?? [])
+              .filter((e) => e._id !== copyFor?._id)
+              .map((e) => (
+                <button
+                  key={e._id}
+                  type="button"
+                  onClick={() => setCopyTarget(e._id as string)}
+                  className={`block w-full rounded-xl border px-3 py-2.5 text-start text-sm transition-colors ${
+                    copyTarget === e._id
+                      ? "border-primary bg-primary/5 font-medium"
+                      : "border-border hover:bg-accent/50"
+                  }`}
+                >
+                  <span className="block truncate font-medium">{e.title}</span>
+                  <span className="block text-xs text-muted-foreground">
+                    {interpolate(t.questionsCount, { n: e.questionCount })}
+                  </span>
+                </button>
+              ))}
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setCopyFor(null)}>
+              {t.cancel}
+            </Button>
+            <Button disabled={!copyTarget} onClick={() => void runCopyTo()}>
+              {t.copyToExam}
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

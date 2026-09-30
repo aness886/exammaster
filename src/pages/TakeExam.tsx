@@ -23,16 +23,30 @@ import {
   ChevronRight,
   Circle,
   CheckCircle2,
+  Cloud,
+  CloudCheck,
   Flag,
   FlagOff,
   Gauge,
   Grid3x3,
+  Keyboard,
   LogOut,
   Send,
   Sparkles,
+  Star,
+  Undo2,
   XCircle,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { BookmarkButton } from "@/components/BookmarkButton";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 
 const LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"] as const;
@@ -71,7 +85,10 @@ export default function TakeExam() {
   const { t } = useI18n();
   const [searchParams] = useSearchParams();
   const retryWrongParam = searchParams.get("retryWrong");
+  // "practice" runs untimed with instant feedback; "exam" is the real thing.
+  const runMode: "exam" | "practice" = searchParams.get("mode") === "practice" ? "practice" : "exam";
   const startAttempt = useMutation(api.exams.startAttempt);
+  const saveConfidence = useMutation(api.exams.saveConfidence);
   const [attemptId, setAttemptId] = useState<Id<"attempts"> | null>(null);
   const [startError, setStartError] = useState<string | null>(null);
 
@@ -95,7 +112,7 @@ export default function TakeExam() {
     const questionIds = retryWrongParam
       ? (retryWrongParam.split(",").filter(Boolean) as Id<"questions">[])
       : undefined;
-    startAttempt({ examId: examId as Id<"exams">, questionIds })
+    startAttempt({ examId: examId as Id<"exams">, questionIds, mode: runMode })
       .then((id) => {
         if (!cancelled) setAttemptId(id);
       })
@@ -112,8 +129,14 @@ export default function TakeExam() {
   const [flagged, setFlagged] = useState<Set<number>>(new Set());
   const [confirmSubmit, setConfirmSubmit] = useState(false);
   const [confirmQuit, setConfirmQuit] = useState(false);
+  const [reviewOpen, setReviewOpen] = useState(false);
   const [remaining, setRemaining] = useState<number | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [savedAt, setSavedAt] = useState<number | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [paletteFilter, setPaletteFilter] = useState<"all" | "unanswered" | "flagged">("all");
+  // Undo stack: [questionIndex, previousSelection] entries, newest last.
+  const [undoStack, setUndoStack] = useState<{ index: number; prev: number[] }[]>([]);
   const submitAttempt = useMutation(api.exams.submitAttempt);
   const saveAnswer = useMutation(api.exams.saveAnswer);
   const submittedRef = useRef(false);
@@ -184,22 +207,107 @@ export default function TakeExam() {
     return answerSets[i] ?? [];
   };
 
+  /** Writes an answer and flips the "Saving… / Saved" indicator. */
+  const persist = (index: number, payload: { choice?: number | null; choices?: number[] }) => {
+    if (!attemptId) return;
+    setSaving(true);
+    void saveAnswer({ attemptId, index, ...payload })
+      .then(() => setSavedAt(Date.now()))
+      .finally(() => setSaving(false));
+  };
+
   const handleSingle = (index: number, choice: number | null) => {
     if (!attemptId || !attempt || attempt.status !== "in_progress") return;
-    void saveAnswer({ attemptId, index, choice });
+    persist(index, { choice });
   };
 
   const handleToggleMulti = (index: number, choice: number) => {
     if (!attemptId || !attempt || attempt.status !== "in_progress") return;
     const cur = selectionFor(index);
-    const next = cur.includes(choice) ? cur.filter((c) => c !== choice) : [...cur, choice].sort((a, b) => a - b);
-    void saveAnswer({ attemptId, index, choices: next });
+    const next = cur.includes(choice)
+      ? cur.filter((c) => c !== choice)
+      : [...cur, choice].sort((a, b) => a - b);
+    persist(index, { choices: next });
   };
+
+  const toggleFlag = (index: number) =>
+    setFlagged((prev) => {
+      const next = new Set(prev);
+      if (next.has(index)) next.delete(index);
+      else next.add(index);
+      return next;
+    });
+
+  const setConfidence = (index: number, value: "sure" | "guess") => {
+    if (!attemptId || !attempt || attempt.status !== "in_progress") return;
+    void saveConfidence({ attemptId, index, confidence: value });
+  };
+
+  const undoLast = () => {
+    const last = undoStack[undoStack.length - 1];
+    if (!last) {
+      toast.info(t.nothingToUndo);
+      return;
+    }
+    const restore = last.prev.length === 0 ? { choice: null } : { choices: last.prev };
+    persist(last.index, restore);
+    setUndoStack((s) => s.slice(0, -1));
+    setCurrent(last.index);
+  };
+
+  /** Record the previous selection before a change so it can be undone. */
+  const pushUndo = (index: number) =>
+    setUndoStack((s) => [...s.slice(-49), { index, prev: selectionFor(index) }]);
 
   const answeredCount = useMemo(
     () => (answers ? answers.filter((a) => a !== null).length : 0),
     [answers],
   );
+
+  // Keyboard shortcuts: 1-6 answer, arrows move, F flags, Z undoes.
+  const questionsRef = useRef<Doc<"questions">[]>([]);
+  questionsRef.current = (examData?.questions as Doc<"questions">[] | undefined) ?? [];
+  const currentRef = useRef(0);
+  currentRef.current = current;
+
+  useEffect(() => {
+    if (!attemptId || attempt?.status !== "in_progress") return;
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) return;
+      const qs = questionsRef.current;
+      const i = currentRef.current;
+      if (qs.length === 0) return;
+
+      if (e.key >= "1" && e.key <= "9") {
+        const oi = Number(e.key) - 1;
+        const q = qs[i];
+        if (oi < q.options.length) {
+          e.preventDefault();
+          pushUndo(i);
+          q.multi === true ? handleToggleMulti(i, oi) : handleSingle(i, oi);
+        }
+        return;
+      }
+      if (e.key === "ArrowRight" || e.key === "Enter") {
+        e.preventDefault();
+        if (i < qs.length - 1) setCurrent(i + 1);
+        else setReviewOpen(true);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        setCurrent(Math.max(0, i - 1));
+      } else if (e.key.toLowerCase() === "f") {
+        e.preventDefault();
+        toggleFlag(i);
+      } else if (e.key.toLowerCase() === "z") {
+        e.preventDefault();
+        undoLast();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [attemptId, attempt?.status, questions?.length]);
 
   // Redirect once the attempt has been submitted (also covers auto-submit).
   useEffect(() => {
@@ -276,11 +384,33 @@ export default function TakeExam() {
           />
         </div>
 
-        <div className="mt-4 grid grid-cols-6 gap-1.5 lg:grid-cols-5">
+        {/* Palette filters */}
+        <div className="no-scrollbar mt-3 flex gap-1 overflow-x-auto">
+          {(["all", "unanswered", "flagged"] as const).map((f) => (
+            <button
+              key={f}
+              type="button"
+              onClick={() => setPaletteFilter(f)}
+              className={
+                paletteFilter === f
+                  ? "shrink-0 rounded-full bg-primary/12 px-2.5 py-1 text-[11px] font-semibold text-primary"
+                  : "shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-accent/60"
+              }
+            >
+              {f === "all" ? t.filterAll : f === "unanswered" ? t.filterUnanswered : t.filterFlagged}
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-3 grid grid-cols-6 gap-1.5 lg:grid-cols-5">
           {questions.map((_, i) => {
             const answered = selectionFor(i).length > 0;
             const isFlagged = flagged.has(i);
             const isCurrent = i === current;
+            const hidden =
+              (paletteFilter === "unanswered" && answered) ||
+              (paletteFilter === "flagged" && !isFlagged);
+            if (hidden) return <span key={i} className="size-8" />;
             return (
               <button
                 key={i}
@@ -304,35 +434,65 @@ export default function TakeExam() {
           })}
         </div>
 
-        <Button
-          variant="outline"
-          size="sm"
-          className={
-            flagged.has(current)
-              ? "mt-4 w-full gap-1.5 border-chart-3/40 bg-chart-3/10 text-chart-3 hover:bg-chart-3/15 hover:text-chart-3"
-              : "mt-4 w-full gap-1.5"
-          }
-          onClick={() =>
-            setFlagged((prev) => {
-              const next = new Set(prev);
-              if (next.has(current)) next.delete(current);
-              else next.add(current);
-              return next;
-            })
-          }
-        >
-          {flagged.has(current) ? (
-            <>
-              <FlagOff className="size-3.5" />
-              {t.unflagQuestion}
-            </>
-          ) : (
-            <>
-              <Flag className="size-3.5" />
-              {t.flagForReview}
-            </>
-          )}
-        </Button>
+        <div className="mt-3 grid grid-cols-2 gap-1.5">
+          <Button
+            variant="outline"
+            size="sm"
+            className={
+              flagged.has(current)
+                ? "gap-1.5 border-chart-3/40 bg-chart-3/10 px-2 text-xs text-chart-3 hover:bg-chart-3/15 hover:text-chart-3"
+                : "gap-1.5 px-2 text-xs"
+            }
+            onClick={() => toggleFlag(current)}
+          >
+            {flagged.has(current) ? (
+              <>
+                <FlagOff className="size-3.5" />
+                {t.unflagQuestion}
+              </>
+            ) : (
+              <>
+                <Flag className="size-3.5" />
+                {t.flagForReview}
+              </>
+            )}
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            className="gap-1.5 px-2 text-xs"
+            onClick={undoLast}
+            disabled={undoStack.length === 0}
+          >
+            <Undo2 className="size-3.5" />
+            {t.undoAnswer}
+          </Button>
+        </div>
+
+        {/* Keyboard cheat sheet */}
+        <details className="group mt-3 rounded-xl border border-border/60 bg-muted/30 px-3 py-2">
+          <summary className="flex cursor-pointer list-none items-center gap-1.5 text-[11px] font-semibold text-muted-foreground">
+            <Keyboard className="size-3.5" />
+            {t.keyboardShortcuts}
+          </summary>
+          <dl className="mt-2 grid grid-cols-2 gap-x-2 gap-y-1 text-[10px] text-muted-foreground">
+            {(
+              [
+                ["1–6", t.keyAnswer],
+                ["← →", t.keyNext],
+                ["F", t.keyFlag],
+                ["Z", t.keyUndo],
+              ] as const
+            ).map(([k, label]) => (
+              <div key={k} className="flex items-center gap-1.5">
+                <kbd className="rounded border border-border bg-card px-1 py-0.5 font-mono text-[9px]">
+                  {k}
+                </kbd>
+                <span className="truncate">{label}</span>
+              </div>
+            ))}
+          </dl>
+        </details>
       </div>
       <p className="mt-3 text-center text-xs leading-relaxed text-muted-foreground">
         {t.autosaveHint}
@@ -388,7 +548,23 @@ export default function TakeExam() {
                 {remaining !== null ? formatTime(remaining) : "--:--"}
               </div>
             )}
-            <Button size="sm" onClick={() => setConfirmSubmit(true)} className="gap-1.5">
+            <span
+              className="hidden items-center gap-1.5 text-xs font-medium text-muted-foreground sm:flex"
+              title={t.autosaveHint}
+            >
+              {saving ? (
+                <>
+                  <Cloud className="size-3.5 animate-pulse" />
+                  {t.savingNow}
+                </>
+              ) : savedAt ? (
+                <>
+                  <CloudCheck className="size-3.5 text-chart-2" />
+                  {t.savedJustNow}
+                </>
+              ) : null}
+            </span>
+            <Button size="sm" onClick={() => setReviewOpen(true)} className="gap-1.5">
               <Send className="size-3.5" />
               {t.submit}
             </Button>
@@ -491,6 +667,7 @@ export default function TakeExam() {
                         onClick={(e) => {
                           e.preventDefault();
                           if (instantResult != null) return; // locked after feedback
+                          pushUndo(current);
                           q.multi === true ? handleToggleMulti(current, oi) : handleSingle(current, oi);
                         }}
                       >
@@ -565,6 +742,37 @@ export default function TakeExam() {
                     {t.clearAnswer}
                   </Button>
                 )}
+
+                {/* Confidence + bookmark */}
+                {selected.length > 0 && (
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-4">
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-xs font-medium text-muted-foreground">
+                        {t.confidenceLabel}
+                      </span>
+                      {(["sure", "guess"] as const).map((c) => {
+                        const active = attempt?.confidence?.[current] === c;
+                        return (
+                          <button
+                            key={c}
+                            type="button"
+                            onClick={() => setConfidence(current, c)}
+                            className={
+                              active
+                                ? c === "sure"
+                                  ? "rounded-full bg-chart-2/15 px-2.5 py-1 text-xs font-semibold text-chart-2 ring-1 ring-chart-2/30"
+                                  : "rounded-full bg-chart-3/18 px-2.5 py-1 text-xs font-semibold text-chart-3 ring-1 ring-chart-3/30"
+                                : "rounded-full border border-border px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/60"
+                            }
+                          >
+                            {c === "sure" ? t.confidenceSure : t.confidenceGuess}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <BookmarkButton questionId={q._id} examId={examData.exam?._id} />
+                  </div>
+                )}
               </CardContent>
             </Card>
               </motion.div>
@@ -611,6 +819,7 @@ export default function TakeExam() {
                               }
                               onClick={(e) => {
                                 e.preventDefault();
+                                pushUndo(i);
                                 qq.multi === true ? handleToggleMulti(i, oi) : handleSingle(i, oi);
                               }}
                             >
@@ -698,7 +907,98 @@ export default function TakeExam() {
         {navigator}
       </main>
 
-      {/* Submit confirmation */}
+      {/* Review before submitting */}
+      <Dialog open={reviewOpen} onOpenChange={setReviewOpen}>
+        <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle>{t.reviewTitle}</DialogTitle>
+            <DialogDescription>
+              {interpolate(t.reviewSummary, {
+                answered: answeredCount,
+                flagged: flagged.size,
+                unanswered: questions.length - answeredCount,
+              })}
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="flex flex-wrap gap-2">
+            {(["all", "unanswered", "flagged"] as const).map((f) => (
+              <button
+                key={f}
+                type="button"
+                onClick={() => setPaletteFilter(f)}
+                className={
+                  paletteFilter === f
+                    ? "rounded-full bg-primary/12 px-3 py-1.5 text-xs font-semibold text-primary"
+                    : "rounded-full border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/60"
+                }
+              >
+                {f === "all" ? t.filterAll : f === "unanswered" ? t.filterUnanswered : t.filterFlagged}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-8 gap-1.5 sm:grid-cols-10">
+            {questions.map((_, i) => {
+              const answered = selectionFor(i).length > 0;
+              const isFlagged = flagged.has(i);
+              const hidden =
+                (paletteFilter === "unanswered" && answered) ||
+                (paletteFilter === "flagged" && !isFlagged);
+              if (hidden) return <span key={i} className="h-8" />;
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => {
+                    setCurrent(i);
+                    setReviewOpen(false);
+                  }}
+                  className={
+                    isFlagged
+                      ? "relative flex h-8 items-center justify-center rounded-lg bg-chart-3/20 text-xs font-bold text-chart-3 transition-transform hover:scale-105"
+                      : answered
+                        ? "flex h-8 items-center justify-center rounded-lg bg-chart-2/18 text-xs font-bold text-chart-2 transition-transform hover:scale-105"
+                        : "flex h-8 items-center justify-center rounded-lg bg-muted text-xs font-bold text-muted-foreground transition-transform hover:scale-105"
+                  }
+                >
+                  {i + 1}
+                  {isFlagged && (
+                    <Flag className="absolute -end-0.5 -top-0.5 size-2.5 fill-current" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-wrap gap-3 text-xs text-muted-foreground">
+            <span className="flex items-center gap-1.5">
+              <span className="size-2.5 rounded bg-chart-2/40" />
+              {t.filterAnswered}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="size-2.5 rounded bg-muted" />
+              {t.filterUnanswered}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="size-2.5 rounded bg-chart-3/40" />
+              {t.filterFlagged}
+            </span>
+          </div>
+
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setReviewOpen(false)}>
+              {t.keepWorking}
+            </Button>
+            <Button onClick={() => doSubmit()} disabled={submitting} className="gap-2">
+              <Send className="size-4" />
+              {submitting ? t.submitting : t.submitExamBtn}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Submit confirmation (kept for the instant auto-submit path) */}
       <AlertDialog open={confirmSubmit} onOpenChange={setConfirmSubmit}>
         <AlertDialogContent>
           <AlertDialogHeader>

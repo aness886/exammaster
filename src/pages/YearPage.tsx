@@ -30,6 +30,7 @@ import { EmptyShelfArt, EmptyState } from "@/components/Illustrations";
 import {
   BookOpen,
   ChevronRight,
+  GripVertical,
   Layers,
   Pencil,
   Plus,
@@ -49,11 +50,13 @@ export default function YearPage() {
   const createModule = useMutation(api.exams.createModule);
   const renameModule = useMutation(api.exams.renameModule);
   const removeModule = useMutation(api.exams.removeModule);
+  const reorderModules = useMutation(api.content.reorderModules);
 
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingId, setEditingId] = useState<Id<"modules"> | null>(null);
   const [name, setName] = useState("");
   const [deleteId, setDeleteId] = useState<Id<"modules"> | null>(null);
+  const [dragId, setDragId] = useState<string | null>(null);
 
   if (data === undefined) {
     return (
@@ -137,15 +140,42 @@ export default function YearPage() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: Math.min(i, 8) * 0.05 }}
+              draggable={isAdmin}
+              onDragStart={() => setDragId(m._id as string)}
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={async () => {
+                if (dragId && dragId !== (m._id as string) && yearId) {
+                  const ids = data.modules.map((x) => x._id as string);
+                  const from = ids.indexOf(dragId);
+                  const next = [...ids];
+                  next.splice(i, 0, ...next.splice(from, 1));
+                  try {
+                    await reorderModules({
+                      yearId: yearId as Id<"years">,
+                      orderedIds: next as Id<"modules">[],
+                    });
+                  } catch (err) {
+                    toast.error(err instanceof Error ? err.message : String(err));
+                  }
+                }
+                setDragId(null);
+              }}
+              onDragEnd={() => setDragId(null)}
+              className={dragId === m._id ? "opacity-60" : undefined}
             >
               <Card className="card-lift group relative overflow-hidden py-0">
                 <div
                   aria-hidden
                   className="pointer-events-none absolute -end-12 -top-12 size-40 rounded-full bg-chart-4/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
                 />
-                <CardContent className="relative py-5">
-                  <Link to={`/module/${m._id}`} className="flex items-start gap-3.5">
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/18 to-chart-4/10 text-primary ring-1 ring-inset ring-foreground/10">
+                <CardContent className="relative py-5">                    <Link to={`/module/${m._id}`} className="flex items-start gap-3.5">
+                      {isAdmin && (
+                        <GripVertical
+                          className="mt-3 size-4 shrink-0 cursor-grab text-muted-foreground/50"
+                          aria-label={t.dragToReorder}
+                        />
+                      )}
+                      <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/18 to-chart-4/10 text-primary ring-1 ring-inset ring-foreground/10">
                       <BookOpen className="size-5" />
                     </span>
                     <div className="min-w-0 flex-1">

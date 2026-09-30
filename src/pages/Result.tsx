@@ -8,8 +8,10 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useI18n, interpolate } from "@/i18n/i18n";
 import { AppShell } from "@/components/AppShell";
 import { ScoreRing } from "@/components/ScoreRing";
+import { ShareResultCard } from "@/components/ShareResultCard";
 import { EmptyState, TrophyArt } from "@/components/Illustrations";
 import {
+  Brain,
   CheckCircle2,
   ChevronRight,
   Circle,
@@ -19,6 +21,7 @@ import {
   Home,
   ListChecks,
   RotateCcw,
+  Share2,
   Target,
   TrendingUp,
   XCircle,
@@ -112,6 +115,19 @@ export default function Result() {
     { icon: Circle, label: t.unansweredStat, value: unansweredCount, tone: "primary" as const },
   ];
 
+  // Knowledge vs. luck: how the student rated each answer, split by outcome.
+  const confidence = attempt.confidence ?? [];
+  const rated = confidence.filter(Boolean);
+  const confidentCorrect = per?.filter(
+    (p, i) => p.status === "correct" && confidence[i] === "sure",
+  ).length ?? 0;
+  const confidentWrong = per?.filter(
+    (p, i) => p.status !== "correct" && confidence[i] === "sure",
+  ).length ?? 0;
+  const luckyGuess = per?.filter(
+    (p, i) => p.status === "correct" && confidence[i] === "guess",
+  ).length ?? 0;
+
   return (
     <AppShell width="max-w-4xl" crumbs={[{ label: exam.title, to: `/exam/${exam._id}` }, { label: t.answerReview }]}>
       {/* --------------------------------------------------------- score hero */}
@@ -186,9 +202,51 @@ export default function Result() {
                 </Link>
               </Button>
             </div>
+
+            {/* Shareable score card */}
+            <div className="mt-6 border-t border-border/60 pt-5">
+              <p className="mb-3 flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+                <Share2 className="size-3.5" />
+                {t.shareResultBody}
+              </p>
+              <ShareResultCard
+                examTitle={exam.title}
+                mark20={mark20}
+                pct={pct}
+                correct={correctCount}
+                total={questions.length}
+              />
+            </div>
           </div>
         </div>
       </section>
+
+      {/* ------------------------------------------- knowledge vs. luck */}
+      {rated.length > 0 && (
+        <section className="card-lift mt-6 p-5">
+          <p className="flex items-center gap-1.5 text-sm font-bold">
+            <Brain className="size-4 text-chart-4" />
+            {t.luckLabel}
+          </p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            {[
+              { label: t.confidentCorrect, value: confidentCorrect, tone: "text-chart-2" },
+              { label: t.luckyGuess, value: luckyGuess, tone: "text-chart-3" },
+              { label: t.confidentWrong, value: confidentWrong, tone: "text-destructive" },
+            ].map((c) => (
+              <div key={c.label} className="rounded-xl bg-muted/40 px-3.5 py-3 text-center">
+                <p className={`text-2xl font-extrabold tabular-nums ${c.tone}`}>{c.value}</p>
+                <p className="mt-0.5 text-[11px] text-muted-foreground">{c.label}</p>
+              </div>
+            ))}
+          </div>
+          {confidentWrong > 0 && (
+            <p className="mt-3 text-xs text-muted-foreground">
+              {t.confidenceHint}
+            </p>
+          )}
+        </section>
+      )}
 
       {/* ------------------------------------------------------------- counters */}
       <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
