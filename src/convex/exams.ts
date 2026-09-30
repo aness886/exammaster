@@ -515,6 +515,7 @@ export const removeYear = mutation({
       .withIndex("by_year_id", (q) => q.eq("yearId", yearId))
       .collect()) {
       await removeExamCascade(ctx, m._id);
+      await ctx.db.delete(m._id);
     }
     await ctx.db.delete(yearId);
   },
@@ -549,6 +550,7 @@ export const removeModule = mutation({
     const me = await currentUserDoc(ctx);
     if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can delete modules.");
     await removeExamCascade(ctx, moduleId);
+    await ctx.db.delete(moduleId);
   },
 });
 
