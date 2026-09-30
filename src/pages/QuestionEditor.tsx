@@ -1,4 +1,5 @@
 import { useMutation, useQuery } from "convex/react";
+import { motion } from "framer-motion";
 import { api } from "@/convex/_generated/api";
 import type { Doc, Id } from "@/convex/_generated/dataModel";
 import { toast } from "sonner";
@@ -26,14 +27,16 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { useI18n, interpolate } from "@/i18n/i18n";
-import logo from "@/assets/logo.svg";
+import { AppShell, PageTitle } from "@/components/AppShell";
+import { EmptyState, NotFoundArt } from "@/components/Illustrations";
 import {
   ChevronLeft,
   ChevronRight,
+  CircleHelp,
+  FileText,
   Plus,
+  Save,
   Trash2,
   Upload,
 } from "lucide-react";
@@ -273,87 +276,120 @@ export default function QuestionEditor() {
 
   if (!isAdmin || !exam) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-6 text-center">
-        <h1 className="text-2xl font-bold">{t.examNotFound}</h1>
-        <Button asChild variant="outline">
-          <Link to="/dashboard">{t.backToDashboard}</Link>
-        </Button>
-      </div>
+      <AppShell width="max-w-4xl">
+        <div className="flex flex-col items-center justify-center py-20 text-center">
+          <NotFoundArt className="w-64" />
+          <h1 className="mt-6 text-2xl font-extrabold">{t.examNotFound}</h1>
+          <Button asChild variant="outline" className="mt-6">
+            <Link to="/dashboard">{t.backToDashboard}</Link>
+          </Button>
+        </div>
+      </AppShell>
     );
   }
 
+  const published = exam.published !== false;
+
   return (
-    <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-40 border-b border-border/60 bg-background/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 w-full max-w-4xl items-center justify-between px-4 sm:px-6">
-          <Link to="/dashboard" className="flex items-center gap-2.5">
-            <img src={logo} alt="QuizHall" className="size-8 rounded-lg" />
-            <span className="text-[17px] font-bold tracking-tight">QuizHall</span>
-          </Link>
-          <div className="flex items-center gap-2">
-            <LanguageSwitcher compact />
-            <ThemeToggle />
-            <Button
-              size="sm"
-              onClick={() => void handleSave()}
-              disabled={saving || !dirty}
-              className="gap-1.5"
+    <AppShell
+      width="max-w-4xl"
+      crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: exam.title }]}
+      headerRight={
+        <Button
+          size="sm"
+          onClick={() => void handleSave()}
+          disabled={saving || !dirty}
+          className="ms-1 gap-1.5"
+        >
+          <Save className="size-3.5" />
+          {saving ? t.saving : t.saveQuestions}
+        </Button>
+      }
+    >
+      <PageTitle
+        icon={<FileText className="size-5" />}
+        title={exam.title}
+        subtitle={t.editorBody}
+        actions={
+          <label className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-border/70 bg-card px-3.5 py-2 text-sm">
+            <span
+              className={
+                published
+                  ? "font-semibold text-chart-2"
+                  : "font-semibold text-muted-foreground"
+              }
             >
-              {t.saveQuestions}
-            </Button>
-          </div>
-        </div>
-      </header>
+              {published ? t.published : t.draft}
+            </span>
+            <Switch
+              checked={published}
+              onCheckedChange={(v) => void setPublished({ examId: exam._id, published: v })}
+            />
+          </label>
+        }
+      />
 
-      <main className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="min-w-0">
-            <h1 className="truncate text-2xl font-bold tracking-tight">{exam?.title}</h1>
-            <p className="mt-0.5 text-sm text-muted-foreground">{t.editorBody}</p>
-          </div>
-          <div className="flex items-center gap-2">
-            {exam && (
-              <label className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Switch
-                  checked={exam.published !== false}
-                  onCheckedChange={(v) => void setPublished({ examId: exam._id, published: v })}
-                />
-                {exam.published !== false ? t.timerOn : t.timerOff}
-              </label>
-            )}
-          </div>
-        </div>
-        {dirty && <p className="mt-2 text-xs font-medium text-chart-3">{t.editorUnsaved}</p>}
+      {dirty && (
+        <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-chart-3">
+          <span className="size-1.5 animate-pulse rounded-full bg-chart-3" />
+          {t.editorUnsaved}
+        </p>
+      )}
 
-        <div className="mt-6 flex flex-wrap gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            className="gap-1.5"
-            onClick={() => setQuestions((qs) => [...(qs ?? []), blankQuestion()])}
-          >
-            <Plus className="size-3.5" />
-            {t.addQuestion}
-          </Button>
-          <Button variant="outline" size="sm" className="gap-1.5" onClick={() => setImportOpen(true)}>
-            <Upload className="size-3.5" />
-            {t.bulkImportLabel}
-          </Button>
-        </div>
+      <div className="mt-6 flex flex-wrap gap-2">
+        <Button
+          className="gap-1.5"
+          onClick={() => setQuestions((qs) => [...(qs ?? []), blankQuestion()])}
+        >
+          <Plus className="size-4" />
+          {t.addQuestion}
+        </Button>
+        <Button variant="outline" className="gap-1.5" onClick={() => setImportOpen(true)}>
+          <Upload className="size-4" />
+          {t.bulkImportLabel}
+        </Button>
+        <span className="ms-auto flex items-center gap-1.5 self-center text-xs text-muted-foreground">
+          <CircleHelp className="size-3.5" />
+          {interpolate(t.questionsCount, { n: questions.length })}
+        </span>
+      </div>
 
-        <div className="mt-6 space-y-4">
+      <div className="mt-6 space-y-4">
           {questions.length === 0 && (
-            <Card className="border-dashed bg-card/50 shadow-none">
-              <CardContent className="py-12 text-center text-sm text-muted-foreground">
-                {t.noQuestionsYet}
-              </CardContent>
-            </Card>
+            <EmptyState
+              art={<NotFoundArt className="w-full" />}
+              title={t.emptyQuestionsTitle}
+              body={t.emptyQuestionsBody}
+              action={
+                <>
+                  <Button
+                    className="gap-1.5"
+                    onClick={() => setQuestions((qs) => [...(qs ?? []), blankQuestion()])}
+                  >
+                    <Plus className="size-4" />
+                    {t.addQuestion}
+                  </Button>
+                  <Button variant="outline" className="gap-1.5" onClick={() => setImportOpen(true)}>
+                    <Upload className="size-4" />
+                    {t.bulkImportLabel}
+                  </Button>
+                </>
+              }
+            />
           )}
           {questions.map((q, i) => (
-            <Card key={i} className="border-border/70 py-0">
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: Math.min(i, 8) * 0.04 }}
+            >
+            <Card className="card-lift py-0">
               <CardContent className="py-5">
                 <div className="flex items-center justify-between">
-                  <Badge variant="secondary">{interpolate(t.questionN, { n: i + 1 })}</Badge>
+                  <span className="flex size-8 items-center justify-center rounded-xl grad-bg text-xs font-extrabold text-white">
+                    {i + 1}
+                  </span>
                   <div className="flex items-center gap-1">
                     <Button
                       variant="ghost"
@@ -369,7 +405,7 @@ export default function QuestionEditor() {
                         })
                       }
                     >
-                      <ChevronLeft className="size-3.5" />
+                      <ChevronLeft className="size-3.5 rtl:-scale-x-100" />
                     </Button>
                     <Button
                       variant="ghost"
@@ -385,7 +421,7 @@ export default function QuestionEditor() {
                         })
                       }
                     >
-                      <ChevronRight className="size-3.5" />
+                      <ChevronRight className="size-3.5 rtl:-scale-x-100" />
                     </Button>
                     <Button
                       variant="ghost"
@@ -414,8 +450,8 @@ export default function QuestionEditor() {
                       onClick={() => setMulti(i, multi)}
                       className={
                         q.multi === multi
-                          ? "rounded-xl border-2 border-primary bg-primary/5 px-3 py-2 text-sm font-medium"
-                          : "rounded-xl border border-border px-3 py-2 text-sm hover:bg-accent/50"
+                          ? "rounded-xl border-2 border-primary bg-primary/5 px-3 py-2 text-sm font-semibold"
+                          : "rounded-xl border border-border px-3 py-2 text-sm transition-colors hover:bg-accent/50"
                       }
                     >
                       {multi ? t.typeMultiple : t.typeSingle}
@@ -428,44 +464,61 @@ export default function QuestionEditor() {
 
                 {/* Options */}
                 <div className="mt-4 space-y-2">
-                  {q.options.map((opt, oi) => (
-                    <div key={oi} className="flex items-center gap-2">
-                      <Checkbox
-                        checked={q.correct.includes(oi)}
-                        onCheckedChange={() => toggleCorrect(i, oi)}
-                        aria-label={t.correct}
-                      />
-                      <span className="w-5 shrink-0 text-center text-xs font-bold text-muted-foreground">
-                        {LETTERS[oi]}
-                      </span>
-                      <Input
-                        value={opt}
-                        onChange={(e) =>
-                          setQuestions((qs) =>
-                            qs &&
-                            qs.map((qq, j) =>
-                              j === i
-                                ? {
-                                    ...qq,
-                                    options: qq.options.map((o, k) => (k === oi ? e.target.value : o)),
-                                  }
-                                : qq,
-                            ),
-                          )
+                  {q.options.map((opt, oi) => {
+                    const isKey = q.correct.includes(oi);
+                    return (
+                      <div
+                        key={oi}
+                        className={
+                          isKey
+                            ? "flex items-center gap-2 rounded-xl border-2 border-chart-2/50 bg-chart-2/8 p-2 transition-colors"
+                            : "flex items-center gap-2 rounded-xl border border-transparent p-2 transition-colors hover:bg-accent/40"
                         }
-                        placeholder={`${t.option} ${oi + 1}`}
-                      />
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="size-8 shrink-0 text-muted-foreground hover:text-destructive"
-                        disabled={q.options.length <= 2}
-                        onClick={() => removeOption(i, oi)}
                       >
-                        <Trash2 className="size-3.5" />
-                      </Button>
-                    </div>
-                  ))}
+                        <Checkbox
+                          checked={isKey}
+                          onCheckedChange={() => toggleCorrect(i, oi)}
+                          aria-label={t.correct}
+                        />
+                        <span
+                          className={
+                            isKey
+                              ? "flex size-6 shrink-0 items-center justify-center rounded-lg bg-chart-2 text-[11px] font-extrabold text-white"
+                              : "w-5 shrink-0 text-center text-xs font-bold text-muted-foreground"
+                          }
+                        >
+                          {LETTERS[oi]}
+                        </span>
+                        <Input
+                          value={opt}
+                          onChange={(e) =>
+                            setQuestions((qs) =>
+                              qs &&
+                              qs.map((qq, j) =>
+                                j === i
+                                  ? {
+                                      ...qq,
+                                      options: qq.options.map((o, k) => (k === oi ? e.target.value : o)),
+                                    }
+                                  : qq,
+                              ),
+                            )
+                          }
+                          placeholder={`${t.option} ${oi + 1}`}
+                          className="border-0 bg-transparent shadow-none focus-visible:ring-0"
+                        />
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="size-8 shrink-0 text-muted-foreground hover:text-destructive"
+                          disabled={q.options.length <= 2}
+                          onClick={() => removeOption(i, oi)}
+                        >
+                          <Trash2 className="size-3.5" />
+                        </Button>
+                      </div>
+                    );
+                  })}
                 </div>
                 <Button
                   variant="ghost"
@@ -478,7 +531,7 @@ export default function QuestionEditor() {
                 </Button>
 
                 {/* Meta row */}
-                <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                <div className="mt-4 grid gap-3 border-t border-border/60 pt-4 sm:grid-cols-3">
                   <div>
                     <p className="text-xs font-medium text-muted-foreground">{t.difficultyLabel}</p>
                     <Select
@@ -505,6 +558,11 @@ export default function QuestionEditor() {
                       className="mt-1 h-9"
                     />
                   </div>
+                  <div className="flex items-end">
+                    <Badge variant={isKeyCount(q) > 0 ? "secondary" : "outline"}>
+                      {isKeyCount(q)} {t.correct}
+                    </Badge>
+                  </div>
                 </div>
 
                 <Textarea
@@ -515,9 +573,9 @@ export default function QuestionEditor() {
                 />
               </CardContent>
             </Card>
+            </motion.div>
           ))}
-        </div>
-      </main>
+      </div>
 
       {/* Bulk import dialog */}
       <AlertDialog open={importOpen} onOpenChange={setImportOpen}>
@@ -559,7 +617,11 @@ export default function QuestionEditor() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-
-    </div>
+    </AppShell>
   );
+}
+
+/** How many options are currently marked correct. */
+function isKeyCount(q: Q): number {
+  return q.correct.length;
 }

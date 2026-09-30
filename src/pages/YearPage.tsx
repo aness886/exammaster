@@ -1,4 +1,5 @@
 import { useMutation, useQuery } from "convex/react";
+import { motion } from "framer-motion";
 import { toast } from "sonner";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
@@ -22,12 +23,18 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import { useI18n } from "@/i18n/i18n";
+import { useI18n, interpolate } from "@/i18n/i18n";
 import { useAccess } from "@/hooks/use-access";
-import logo from "@/assets/logo.svg";
-import { BookOpen, ChevronRight, Plus, Pencil, Trash2 } from "lucide-react";
+import { AppShell, PageTitle } from "@/components/AppShell";
+import { EmptyShelfArt, EmptyState } from "@/components/Illustrations";
+import {
+  BookOpen,
+  ChevronRight,
+  Layers,
+  Pencil,
+  Plus,
+  Trash2,
+} from "lucide-react";
 import { useState } from "react";
 import { Link, useParams } from "react-router";
 
@@ -91,95 +98,92 @@ export default function YearPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b border-border/60 bg-background/80 backdrop-blur-md">
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
-          <Link to="/dashboard" className="flex items-center gap-2.5">
-            <img src={logo} alt="QuizHall" className="size-8 rounded-lg" />
-            <span className="text-[17px] font-bold tracking-tight">QuizHall</span>
-          </Link>
-          <div className="flex items-center gap-2">
-            <LanguageSwitcher compact />
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
-
-      <main className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
-        {/* Breadcrumb */}
-        <nav className="flex items-center gap-1.5 text-sm text-muted-foreground">
-          <Link to="/dashboard" className="hover:text-foreground">
-            {t.dashboardShort}
-          </Link>
-          <ChevronRight className="size-3.5 rtl:-scale-x-100" />
-          <span className="font-medium text-foreground">{data.year.title}</span>
-        </nav>
-
-        <div className="mt-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h1 className="text-3xl font-bold tracking-tight">{data.year.title}</h1>
-            <p className="mt-1 text-muted-foreground">{t.yearsBody}</p>
-          </div>
-          {isAdmin && (
-            <Button onClick={openNew} className="gap-2 self-start sm:self-auto">
+    <AppShell crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: data.year.title }]}>
+      <PageTitle
+        icon={<Layers className="size-5" />}
+        title={data.year.title}
+        subtitle={interpolate(t.modulesCount, { n: data.modules.length })}
+        actions={
+          isAdmin ? (
+            <Button onClick={openNew} className="gap-2">
               <Plus className="size-4" />
               {t.addModule}
             </Button>
-          )}
-        </div>
+          ) : undefined
+        }
+      />
 
+      {data.modules.length === 0 ? (
+        <div className="mt-8">
+          <EmptyState
+            art={<EmptyShelfArt className="w-full" />}
+            title={t.emptyModulesTitle}
+            body={isAdmin ? t.emptyModulesBodyAdmin : t.noModulesBody}
+            action={
+              isAdmin ? (
+                <Button onClick={openNew} className="gap-2">
+                  <Plus className="size-4" />
+                  {t.addModule}
+                </Button>
+              ) : undefined
+            }
+          />
+        </div>
+      ) : (
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {data.modules.map((m) => (
-            <Card
+          {data.modules.map((m, i) => (
+            <motion.div
               key={m._id}
-              className="group relative border-border/70 py-0 shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-shadow hover:shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_-12px_rgba(16,24,40,0.15)]"
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: Math.min(i, 8) * 0.05 }}
             >
-              <CardContent className="py-5">
-                <Link to={`/module/${m._id}`} className="flex items-start gap-3">
-                  <div className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    <BookOpen className="size-5" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="font-semibold group-hover:text-primary">{m.title}</p>
-                    <p className="mt-0.5 text-sm text-muted-foreground">{t.modules}</p>
-                  </div>
-                </Link>
-                {isAdmin && (
-                  <div className="mt-3 flex gap-1">
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="h-7 gap-1 px-2 text-xs text-muted-foreground"
-                      onClick={() => openEdit(m)}
-                    >
-                      <Pencil className="size-3" />
-                      {t.rename}
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-destructive"
-                      onClick={() => setDeleteId(m._id)}
-                    >
-                      <Trash2 className="size-3" />
-                      {t.delete}
-                    </Button>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
+              <Card className="card-lift group relative overflow-hidden py-0">
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute -end-12 -top-12 size-40 rounded-full bg-chart-4/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
+                />
+                <CardContent className="relative py-5">
+                  <Link to={`/module/${m._id}`} className="flex items-start gap-3.5">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/18 to-chart-4/10 text-primary ring-1 ring-inset ring-foreground/10">
+                      <BookOpen className="size-5" />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="font-bold leading-snug transition-colors group-hover:text-primary">
+                        {m.title}
+                      </p>
+                      <p className="mt-1 text-sm text-muted-foreground">{t.modules}</p>
+                    </div>
+                    <ChevronRight className="mt-3 size-4 shrink-0 text-muted-foreground/50 transition-transform duration-300 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
+                  </Link>
+                  {isAdmin && (
+                    <div className="mt-4 flex gap-1 border-t border-border/60 pt-3">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="h-7 gap-1 px-2 text-xs text-muted-foreground"
+                        onClick={() => openEdit(m)}
+                      >
+                        <Pencil className="size-3" />
+                        {t.rename}
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-destructive"
+                        onClick={() => setDeleteId(m._id)}
+                      >
+                        <Trash2 className="size-3" />
+                        {t.delete}
+                      </Button>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </motion.div>
           ))}
         </div>
-
-        {!isAdmin && data.modules.length === 0 && (
-          <Card className="mt-8 border-dashed bg-card/50 shadow-none">
-            <CardContent className="py-12 text-center">
-              <p className="font-semibold">{t.noModulesYet}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{t.noModulesBody}</p>
-            </CardContent>
-          </Card>
-        )}
-      </main>
+      )}
 
       {/* Create / rename module dialog */}
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
@@ -192,6 +196,9 @@ export default function YearPage() {
             onChange={(e) => setName(e.target.value)}
             placeholder={t.moduleNamePlaceholder}
             autoFocus
+            onKeyDown={(e) => {
+              if (e.key === "Enter") void submit();
+            }}
           />
           <DialogFooter>
             <Button variant="outline" onClick={() => setDialogOpen(false)}>
@@ -225,6 +232,6 @@ export default function YearPage() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </div>
+    </AppShell>
   );
 }

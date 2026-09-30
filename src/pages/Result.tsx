@@ -1,22 +1,26 @@
 import { useQuery } from "convex/react";
+import { motion } from "framer-motion";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { useI18n, interpolate } from "@/i18n/i18n";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import logo from "@/assets/logo.svg";
+import { AppShell } from "@/components/AppShell";
+import { ScoreRing } from "@/components/ScoreRing";
+import { EmptyState, TrophyArt } from "@/components/Illustrations";
 import {
-  ArrowLeft,
   CheckCircle2,
+  ChevronRight,
   Circle,
   CircleDashed,
   Clock,
+  Filter,
   Home,
+  ListChecks,
   RotateCcw,
   Target,
+  TrendingUp,
   XCircle,
 } from "lucide-react";
 import { useState } from "react";
@@ -44,25 +48,18 @@ export default function Result() {
 
   if (!data) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-6 text-center">
-        <h1 className="text-2xl font-bold">{t.resultNotFound}</h1>
-        <Button asChild variant="outline">
-          <Link to="/dashboard">{t.backToDashboard}</Link>
-        </Button>
-      </div>
+      <AppShell width="max-w-4xl">
+        <div className="flex flex-col items-center justify-center py-20 text-center">
+          <h1 className="text-2xl font-extrabold">{t.resultNotFound}</h1>
+          <Button asChild variant="outline" className="mt-6">
+            <Link to="/dashboard">{t.backToDashboard}</Link>
+          </Button>
+        </div>
+      </AppShell>
     );
   }
 
   const { attempt, exam, questions } = data;
-  // Skip question docs deleted after the attempt was taken (editor re-saves).
-  // Results still render from the perQuestion snapshot.
-  questions.forEach((q, i) => {
-    if (!q) return;
-  });
-  const live = questions.filter(Boolean);
-  if (live.length === 0 && (attempt.perQuestion ?? []).length > 0) {
-    // Fall back to a pure-snapshot render below by keeping questions empty-safe.
-  }
   const per = attempt.perQuestion;
   const sets = attempt.answerSets ?? attempt.answers.map((a) => (a == null || a < 0 ? [] : [a]));
   const passMark = exam.settings?.passMark ?? 10;
@@ -92,76 +89,84 @@ export default function Result() {
 
   const grade = passed
     ? mark20 >= 16
-      ? { label: t.excellent, tone: "bg-chart-2/15 text-chart-2 border-chart-2/30" }
-      : { label: t.passed, tone: "bg-primary/10 text-primary border-primary/30" }
-    : { label: t.failed, tone: "bg-destructive/10 text-destructive border-destructive/30" };
+      ? {
+          label: t.excellent,
+          tone: "border-chart-2/30 bg-chart-2/10 text-chart-2",
+          headline: t.resultHeadlineExcellent,
+        }
+      : {
+          label: t.passed,
+          tone: "border-primary/30 bg-primary/10 text-primary",
+          headline: t.resultHeadlinePassed,
+        }
+    : {
+        label: t.failed,
+        tone: "border-destructive/30 bg-destructive/10 text-destructive",
+        headline: t.resultHeadlineFailed,
+      };
+
+  const statTiles = [
+    { icon: CheckCircle2, label: t.correctStat, value: correctCount, tone: "green" as const },
+    { icon: CircleDashed, label: t.partialStat, value: partialCount, tone: "amber" as const },
+    { icon: XCircle, label: t.wrong, value: wrongCount, tone: "rose" as const },
+    { icon: Circle, label: t.unansweredStat, value: unansweredCount, tone: "primary" as const },
+  ];
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b border-border/60 bg-background/80 backdrop-blur-md">
-        <div className="mx-auto flex h-16 w-full max-w-4xl items-center justify-between px-4 sm:px-6">
-          <Link to="/dashboard" className="flex items-center gap-2.5">
-            <img src={logo} alt="QuizHall" className="size-8 rounded-lg" />
-            <span className="text-[17px] font-bold tracking-tight">QuizHall</span>
-          </Link>
-          <div className="flex items-center gap-2">
-            <LanguageSwitcher compact />
-            <ThemeToggle />
-            <Button asChild variant="outline" size="sm" className="gap-2">
-              <Link to="/dashboard">
-                <ArrowLeft className="size-4" />
-                {t.dashboardShort}
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </header>
+    <AppShell width="max-w-4xl" crumbs={[{ label: exam.title, to: `/exam/${exam._id}` }, { label: t.answerReview }]}>
+      {/* --------------------------------------------------------- score hero */}
+      <section className="card-lift relative overflow-hidden p-6 sm:p-10">
+        <div aria-hidden className="grad-bg-soft absolute inset-0" />
+        <div
+          aria-hidden
+          className="absolute -end-20 -top-24 size-72 rounded-full bg-primary/15 blur-3xl"
+        />
+        <div className="relative flex flex-col items-center gap-8 text-center md:flex-row md:gap-10 md:text-start">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.85 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, ease: [0.21, 0.47, 0.32, 0.98] }}
+          >
+            <ScoreRing value={pct} size={188}>
+              <Badge variant="outline" className={grade.tone}>
+                {grade.label}
+              </Badge>
+              <p className="mt-2 text-4xl font-extrabold tracking-tight tabular-nums">
+                {mark20.toFixed(2).replace(/\.00$/, "")}
+                <span className="text-lg text-muted-foreground">/20</span>
+              </p>
+              <p className="text-sm font-bold text-primary">{interpolate(t.percentage, { pct })}</p>
+            </ScoreRing>
+          </motion.div>
 
-      <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
-        {/* Score hero */}
-        <Card className="card-soft overflow-hidden py-0">
-          <CardContent className="flex flex-col items-center py-10 text-center">
-            <Badge variant="outline" className={grade.tone}>
-              {grade.label}
-            </Badge>
-            <p className="mt-5 text-6xl font-extrabold tracking-tight">
-              {interpolate(t.markOn20, { mark: mark20.toFixed(2).replace(/\.00$/, "") })}
-            </p>
-            <p className="mt-2 text-xl font-semibold text-primary">
-              {interpolate(t.percentage, { pct })}
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {interpolate(t.rawScore, {
-                earned: Math.round(earned * 100) / 100,
-                total: Math.round(total * 100) / 100,
-              })}{" "}
-              · {exam.title}
-            </p>
-            <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
-              <Target className="size-3.5" />
-              {interpolate(t.passMarkWas, { n: passMark })}
-            </p>
-
-            <div className="mt-8 grid w-full max-w-lg grid-cols-4 gap-3 text-center">
-              <div className="rounded-xl border border-border/70 bg-muted/40 p-3">
-                <p className="text-xl font-bold text-chart-2">{correctCount}</p>
-                <p className="mt-0.5 text-xs text-muted-foreground">{t.correctStat}</p>
-              </div>
-              <div className="rounded-xl border border-border/70 bg-muted/40 p-3">
-                <p className="text-xl font-bold text-chart-3">{partialCount}</p>
-                <p className="mt-0.5 text-xs text-muted-foreground">{t.partialStat}</p>
-              </div>
-              <div className="rounded-xl border border-border/70 bg-muted/40 p-3">
-                <p className="text-xl font-bold text-destructive">{wrongCount}</p>
-                <p className="mt-0.5 text-xs text-muted-foreground">{t.wrong}</p>
-              </div>
-              <div className="rounded-xl border border-border/70 bg-muted/40 p-3">
-                <p className="text-xl font-bold text-muted-foreground">{unansweredCount}</p>
-                <p className="mt-0.5 text-xs text-muted-foreground">{t.unansweredStat}</p>
-              </div>
+          <div className="min-w-0 flex-1">
+            <h1 className="text-balance text-2xl font-extrabold tracking-tight sm:text-3xl">
+              {grade.headline}
+            </h1>
+            <p className="mt-2 truncate text-sm text-muted-foreground">{exam.title}</p>
+            <div className="mt-5 flex flex-wrap justify-center gap-2.5 md:justify-start">
+              <span className="flex items-center gap-1.5 rounded-full border border-border/70 bg-background/70 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur">
+                <Target className="size-3.5" />
+                {interpolate(t.passMarkWas, { n: passMark })}
+              </span>
+              <span className="flex items-center gap-1.5 rounded-full border border-border/70 bg-background/70 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur">
+                <ListChecks className="size-3.5" />
+                {interpolate(t.rawScore, {
+                  earned: Math.round(earned * 100) / 100,
+                  total: Math.round(total * 100) / 100,
+                })}
+              </span>
+              <span className="flex items-center gap-1.5 rounded-full border border-border/70 bg-background/70 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur">
+                <Clock className="size-3.5" />
+                {interpolate(t.timeUsed, {
+                  m: Math.floor(timeTakenSec / 60),
+                  s: timeTakenSec % 60,
+                  total: exam.durationMinutes,
+                })}
+              </span>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
+            <div className="mt-7 flex flex-wrap justify-center gap-2.5 md:justify-start">
               <Button asChild className="gap-2">
                 <Link to={`/exam/${exam._id}`}>
                   <RotateCcw className="size-4" />
@@ -170,24 +175,60 @@ export default function Result() {
               </Button>
               {wrongTotal > 0 && (
                 <Button onClick={retryWrong} variant="outline" className="gap-2">
-                  <RotateCcw className="size-4" />
+                  <Filter className="size-4" />
                   {t.retryWrong}
                 </Button>
               )}
-              <Button asChild variant="outline" className="gap-2">
+              <Button asChild variant="ghost" className="gap-2">
                 <Link to="/dashboard">
                   <Home className="size-4" />
                   {t.dashboardShort}
                 </Link>
               </Button>
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
+      </section>
 
-        {/* Review */}
-        <div className="mt-10 flex items-center justify-between">
-          <h2 className="text-xl font-semibold tracking-tight">{t.answerReview}</h2>
-          <div className="flex gap-1.5">
+      {/* ------------------------------------------------------------- counters */}
+      <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {statTiles.map((s, i) => (
+          <motion.div
+            key={s.label}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, delay: 0.1 + i * 0.06 }}
+            className="card-soft flex items-center gap-3 p-4"
+          >
+            <span
+              className={`flex size-10 shrink-0 items-center justify-center rounded-xl ring-1 ring-inset ring-foreground/10 ${
+                s.tone === "green"
+                  ? "bg-chart-2/15 text-chart-2"
+                  : s.tone === "amber"
+                    ? "bg-chart-3/20 text-chart-3"
+                    : s.tone === "rose"
+                      ? "bg-destructive/15 text-destructive"
+                      : "bg-primary/15 text-primary"
+              }`}
+            >
+              <s.icon className="size-5" />
+            </span>
+            <div>
+              <p className="text-xl font-extrabold tabular-nums">{s.value}</p>
+              <p className="text-xs text-muted-foreground">{s.label}</p>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+
+      {/* --------------------------------------------------------------- review */}
+      <section className="mt-11">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="flex items-center gap-2 text-xl font-extrabold tracking-tight">
+            <TrendingUp className="size-5 text-primary" />
+            {t.answerReview}
+          </h2>
+          <div className="flex rounded-full border border-border/70 bg-card p-1">
             {(["all", "wrong"] as const).map((f) => (
               <button
                 key={f}
@@ -195,8 +236,8 @@ export default function Result() {
                 onClick={() => setFilter(f)}
                 className={
                   filter === f
-                    ? "rounded-full border border-primary bg-primary/10 px-3.5 py-1.5 text-xs font-semibold text-primary"
-                    : "rounded-full border border-border px-3.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-accent/50"
+                    ? "rounded-full bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground transition-colors"
+                    : "rounded-full px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
                 }
               >
                 {f === "all" ? t.filterAll : t.filterWrong}
@@ -205,7 +246,7 @@ export default function Result() {
           </div>
         </div>
 
-        <div className="mt-4 space-y-3">
+        <div className="mt-5 space-y-3">
           {(() => {
             const visible = questions
               .map((q, i) => ({ q, i }))
@@ -216,38 +257,39 @@ export default function Result() {
               });
             if (visible.length === 0) {
               return (
-                <Card className="border-dashed bg-card/50 shadow-none">
-                  <CardContent className="py-10 text-center text-sm text-muted-foreground">
-                    {t.noWrongQuestions}
-                  </CardContent>
-                </Card>
+                <EmptyState
+                  art={<TrophyArt className="w-full" />}
+                  title={t.emptyWrongTitle}
+                  body={t.emptyWrongBody}
+                />
               );
             }
             return visible.map(({ q, i }) => {
-              if (!q) return null; // filtered above, but keeps TS happy
+              if (!q) return null;
               const chosen = sets[i] ?? [];
               const status = per?.[i]?.status ?? "unanswered";
               const keys = q.multi ? (q.correctIndexes ?? [q.correctIndex]) : [q.correctIndex];
               return (
-                <Card key={q._id} className="border-border/70 py-0">
+                <Card key={q._id} className="card-lift py-0">
                   <CardContent className="py-5">
                     <div className="flex items-start gap-3">
-                      {status === "correct" ? (
-                        <CheckCircle2 className="mt-1 size-5 shrink-0 text-chart-2" />
-                      ) : status === "partial" ? (
-                        <CircleDashed className="mt-1 size-5 shrink-0 text-chart-3" />
-                      ) : status === "wrong" ? (
-                        <XCircle className="mt-1 size-5 shrink-0 text-destructive" />
-                      ) : (
-                        <Circle className="mt-1 size-5 shrink-0 text-muted-foreground" />
-                      )}
+                      <span
+                        className={`mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold ${
+                          status === "correct"
+                            ? "bg-chart-2/15 text-chart-2"
+                            : status === "partial"
+                              ? "bg-chart-3/20 text-chart-3"
+                              : status === "wrong"
+                                ? "bg-destructive/15 text-destructive"
+                                : "bg-muted text-muted-foreground"
+                        }`}
+                      >
+                        {i + 1}
+                      </span>
                       <div className="min-w-0 flex-1">
-                        <p className="font-medium leading-relaxed">
-                          <span className="me-2 text-muted-foreground">{i + 1}.</span>
-                          {q.prompt}
-                        </p>
+                        <p className="font-medium leading-relaxed">{q.prompt}</p>
                         {q.multi === true && (
-                          <p className="mt-1 text-xs font-medium text-chart-5">{t.typeMultiple}</p>
+                          <p className="mt-1 text-xs font-semibold text-chart-4">{t.typeMultiple}</p>
                         )}
 
                         <div className="mt-3 space-y-1.5">
@@ -259,10 +301,10 @@ export default function Result() {
                                 key={oi}
                                 className={
                                   isKey
-                                    ? "flex items-center gap-2.5 rounded-lg border border-chart-2/40 bg-chart-2/10 px-3 py-2 text-sm"
+                                    ? "flex items-center gap-2.5 rounded-xl border border-chart-2/40 bg-chart-2/10 px-3 py-2 text-sm"
                                     : isChosen
-                                      ? "flex items-center gap-2.5 rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm"
-                                      : "flex items-center gap-2.5 rounded-lg border border-transparent px-3 py-2 text-sm text-muted-foreground"
+                                      ? "flex items-center gap-2.5 rounded-xl border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm"
+                                      : "flex items-center gap-2.5 rounded-xl border border-transparent px-3 py-2 text-sm text-muted-foreground"
                                 }
                               >
                                 <span className="flex size-5 shrink-0 items-center justify-center rounded bg-muted text-[10px] font-bold text-foreground/70">
@@ -292,12 +334,13 @@ export default function Result() {
                         )}
 
                         {q.explanation && (
-                          <div className="mt-3 rounded-lg border border-border/60 bg-muted/40 px-3.5 py-2.5 text-sm leading-relaxed text-muted-foreground">
+                          <div className="mt-3 rounded-xl border border-border/60 bg-muted/40 px-3.5 py-2.5 text-sm leading-relaxed text-muted-foreground">
                             <span className="font-semibold text-foreground">{t.explanation} </span>
                             {q.explanation}
                           </div>
                         )}
                       </div>
+                      <ChevronRight className="mt-1 hidden size-4 shrink-0 text-muted-foreground/40 sm:block rtl:-scale-x-100" />
                     </div>
                   </CardContent>
                 </Card>
@@ -305,16 +348,7 @@ export default function Result() {
             });
           })()}
         </div>
-
-        <div className="mt-8 flex items-center justify-center gap-2 text-xs text-muted-foreground">
-          <Clock className="size-3.5" />
-          {interpolate(t.timeUsed, {
-            m: Math.floor(timeTakenSec / 60),
-            s: timeTakenSec % 60,
-            total: exam.durationMinutes,
-          })}
-        </div>
-      </main>
-    </div>
+      </section>
+    </AppShell>
   );
 }

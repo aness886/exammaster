@@ -1,15 +1,14 @@
 import { useQuery } from "convex/react";
+import { motion } from "framer-motion";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { useAccess } from "@/hooks/use-access";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { useI18n, interpolate } from "@/i18n/i18n";
-import logo from "@/assets/logo.svg";
+import { AppShell, PageTitle } from "@/components/AppShell";
+import { LockArt } from "@/components/Illustrations";
 import {
   ArrowLeft,
   Clock,
@@ -17,11 +16,11 @@ import {
   EyeOff,
   FileText,
   List,
-  Lock,
   Play,
   Shuffle,
   Sparkles,
   Target,
+  Zap,
 } from "lucide-react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 
@@ -56,27 +55,27 @@ export default function ExamDetail() {
   if (!data || "locked" in data) {
     const locked = data ? "locked" in data : false;
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-6 text-center">
-        <div className="flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary">
-          <Lock className="size-6" />
-        </div>
-        <h1 className="text-2xl font-bold">
-          {locked ? t.lockedExamTitle : t.examNotFound}
-        </h1>
-        <p className="max-w-sm text-sm text-muted-foreground">
-          {locked ? t.lockedExamBody : t.lockedExamBodyShort}
-        </p>
-        <div className="flex gap-2">
-          {locked && (
-            <Button asChild>
-              <Link to="/pricing">{t.getThePass}</Link>
+      <AppShell width="max-w-4xl">
+        <div className="flex flex-col items-center justify-center py-20 text-center">
+          <LockArt className="w-48" />
+          <h1 className="mt-6 text-2xl font-extrabold">
+            {locked ? t.lockedExamTitle : t.examNotFound}
+          </h1>
+          <p className="mt-2 max-w-sm text-sm text-muted-foreground">
+            {locked ? t.lockedExamBody : t.lockedExamBodyShort}
+          </p>
+          <div className="mt-7 flex flex-wrap justify-center gap-2">
+            {locked && (
+              <Button asChild className="gap-2">
+                <Link to="/pricing">{t.getThePass}</Link>
+              </Button>
+            )}
+            <Button asChild variant="outline">
+              <Link to="/dashboard">{t.backToDashboard}</Link>
             </Button>
-          )}
-          <Button asChild variant="outline">
-            <Link to="/dashboard">{t.backToDashboard}</Link>
-          </Button>
+          </div>
         </div>
-      </div>
+      </AppShell>
     );
   }
 
@@ -111,119 +110,161 @@ export default function ExamDetail() {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b border-border/60 bg-background/80 backdrop-blur-md">
-        <div className="mx-auto flex h-16 w-full max-w-4xl items-center justify-between px-4 sm:px-6">
-          <Link to="/dashboard" className="flex items-center gap-2.5">
-            <img src={logo} alt="QuizHall" className="size-8 rounded-lg" />
-            <span className="text-[17px] font-bold tracking-tight">QuizHall</span>
-          </Link>
-          <div className="flex items-center gap-2">
-            <LanguageSwitcher compact />
-            <ThemeToggle />
-            <Button asChild variant="outline" size="sm" className="gap-2">
-              <Link to="/dashboard">
-                <ArrowLeft className="size-4" />
-                {t.dashboardShort}
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </header>
-
-      <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div>
+    <AppShell
+      width="max-w-4xl"
+      crumbs={[
+        { label: t.dashboardShort, to: "/dashboard" },
+        { label: exam.title },
+      ]}
+    >
+      {/* ---------------------------------------------------------- exam brief */}
+      <section className="card-lift relative overflow-hidden p-6 sm:p-8">
+        <div aria-hidden className="grad-bg-soft absolute inset-0" />
+        <div
+          aria-hidden
+          className="absolute -end-16 -top-20 size-64 rounded-full bg-chart-3/15 blur-3xl"
+        />
+        <div className="relative flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-3xl font-bold tracking-tight">{exam.title}</h1>
+              {isRetryWrong && (
+                <Badge className="gap-1 bg-chart-3/15 text-chart-3 hover:bg-chart-3/15">
+                  <Zap className="size-3" />
+                  {t.retryWrong}
+                </Badge>
+              )}
               {exam.subject && <Badge variant="secondary">{exam.subject}</Badge>}
               {isAdmin && (
-                <Badge variant="outline" className="border-chart-2/30 bg-chart-2/10 text-chart-2">
+                <Badge
+                  variant="outline"
+                  className="border-chart-2/30 bg-chart-2/10 text-chart-2"
+                >
                   {t.adminPreview}
                 </Badge>
               )}
             </div>
-            <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted-foreground">
+            <h1 className="mt-3 text-balance text-2xl font-extrabold tracking-tight sm:text-4xl">
+              {exam.title}
+            </h1>
+            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-muted-foreground">
               <span className="flex items-center gap-1.5">
                 <FileText className="size-4" />
                 {exam.questionCount} {t.mcQuestions}
               </span>
               <span className="flex items-center gap-1.5">
                 <Clock className="size-4" />
-                {settings.timerEnabled === false ? t.noTimer : `${exam.durationMinutes} ${t.minuteLimit}`}
+                {settings.timerEnabled === false
+                  ? t.noTimer
+                  : `${exam.durationMinutes} ${t.minuteLimit}`}
               </span>
             </div>
-            {isRetryWrong && (
-              <Badge className="mt-2 bg-chart-3/15 text-chart-3 hover:bg-chart-3/15">{t.retryWrong}</Badge>
-            )}
           </div>
-          <Button size="lg" onClick={startExam} className="h-12 shrink-0 gap-2 px-7 text-[15px]">
+          <Button
+            size="lg"
+            onClick={startExam}
+            className="h-12 shrink-0 gap-2 px-7 text-[15px] glow-primary"
+          >
             <Play className="size-4 fill-current" />
             {t.startExam}
           </Button>
         </div>
 
-        {/* Settings summary chips */}
-        <div className="mt-6 flex flex-wrap gap-2">
+        {/* Settings chips */}
+        <div className="relative mt-6 flex flex-wrap gap-2">
           {summaryItems.map(({ icon: Icon, label }, i) => (
-            <span
+            <motion.span
               key={i}
-              className="flex items-center gap-1.5 rounded-full border border-border/70 bg-muted/40 px-3 py-1.5 text-xs font-medium text-muted-foreground"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.25, delay: i * 0.05 }}
+              className="flex items-center gap-1.5 rounded-full border border-border/70 bg-background/70 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur"
             >
               <Icon className="size-3.5" />
               {label}
-            </span>
+            </motion.span>
           ))}
           {hasMulti && (
-            <span className="flex items-center gap-1.5 rounded-full border border-border/70 bg-muted/40 px-3 py-1.5 text-xs font-medium text-muted-foreground">
+            <span className="flex items-center gap-1.5 rounded-full border border-chart-4/30 bg-chart-4/10 px-3 py-1.5 text-xs font-medium text-chart-4">
               {t.typeMultiple}
             </span>
           )}
         </div>
+      </section>
 
-        <Card className="mt-6 border-primary/20 bg-primary/5 py-0">
-          <CardContent className="py-4 text-sm leading-relaxed text-muted-foreground">
-            <span className="font-semibold text-foreground">{t.examRules} </span>
+      {/* ----------------------------------------------------------- rules card */}
+      <Card className="mt-5 border-primary/20 bg-primary/5 py-0">
+        <CardContent className="flex items-start gap-3 py-4">
+          <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
+            <FileText className="size-4" />
+          </span>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            <span className="font-bold text-foreground">{t.examRules} </span>
             {t.examRulesBody}
-          </CardContent>
-        </Card>
+          </p>
+        </CardContent>
+      </Card>
 
-        <div className="mt-8 space-y-3">
+      {/* ---------------------------------------------------------- question map */}
+      <section className="mt-9">
+        <PageTitle
+          icon={<FileText className="size-5" />}
+          title={t.previewQuestions}
+          subtitle={interpolate(t.questionsCount, { n: questions.length })}
+        />
+        <div className="mt-5 space-y-3">
           {questions.map((q, i) => (
-            <Card key={q._id} className="border-border/70 py-0">
-              <CardContent className="py-4">
-                <div className="flex items-start gap-3">
-                  <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-md bg-primary/10 text-xs font-bold text-primary">
-                    {i + 1}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="font-medium leading-relaxed">{q.prompt}</p>
-                    <div className="mt-2.5 grid gap-1.5 sm:grid-cols-2">
-                      {q.options.map((opt, oi) => (
-                        <div key={oi} className="flex items-center gap-2 text-sm text-muted-foreground">
-                          <span className="flex size-5 shrink-0 items-center justify-center rounded bg-muted text-[10px] font-semibold">
-                            {LETTERS[oi]}
-                          </span>
-                          <span className="truncate">{opt}</span>
-                        </div>
-                      ))}
+            <motion.div
+              key={q._id}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: Math.min(i, 10) * 0.035 }}
+            >
+              <Card className="card-lift py-0">
+                <CardContent className="py-4">
+                  <div className="flex items-start gap-3">
+                    <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-chart-4 text-xs font-bold text-white">
+                      {i + 1}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="font-medium leading-relaxed">{q.prompt}</p>
+                      <div className="mt-2.5 grid gap-1.5 sm:grid-cols-2">
+                        {q.options.map((opt, oi) => (
+                          <div
+                            key={oi}
+                            className="flex items-center gap-2 rounded-lg border border-border/60 bg-muted/30 px-2.5 py-1.5 text-sm text-muted-foreground"
+                          >
+                            <span className="flex size-5 shrink-0 items-center justify-center rounded bg-muted text-[10px] font-bold">
+                              {LETTERS[oi]}
+                            </span>
+                            <span className="truncate">{opt}</span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </div>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            </motion.div>
           ))}
         </div>
+      </section>
 
-        <Separator className="my-8" />
-        <div className="flex items-center justify-between">
-          <p className="text-sm text-muted-foreground">{t.readyHint}</p>
-          <Button size="lg" onClick={startExam} className="gap-2">
+      {/* ------------------------------------------------------------- footer CTA */}
+      <div className="mt-9 flex flex-col items-center justify-between gap-4 rounded-2xl border border-border/70 bg-card p-5 sm:flex-row">
+        <p className="text-sm text-muted-foreground">{t.readyHint}</p>
+        <div className="flex gap-2">
+          <Button asChild variant="ghost" className="gap-2">
+            <Link to="/dashboard">
+              <ArrowLeft className="size-4 rtl:-scale-x-100" />
+              {t.dashboardShort}
+            </Link>
+          </Button>
+          <Button onClick={startExam} size="lg" className="gap-2">
             <Play className="size-4 fill-current" />
             {interpolate(t.startNMinuteExam, { n: exam.durationMinutes })}
           </Button>
         </div>
-      </main>
-    </div>
+      </div>
+    </AppShell>
   );
 }

@@ -1,4 +1,5 @@
 import { useMutation, useQuery } from "convex/react";
+import { motion } from "framer-motion";
 import { api } from "@/convex/_generated/api";
 import type { Doc, Id } from "@/convex/_generated/dataModel";
 import { toast } from "sonner";
@@ -25,19 +26,18 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { useI18n, interpolate } from "@/i18n/i18n";
 import { useAccess } from "@/hooks/use-access";
-import logo from "@/assets/logo.svg";
+import { AppShell, PageTitle } from "@/components/AppShell";
+import { EmptyShelfArt, EmptyState, TrophyArt } from "@/components/Illustrations";
 import {
   BookOpen,
-  ChevronRight,
   ClipboardList,
-  FileText,
+  Eye,
+  List,
   Plus,
-  Pencil,
   Settings2,
+  Shuffle,
   Sparkles,
   Timer,
   Trash2,
@@ -72,7 +72,7 @@ const DEFAULT_SETTINGS: {
 export default function ModulePage() {
   const { moduleId } = useParams<{ moduleId: string }>();
   const navigate = useNavigate();
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const { isAdmin } = useAccess();
   const data = useQuery(
     api.exams.getModule,
@@ -183,158 +183,218 @@ export default function ModulePage() {
   const examList = data.exams;
   const lectureList = data.lectures;
 
-  const ExamRow = ({ exam, kind }: { exam: Exam; kind: "lecture" | "exam" }) => (
-    <Card className="group border-border/70 py-0 shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-shadow hover:shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_-12px_rgba(16,24,40,0.15)]">
-      <CardContent className="flex flex-wrap items-center justify-between gap-3 py-4">
-        <Link to={isAdmin ? `/edit/${exam._id}` : `/exam/${exam._id}`} className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            {kind === "lecture" ? (
-              <BookOpen className="size-4 text-muted-foreground" />
-            ) : (
-              <ClipboardList className="size-4 text-muted-foreground" />
-            )}
-            <h3 className="truncate font-semibold group-hover:text-primary">{exam.title}</h3>
-            <Badge variant="secondary" className="shrink-0">
-              {exam.questionCount} {t.questions}
-            </Badge>
-            {exam.published === false && <Badge variant="outline">{t.admin}</Badge>}
-          </div>
-          <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
-            <span className="flex items-center gap-1.5">
-              <Timer className="size-3.5" />
-              {exam.settings?.timerEnabled === false ? t.noTimer : `${exam.durationMinutes} ${t.min}`}
+  const ExamRow = ({ exam, kind, index }: { exam: Exam; kind: "lecture" | "exam"; index: number }) => (
+    <motion.div
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, delay: Math.min(index, 8) * 0.05 }}
+    >
+      <Card className="card-lift group py-0">
+        <CardContent className="flex flex-wrap items-center justify-between gap-3 py-4">
+          <Link
+            to={isAdmin ? `/edit/${exam._id}` : `/exam/${exam._id}`}
+            className="flex min-w-0 flex-1 items-start gap-3"
+          >
+            <span
+              className={`flex size-10 shrink-0 items-center justify-center rounded-xl ring-1 ring-inset ring-foreground/10 ${
+                kind === "lecture"
+                  ? "bg-gradient-to-br from-chart-3/22 to-chart-3/5 text-chart-3"
+                  : "bg-gradient-to-br from-primary/18 to-primary/5 text-primary"
+              }`}
+            >
+              {kind === "lecture" ? (
+                <BookOpen className="size-[18px]" />
+              ) : (
+                <ClipboardList className="size-[18px]" />
+              )}
             </span>
-            {exam.settings?.instantFeedback && (
-              <span className="flex items-center gap-1.5">
-                <Sparkles className="size-3.5" />
-                {t.feedbackInstant}
-              </span>
-            )}
-          </div>
-        </Link>
-        {isAdmin && (
-          <div className="flex shrink-0 gap-1">
-            <Button
-              variant="ghost"
-              size="icon"
-              className="size-8 text-muted-foreground"
-              onClick={() => openSettings(exam)}
-              aria-label={t.examSettingsLabel}
-            >
-              <Settings2 className="size-4" />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="size-8 text-muted-foreground hover:text-destructive"
-              onClick={() => setDeleteId(exam._id)}
-              aria-label={t.delete}
-            >
-              <Trash2 className="size-4" />
-            </Button>
-          </div>
-        )}
-      </CardContent>
-    </Card>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="truncate font-bold transition-colors group-hover:text-primary">
+                  {exam.title}
+                </h3>
+                <Badge variant="secondary" className="shrink-0">
+                  {interpolate(t.questionsCount, { n: exam.questionCount })}
+                </Badge>
+                {exam.published === false && (
+                  <Badge variant="outline" className="shrink-0">
+                    {t.admin}
+                  </Badge>
+                )}
+              </div>
+              <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
+                <span className="flex items-center gap-1.5">
+                  <Timer className="size-3.5" />
+                  {exam.settings?.timerEnabled === false
+                    ? t.noTimer
+                    : `${exam.durationMinutes} ${t.min}`}
+                </span>
+                <span className="flex items-center gap-1.5">
+                  {exam.settings?.viewMode === "list" ? (
+                    <List className="size-3.5" />
+                  ) : (
+                    <Eye className="size-3.5" />
+                  )}
+                  {exam.settings?.viewMode === "list" ? t.summaryList : t.summarySlide}
+                </span>
+                {exam.settings?.shuffleQuestions || exam.settings?.shuffleOptions ? (
+                  <span className="flex items-center gap-1.5">
+                    <Shuffle className="size-3.5" />
+                    {t.summaryShuffle}
+                  </span>
+                ) : null}
+                {exam.settings?.instantFeedback && (
+                  <span className="flex items-center gap-1.5">
+                    <Sparkles className="size-3.5" />
+                    {t.feedbackInstant}
+                  </span>
+                )}
+              </div>
+            </div>
+          </Link>
+          {isAdmin && (
+            <div className="flex shrink-0 gap-1">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="size-8 text-muted-foreground"
+                onClick={() => openSettings(exam)}
+                aria-label={t.examSettingsLabel}
+              >
+                <Settings2 className="size-4" />
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="size-8 text-muted-foreground hover:text-destructive"
+                onClick={() => setDeleteId(exam._id)}
+                aria-label={t.delete}
+              >
+                <Trash2 className="size-4" />
+              </Button>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </motion.div>
   );
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b border-border/60 bg-background/80 backdrop-blur-md">
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
-          <Link to="/dashboard" className="flex items-center gap-2.5">
-            <img src={logo} alt="QuizHall" className="size-8 rounded-lg" />
-            <span className="text-[17px] font-bold tracking-tight">QuizHall</span>
-          </Link>
-          <div className="flex items-center gap-2">
-            <LanguageSwitcher compact />
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
+    <AppShell
+      width="max-w-5xl"
+      crumbs={[
+        { label: t.dashboardShort, to: "/dashboard" },
+        ...(data.year ? [{ label: data.year.title, to: `/year/${data.module.yearId}` }] : []),
+        { label: data.module.title },
+      ]}
+    >
+      <PageTitle
+        icon={<BookOpen className="size-5" />}
+        title={data.module.title}
+        subtitle={`${interpolate(t.lecturesCount, { n: lectureList.length })} · ${interpolate(
+          t.examsCount,
+          { n: examList.length },
+        )}`}
+      />
 
-      <main className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
-        <nav className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
-          <Link to="/dashboard" className="hover:text-foreground">
-            {t.dashboardShort}
-          </Link>
-          <ChevronRight className="size-3.5 rtl:-scale-x-100" />
-          {data.year && (
-            <>
-              <Link to={`/year/${data.module.yearId}`} className="hover:text-foreground">
-                {data.year.title}
-              </Link>
-              <ChevronRight className="size-3.5 rtl:-scale-x-100" />
-            </>
+      {/* Lectures */}
+      <section className="mt-9">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="flex items-center gap-2 text-lg font-bold tracking-tight">
+            <BookOpen className="size-[18px] text-chart-3" />
+            {t.lectures}
+          </h2>
+          {isAdmin && (
+            <Button
+              variant="outline"
+              size="sm"
+              className="gap-2"
+              onClick={() => openCreate("lecture")}
+            >
+              <Plus className="size-4" />
+              {t.newLecture}
+            </Button>
           )}
-          <span className="font-medium text-foreground">{data.module.title}</span>
-        </nav>
+        </div>
+        <div className="mt-4 space-y-3">
+          {lectureList.length === 0 ? (
+            <EmptyState
+              compact
+              art={<EmptyShelfArt className="w-full" />}
+              title={t.emptyLecturesTitle}
+              body={t.emptyLecturesBody}
+              action={
+                isAdmin ? (
+                  <Button onClick={() => openCreate("lecture")} className="gap-2">
+                    <Plus className="size-4" />
+                    {t.newLecture}
+                  </Button>
+                ) : undefined
+              }
+            />
+          ) : (
+            lectureList.map((e, i) => <ExamRow key={e._id} exam={e} kind="lecture" index={i} />)
+          )}
+        </div>
+      </section>
 
-        <h1 className="mt-4 text-3xl font-bold tracking-tight">{data.module.title}</h1>
-
-        {/* Lectures section */}
-        <section className="mt-8">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold tracking-tight">{t.lectures}</h2>
+      {/* Exams */}
+      <section className="mt-10">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="flex items-center gap-2 text-lg font-bold tracking-tight">
+            <ClipboardList className="size-[18px] text-primary" />
+            {t.examsSection}
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            {isAdmin && lectureList.length > 0 && (
+              <Button
+                variant="outline"
+                size="sm"
+                className="gap-2"
+                onClick={() => {
+                  setPullMode("random");
+                  setPerLecture(2);
+                  setPullFor({ title: t.newExam, durationMinutes: 60 } as Exam);
+                }}
+              >
+                <Sparkles className="size-4" />
+                {t.pullTitle}
+              </Button>
+            )}
             {isAdmin && (
-              <Button variant="outline" size="sm" className="gap-2" onClick={() => openCreate("lecture")}>
+              <Button
+                variant="outline"
+                size="sm"
+                className="gap-2"
+                onClick={() => openCreate("exam")}
+              >
                 <Plus className="size-4" />
-                {t.newLecture}
+                {t.newExam}
               </Button>
             )}
           </div>
-          <div className="mt-4 space-y-3">
-            {lectureList.length === 0 && (
-              <p className="rounded-xl border border-dashed py-8 text-center text-sm text-muted-foreground">
-                {t.noLecturesYet}
-              </p>
-            )}
-            {lectureList.map((e) => (
-              <ExamRow key={e._id} exam={e} kind="lecture" />
-            ))}
-          </div>
-        </section>
-
-        {/* Exams section */}
-        <section className="mt-10">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold tracking-tight">{t.examsSection}</h2>
-            <div className="flex gap-2">
-              {isAdmin && lectureList.length > 0 && (
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="gap-2"
-                  onClick={() => {
-                    setPullMode("random");
-                    setPerLecture(2);
-                    setPullFor({ title: t.newExam, durationMinutes: 60 } as Exam);
-                  }}
-                >
-                  <Sparkles className="size-4" />
-                  {t.pullTitle}
-                </Button>
-              )}
-              {isAdmin && (
-                <Button variant="outline" size="sm" className="gap-2" onClick={() => openCreate("exam")}>
-                  <Plus className="size-4" />
-                  {t.newExam}
-                </Button>
-              )}
-            </div>
-          </div>
-          <div className="mt-4 space-y-3">
-            {examList.length === 0 && (
-              <p className="rounded-xl border border-dashed py-8 text-center text-sm text-muted-foreground">
-                {t.noExamsInModule}
-              </p>
-            )}
-            {examList.map((e) => (
-              <ExamRow key={e._id} exam={e} kind="exam" />
-            ))}
-          </div>
-        </section>
-      </main>
+        </div>
+        <div className="mt-4 space-y-3">
+          {examList.length === 0 ? (
+            <EmptyState
+              compact
+              art={<TrophyArt className="w-full" />}
+              title={t.emptyExamsTitle}
+              body={t.emptyExamsBody}
+              action={
+                isAdmin ? (
+                  <Button onClick={() => openCreate("exam")} className="gap-2">
+                    <Plus className="size-4" />
+                    {t.newExam}
+                  </Button>
+                ) : undefined
+              }
+            />
+          ) : (
+            examList.map((e, i) => <ExamRow key={e._id} exam={e} kind="exam" index={i} />)
+          )}
+        </div>
+      </section>
 
       {/* Create lecture/exam dialog */}
       <Dialog open={createOpen !== null} onOpenChange={(o) => !o && setCreateOpen(null)}>
@@ -379,7 +439,6 @@ export default function ModulePage() {
             <DialogDescription className="truncate">{settingsFor?.title}</DialogDescription>
           </DialogHeader>
           <div className="space-y-5">
-            {/* View mode */}
             <div>
               <p className="text-sm font-medium">{t.viewModeLabel}</p>
               <div className="mt-2 grid grid-cols-2 gap-2">
@@ -391,7 +450,7 @@ export default function ModulePage() {
                     className={
                       settings.viewMode === mode
                         ? "rounded-xl border-2 border-primary bg-primary/5 px-3 py-2.5 text-sm font-medium"
-                        : "rounded-xl border border-border px-3 py-2.5 text-sm hover:bg-accent/50"
+                        : "rounded-xl border border-border px-3 py-2.5 text-sm transition-colors hover:bg-accent/50"
                     }
                   >
                     {mode === "slide" ? t.viewSlide : t.viewList}
@@ -399,7 +458,6 @@ export default function ModulePage() {
                 ))}
               </div>
             </div>
-            {/* Timer */}
             <div className="flex items-center justify-between">
               <p className="text-sm font-medium">{t.timerLabel}</p>
               <div className="flex items-center gap-2">
@@ -424,7 +482,6 @@ export default function ModulePage() {
                 />
               </label>
             )}
-            {/* Toggles */}
             {(
               [
                 ["shuffleQuestions", t.shuffleQuestionsLabel],
@@ -441,7 +498,6 @@ export default function ModulePage() {
               </div>
             ))}
             <p className="-mt-3 text-xs text-muted-foreground">{t.instantFeedbackHint}</p>
-            {/* Random N */}
             <label className="block text-sm font-medium text-muted-foreground">
               {t.randomNLabel}
               <Input
@@ -449,12 +505,14 @@ export default function ModulePage() {
                 min={0}
                 value={settings.randomCount}
                 onChange={(e) =>
-                  setSettings((s) => ({ ...s, randomCount: Math.max(0, Number(e.target.value) || 0) }))
+                  setSettings((s) => ({
+                    ...s,
+                    randomCount: Math.max(0, Number(e.target.value) || 0),
+                  }))
                 }
                 className="mt-1"
               />
             </label>
-            {/* Grading mode */}
             <div>
               <p className="text-sm font-medium">{t.gradingLabel}</p>
               <div className="mt-2 space-y-2">
@@ -472,7 +530,7 @@ export default function ModulePage() {
                     className={
                       settings.gradingMode === mode
                         ? "block w-full rounded-xl border-2 border-primary bg-primary/5 px-3 py-2.5 text-start text-sm font-medium"
-                        : "block w-full rounded-xl border border-border px-3 py-2.5 text-start text-sm hover:bg-accent/50"
+                        : "block w-full rounded-xl border border-border px-3 py-2.5 text-start text-sm transition-colors hover:bg-accent/50"
                     }
                   >
                     {label}
@@ -490,13 +548,15 @@ export default function ModulePage() {
                   max={1}
                   value={settings.penalty}
                   onChange={(e) =>
-                    setSettings((s) => ({ ...s, penalty: Math.min(1, Math.max(0, Number(e.target.value) || 0)) }))
+                    setSettings((s) => ({
+                      ...s,
+                      penalty: Math.min(1, Math.max(0, Number(e.target.value) || 0)),
+                    }))
                   }
                   className="mt-1"
                 />
               </label>
             )}
-            {/* Pass mark */}
             <label className="block text-sm font-medium text-muted-foreground">
               {t.passMarkLabel}
               <Input
@@ -505,7 +565,10 @@ export default function ModulePage() {
                 max={20}
                 value={settings.passMark}
                 onChange={(e) =>
-                  setSettings((s) => ({ ...s, passMark: Math.min(20, Math.max(0, Number(e.target.value) || 0)) }))
+                  setSettings((s) => ({
+                    ...s,
+                    passMark: Math.min(20, Math.max(0, Number(e.target.value) || 0)),
+                  }))
                 }
                 className="mt-1"
               />
@@ -537,7 +600,7 @@ export default function ModulePage() {
                   className={
                     pullMode === mode
                       ? "rounded-xl border-2 border-primary bg-primary/5 px-3 py-2.5 text-sm font-medium"
-                      : "rounded-xl border border-border px-3 py-2.5 text-sm hover:bg-accent/50"
+                      : "rounded-xl border border-border px-3 py-2.5 text-sm transition-colors hover:bg-accent/50"
                   }
                 >
                   {mode === "random" ? t.pullRandom : t.pullManual}
@@ -587,6 +650,6 @@ export default function ModulePage() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </div>
+    </AppShell>
   );
 }

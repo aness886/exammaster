@@ -18,8 +18,11 @@ import { useAuth } from "@/hooks/use-auth";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useI18n } from "@/i18n/i18n";
-import logo from "@/assets/logo.svg";
-import { ArrowRight, Loader2, Mail, UserX } from "lucide-react";
+import { Brand } from "@/components/Brand";
+import { AmbientBackdrop } from "@/components/AppShell";
+import { AnswerSheetArt } from "@/components/Illustrations";
+import { motion } from "framer-motion";
+import { ArrowRight, Loader2, Mail, ShieldCheck, Sparkles, UserX } from "lucide-react";
 import { Suspense, useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 
@@ -145,99 +148,109 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <div className="flex justify-end p-4">
-        <LanguageSwitcher />
-        <ThemeToggle />
+    <div className="relative flex min-h-screen flex-col">
+      <AmbientBackdrop />
+
+      <div className="relative z-10 flex items-center justify-between p-4 sm:p-6">
+        <Brand />
+        <div className="flex items-center gap-1.5">
+          <LanguageSwitcher compact />
+          <ThemeToggle />
+        </div>
       </div>
 
       {/* Auth Content */}
-      <div className="flex-1 flex items-center justify-center">
-        <div className="flex items-center justify-center h-full flex-col">
-        <Card className="min-w-[350px] pb-0 border shadow-md">
+      <div className="relative z-10 flex flex-1 items-center justify-center px-4 pb-16">
+        <div className="grid w-full max-w-4xl items-center gap-10 md:grid-cols-2">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
+            className="relative hidden md:block"
+          >
+            <div
+              aria-hidden
+              className="blob animate-pulse-ring -inset-8 start-1/2 size-64 -translate-x-1/2 bg-primary/30 rtl:translate-x-1/2"
+            />
+            <AnswerSheetArt className="relative w-full drop-shadow-2xl" />
+            <p className="relative mt-6 text-balance text-center text-sm text-muted-foreground">
+              {t.landingHeroBody}
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+          >
+        <Card className="card-soft overflow-hidden pb-0">
           {step === "signIn" ? (
             <>
+              <div aria-hidden className="grad-bg h-1.5" />
               <CardHeader className="text-center">
-              <div className="flex justify-center">
-                    <img
-                      src={logo}
-                      alt="Lock Icon"
-                      width={64}
-                      height={64}
-                      className="rounded-lg mb-4 mt-4 cursor-pointer"
-                      onClick={() => navigate("/")}
-                    />
-                  </div>
-                <CardTitle className="text-xl">{t.authGetStarted}</CardTitle>
+                <div className="mx-auto mb-2 flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/15 to-chart-4/15 ring-1 ring-primary/20">
+                  <Sparkles className="size-5 text-primary" />
+                </div>
+                <CardTitle className="text-xl font-extrabold">{t.authGetStarted}</CardTitle>
                 <CardDescription>{t.authEmailHint}</CardDescription>
               </CardHeader>
               <form onSubmit={handleEmailSubmit}>
                 <CardContent>
-                  
                   <div className="relative flex items-center gap-2">
                     <div className="relative flex-1">
-                      <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                      <Mail className="absolute start-3 top-3 h-4 w-4 text-muted-foreground" />
                       <Input
                         name="email"
                         placeholder={t.authEmailPlaceholder}
                         type="email"
-                        className="pl-9"
+                        className="ps-9"
                         disabled={isLoading}
                         required
                       />
                     </div>
-                    <Button
-                      type="submit"
-                      variant="outline"
-                      size="icon"
-                      disabled={isLoading}
-                    >
+                    <Button type="submit" size="icon" disabled={isLoading} aria-label={t.signIn}>
                       {isLoading ? (
                         <Loader2 className="h-4 w-4 animate-spin" />
                       ) : (
-                        <ArrowRight className="h-4 w-4" />
+                        <ArrowRight className="h-4 w-4 rtl:-scale-x-100" />
                       )}
                     </Button>
                   </div>
-                  {error && (
-                    <p className="mt-2 text-sm text-red-500">{error}</p>
-                  )}
-                  
-                  <div className="mt-4">
+                  {error && <p className="mt-2 text-sm text-destructive">{error}</p>}
+
+                  <div className="mt-5">
                     <div className="relative">
                       <div className="absolute inset-0 flex items-center">
                         <span className="w-full border-t" />
                       </div>
                       <div className="relative flex justify-center text-xs uppercase">
-                        <span className="bg-background px-2 text-muted-foreground">
-                          {t.authOr}
-                        </span>
+                        <span className="bg-card px-2 text-muted-foreground">{t.authOr}</span>
                       </div>
                     </div>
 
                     <Button
                       type="button"
                       variant="outline"
-                      className="w-full mt-4"
+                      className="mt-4 w-full transition-all hover:-translate-y-px hover:shadow-md"
                       onClick={handleGoogleSignIn}
                       disabled={isLoading}
                     >
                       {isGoogleLoading ? (
-                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        <Loader2 className="me-2 h-4 w-4 animate-spin" />
                       ) : (
-                        <GoogleG className="mr-2 h-4 w-4" />
+                        <GoogleG className="me-2 h-4 w-4" />
                       )}
                       {t.authContinueGoogle}
                     </Button>
 
                     <Button
                       type="button"
-                      variant="outline"
-                      className="w-full mt-2.5"
+                      variant="ghost"
+                      className="mt-2 w-full text-muted-foreground"
                       onClick={handleGuestLogin}
                       disabled={isLoading}
                     >
-                      <UserX className="mr-2 h-4 w-4" />
+                      <UserX className="me-2 h-4 w-4" />
                       {t.authContinueGuest}
                     </Button>
                   </div>
@@ -246,10 +259,14 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
             </>
           ) : (
             <>
-              <CardHeader className="text-center mt-4">
-                <CardTitle>{t.authCheckEmail}</CardTitle>
+              <div aria-hidden className="grad-bg h-1.5" />
+              <CardHeader className="mt-4 text-center">
+                <div className="mx-auto mb-2 flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-chart-3/25 to-primary/15">
+                  <Mail className="size-5 text-chart-3" />
+                </div>
+                <CardTitle className="text-xl font-extrabold">{t.authCheckEmail}</CardTitle>
                 <CardDescription>
-                  {t.authCodeSent} {step.email}
+                  {t.authCodeSent} <span className="font-semibold text-foreground">{step.email}</span>
                 </CardDescription>
               </CardHeader>
               <form onSubmit={handleOtpSubmit}>
@@ -280,16 +297,12 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
                       </InputOTPGroup>
                     </InputOTP>
                   </div>
-                  {error && (
-                    <p className="mt-2 text-sm text-red-500 text-center">
-                      {error}
-                    </p>
-                  )}
-                  <p className="text-sm text-muted-foreground text-center mt-4">
+                  {error && <p className="mt-3 text-center text-sm text-destructive">{error}</p>}
+                  <p className="mt-4 text-center text-sm text-muted-foreground">
                     {t.authNoCode}{" "}
                     <Button
                       variant="link"
-                      className="p-0 h-auto"
+                      className="h-auto p-0"
                       onClick={() => setStep("signIn")}
                     >
                       {t.authTryAgain}
@@ -299,18 +312,18 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
                 <CardFooter className="flex-col gap-2">
                   <Button
                     type="submit"
-                    className="w-full"
+                    className="w-full gap-2"
                     disabled={isLoading || otp.length !== 6}
                   >
                     {isLoading ? (
                       <>
-                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        <Loader2 className="h-4 w-4 animate-spin" />
                         {t.authVerifying}
                       </>
                     ) : (
                       <>
                         {t.authVerify}
-                        <ArrowRight className="ml-2 h-4 w-4" />
+                        <ArrowRight className="h-4 w-4 rtl:-scale-x-100" />
                       </>
                     )}
                   </Button>
@@ -319,7 +332,7 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
                     variant="ghost"
                     onClick={() => setStep("signIn")}
                     disabled={isLoading}
-                    className="w-full"
+                    className="w-full text-muted-foreground"
                   >
                     {t.authUseDifferentEmail}
                   </Button>
@@ -328,18 +341,20 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
             </>
           )}
 
-          <div className="py-4 px-6 text-xs text-center text-muted-foreground bg-muted border-t rounded-b-lg">
+          <div className="flex items-center justify-center gap-1.5 border-t bg-muted/50 px-6 py-3.5 text-xs text-muted-foreground">
+            <ShieldCheck className="size-3.5" />
             {t.authSecuredBy}{" "}
             <a
               href="https://freebuff.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline hover:text-primary transition-colors"
+              className="underline transition-colors hover:text-primary"
             >
               freebuff.com
             </a>
           </div>
         </Card>
+          </motion.div>
         </div>
       </div>
     </div>

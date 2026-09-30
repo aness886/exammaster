@@ -1,22 +1,20 @@
 import { useAction } from "convex/react";
+import { motion } from "framer-motion";
 import { api } from "@/convex/_generated/api";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { useAuth } from "@/hooks/use-auth";
 import { useAccess } from "@/hooks/use-access";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import { useI18n, formatDZD } from "@/i18n/i18n";
-import logo from "@/assets/logo.svg";
+import { useI18n } from "@/i18n/i18n";
+import { AppShell } from "@/components/AppShell";
+import { TrophyArt } from "@/components/Illustrations";
 import { Check, Loader2, Lock, ShieldCheck, Sparkles, Timer, TrendingUp } from "lucide-react";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
 
 const PERKS = ["perk1", "perk2", "perk3", "perk4", "perk5"] as const;
 
 export default function Pricing() {
-  const { user } = useAuth();
   const access = useAccess();
   const { t, locale } = useI18n();
   const createCheckout = useAction(api.payments.createCheckoutSession);
@@ -48,50 +46,52 @@ export default function Pricing() {
     });
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b border-border/60 bg-background/80 backdrop-blur-md">
-        <div className="mx-auto flex h-16 w-full max-w-4xl items-center justify-between px-4 sm:px-6">
-          <Link to="/dashboard" className="flex items-center gap-2.5">
-            <img src={logo} alt="QuizHall" className="size-8 rounded-lg" />
-            <span className="text-[17px] font-bold tracking-tight">QuizHall</span>
-          </Link>
-          <div className="flex items-center gap-2">
-            <LanguageSwitcher compact />
-            <ThemeToggle />
-            <Button asChild variant="outline" size="sm">
-              <Link to="/dashboard">{t.dashboardShort}</Link>
-            </Button>
-          </div>
-        </div>
-      </header>
+    <AppShell width="max-w-4xl" crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: t.semesterPass }]}>
+      <div className="text-center">
+        <Badge variant="outline" className="gap-1.5 border-primary/25 bg-primary/5 px-3 py-1 text-primary">
+          <Sparkles className="size-3.5" />
+          {t.onePaymentSemester}
+        </Badge>
+        <h1 className="mt-5 text-balance text-4xl font-extrabold tracking-tight sm:text-5xl">
+          {t.semesterPass}
+        </h1>
+        <p className="mx-auto mt-3 max-w-lg text-pretty text-muted-foreground">{t.pricingBody}</p>
+      </div>
 
-      <main className="mx-auto w-full max-w-4xl px-4 py-14 sm:px-6">
-        <div className="text-center">
-          <Badge variant="outline" className="gap-1.5 border-primary/25 bg-primary/5 px-3 py-1 text-primary">
-            <Sparkles className="size-3.5" />
-            {t.onePaymentSemester}
-          </Badge>
-          <h1 className="mt-5 text-4xl font-extrabold tracking-tight">{t.semesterPass}</h1>
-          <p className="mx-auto mt-3 max-w-lg text-muted-foreground">{t.pricingBody}</p>
-        </div>
-
-        <Card className="card-soft mx-auto mt-10 max-w-md py-0">
-          <CardContent className="py-8 text-center">
-            <p className="text-sm font-medium uppercase tracking-wide text-muted-foreground">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.1, ease: [0.21, 0.47, 0.32, 0.98] }}
+        className="mx-auto mt-10 max-w-md"
+      >
+        <Card className="card-lift relative overflow-hidden py-0 glow-primary">
+          <div aria-hidden className="grad-bg h-1.5" />
+          <CardContent className="px-6 py-8 text-center">
+            <TrophyArt className="mx-auto w-28" />
+            <p className="mt-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
               {t.allAccessPass}
             </p>
             <div className="mt-3 flex items-end justify-center gap-1">
-              <span className="text-6xl font-extrabold tracking-tight">350 DZD</span>
-              <span className="mb-2 text-muted-foreground">{t.perSemester}</span>
+              <span className="text-6xl font-extrabold tracking-tight">350</span>
+              <span className="mb-2 text-xl font-bold text-muted-foreground">DZD</span>
+              <span className="mb-2 text-sm text-muted-foreground">{t.perSemester}</span>
             </div>
             <p className="mt-1 text-xs text-muted-foreground">{t.daysOfAccess}</p>
 
             <ul className="mx-auto mt-7 max-w-xs space-y-2.5 text-start">
-              {PERKS.map((perk) => (
-                <li key={perk} className="flex items-start gap-2.5 text-sm">
-                  <Check className="mt-0.5 size-4 shrink-0 text-chart-2" />
+              {PERKS.map((perk, i) => (
+                <motion.li
+                  key={perk}
+                  initial={{ opacity: 0, x: -8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.3, delay: 0.2 + i * 0.06 }}
+                  className="flex items-start gap-2.5 text-sm"
+                >
+                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-chart-2/15 text-chart-2">
+                    <Check className="size-3" />
+                  </span>
                   <span>{t[perk]}</span>
-                </li>
+                </motion.li>
               ))}
             </ul>
 
@@ -110,7 +110,7 @@ export default function Pricing() {
               </div>
             ) : (
               <div className="mt-8 space-y-3">
-                <Button onClick={buy} disabled={buying} className="w-full gap-2" size="lg">
+                <Button onClick={buy} disabled={buying} className="h-12 w-full gap-2" size="lg">
                   {buying ? (
                     <>
                       <Loader2 className="size-4 animate-spin" />
@@ -124,28 +124,34 @@ export default function Pricing() {
                   )}
                 </Button>
                 {error && <p className="text-sm text-destructive">{error}</p>}
-                <p className="text-xs text-muted-foreground">{t.paymentHint}</p>
+                <p className="text-xs leading-relaxed text-muted-foreground">{t.paymentHint}</p>
               </div>
             )}
           </CardContent>
         </Card>
+      </motion.div>
 
-        <div className="mx-auto mt-10 grid max-w-2xl gap-4 sm:grid-cols-3">
-          {[
-            { icon: Timer, title: t.featureRealTiming, body: t.featureRealTimingBody },
-            { icon: TrendingUp, title: t.featureTrackProgress, body: t.featureTrackProgressBody },
-            { icon: ShieldCheck, title: t.featureOneTime, body: t.featureOneTimeBody },
-          ].map((f) => (
-            <div key={f.title} className="rounded-xl border border-border/70 bg-card p-4 text-center">
-              <div className="mx-auto flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <f.icon className="size-4" />
-              </div>
-              <p className="mt-2.5 text-sm font-semibold">{f.title}</p>
-              <p className="mt-0.5 text-xs text-muted-foreground">{f.body}</p>
+      <div className="mx-auto mt-10 grid max-w-2xl gap-4 sm:grid-cols-3">
+        {[
+          { icon: Timer, title: t.featureRealTiming, body: t.featureRealTimingBody },
+          { icon: TrendingUp, title: t.featureTrackProgress, body: t.featureTrackProgressBody },
+          { icon: ShieldCheck, title: t.featureOneTime, body: t.featureOneTimeBody },
+        ].map((f, i) => (
+          <motion.div
+            key={f.title}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.3 + i * 0.07 }}
+            className="card-lift p-4 text-center"
+          >
+            <div className="mx-auto flex size-10 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/18 to-chart-4/10 text-primary ring-1 ring-inset ring-foreground/10">
+              <f.icon className="size-[18px]" />
             </div>
-          ))}
-        </div>
-      </main>
-    </div>
+            <p className="mt-3 text-sm font-bold">{f.title}</p>
+            <p className="mt-0.5 text-xs text-muted-foreground">{f.body}</p>
+          </motion.div>
+        ))}
+      </div>
+    </AppShell>
   );
 }

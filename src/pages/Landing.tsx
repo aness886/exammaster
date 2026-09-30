@@ -1,12 +1,18 @@
 import { motion } from "framer-motion";
 import {
   ArrowRight,
+  Check,
   Clock,
   FileUp,
+  GraduationCap,
+  Infinity,
   ListChecks,
+  ShieldCheck,
   Sparkles,
+  Star,
   Target,
   TrendingUp,
+  Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -14,16 +20,26 @@ import { useAuth } from "@/hooks/use-auth";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useI18n } from "@/i18n/i18n";
-import logo from "@/assets/logo.svg";
+import { Brand } from "@/components/Brand";
+import { AmbientBackdrop, StatTile } from "@/components/AppShell";
+import { AnswerSheetArt } from "@/components/Illustrations";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
   show: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, delay: i * 0.08, ease: [0.21, 0.47, 0.32, 0.98] as const },
+    transition: { duration: 0.55, delay: i * 0.07, ease: [0.21, 0.47, 0.32, 0.98] as const },
   }),
 };
+
+const featureTones = [
+  "from-primary/18 to-primary/5 text-primary",
+  "from-chart-3/22 to-chart-3/5 text-chart-3",
+  "from-chart-2/20 to-chart-2/5 text-chart-2",
+  "from-chart-4/20 to-chart-4/5 text-chart-4",
+  "from-chart-5/20 to-chart-5/5 text-chart-5",
+];
 
 export default function Landing() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -38,39 +54,48 @@ export default function Landing() {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      {/* Nav */}
-      <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
-          <a href="/" className="flex items-center gap-2.5">
-            <img src={logo} alt="QuizHall" className="size-8 rounded-lg" />
-            <span className="text-[17px] font-bold tracking-tight">QuizHall</span>
-          </a>
-          <nav className="hidden items-center gap-8 text-sm font-medium text-muted-foreground md:flex">
-            <a href="#features" className="transition-colors hover:text-foreground">
+    <div className="relative min-h-screen bg-background text-foreground">
+      <AmbientBackdrop />
+
+      <div className="relative z-10">
+      {/* ---------------------------------------------------------------- nav */}
+      <header className="sticky top-0 z-40 border-b border-border/50 glass">
+        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+          <Brand />
+          <nav className="hidden items-center gap-1 text-sm font-medium text-muted-foreground md:flex">
+            <a
+              href="#features"
+              className="rounded-lg px-3 py-2 transition-colors hover:bg-accent/60 hover:text-foreground"
+            >
               {t.landingFeatures}
             </a>
-            <a href="#how" className="transition-colors hover:text-foreground">
+            <a
+              href="#how"
+              className="rounded-lg px-3 py-2 transition-colors hover:bg-accent/60 hover:text-foreground"
+            >
               {t.landingHowNav}
             </a>
           </nav>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <LanguageSwitcher compact />
             <ThemeToggle />
             {!isLoading && isAuthenticated ? (
-              <Button asChild>
+              <Button asChild size="sm" className="ms-1 gap-1.5">
                 <a href="/dashboard">
                   {t.goToDashboard}
-                  <ArrowRight className="size-4" />
+                  <ArrowRight className="size-4 rtl:-scale-x-100" />
                 </a>
               </Button>
             ) : (
               <>
-                <Button asChild variant="ghost" className="hidden sm:inline-flex">
+                <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
                   <a href="/auth">{t.signIn}</a>
                 </Button>
-                <Button asChild>
-                  <a href="/auth">{t.getStarted}</a>
+                <Button asChild size="sm" className="ms-1 gap-1.5">
+                  <a href="/auth">
+                    {t.getStarted}
+                    <ArrowRight className="size-4 rtl:-scale-x-100" />
+                  </a>
                 </Button>
               </>
             )}
@@ -78,150 +103,172 @@ export default function Landing() {
         </div>
       </header>
 
-      {/* Hero */}
-      <section className="grid-bg relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/0 via-background/40 to-background" />
-        <div className="relative mx-auto flex w-full max-w-6xl flex-col items-center px-4 pb-20 pt-20 text-center sm:px-6 sm:pb-24 sm:pt-28">
-          <motion.div variants={fadeUp} initial="hidden" animate="show" custom={0}>
-            <Badge
-              variant="outline"
-              className="gap-1.5 border-primary/25 bg-primary/5 px-3 py-1 text-primary"
+      {/* --------------------------------------------------------------- hero */}
+      <section className="relative overflow-hidden">
+        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pb-16 pt-14 sm:px-6 sm:pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
+          <div className="text-center lg:text-start">
+            <motion.div variants={fadeUp} initial="hidden" animate="show" custom={0}>
+              <Badge
+                variant="outline"
+                className="gap-1.5 border-primary/25 bg-primary/5 px-3 py-1.5 text-primary"
+              >
+                <Sparkles className="size-3.5" />
+                {t.landingBadge}
+              </Badge>
+            </motion.div>
+
+            <motion.h1
+              variants={fadeUp}
+              initial="hidden"
+              animate="show"
+              custom={1}
+              className="mt-6 text-balance text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl"
             >
-              <Sparkles className="size-3.5" />
-              {t.landingBadge}
-            </Badge>
-          </motion.div>
+              {t.landingHeroTitle1}{" "}
+              <span className="grad-text animate-shimmer">{t.landingHeroTitle2}</span>
+            </motion.h1>
 
-          <motion.h1
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={1}
-            className="mt-6 max-w-3xl text-balance text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl"
-          >
-            {t.landingHeroTitle1}{" "}
-            <span className="bg-gradient-to-r from-primary to-chart-2 bg-clip-text text-transparent">
-              {t.landingHeroTitle2}
-            </span>
-          </motion.h1>
+            <motion.p
+              variants={fadeUp}
+              initial="hidden"
+              animate="show"
+              custom={2}
+              className="mt-5 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
+            >
+              {t.landingHeroBody}
+            </motion.p>
 
-          <motion.p
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={2}
-            className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
-          >
-            {t.landingHeroBody}
-          </motion.p>
+            <motion.div
+              variants={fadeUp}
+              initial="hidden"
+              animate="show"
+              custom={3}
+              className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row lg:justify-start"
+            >
+              <Button size="lg" asChild className="h-12 gap-2 px-7 text-[15px] glow-primary">
+                <a href="/auth">
+                  {t.landingCta}
+                  <ArrowRight className="size-4 rtl:-scale-x-100" />
+                </a>
+              </Button>
+              <Button size="lg" variant="outline" asChild className="h-12 gap-2 px-7 text-[15px]">
+                <a href="#how">
+                  {t.landingHow}
+                  <ArrowRight className="size-4 rtl:-scale-x-100" />
+                </a>
+              </Button>
+            </motion.div>
 
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={3}
-            className="mt-8 flex flex-col items-center gap-3 sm:flex-row"
-          >
-            <Button size="lg" asChild className="h-12 px-7 text-[15px]">
-              <a href="/auth">
-                {t.landingCta}
-                <ArrowRight className="size-4" />
-              </a>
-            </Button>
-            <Button size="lg" variant="outline" asChild className="h-12 px-7 text-[15px]">
-              <a href="#how">{t.landingHow}</a>
-            </Button>
-          </motion.div>
-
-          {/* Exam card mock */}
-          <motion.div
-            initial={{ opacity: 0, y: 40, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.35, ease: [0.21, 0.47, 0.32, 0.98] }}
-            className="mt-16 w-full max-w-2xl"
-          >
-            <div className="card-soft overflow-hidden text-left">
-              <div className="flex items-center justify-between border-b border-border/70 bg-muted/40 px-5 py-3">
-                <div className="flex items-center gap-2">
-                  <span className="size-2.5 rounded-full bg-chart-3" />
-                  <span className="text-sm font-semibold">{t.mockExamTitle}</span>
-                </div>
-                <span className="rounded-md bg-primary/10 px-2 py-0.5 font-mono text-xs font-semibold text-primary">
-                  00:12:47
+            <motion.div
+              variants={fadeUp}
+              initial="hidden"
+              animate="show"
+              custom={4}
+              className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-muted-foreground lg:justify-start"
+            >
+              {[
+                { icon: ShieldCheck, label: t.featureOneTime },
+                { icon: Zap, label: t.featureTrackProgress },
+                { icon: Star, label: t.featureRealTiming },
+              ].map(({ icon: Icon, label }) => (
+                <span key={label} className="flex items-center gap-1.5">
+                  <Icon className="size-3.5 text-primary" />
+                  {label}
                 </span>
-              </div>
-              <div className="space-y-4 px-5 py-5">
-                <div className="flex items-start gap-3">
-                  <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md bg-primary text-[11px] font-bold text-primary-foreground">
-                    8
-                  </span>
-                  <p className="text-sm font-medium leading-relaxed">
-                    Which organelle is primarily responsible for ATP synthesis in
-                    eukaryotic cells?
-                  </p>
-                </div>
-                <div className="ml-9 space-y-2">
-                  {[
-                    { label: "A", text: "Ribosome", correct: false },
-                    { label: "B", text: "Mitochondrion", correct: true },
-                    { label: "C", text: "Golgi apparatus", correct: false },
-                    { label: "D", text: "Lysosome", correct: false },
-                  ].map((opt) => (
-                    <div
-                      key={opt.label}
-                      className={
-                        opt.correct
-                          ? "flex items-center gap-3 rounded-lg border border-chart-2/40 bg-chart-2/10 px-3.5 py-2.5"
-                          : "flex items-center gap-3 rounded-lg border border-border/70 px-3.5 py-2.5"
-                      }
-                    >
-                      <span
-                        className={
-                          opt.correct
-                            ? "flex size-6 items-center justify-center rounded-md bg-chart-2 text-[11px] font-bold text-white"
-                            : "flex size-6 items-center justify-center rounded-md bg-muted text-[11px] font-semibold text-muted-foreground"
-                        }
-                      >
-                        {opt.label}
-                      </span>
-                      <span className="text-sm">{opt.text}</span>
-                    </div>
-                  ))}
+              ))}
+            </motion.div>
+          </div>
+
+          {/* Illustration + floating stat cards */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9, y: 24 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2, ease: [0.21, 0.47, 0.32, 0.98] }}
+            className="relative mx-auto w-full max-w-sm lg:max-w-none"
+          >
+            <div
+              aria-hidden
+              className="blob animate-pulse-ring -inset-10 start-1/2 size-72 -translate-x-1/2 bg-primary/30 rtl:translate-x-1/2"
+            />
+            <AnswerSheetArt className="relative w-full drop-shadow-2xl" />
+
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.55, duration: 0.5 }}
+              className="absolute -start-2 top-6 animate-float"
+            >
+              <div className="card-soft flex items-center gap-2.5 px-3.5 py-2.5">
+                <span className="flex size-8 items-center justify-center rounded-xl bg-chart-2/15 text-chart-2">
+                  <Check className="size-4" />
+                </span>
+                <div className="leading-tight">
+                  <p className="text-sm font-bold">12/12</p>
+                  <p className="text-[11px] text-muted-foreground">{t.answerReview}</p>
                 </div>
               </div>
-              <div className="flex items-center justify-between border-t border-border/70 px-5 py-3">
-                <div className="flex gap-1.5">
-                  {Array.from({ length: 12 }).map((_, i) => (
-                    <span
-                      key={i}
-                      className={
-                        i === 7
-                          ? "size-5 rounded-md bg-primary text-center text-[10px] font-bold leading-5 text-primary-foreground"
-                          : i < 7
-                            ? "size-5 rounded-md bg-primary/15 text-center text-[10px] font-semibold leading-5 text-primary"
-                            : "size-5 rounded-md bg-muted text-center text-[10px] font-semibold leading-5 text-muted-foreground"
-                      }
-                    >
-                      {i + 1}
-                    </span>
-                  ))}
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.7, duration: 0.5 }}
+              className="absolute -end-2 bottom-10 animate-float"
+              style={{ animationDelay: "1.4s" }}
+            >
+              <div className="card-soft flex items-center gap-2.5 px-3.5 py-2.5">
+                <span className="flex size-8 items-center justify-center rounded-xl bg-chart-3/20 text-chart-3">
+                  <Clock className="size-4" />
+                </span>
+                <div className="leading-tight">
+                  <p className="font-mono text-sm font-bold tabular-nums">00:12:47</p>
+                  <p className="text-[11px] text-muted-foreground">{t.timeLeftLabel}</p>
                 </div>
-                <span className="text-xs text-muted-foreground">Question 8 of 12</span>
               </div>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </section>
 
-      {/* Features */}
-      <section id="features" className="border-t border-border/60 bg-card/50 py-20 sm:py-24">
+      {/* ------------------------------------------------------------- ticker */}
+      <section className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <div className="grid gap-3 sm:grid-cols-3">
+          {[
+            {
+              icon: GraduationCap,
+              label: t.tickerQuestions,
+              value: "300+",
+              tone: "primary" as const,
+            },
+            { icon: ShieldCheck, label: t.tickerPass, value: "350 DZD", tone: "amber" as const },
+            { icon: Infinity, label: t.tickerAttempts, value: "∞", tone: "green" as const },
+          ].map((s, i) => (
+            <motion.div
+              key={s.label}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.45, delay: i * 0.07 }}
+            >
+              <StatTile icon={<s.icon className="size-5" />} label={s.label} value={s.value} tone={s.tone} />
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------------ features */}
+      <section id="features" className="relative py-20 sm:py-24">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+            <Badge variant="outline" className="border-primary/25 bg-primary/5 text-primary">
+              {t.landingFeatures}
+            </Badge>
+            <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">
               {t.landingFeaturesTitle}
             </h2>
-            <p className="mt-3 text-muted-foreground">{t.landingFeaturesBody}</p>
+            <p className="mt-3 text-pretty text-muted-foreground">{t.landingFeaturesBody}</p>
           </div>
+
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((f, i) => (
               <motion.div
@@ -230,33 +277,51 @@ export default function Landing() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.45, delay: i * 0.06 }}
-                className="card-soft group p-6 transition-shadow hover:shadow-[0_1px_2px_rgba(16,24,40,0.04),0_12px_32px_-12px_rgba(16,24,40,0.18)]"
+                className="card-lift group relative overflow-hidden p-6"
               >
-                <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                  <f.icon className="size-5" />
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute -end-10 -top-10 size-32 rounded-full bg-primary/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
+                />
+                <div
+                  className={`relative flex size-11 items-center justify-center rounded-2xl bg-gradient-to-br ${featureTones[i % featureTones.length]} ring-1 ring-inset ring-foreground/10`}
+                >
+                  <f.icon className="hover-zoom-icon size-5" />
                 </div>
-                <h3 className="mt-4 text-base font-semibold">{f.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{f.body}</p>
+                <h3 className="relative mt-4 text-base font-bold">{f.title}</h3>
+                <p className="relative mt-1.5 text-sm leading-relaxed text-muted-foreground">{f.body}</p>
               </motion.div>
             ))}
-            {/* Fill the 3x2 grid */}
+
+            {/* Pass card fills the grid and carries the primary CTA */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.45, delay: 5 * 0.06 }}
-              className="card-soft flex flex-col justify-between bg-primary p-6 text-primary-foreground"
+              className="group relative flex flex-col justify-between overflow-hidden rounded-2xl p-6 text-white shadow-[0_20px_50px_-25px_rgba(16,24,40,0.6)]"
             >
-              <div>
-                <h3 className="text-lg font-bold">{t.landingPassCardTitle}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-primary-foreground/80">
-                  {t.landingPassCardBody}
-                </p>
+              <div aria-hidden className="grad-bg absolute inset-0 opacity-95" />
+              <div
+                aria-hidden
+                className="absolute inset-0 bg-[radial-gradient(circle_at_80%_0%,rgba(255,255,255,0.28),transparent_55%)]"
+              />
+              <div className="relative">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-2.5 py-1 text-xs font-semibold">
+                  <Sparkles className="size-3.5" />
+                  350 DZD
+                </span>
+                <h3 className="mt-4 text-lg font-extrabold">{t.landingPassCardTitle}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-white/85">{t.landingPassCardBody}</p>
               </div>
-              <Button asChild variant="secondary" className="mt-5 w-fit bg-white/15 text-primary-foreground hover:bg-white/25">
+              <Button
+                asChild
+                variant="secondary"
+                className="relative mt-6 w-fit gap-2 bg-white text-[#0b2b33] hover:bg-white/90"
+              >
                 <a href="/auth">
                   {t.landingGetPass}
-                  <ArrowRight className="size-4" />
+                  <ArrowRight className="size-4 rtl:-scale-x-100" />
                 </a>
               </Button>
             </motion.div>
@@ -264,14 +329,23 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* How it works */}
-      <section id="how" className="py-20 sm:py-24">
+      {/* --------------------------------------------------------- how it works */}
+      <section id="how" className="relative py-20 sm:py-24">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{t.howTitle}</h2>
-            <p className="mt-3 text-muted-foreground">{t.howBody}</p>
+            <Badge variant="outline" className="border-chart-4/30 bg-chart-4/10 text-chart-4">
+              {t.howTitle}
+            </Badge>
+            <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">
+              {t.howBody}
+            </h2>
           </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+
+          <div className="relative mt-14 grid gap-5 md:grid-cols-3">
+            <div
+              aria-hidden
+              className="absolute inset-x-[16%] top-7 hidden h-px bg-gradient-to-r from-transparent via-primary/35 to-transparent md:block"
+            />
             {[
               { step: "1", title: t.howStep1Title, body: t.howStep1Body },
               { step: "2", title: t.howStep2Title, body: t.howStep2Body },
@@ -279,16 +353,16 @@ export default function Landing() {
             ].map((s, i) => (
               <motion.div
                 key={s.step}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.45, delay: i * 0.08 }}
-                className="relative rounded-xl border border-border/70 bg-card p-6"
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className="card-lift relative p-6 text-center"
               >
-                <span className="flex size-9 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
+                <span className="relative mx-auto flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-chart-4 text-lg font-extrabold text-white shadow-[0_12px_30px_-14px_rgba(16,24,40,0.7)]">
                   {s.step}
                 </span>
-                <h3 className="mt-4 font-semibold">{s.title}</h3>
+                <h3 className="mt-4 font-bold">{s.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
               </motion.div>
             ))}
@@ -296,33 +370,58 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* CTA */}
+      {/* ----------------------------------------------------------------- CTA */}
       <section className="px-4 pb-20 sm:px-6 sm:pb-24">
-        <div className="mx-auto max-w-6xl overflow-hidden rounded-2xl bg-primary px-6 py-14 text-center text-primary-foreground sm:px-12">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            {t.landingCtaTitle}
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-primary-foreground/80">
-            {t.landingCtaBody}
-          </p>
-          <Button asChild size="lg" variant="secondary" className="mt-8 h-12 bg-white px-8 text-[15px] text-primary hover:bg-white/90">
-            <a href="/auth">
-              {t.landingCta}
-              <ArrowRight className="size-4" />
-            </a>
-          </Button>
-        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.5 }}
+          className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl px-6 py-16 text-center text-white sm:px-12"
+        >
+          <div aria-hidden className="grad-bg absolute inset-0" />
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(255,255,255,0.3),transparent_60%)]"
+          />
+          <div aria-hidden className="blob -top-20 start-1/2 size-72 -translate-x-1/2 bg-white/25 rtl:translate-x-1/2" />
+          <div className="relative">
+            <h2 className="text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">
+              {t.landingCtaTitle}
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-pretty text-white/85">{t.landingCtaBody}</p>
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <Button
+                asChild
+                size="lg"
+                variant="secondary"
+                className="h-12 gap-2 bg-white px-8 text-[15px] text-[#0b2b33] hover:bg-white/90"
+              >
+                <a href="/auth">
+                  {t.landingCta}
+                  <ArrowRight className="size-4 rtl:-scale-x-100" />
+                </a>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="h-12 border-white/40 bg-white/10 px-8 text-[15px] text-white hover:bg-white/20"
+              >
+                <a href="#features">{t.landingFeatures}</a>
+              </Button>
+            </div>
+          </div>
+        </motion.div>
       </section>
 
       <footer className="border-t border-border/60 py-8">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-3 px-4 text-sm text-muted-foreground sm:flex-row sm:px-6">
-          <div className="flex items-center gap-2">
-            <img src={logo} alt="QuizHall" className="size-5 rounded" />
-            <span className="font-semibold text-foreground">QuizHall</span>
-          </div>
+          <Brand size="sm" />
           <p>{t.landingFooterTag}</p>
         </div>
       </footer>
+      </div>
     </div>
   );
 }

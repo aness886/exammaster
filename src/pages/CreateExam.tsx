@@ -15,21 +15,19 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useAuth } from "@/hooks/use-auth";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { useI18n } from "@/i18n/i18n";
-import logo from "@/assets/logo.svg";
+import { AppShell, PageTitle } from "@/components/AppShell";
 import {
-  ArrowLeft,
   CheckCircle2,
   FileUp,
   Loader2,
   Plus,
   Trash2,
   TriangleAlert,
+  Upload,
 } from "lucide-react";
-import { useMemo, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { useRef, useState } from "react";
+import { useNavigate } from "react-router";
 import { parseQuestionText, SAMPLE_QUESTIONS, type ParsedQuestion } from "@/lib/parse-questions";
 import { extractTextFromFile, IMPORT_ACCEPT } from "@/lib/extract-text";
 
@@ -125,35 +123,23 @@ export default function CreateExam() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b border-border/60 bg-background/80 backdrop-blur-md">
-        <div className="mx-auto flex h-16 w-full max-w-4xl items-center justify-between px-4 sm:px-6">
-          <Link to="/dashboard" className="flex items-center gap-2.5">
-            <img src={logo} alt="QuizHall" className="size-8 rounded-lg" />
-            <span className="text-[17px] font-bold tracking-tight">QuizHall</span>
-          </Link>
-          <div className="flex items-center gap-2">
-            <LanguageSwitcher compact />
-            <ThemeToggle />
-            <Button asChild variant="outline" size="sm" className="gap-2">
-              <Link to="/dashboard">
-                <ArrowLeft className="size-4" />
-                {t.backToDashboard}
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </header>
+    <AppShell
+      width="max-w-4xl"
+      crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: t.createExamTitle }]}
+    >
+      <PageTitle
+        icon={<Upload className="size-5" />}
+        title={t.createExamTitle}
+        subtitle={t.createExamBody}
+        actions={
+          <Badge variant="outline" className="border-chart-2/30 bg-chart-2/10 text-chart-2">
+            {t.adminUpload}
+          </Badge>
+        }
+      />
 
-      <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
-        <Badge variant="outline" className="border-chart-2/30 bg-chart-2/10 text-chart-2">
-          {t.adminUpload}
-        </Badge>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight">{t.createExamTitle}</h1>
-        <p className="mt-1 text-muted-foreground">{t.createExamBody}</p>
-
-        {/* Import panel */}
-        <Card className="mt-8 border-border/70 py-0">
+      {/* Import panel */}
+        <Card className="mt-8 card-lift py-0">
           <CardContent className="py-5">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
@@ -406,10 +392,10 @@ export default function CreateExam() {
         )}
 
         {/* Sticky save bar */}
-        <div className="sticky bottom-4 mt-8">
-          <div className="card-soft flex items-center justify-between px-5 py-3.5">
+        <div className="sticky bottom-4 mt-8 z-30">
+          <div className="card-soft flex items-center justify-between gap-3 px-5 py-3.5">
             <p className="text-sm text-muted-foreground">
-              <span className="font-semibold text-foreground">{validQuestions.length}</span>{" "}
+              <span className="font-bold text-foreground">{validQuestions.length}</span>{" "}
               {validQuestions.length === 1 ? t.validQuestions : t.validQuestionsPlural} · {duration} {t.min}
             </p>
             <Button onClick={handleSave} disabled={!canSave} className="gap-2">
@@ -417,7 +403,6 @@ export default function CreateExam() {
             </Button>
           </div>
         </div>
-      </main>
-    </div>
+    </AppShell>
   );
 }

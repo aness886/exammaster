@@ -1,15 +1,15 @@
 import { useQuery, useAction } from "convex/react";
+import { motion } from "framer-motion";
 import { api } from "@/convex/_generated/api";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { useAccess } from "@/hooks/use-access";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { useI18n, formatDZD } from "@/i18n/i18n";
-import logo from "@/assets/logo.svg";
-import { ArrowLeft, CheckCircle2, CreditCard, Loader2 } from "lucide-react";
+import { AppShell, PageTitle } from "@/components/AppShell";
+import { EmptyState, TrophyArt } from "@/components/Illustrations";
+import { CheckCircle2, CreditCard, History, Loader2, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 
@@ -54,30 +54,18 @@ export default function Billing() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b border-border/60 bg-background/80 backdrop-blur-md">
-        <div className="mx-auto flex h-16 w-full max-w-3xl items-center justify-between px-4 sm:px-6">
-          <Link to="/dashboard" className="flex items-center gap-2.5">
-            <img src={logo} alt="QuizHall" className="size-8 rounded-lg" />
-            <span className="text-[17px] font-bold tracking-tight">QuizHall</span>
-          </Link>
-          <div className="flex items-center gap-2">
-            <LanguageSwitcher compact />
-            <ThemeToggle />
-            <Button asChild variant="outline" size="sm" className="gap-2">
-              <Link to="/dashboard">
-                <ArrowLeft className="size-4" />
-                {t.dashboardShort}
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </header>
-
-      <main className="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6">
-        {/* Success banner */}
-        {paid && (
-          <Card className="mb-6 border-chart-2/40 bg-chart-2/5 py-0">
+    <AppShell
+      width="max-w-3xl"
+      crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: t.yourPass }]}
+    >
+      {/* Success banner */}
+      {paid && (
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+        >
+          <Card className="card-lift border-chart-2/40 bg-chart-2/5 py-0">
             <CardContent className="flex items-start gap-3 py-5">
               {fulfilling ? (
                 <Loader2 className="mt-0.5 size-5 animate-spin text-chart-2" />
@@ -85,7 +73,7 @@ export default function Billing() {
                 <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-chart-2" />
               )}
               <div>
-                <p className="font-semibold">
+                <p className="font-bold">
                   {fulfilling
                     ? t.confirmingPayment
                     : fulfilled
@@ -103,60 +91,77 @@ export default function Billing() {
               </div>
             </CardContent>
           </Card>
-        )}
+        </motion.div>
+      )}
 
-        {/* Pass status */}
-        <Card className="card-soft py-0">
-          <CardContent className="py-6">
-            <div className="flex items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <div className="flex size-11 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <CreditCard className="size-5" />
-                </div>
-                <div>
-                  <h2 className="font-semibold">{t.semesterPassCard}</h2>
-                  <p className="text-sm text-muted-foreground">
-                    {hasActivePass
-                      ? `${t.activeThrough} ${formatDate(access.accessUntil)}`
-                      : t.noActivePassCard}
-                  </p>
-                </div>
+      {/* Pass status */}
+      <div className={paid ? "mt-6" : ""}>
+        <Card className="card-lift relative overflow-hidden py-0">
+          <div aria-hidden className="grad-bg-soft absolute inset-0" />
+          <CardContent className="relative flex flex-wrap items-center justify-between gap-4 py-6">
+            <div className="flex items-center gap-3.5">
+              <span className="flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-chart-4 text-white shadow-[0_10px_26px_-14px_rgba(16,24,40,0.8)]">
+                <CreditCard className="size-5" />
+              </span>
+              <div>
+                <h2 className="font-bold">{t.semesterPassCard}</h2>
+                <p className="text-sm text-muted-foreground">
+                  {hasActivePass
+                    ? `${t.activeThrough} ${formatDate(access.accessUntil)}`
+                    : t.noActivePassCard}
+                </p>
               </div>
-              {hasActivePass ? (
-                <Badge className="bg-chart-2/15 text-chart-2 hover:bg-chart-2/15">Active</Badge>
-              ) : (
-                <Button asChild size="sm">
-                  <Link to="/pricing">{t.buyPass}</Link>
-                </Button>
-              )}
             </div>
-            {hasActivePass && (
-              <p className="mt-4 rounded-lg bg-muted/60 px-3.5 py-2.5 text-sm text-muted-foreground">
-                {t.unlimitedAccessNote}
-              </p>
+            {hasActivePass ? (
+              <Badge className="gap-1.5 bg-chart-2/15 text-chart-2 hover:bg-chart-2/15">
+                <Sparkles className="size-3" />
+                {t.passActiveShort}
+              </Badge>
+            ) : (
+              <Button asChild>
+                <Link to="/pricing">{t.buyPass}</Link>
+              </Button>
             )}
           </CardContent>
         </Card>
+      </div>
 
-        {/* Payment history */}
-        <h3 className="mt-10 text-lg font-semibold tracking-tight">{t.paymentHistory}</h3>
+      {hasActivePass && (
+        <p className="mt-4 rounded-xl border border-border/60 bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
+          {t.unlimitedAccessNote}
+        </p>
+      )}
+
+      {/* Payment history */}
+      <section className="mt-10">
+        <PageTitle icon={<History className="size-5" />} title={t.paymentHistory} />
         {payments === undefined ? (
           <p className="mt-4 text-sm text-muted-foreground">{t.loading}</p>
         ) : history.length === 0 ? (
-          <Card className="mt-4 border-dashed bg-card/50 shadow-none">
-            <CardContent className="py-8 text-center text-sm text-muted-foreground">
-              {t.noPaymentsYet}
-            </CardContent>
-          </Card>
+          <div className="mt-5">
+            <EmptyState
+              compact
+              art={<TrophyArt className="w-full" />}
+              title={t.noPaymentsYet}
+              body={t.billingSupport}
+              action={
+                <Button asChild className="gap-2">
+                  <Link to="/pricing">
+                    <Sparkles className="size-4" />
+                    {t.buyPass}
+                  </Link>
+                </Button>
+              }
+            />
+          </div>
         ) : (
-          <div className="mt-4 space-y-2.5">
+          <div className="mt-5 space-y-2.5">
             {history.map((p) => (
-              <Card key={p._id} className="border-border/70 py-0">
+              <Card key={p._id} className="card-lift py-0">
                 <CardContent className="flex items-center justify-between py-4">
                   <div>
-                    <p className="text-sm font-semibold">
-                      {formatDZD(p.amountPaid, locale)}{" "}
-                      · {t.semesterPassItem}
+                    <p className="text-sm font-bold">
+                      {formatDZD(p.amountPaid, locale)} · {t.semesterPassItem}
                     </p>
                     <p className="mt-0.5 text-xs text-muted-foreground">{formatDate(p.paidAt)}</p>
                   </div>
@@ -175,10 +180,10 @@ export default function Billing() {
             ))}
           </div>
         )}
+      </section>
 
-        <Separator className="my-8" />
-        <p className="text-center text-xs text-muted-foreground">{t.billingSupport}</p>
-      </main>
-    </div>
+      <Separator className="my-8" />
+      <p className="text-center text-xs text-muted-foreground">{t.billingSupport}</p>
+    </AppShell>
   );
 }

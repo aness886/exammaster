@@ -1,4 +1,5 @@
 import { useMutation, useQuery } from "convex/react";
+import { motion } from "framer-motion";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 import { toast } from "sonner";
@@ -25,27 +26,38 @@ import {
 } from "@/components/ui/dialog";
 import { useAuth } from "@/hooks/use-auth";
 import { useAccess } from "@/hooks/use-access";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { useI18n, interpolate } from "@/i18n/i18n";
-import logo from "@/assets/logo.svg";
+import { AppShell, PageTitle, StatTile } from "@/components/AppShell";
+import { EmptyShelfArt, EmptyState, LockArt } from "@/components/Illustrations";
 import {
+  BookOpen,
+  ChevronRight,
+  Clock,
   GraduationCap,
   History,
+  Layers,
   Lock,
-  Plus,
   Pencil,
-  ShieldCheck,
+  Plus,
+  Sparkles,
+  Target,
   Trash2,
-  TrendingUp,
+  Trophy,
 } from "lucide-react";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
+
+const yearTones = [
+  "from-primary/20 to-primary/5 text-primary",
+  "from-chart-4/20 to-chart-4/5 text-chart-4",
+  "from-chart-2/20 to-chart-2/5 text-chart-2",
+  "from-chart-3/22 to-chart-3/5 text-chart-3",
+];
 
 export default function Dashboard() {
-  const { user, signOut } = useAuth();
+  const { user } = useAuth();
   const access = useAccess();
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const years = useQuery(api.exams.listYears);
   const legacyExams = useQuery(api.exams.listExams);
   const attempts = useQuery(api.exams.listMyAttempts);
@@ -53,7 +65,6 @@ export default function Dashboard() {
   const renameYear = useMutation(api.exams.renameYear);
   const removeYear = useMutation(api.exams.removeYear);
   const removeExam = useMutation(api.exams.removeExam);
-  const navigate = useNavigate();
 
   const [yearDialogOpen, setYearDialogOpen] = useState(false);
   const [yearName, setYearName] = useState("");
@@ -61,24 +72,31 @@ export default function Dashboard() {
   const [deleteYearId, setDeleteYearId] = useState<Id<"years"> | null>(null);
   const [deleteLegacyId, setDeleteLegacyId] = useState<string | null>(null);
 
-  const handleSignOut = async () => {
-    await signOut();
-    navigate("/");
+  const openYearDialog = (y?: { _id: Id<"years">; title: string }) => {
+    setEditingYear(y?._id ?? null);
+    setYearName(y?.title ?? "");
+    setYearDialogOpen(true);
   };
 
   const submitYear = async () => {
     if (!yearName.trim()) return;
-    if (editingYear) {
-      await renameYear({ yearId: editingYear, title: yearName });
-    } else {
-      await createYear({ title: yearName });
+    try {
+      if (editingYear) {
+        await renameYear({ yearId: editingYear, title: yearName });
+      } else {
+        await createYear({ title: yearName });
+      }
+      setYearDialogOpen(false);
+      setYearName("");
+      setEditingYear(null);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
     }
-    setYearDialogOpen(false);
-    setYearName("");
-    setEditingYear(null);
   };
 
   const done = attempts ?? [];
+  const totalModules = (years ?? []).reduce((s, y) => s + y.modules.length, 0);
+  const totalExams = legacyExams?.length ?? 0;
   const stats =
     done.length > 0
       ? {
@@ -87,197 +105,287 @@ export default function Dashboard() {
           best: Math.max(...done.map((a) => a.score ?? 0)),
         }
       : null;
-
-  // ---------------------------------------------------------------- header
-  const header = (
-    <header className="border-b border-border/60 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link to="/dashboard" className="flex items-center gap-2.5">
-          <img src={logo} alt="QuizHall" className="size-8 rounded-lg" />
-          <span className="text-[17px] font-bold tracking-tight">QuizHall</span>
-        </Link>
-        <div className="flex items-center gap-2">
-          {access.isAdmin && (
-            <Badge className="gap-1 bg-chart-2/15 text-chart-2 hover:bg-chart-2/15">
-              <ShieldCheck className="size-3" />
-              {t.admin}
-            </Badge>
-          )}
-          <LanguageSwitcher compact />
-          <ThemeToggle />
-          <Button variant="ghost" onClick={() => void handleSignOut()} className="gap-2">
-            {user?.email ?? t.account}
-          </Button>
-        </div>
-      </div>
-    </header>
-  );
+  const legacy = (legacyExams ?? []).filter((e) => !e.moduleId);
+  const firstName = (user?.name ?? user?.email ?? "").split(/[\s@.]/)[0];
 
   return (
-    <div className="min-h-screen bg-background">
-      {header}
-      <main className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
-        {/* Years */}
-        <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h1 className="text-3xl font-bold tracking-tight">{t.yearsTitle}</h1>
-            <p className="mt-1 text-muted-foreground">{t.yearsBody}</p>
+    <AppShell>
+      {/* ------------------------------------------------------------- hero */}
+      <section className="card-lift relative overflow-hidden p-6 sm:p-8">
+        <div aria-hidden className="grad-bg-soft absolute inset-0" />
+        <div
+          aria-hidden
+          className="absolute -end-16 -top-20 size-64 rounded-full bg-chart-4/15 blur-3xl"
+        />
+        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="min-w-0">
+            <Badge variant="outline" className="border-primary/25 bg-background/60 text-primary">
+              <Sparkles className="size-3.5" />
+              {access.isAdmin ? t.adminHint : t.studentHint}
+            </Badge>
+            <h1 className="mt-3 text-balance text-2xl font-extrabold tracking-tight sm:text-4xl">
+              {firstName ? `${t.welcome}, ${firstName}` : t.yearsTitle}
+            </h1>
+            <p className="mt-2 max-w-xl text-pretty text-sm text-muted-foreground sm:text-base">
+              {t.yearsBody}
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {access.isAdmin ? (
+                <Button onClick={() => openYearDialog()} className="gap-2">
+                  <Plus className="size-4" />
+                  {t.addYear}
+                </Button>
+              ) : access.hasAccess ? (
+                <Button asChild className="gap-2">
+                  <Link to="/pricing">
+                    <Trophy className="size-4" />
+                    {t.yourPass}
+                  </Link>
+                </Button>
+              ) : (
+                <Button asChild className="gap-2 glow-primary">
+                  <Link to="/pricing">
+                    <Lock className="size-4" />
+                    {t.buySemesterPass}
+                  </Link>
+                </Button>
+              )}
+            </div>
           </div>
-          {access.isAdmin && (
-            <Button
-              className="gap-2 self-start sm:self-auto"
-              onClick={() => {
-                setEditingYear(null);
-                setYearName("");
-                setYearDialogOpen(true);
-              }}
-            >
-              <Plus className="size-4" />
-              {t.addYear}
-            </Button>
-          )}
-        </div>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {years === undefined && (
-            <p className="col-span-full py-10 text-center text-sm text-muted-foreground">{t.loading}</p>
-          )}
-          {years?.length === 0 && (
-            <Card className="col-span-full border-dashed bg-card/50 shadow-none">
-              <CardContent className="py-12 text-center">
-                <GraduationCap className="mx-auto size-10 text-muted-foreground/50" />
-                <p className="mt-3 font-semibold">{access.isAdmin ? t.noExamsYet : t.noExamsPublished}</p>
-                <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
-                  {access.isAdmin ? t.noExamsYetBody : t.noExamsPublishedBody}
-                </p>
-              </CardContent>
-            </Card>
-          )}
-          {years?.map((y) => (
-            <Card
-              key={y._id}
-              className="group relative border-border/70 py-0 shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-shadow hover:shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_-12px_rgba(16,24,40,0.15)]"
-            >
-              <CardContent className="py-5">
-                <Link to={`/year/${y._id}`} className="flex items-start gap-3">
-                  <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                    <GraduationCap className="size-6" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-lg font-bold group-hover:text-primary">{y.title}</p>
-                    <p className="mt-0.5 text-sm text-muted-foreground">
-                      {interpolate(t.selectedCount, { n: y.modules.length })} · {t.modules}
-                    </p>
-                  </div>
-                </Link>
-                {access.isAdmin && (
-                  <div className="mt-3 flex gap-1">
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="h-7 gap-1 px-2 text-xs text-muted-foreground"
-                      onClick={() => {
-                        setEditingYear(y._id);
-                        setYearName(y.title);
-                        setYearDialogOpen(true);
-                      }}
-                    >
-                      <Pencil className="size-3" />
-                      {t.rename}
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-destructive"
-                      onClick={() => setDeleteYearId(y._id)}
-                    >
-                      <Trash2 className="size-3" />
-                      {t.delete}
-                    </Button>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-        {/* Student quick stats */}
-        {!access.isAdmin && stats && (
-          <div className="mt-10 grid gap-4 sm:grid-cols-3">
-            <StatCard icon={History} label={t.attemptsCompleted} value={stats.count} />
-            <StatCard icon={TrendingUp} label={t.averageScore} value={`${stats.avg}%`} />
-            <StatCard icon={TrendingUp} label={t.bestScore} value={`${stats.best}%`} />
+          <div className="grid w-full shrink-0 gap-3 sm:grid-cols-2 lg:w-80">
+            <StatTile
+              icon={<Layers className="size-5" />}
+              label={t.modules}
+              value={years === undefined ? "—" : totalModules}
+              tone="primary"
+            />
+            <StatTile
+              icon={<Target className="size-5" />}
+              label={t.exams}
+              value={legacyExams === undefined ? "—" : totalExams}
+              tone="violet"
+            />
+            {stats && (
+              <>
+                <StatTile
+                  icon={<History className="size-5" />}
+                  label={t.attemptsCompleted}
+                  value={stats.count}
+                  tone="green"
+                />
+                <StatTile
+                  icon={<Trophy className="size-5" />}
+                  label={t.bestScore}
+                  value={`${stats.best}%`}
+                  tone="amber"
+                />
+              </>
+            )}
           </div>
-        )}
+        </div>
+      </section>
 
-        {!access.isAdmin && !access.hasAccess && (
-          <Card className="mt-6 border-primary/30 bg-primary/5 py-0">
-            <CardContent className="flex flex-col items-start justify-between gap-3 py-4 sm:flex-row sm:items-center">
-              <p className="text-sm font-semibold">{t.studentNoPass}</p>
-              <Button asChild size="sm" className="gap-2 shrink-0">
+      {/* ----------------------------------------------------- pass callout */}
+      {!access.isAdmin && !access.hasAccess && (
+        <motion.section
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className="mt-6"
+        >
+          <div className="group relative overflow-hidden rounded-2xl p-6 text-white sm:p-8">
+            <div aria-hidden className="grad-bg absolute inset-0" />
+            <div
+              aria-hidden
+              className="absolute inset-0 bg-[radial-gradient(circle_at_85%_10%,rgba(255,255,255,0.3),transparent_55%)]"
+            />
+            <LockArt className="pointer-events-none absolute -end-6 -bottom-6 hidden w-40 opacity-25 sm:block" />
+            <div className="relative flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="max-w-md">
+                <h2 className="text-xl font-extrabold">{t.passCtaTitle}</h2>
+                <p className="mt-1.5 text-sm text-white/85">{t.passCtaBody}</p>
+              </div>
+              <Button
+                asChild
+                variant="secondary"
+                className="h-11 shrink-0 gap-2 bg-white px-6 text-[#0b2b33] hover:bg-white/90"
+              >
                 <Link to="/pricing">
-                  <Lock className="size-4" />
                   {t.buySemesterPass}
+                  <ChevronRight className="size-4 rtl:-scale-x-100" />
                 </Link>
               </Button>
-            </CardContent>
-          </Card>
-        )}
+            </div>
+          </div>
+        </motion.section>
+      )}
 
-        {/* Legacy exam bank (exams created before years/modules) */}
-        {legacyExams && legacyExams.filter((e) => !e.moduleId).length > 0 && (
-          <section className="mt-12">
-            <h2 className="text-lg font-semibold tracking-tight">{t.legacyExams}</h2>
-            <div className="mt-4 space-y-3">
-              {legacyExams
-                .filter((e) => !e.moduleId)
-                .map((exam) => (
-                  <Card
-                    key={exam._id}
-                    className="group border-border/70 py-0 shadow-[0_1px_2px_rgba(16,24,40,0.04)]"
-                  >
-                    <CardContent className="flex items-center justify-between gap-4 py-4">
-                      <Link
-                        to={access.isAdmin ? `/edit/${exam._id}` : access.hasAccess ? `/exam/${exam._id}` : "/pricing"}
-                        className="min-w-0 flex-1"
+      {/* ------------------------------------------------------------ years */}
+      <section className="mt-10">
+        <PageTitle
+          icon={<BookOpen className="size-5" />}
+          title={t.yearsTitle}
+          subtitle={access.isAdmin ? t.adminHint : t.studentHint}
+          actions={
+            access.isAdmin ? (
+              <Button onClick={() => openYearDialog()} className="gap-2">
+                <Plus className="size-4" />
+                {t.addYear}
+              </Button>
+            ) : undefined
+          }
+        />
+
+        {years === undefined ? (
+          <YearSkeleton />
+        ) : !years || years.length === 0 ? (
+          <div className="mt-6">
+            <EmptyState
+              art={<EmptyShelfArt className="w-full" />}
+              title={access.isAdmin ? t.emptyYearsTitle : t.noExamsPublished}
+              body={access.isAdmin ? t.emptyYearsBody : t.noExamsPublishedBody}
+              action={
+                access.isAdmin ? (
+                  <Button onClick={() => openYearDialog()} className="gap-2">
+                    <Plus className="size-4" />
+                    {t.addYear}
+                  </Button>
+                ) : undefined
+              }
+            />
+          </div>
+        ) : (
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {years.map((y, i) => (
+              <motion.div
+                key={y._id}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: Math.min(i, 6) * 0.06 }}
+              >
+                <Card className="card-lift group relative overflow-hidden py-0">
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute -end-12 -top-12 size-40 rounded-full bg-primary/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
+                  />
+                  <CardContent className="relative py-5">
+                    <Link to={`/year/${y._id}`} className="flex items-start gap-3.5">
+                      <span
+                        className={`flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${yearTones[i % yearTones.length]} ring-1 ring-inset ring-foreground/10`}
                       >
-                        <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="truncate font-semibold group-hover:text-primary">{exam.title}</h3>
-                          {exam.subject && (
-                            <Badge variant="secondary" className="shrink-0">
-                              {exam.subject}
-                            </Badge>
-                          )}
-                          {!access.isAdmin && !access.hasAccess && (
-                            <Badge variant="outline" className="shrink-0 gap-1 border-primary/30 bg-primary/5 text-primary">
-                              <Lock className="size-3" />
-                              {t.passRequired}
-                            </Badge>
-                          )}
-                        </div>
-                        <p className="mt-1 text-sm text-muted-foreground">
-                          {exam.questionCount} {t.questions} · {exam.durationMinutes} {t.min}
+                        <GraduationCap className="size-5" />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-base font-bold leading-snug transition-colors group-hover:text-primary">
+                          {y.title}
                         </p>
-                      </Link>
-                      {access.isAdmin && (
+                        <p className="mt-1 text-sm text-muted-foreground">
+                          {interpolate(t.modulesCount, { n: y.modules.length })}
+                        </p>
+                      </div>
+                      <ChevronRight className="mt-3 size-4 shrink-0 text-muted-foreground/50 transition-transform duration-300 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
+                    </Link>
+                    {access.isAdmin && (
+                      <div className="mt-4 flex gap-1 border-t border-border/60 pt-3">
                         <Button
                           variant="ghost"
-                          size="icon"
-                          className="shrink-0 text-muted-foreground hover:text-destructive"
-                          onClick={() => setDeleteLegacyId(exam._id)}
+                          size="sm"
+                          className="h-7 gap-1 px-2 text-xs text-muted-foreground"
+                          onClick={() => openYearDialog({ _id: y._id, title: y.title })}
                         >
-                          <Trash2 className="size-4" />
+                          <Pencil className="size-3" />
+                          {t.rename}
                         </Button>
-                      )}
-                    </CardContent>
-                  </Card>
-                ))}
-            </div>
-          </section>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-destructive"
+                          onClick={() => setDeleteYearId(y._id)}
+                        >
+                          <Trash2 className="size-3" />
+                          {t.delete}
+                        </Button>
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
         )}
-      </main>
+      </section>
 
-      {/* Year create / rename dialog */}
+      {/* ----------------------------------------------- legacy exam bank */}
+      {legacy.length > 0 && (
+        <section className="mt-12">
+          <PageTitle icon={<Layers className="size-5" />} title={t.legacyExams} />
+          <div className="mt-6 space-y-3">
+            {legacy.map((exam, i) => (
+              <motion.div
+                key={exam._id}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: Math.min(i, 8) * 0.04 }}
+              >
+                <Card className="card-lift py-0">
+                  <CardContent className="flex items-center justify-between gap-4 py-4">
+                    <Link
+                      to={
+                        access.isAdmin
+                          ? `/edit/${exam._id}`
+                          : access.hasAccess
+                            ? `/exam/${exam._id}`
+                            : "/pricing"
+                      }
+                      className="min-w-0 flex-1"
+                    >
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="truncate font-bold">{exam.title}</h3>
+                        {exam.subject && <Badge variant="secondary">{exam.subject}</Badge>}
+                        {!access.isAdmin && !access.hasAccess && (
+                          <Badge
+                            variant="outline"
+                            className="gap-1 border-primary/30 bg-primary/5 text-primary"
+                          >
+                            <Lock className="size-3" />
+                            {t.passRequired}
+                          </Badge>
+                        )}
+                      </div>
+                      <p className="mt-1 flex flex-wrap items-center gap-x-4 text-sm text-muted-foreground">
+                        <span className="flex items-center gap-1.5">
+                          <Target className="size-3.5" />
+                          {exam.questionCount} {t.questions}
+                        </span>
+                        <span className="flex items-center gap-1.5">
+                          <Clock className="size-3.5" />
+                          {exam.durationMinutes} {t.min}
+                        </span>
+                      </p>
+                    </Link>
+                    {access.isAdmin ? (
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="shrink-0 text-muted-foreground hover:text-destructive"
+                        onClick={() => setDeleteLegacyId(exam._id)}
+                        aria-label={t.delete}
+                      >
+                        <Trash2 className="size-4" />
+                      </Button>
+                    ) : (
+                      <ChevronRight className="size-4 shrink-0 text-muted-foreground/50 rtl:-scale-x-100" />
+                    )}
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* --------------------------------------------------- year dialog */}
       <Dialog open={yearDialogOpen} onOpenChange={setYearDialogOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
@@ -288,6 +396,9 @@ export default function Dashboard() {
             onChange={(e) => setYearName(e.target.value)}
             placeholder={t.yearNamePlaceholder}
             autoFocus
+            onKeyDown={(e) => {
+              if (e.key === "Enter") void submitYear();
+            }}
           />
           <DialogFooter>
             <Button variant="outline" onClick={() => setYearDialogOpen(false)}>
@@ -300,7 +411,7 @@ export default function Dashboard() {
         </DialogContent>
       </Dialog>
 
-      {/* Delete year confirm */}
+      {/* --------------------------------------------- delete year confirm */}
       <AlertDialog open={!!deleteYearId} onOpenChange={(open) => !open && setDeleteYearId(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
@@ -311,9 +422,7 @@ export default function Dashboard() {
             <AlertDialogCancel>{t.cancel}</AlertDialogCancel>
             <AlertDialogAction
               onClick={async () => {
-                if (deleteYearId) {
-                  await removeYear({ yearId: deleteYearId });
-                }
+                if (deleteYearId) await removeYear({ yearId: deleteYearId });
                 setDeleteYearId(null);
               }}
               className="bg-destructive text-white hover:bg-destructive/90"
@@ -324,8 +433,11 @@ export default function Dashboard() {
         </AlertDialogContent>
       </AlertDialog>
 
-      {/* Delete legacy exam confirm */}
-      <AlertDialog open={!!deleteLegacyId} onOpenChange={(open) => !open && setDeleteLegacyId(null)}>
+      {/* ------------------------------------------- delete legacy confirm */}
+      <AlertDialog
+        open={!!deleteLegacyId}
+        onOpenChange={(open) => !open && setDeleteLegacyId(null)}
+      >
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>{t.deleteExamTitle}</AlertDialogTitle>
@@ -345,30 +457,20 @@ export default function Dashboard() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </div>
+    </AppShell>
   );
 }
 
-function StatCard({
-  icon: Icon,
-  label,
-  value,
-}: {
-  icon: React.ComponentType<{ className?: string }>;
-  label: string;
-  value: string | number;
-}) {
+function YearSkeleton() {
   return (
-    <Card className="border-border/70 py-0 shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
-      <CardContent className="flex items-center gap-4 py-5">
-        <div className="flex size-11 items-center justify-center rounded-lg bg-primary/10 text-primary">
-          <Icon className="size-5" />
-        </div>
-        <div>
-          <p className="text-2xl font-bold leading-tight">{value}</p>
-          <p className="text-sm text-muted-foreground">{label}</p>
-        </div>
-      </CardContent>
-    </Card>
+    <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {[0, 1, 2].map((i) => (
+        <div
+          key={i}
+          className="card-soft h-28 animate-pulse bg-muted/50"
+          style={{ animationDelay: `${i * 0.12}s` }}
+        />
+      ))}
+    </div>
   );
 }
