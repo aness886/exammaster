@@ -241,9 +241,7 @@ export default function TakeExam() {
   const order = optionOrder(q.options.length, settings.shuffleOptions === true, seed + current * 7);
   const selected = selectionFor(current);
 
-  const hasMulti =
-    settings.shuffleOptions !== undefined &&
-    questions.some((qq) => qq.multi === true);
+  const hasMulti = questions.some((qq) => qq.multi === true);
   const instantResult = instantFeedback && perQuestion?.[current];
 
   const navigator = (

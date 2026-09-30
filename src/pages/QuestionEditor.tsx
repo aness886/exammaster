@@ -31,10 +31,8 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { useI18n, interpolate } from "@/i18n/i18n";
 import logo from "@/assets/logo.svg";
 import {
-  ArrowLeft,
   ChevronLeft,
   ChevronRight,
-  FileDown,
   Plus,
   Trash2,
   Upload,
@@ -157,17 +155,6 @@ export default function QuestionEditor() {
     return JSON.stringify(orig) !== JSON.stringify(questions);
   }, [examData, questions]);
 
-  if (!isAdmin) {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-6 text-center">
-        <h1 className="text-2xl font-bold">{t.examNotFound}</h1>
-        <Button asChild variant="outline">
-          <Link to="/dashboard">{t.backToDashboard}</Link>
-        </Button>
-      </div>
-    );
-  }
-
   const patch = (i: number, partial: Partial<Q>) => {
     setQuestions((qs) => qs && qs.map((q, j) => (j === i ? { ...q, ...partial } : q)));
   };
@@ -274,10 +261,23 @@ export default function QuestionEditor() {
     }
   };
 
+  // Loading first — the admin/not-found check below must not fire while the
+  // exam is still being fetched, or the editor flashes "Exam not found".
   if (examData === undefined || !questions) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background">
         <p className="text-sm text-muted-foreground">{t.loading}</p>
+      </div>
+    );
+  }
+
+  if (!isAdmin || !exam) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-6 text-center">
+        <h1 className="text-2xl font-bold">{t.examNotFound}</h1>
+        <Button asChild variant="outline">
+          <Link to="/dashboard">{t.backToDashboard}</Link>
+        </Button>
       </div>
     );
   }
@@ -560,11 +560,6 @@ export default function QuestionEditor() {
         </AlertDialogContent>
       </AlertDialog>
 
-      {/* Unused-but-referenced icon keeps tree-shaking honest */}
-      <span className="hidden">
-        <ArrowLeft className="size-3" />
-        <FileDown className="size-3" />
-      </span>
     </div>
   );
 }
