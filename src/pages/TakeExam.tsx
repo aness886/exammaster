@@ -79,9 +79,12 @@ export default function TakeExam() {
     examId ? { examId: examId as Id<"exams"> } : "skip",
   );
 
-  // Start the attempt exactly once on mount — only when the user has access.
+  // Start the attempt exactly once per mount. Depends only on stable
+  // primitives — the raw access-state object refetches constantly and would
+  // re-fire this effect (and re-call startAttempt) on every mutation.
+  const signedIn = !!state?.signedIn;
   useEffect(() => {
-    if (!examId || !state) return;
+    if (!examId || !signedIn) return;
     if (!hasAccess) {
       navigate("/pricing", { replace: true });
       return;
@@ -101,7 +104,7 @@ export default function TakeExam() {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [examId, state, hasAccess]);
+  }, [examId, signedIn, hasAccess]);
 
   const [current, setCurrent] = useState(0);
   const [flagged, setFlagged] = useState<Set<number>>(new Set());

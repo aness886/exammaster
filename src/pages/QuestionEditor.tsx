@@ -318,7 +318,7 @@ export default function QuestionEditor() {
                   checked={exam.published !== false}
                   onCheckedChange={(v) => void setPublished({ examId: exam._id, published: v })}
                 />
-                {exam.published !== false ? t.passed : t.failed}
+                {exam.published !== false ? t.timerOn : t.timerOff}
               </label>
             )}
           </div>

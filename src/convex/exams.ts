@@ -211,14 +211,24 @@ export const startAttempt = mutation({
 
     // A student may retake; take the latest attempt for this exam+user.
     // A retry-wrong run (explicit questionIds) always starts fresh instead of
-    // resuming an unrelated in-progress attempt.
+    // resuming an unrelated in-progress attempt. Also start fresh when the
+    // snapshotted questions no longer all exist (the editor re-creates question
+    // docs on save, which would otherwise crash the resumed attempt).
     const existing = await ctx.db
       .query("attempts")
       .withIndex("by_exam_user", (q) => q.eq("examId", examId).eq("userId", me.userId))
       .order("desc")
       .first();
     if (!questionIds && existing && existing.status === "in_progress" && existing.endsAt > Date.now()) {
-      return existing._id;
+      const snapshot = existing.questionIds ?? [];
+      let stillValid = snapshot.length > 0;
+      for (const id of snapshot) {
+        if (!(await ctx.db.get(id))) {
+          stillValid = false;
+          break;
+        }
+      }
+      if (stillValid) return existing._id;
     }
 
     let qs: Doc<"questions">[];
@@ -392,7 +402,8 @@ export const submitAttempt = mutation({
       const q = await ctx.db.get(id);
       if (q) questions.push(q);
     }
-    // Legacy attempts without a snapshot: fall back to the exam's questions.
+    // Legacy attempts without a snapshot (or with every question deleted):
+    // fall back to the exam's current questions.
     if (questions.length === 0) {
       const fallback = await ctx.db
         .query("questions")
@@ -449,18 +460,18 @@ export const getResult = query({
     if (!exam) return null;
 
     const qIds = attempt.questionIds ?? [];
-    const questions: Doc<"questions">[] = [];
-    for (const id of qIds) {
-      const q = await ctx.db.get(id);
-      if (q) questions.push(q);
-    }
-    if (questions.length === 0) {
+    // Keep snapshot positions: deleted questions stay as null placeholders so
+    // indexes stay aligned with answers / perQuestion. The UI skips nulls.
+    const questions: (Doc<"questions"> | null)[] = await Promise.all(
+      qIds.map((id) => ctx.db.get(id)),
+    );
+    if (questions.every((q) => q === null)) {
       const fallback = await ctx.db
         .query("questions")
         .withIndex("by_exam", (q) => q.eq("examId", attempt.examId))
         .order("asc")
         .collect();
-      questions.push(...fallback);
+      return { attempt, exam, questions: fallback };
     }
     return { attempt, exam, questions };
   },

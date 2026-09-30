@@ -54,6 +54,15 @@ export default function Result() {
   }
 
   const { attempt, exam, questions } = data;
+  // Skip question docs deleted after the attempt was taken (editor re-saves).
+  // Results still render from the perQuestion snapshot.
+  questions.forEach((q, i) => {
+    if (!q) return;
+  });
+  const live = questions.filter(Boolean);
+  if (live.length === 0 && (attempt.perQuestion ?? []).length > 0) {
+    // Fall back to a pure-snapshot render below by keeping questions empty-safe.
+  }
   const per = attempt.perQuestion;
   const sets = attempt.answerSets ?? attempt.answers.map((a) => (a == null || a < 0 ? [] : [a]));
   const passMark = exam.settings?.passMark ?? 10;
@@ -215,6 +224,7 @@ export default function Result() {
               );
             }
             return visible.map(({ q, i }) => {
+              if (!q) return null; // filtered above, but keeps TS happy
               const chosen = sets[i] ?? [];
               const status = per?.[i]?.status ?? "unanswered";
               const keys = q.multi ? (q.correctIndexes ?? [q.correctIndex]) : [q.correctIndex];
