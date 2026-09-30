@@ -20,9 +20,15 @@ function chargilyBase() {
   return process.env.CHARGILY_API_BASE ?? "https://pay.chargily.net/test/api/v2";
 }
 
-function siteUrl() {
-  // The URL students are returned to after paying / cancelling.
-  return (process.env.VLY_APP_URL ?? process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:5173").replace(/\/$/, "");
+function appUrl() {
+  // The URL students are returned to after paying / cancelling — the app
+  // (frontend) domain, not the Convex backend domain.
+  return (
+    process.env.APP_URL ??
+    process.env.VLY_APP_URL ??
+    process.env.NEXT_PUBLIC_APP_URL ??
+    "http://localhost:5173"
+  ).replace(/\/$/, "");
 }
 
 /** HMAC-SHA256 over the raw webhook body, hex-encoded (Chargily's signature). */
@@ -55,7 +61,7 @@ export const createCheckoutSession = action({
     const email = user?.email ?? undefined;
 
     const secret = chargilySecret();
-    const site = siteUrl();
+    const site = appUrl();
     const res = await fetch(`${chargilyBase()}/checkouts`, {
       method: "POST",
       headers: {
@@ -111,7 +117,7 @@ export const verifyLatestPendingCheckout = action({
       throw new Error("No pending payment found for your account.");
     }
 
-    const site = siteUrl();
+    const site = appUrl();
     const headers = { Authorization: `Bearer ${chargilySecret()}` };
 
     for (const { chargilyCheckoutId, amountPaid, currency, accessUntil } of pending) {
