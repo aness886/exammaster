@@ -1,4 +1,5 @@
 import { useMutation, useQuery } from "convex/react";
+import { toast } from "sonner";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 import { Button } from "@/components/ui/button";
@@ -77,12 +78,16 @@ export default function YearPage() {
   };
   const submit = async () => {
     if (!name.trim() || !yearId) return;
-    if (editingId) {
-      await renameModule({ moduleId: editingId, title: name });
-    } else {
-      await createModule({ yearId: yearId as Id<"years">, title: name });
+    try {
+      if (editingId) {
+        await renameModule({ moduleId: editingId, title: name });
+      } else {
+        await createModule({ yearId: yearId as Id<"years">, title: name });
+      }
+      setDialogOpen(false);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
     }
-    setDialogOpen(false);
   };
 
   return (

@@ -118,23 +118,27 @@ export default function ModulePage() {
   };
 
   const submitCreate = async () => {
-    if (!title.trim() || !moduleId) return;
-    const examId = await createExam({
-      title: title.trim(),
-      durationMinutes: duration,
-      questions: [
-        {
-          prompt: "Placeholder — replace me in the question editor",
-          options: ["Option A", "Option B"],
-          correctIndex: 0,
-        },
-      ],
-      moduleId: moduleId as Id<"modules">,
-      kind: createOpen ?? "exam",
-      settings: { ...DEFAULT_SETTINGS },
-    });
-    setCreateOpen(null);
-    navigate(`/edit/${examId}`);
+    if (!title.trim() || !moduleId || !createOpen) return;
+    try {
+      const examId = await createExam({
+        title: title.trim(),
+        durationMinutes: duration,
+        questions: [
+          {
+            prompt: "Placeholder — replace me in the question editor",
+            options: ["Option A", "Option B"],
+            correctIndex: 0,
+          },
+        ],
+        moduleId: moduleId as Id<"modules">,
+        kind: createOpen,
+        settings: { ...DEFAULT_SETTINGS },
+      });
+      setCreateOpen(null);
+      navigate(`/edit/${examId}`);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+    }
   };
 
   const openSettings = (exam: Exam) => {
@@ -150,22 +154,30 @@ export default function ModulePage() {
 
   const submitSettings = async () => {
     if (!settingsFor) return;
-    await updateSettings({ examId: settingsFor._id, settings });
-    toast.success(t.settingsSaved);
-    setSettingsFor(null);
+    try {
+      await updateSettings({ examId: settingsFor._id, settings });
+      toast.success(t.settingsSaved);
+      setSettingsFor(null);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+    }
   };
 
   const submitPull = async () => {
     if (!pullFor || !moduleId) return;
-    const examId = await createFromLectures({
-      moduleId: moduleId as Id<"modules">,
-      title: pullFor.title || t.newExam,
-      durationMinutes: pullFor.durationMinutes || 60,
-      kind: "exam",
-      perLecture: pullMode === "random" ? perLecture : undefined,
-    });
-    setPullFor(null);
-    navigate(`/edit/${examId}`);
+    try {
+      const examId = await createFromLectures({
+        moduleId: moduleId as Id<"modules">,
+        title: pullFor.title || t.newExam,
+        durationMinutes: pullFor.durationMinutes || 60,
+        kind: "exam",
+        perLecture: pullMode === "random" ? perLecture : undefined,
+      });
+      setPullFor(null);
+      navigate(`/edit/${examId}`);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+    }
   };
 
   const examList = data.exams;
