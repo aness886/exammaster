@@ -51,7 +51,7 @@ export default function Pricing() {
     setBuying(true);
     setError(null);
     try {
-      const url = await createCheckout({ seats: seatCount });
+      const url = await createCheckout({ seats: seatCount, locale });
       if (url) window.location.href = url;
       else setError(t.checkoutFailed);
     } catch (err) {

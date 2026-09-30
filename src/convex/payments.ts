@@ -74,7 +74,7 @@ async function hmacSha256Hex(secret: string, payload: string): Promise<string> {
  * Called from the client when the student clicks "Buy semester pass".
  */
 export const createCheckoutSession = action({
-  args: { seats: v.optional(v.number()) },
+  args: { seats: v.optional(v.number()), locale: v.optional(v.string()) },
   handler: async (ctx, args) => {
     const userId = await getAuthUserId(ctx);
     if (!userId) throw new Error("Not signed in");
@@ -83,6 +83,10 @@ export const createCheckoutSession = action({
     void email;
 
     const { unit, total, seats } = priceForSeats(args.seats ?? 1);
+    // Chargily renders its hosted page in whatever locale we pass. Without this
+    // it falls back to a mix of Arabic and untranslated English, which reads as
+    // broken RTL on the checkout screen.
+    const locale = ["ar", "fr", "en"].includes(args.locale ?? "") ? args.locale : "fr";
 
     const secret = chargilySecret();
     const site = appUrl();
@@ -97,10 +101,11 @@ export const createCheckoutSession = action({
         currency: CURRENCY,
         success_url: `${site}/billing?paid=1`,
         failure_url: `${site}/pricing`,
+        locale,
         description:
           seats > 1
-            ? `QuizPharm Semester Pass × ${seats} (group)`
-            : "QuizPharm Semester Pass",
+            ? `QuizPharm - Pass semestriel x${seats}`
+            : "QuizPharm - Pass semestriel",
         metadata: { userId, seats, unit },
       }),
     });
