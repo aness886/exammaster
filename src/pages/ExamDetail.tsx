@@ -10,8 +10,20 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useI18n, interpolate } from "@/i18n/i18n";
 import logo from "@/assets/logo.svg";
-import { ArrowLeft, Clock, FileText, Lock, Play } from "lucide-react";
-import { Link, useNavigate, useParams } from "react-router";
+import {
+  ArrowLeft,
+  Clock,
+  Eye,
+  EyeOff,
+  FileText,
+  List,
+  Lock,
+  Play,
+  Shuffle,
+  Sparkles,
+  Target,
+} from "lucide-react";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 
 const LETTERS = ["A", "B", "C", "D", "E", "F"] as const;
 
@@ -20,6 +32,8 @@ export default function ExamDetail() {
   const navigate = useNavigate();
   const access = useAccess();
   const { t } = useI18n();
+  const [searchParams] = useSearchParams();
+  const retryWrongParam = searchParams.get("retryWrong");
   const data = useQuery(
     api.exams.getExam,
     examId ? { examId: examId as Id<"exams"> } : "skip",
@@ -27,7 +41,8 @@ export default function ExamDetail() {
 
   const startExam = async () => {
     if (!examId) return;
-    navigate(`/take/${examId}`);
+    const suffix = retryWrongParam ? `?retryWrong=${retryWrongParam}` : "";
+    navigate(`/take/${examId}${suffix}`);
   };
 
   if (data === undefined || access.state === undefined) {
@@ -66,6 +81,34 @@ export default function ExamDetail() {
   }
 
   const { exam, questions, isAdmin } = data;
+  const settings = exam.settings ?? {};
+  const hasMulti = questions.some((q) => q.multi === true);
+  const isRetryWrong = !!retryWrongParam;
+
+  const summaryItems: { icon: React.ComponentType<{ className?: string }>; label: string }[] = [
+    {
+      icon: settings.viewMode === "list" ? List : Eye,
+      label: settings.viewMode === "list" ? t.summaryList : t.summarySlide,
+    },
+    settings.timerEnabled === false
+      ? { icon: Clock, label: t.noTimer }
+      : { icon: Clock, label: `${exam.durationMinutes} ${t.min}` },
+    ...(settings.shuffleQuestions || settings.shuffleOptions
+      ? [{ icon: Shuffle, label: t.summaryShuffle }]
+      : []),
+    settings.instantFeedback
+      ? { icon: Sparkles, label: t.feedbackInstant }
+      : { icon: EyeOff, label: t.feedbackEnd },
+    {
+      icon: Target,
+      label:
+        settings.gradingMode === "strict"
+          ? t.gradingStrictShort
+          : settings.gradingMode === "negative"
+            ? t.gradingNegativeShort
+            : t.gradingPartialShort,
+    },
+  ];
 
   return (
     <div className="min-h-screen bg-background">
@@ -107,9 +150,12 @@ export default function ExamDetail() {
               </span>
               <span className="flex items-center gap-1.5">
                 <Clock className="size-4" />
-                {exam.durationMinutes} {t.minuteLimit}
+                {settings.timerEnabled === false ? t.noTimer : `${exam.durationMinutes} ${t.minuteLimit}`}
               </span>
             </div>
+            {isRetryWrong && (
+              <Badge className="mt-2 bg-chart-3/15 text-chart-3 hover:bg-chart-3/15">{t.retryWrong}</Badge>
+            )}
           </div>
           <Button size="lg" onClick={startExam} className="h-12 shrink-0 gap-2 px-7 text-[15px]">
             <Play className="size-4 fill-current" />
@@ -117,7 +163,25 @@ export default function ExamDetail() {
           </Button>
         </div>
 
-        <Card className="mt-8 border-primary/20 bg-primary/5 py-0">
+        {/* Settings summary chips */}
+        <div className="mt-6 flex flex-wrap gap-2">
+          {summaryItems.map(({ icon: Icon, label }, i) => (
+            <span
+              key={i}
+              className="flex items-center gap-1.5 rounded-full border border-border/70 bg-muted/40 px-3 py-1.5 text-xs font-medium text-muted-foreground"
+            >
+              <Icon className="size-3.5" />
+              {label}
+            </span>
+          ))}
+          {hasMulti && (
+            <span className="flex items-center gap-1.5 rounded-full border border-border/70 bg-muted/40 px-3 py-1.5 text-xs font-medium text-muted-foreground">
+              {t.typeMultiple}
+            </span>
+          )}
+        </div>
+
+        <Card className="mt-6 border-primary/20 bg-primary/5 py-0">
           <CardContent className="py-4 text-sm leading-relaxed text-muted-foreground">
             <span className="font-semibold text-foreground">{t.examRules} </span>
             {t.examRulesBody}

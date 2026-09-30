@@ -2,6 +2,7 @@ import { getAuthUserId } from "@convex-dev/auth/server";
 import type { Auth } from "convex/server";
 import { query, mutation, internalMutation } from "./_generated/server";
 import { v } from "convex/values";
+import type { Doc, Id } from "./_generated/dataModel";
 
 const examFields = {
   title: v.string(),
@@ -70,15 +71,40 @@ export const getExam = query({
   },
 });
 
-/** Create an exam (admin only). */
+/** Create an exam (admin only). moduleId/kind/settings come from the module page. */
 export const createExam = mutation({
-  args: examFields,
-  handler: async (ctx, { title, subject, durationMinutes, questions }) => {
+  args: {
+    ...examFields,
+    moduleId: v.optional(v.id("modules")),
+    kind: v.optional(v.union(v.literal("lecture"), v.literal("exam"), v.literal("legacy"))),
+    settings: v.optional(
+      v.object({
+        viewMode: v.optional(v.union(v.literal("slide"), v.literal("list"))),
+        timerEnabled: v.optional(v.boolean()),
+        shuffleQuestions: v.optional(v.boolean()),
+        shuffleOptions: v.optional(v.boolean()),
+        randomCount: v.optional(v.number()),
+        instantFeedback: v.optional(v.boolean()),
+        gradingMode: v.optional(
+          v.union(v.literal("strict"), v.literal("partial"), v.literal("negative")),
+        ),
+        penalty: v.optional(v.number()),
+        passMark: v.optional(v.number()),
+      }),
+    ),
+  },
+  handler: async (ctx, { title, subject, durationMinutes, questions, moduleId, kind, settings }) => {
     const me = await currentUserDoc(ctx);
     if (!me || me.user.appRole !== "admin") {
       throw new Error("Only the admin can upload exams.");
     }
     if (questions.length === 0) throw new Error("An exam needs at least one question");
+
+    let yearId: Id<"years"> | undefined;
+    if (moduleId) {
+      const mod = await ctx.db.get(moduleId);
+      yearId = mod?.yearId;
+    }
 
     const examId = await ctx.db.insert("exams", {
       title: title.trim(),
@@ -86,6 +112,10 @@ export const createExam = mutation({
       durationMinutes,
       questionCount: questions.length,
       published: true,
+      moduleId,
+      yearId,
+      kind: moduleId ? (kind ?? "exam") : "legacy",
+      settings,
     });
     for (let i = 0; i < questions.length; i++) {
       const q = questions[i];
@@ -158,10 +188,18 @@ export const listMyAttempts = query({
 /**
  * Start (or resume) an in-progress attempt. Students need an active pass.
  * Resuming keeps the original endsAt so a refresh doesn't hand back time.
+ *
+ * The question sequence is snapshotted here: shuffle and random-N settings are
+ * baked into attempt.questionIds so the attempt is stable across refreshes and
+ * later exam edits. `questionIds` (retry-wrong) restricts the run to a subset
+ * of this exam's questions.
  */
 export const startAttempt = mutation({
-  args: { examId: v.id("exams") },
-  handler: async (ctx, { examId }) => {
+  args: {
+    examId: v.id("exams"),
+    questionIds: v.optional(v.array(v.id("questions"))),
+  },
+  handler: async (ctx, { examId, questionIds }) => {
     const me = await currentUserDoc(ctx);
     if (!me) throw new Error("Not signed in");
     if (!hasActiveAccess(me.user)) {
@@ -169,28 +207,66 @@ export const startAttempt = mutation({
     }
     const exam = await ctx.db.get(examId);
     if (!exam || exam.published === false) throw new Error("Exam not found");
+    const settings = exam.settings ?? {};
 
     // A student may retake; take the latest attempt for this exam+user.
+    // A retry-wrong run (explicit questionIds) always starts fresh instead of
+    // resuming an unrelated in-progress attempt.
     const existing = await ctx.db
       .query("attempts")
       .withIndex("by_exam_user", (q) => q.eq("examId", examId).eq("userId", me.userId))
       .order("desc")
       .first();
-    if (existing && existing.status === "in_progress" && existing.endsAt > Date.now()) {
+    if (!questionIds && existing && existing.status === "in_progress" && existing.endsAt > Date.now()) {
       return existing._id;
     }
 
+    let qs: Doc<"questions">[];
+    if (questionIds && questionIds.length > 0) {
+      const wanted = new Set<string>(questionIds);
+      const all = await ctx.db
+        .query("questions")
+        .withIndex("by_exam", (q) => q.eq("examId", examId))
+        .collect();
+      qs = all.filter((q) => wanted.has(q._id));
+    } else {
+      qs = await ctx.db
+        .query("questions")
+        .withIndex("by_exam", (q) => q.eq("examId", examId))
+        .order("asc")
+        .collect();
+      if (settings.randomCount && settings.randomCount > 0 && settings.randomCount < qs.length) {
+        qs = shuffle(qs).slice(0, settings.randomCount);
+      } else if (settings.shuffleQuestions) {
+        qs = shuffle(qs);
+      }
+    }
+
     const now = Date.now();
+    // Timer off → effectively unlimited (24h window as a safety net).
+    const durationMs =
+      settings.timerEnabled === false ? 24 * 60 * 60 * 1000 : exam.durationMinutes * 60_000;
     return await ctx.db.insert("attempts", {
       examId,
       userId: me.userId,
       status: "in_progress",
       startedAt: now,
-      endsAt: now + exam.durationMinutes * 60_000,
-      answers: new Array(exam.questionCount).fill(null),
+      endsAt: now + durationMs,
+      answers: new Array(qs.length).fill(null),
+      questionIds: qs.map((q) => q._id),
+      answerSets: qs.map(() => [] as number[]),
     });
   },
 });
+
+function shuffle<T>(arr: T[]): T[] {
+  const out = [...arr];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
 
 export const getAttempt = query({
   args: { attemptId: v.id("attempts") },
@@ -204,21 +280,95 @@ export const getAttempt = query({
 });
 
 export const saveAnswer = mutation({
-  args: { attemptId: v.id("attempts"), index: v.number(), choice: v.union(v.number(), v.null()) },
-  handler: async (ctx, { attemptId, index, choice }) => {
+  args: {
+    attemptId: v.id("attempts"),
+    index: v.number(),
+    choice: v.optional(v.union(v.number(), v.null())), // single-answer selection
+    choices: v.optional(v.array(v.number())), // multi-answer selection
+  },
+  handler: async (ctx, { attemptId, index, choice, choices }) => {
     const userId = await getAuthUserId(ctx);
     if (userId === null) throw new Error("Not signed in");
     const attempt = await ctx.db.get(attemptId);
     if (!attempt || attempt.userId !== userId) throw new Error("Attempt not found");
     if (attempt.status !== "in_progress") return;
     if (index < 0 || index >= attempt.answers.length) throw new Error("Bad question index");
-    if (choice !== null && (choice < 0 || choice > 5)) throw new Error("Bad choice");
+
+    const questionIds = attempt.questionIds ?? [];
+    const question = questionIds.length ? await ctx.db.get(questionIds[index]) : null;
+    const isMulti = question?.multi === true;
 
     const answers = [...attempt.answers];
-    answers[index] = choice;
-    await ctx.db.patch(attemptId, { answers });
+    const answerSets = [...(attempt.answerSets ?? attempt.answers.map(() => [] as number[]))];
+
+    if (isMulti) {
+      // Multi-answer: store the sorted set of selected options.
+      const set = Array.from(
+        new Set(choices ?? (choice != null ? [choice] : [])),
+      ).sort((a, b) => a - b);
+      answerSets[index] = set;
+      answers[index] = set.length === 0 ? null : set.length === 1 ? set[0] : -1;
+      // -1 encodes "multiple selected" for legacy single-value readers.
+    } else {
+      const c = choice === undefined ? (choices && choices.length > 0 ? choices[0] : null) : choice;
+      answers[index] = c;
+      answerSets[index] = c == null ? [] : [c];
+    }
+
+    await ctx.db.patch(attemptId, { answers, answerSets });
   },
 });
+
+const DEFAULT_POINTS = 1;
+
+/** Correct option indexes of a question (handles multi-answer). */
+function correctSet(q: Doc<"questions">): Set<number> {
+  if (q.multi && q.correctIndexes && q.correctIndexes.length > 0) {
+    return new Set(q.correctIndexes);
+  }
+  return new Set([q.correctIndex]);
+}
+
+/**
+ * Grade one question under the exam's grading mode. Returns the fraction of
+ * the question's points earned (0..1), clamped at 0 (never negative overall).
+ *
+ * - strict: full point only if the selected set exactly matches the correct set.
+ * - partial (default): correct ∩ wrong − wrong selected, over total correct,
+ *   clamped to [0,1]. Single-answer questions degrade to right/wrong.
+ * - negative: like partial but each wrong option costs an extra configurable
+ *   penalty fraction; still floored at 0.
+ */
+function gradeQuestion(
+  q: Doc<"questions">,
+  selected: number[],
+  mode: "strict" | "partial" | "negative",
+  penalty: number,
+): { earned: number; status: "correct" | "partial" | "wrong" | "unanswered" } {
+  const key = correctSet(q);
+  const chosen = new Set(selected.filter((c) => c >= 0 && c < q.options.length));
+  if (chosen.size === 0) return { earned: 0, status: "unanswered" };
+
+  let earned: number;
+  if (mode === "strict") {
+    const exact =
+      chosen.size === key.size && [...chosen].every((c) => key.has(c));
+    earned = exact ? 1 : 0;
+  } else {
+    let hit = 0;
+    let miss = 0;
+    for (const c of chosen) key.has(c) ? hit++ : miss++;
+    earned = (hit - miss) / key.size;
+    if (mode === "negative" && miss > 0) {
+      earned -= miss * penalty;
+    }
+  }
+  earned = Math.max(0, Math.min(1, earned));
+  return {
+    earned,
+    status: earned >= 1 ? "correct" : earned > 0 ? "partial" : "wrong",
+  };
+}
 
 export const submitAttempt = mutation({
   args: { attemptId: v.id("attempts") },
@@ -229,18 +379,62 @@ export const submitAttempt = mutation({
     if (!attempt || attempt.userId !== userId) throw new Error("Attempt not found");
     if (attempt.status === "submitted") return;
 
-    const questions = await ctx.db
-      .query("questions")
-      .withIndex("by_exam", (q) => q.eq("examId", attempt.examId))
-      .order("asc")
-      .collect();
+    const exam = await ctx.db.get(attempt.examId);
+    const settings = exam?.settings ?? {};
+    const mode = settings.gradingMode ?? "partial";
+    const penalty = typeof settings.penalty === "number" ? settings.penalty : 0;
 
-    let correct = 0;
-    for (let i = 0; i < questions.length; i++) {
-      if (attempt.answers[i] === questions[i].correctIndex) correct++;
+    // Load the exact question snapshot taken at start (stable even if the
+    // exam is edited later).
+    const qIds = attempt.questionIds ?? [];
+    const questions: Doc<"questions">[] = [];
+    for (const id of qIds) {
+      const q = await ctx.db.get(id);
+      if (q) questions.push(q);
     }
-    const score = questions.length > 0 ? Math.round((correct / questions.length) * 100) : 0;
-    await ctx.db.patch(attemptId, { status: "submitted", submittedAt: Date.now(), score });
+    // Legacy attempts without a snapshot: fall back to the exam's questions.
+    if (questions.length === 0) {
+      const fallback = await ctx.db
+        .query("questions")
+        .withIndex("by_exam", (q) => q.eq("examId", attempt.examId))
+        .order("asc")
+        .collect();
+      questions.push(...fallback);
+    }
+
+    const sets = attempt.answerSets ?? attempt.answers.map((a) => (a == null ? [] : [a]));
+
+    let earnedPoints = 0;
+    let totalPoints = 0;
+    const perQuestion: { earned: number; status: "correct" | "partial" | "wrong" | "unanswered" }[] = [];
+    const wrongQuestionIds: Id<"questions">[] = [];
+    let correctCount = 0;
+
+    for (let i = 0; i < questions.length; i++) {
+      const q = questions[i];
+      const pts = typeof q.points === "number" && q.points > 0 ? q.points : DEFAULT_POINTS;
+      totalPoints += pts;
+      const { earned, status } = gradeQuestion(q, sets[i] ?? [], mode, penalty);
+      earnedPoints += earned * pts;
+      perQuestion.push({ earned, status });
+      if (status === "correct") correctCount++;
+      if (status === "wrong" || status === "partial") wrongQuestionIds.push(q._id);
+    }
+
+    const mark20 = totalPoints > 0 ? (earnedPoints / totalPoints) * 20 : 0;
+    const pct = totalPoints > 0 ? Math.round((earnedPoints / totalPoints) * 100) : 0;
+
+    await ctx.db.patch(attemptId, {
+      status: "submitted",
+      submittedAt: Date.now(),
+      score: pct,
+      perQuestion,
+      totalPoints,
+      earnedPoints,
+      mark20: Math.round(mark20 * 100) / 100,
+      wrongQuestionIds,
+    });
+    void correctCount;
   },
 });
 
@@ -253,12 +447,331 @@ export const getResult = query({
     if (!attempt || attempt.userId !== userId) return null;
     const exam = await ctx.db.get(attempt.examId);
     if (!exam) return null;
-    const questions = await ctx.db
-      .query("questions")
-      .withIndex("by_exam", (q) => q.eq("examId", attempt.examId))
-      .order("asc")
-      .collect();
+
+    const qIds = attempt.questionIds ?? [];
+    const questions: Doc<"questions">[] = [];
+    for (const id of qIds) {
+      const q = await ctx.db.get(id);
+      if (q) questions.push(q);
+    }
+    if (questions.length === 0) {
+      const fallback = await ctx.db
+        .query("questions")
+        .withIndex("by_exam", (q) => q.eq("examId", attempt.examId))
+        .order("asc")
+        .collect();
+      questions.push(...fallback);
+    }
     return { attempt, exam, questions };
+  },
+});
+
+// ---------------------------------------------------------------- years & modules
+
+/** All years in order, plus their modules — the home screen content tree. */
+export const listYears = query({
+  args: {},
+  handler: async (ctx) => {
+    const me = await currentUserDoc(ctx);
+    if (!me) return null;
+    const years = await ctx.db.query("years").withIndex("by_order").order("asc").collect();
+    const modules = await ctx.db.query("modules").collect();
+    return years.map((y) => ({
+      ...y,
+      modules: modules
+        .filter((m) => m.yearId === y._id)
+        .sort((a, b) => a.order - b.order),
+    }));
+  },
+});
+
+export const createYear = mutation({
+  args: { title: v.string() },
+  handler: async (ctx, { title }) => {
+    const me = await currentUserDoc(ctx);
+    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can add years.");
+    const all = await ctx.db.query("years").collect();
+    return await ctx.db.insert("years", { title: title.trim(), order: all.length });
+  },
+});
+
+export const renameYear = mutation({
+  args: { yearId: v.id("years"), title: v.string() },
+  handler: async (ctx, { yearId, title }) => {
+    const me = await currentUserDoc(ctx);
+    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can rename years.");
+    await ctx.db.patch(yearId, { title: title.trim() });
+  },
+});
+
+/** Delete a year, its modules and every exam under it (admin only). */
+export const removeYear = mutation({
+  args: { yearId: v.id("years") },
+  handler: async (ctx, { yearId }) => {
+    const me = await currentUserDoc(ctx);
+    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can delete years.");
+    for (const m of await ctx.db
+      .query("modules")
+      .withIndex("by_year_id", (q) => q.eq("yearId", yearId))
+      .collect()) {
+      await removeExamCascade(ctx, m._id);
+    }
+    await ctx.db.delete(yearId);
+  },
+});
+
+export const createModule = mutation({
+  args: { yearId: v.id("years"), title: v.string() },
+  handler: async (ctx, { yearId, title }) => {
+    const me = await currentUserDoc(ctx);
+    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can add modules.");
+    const all = await ctx.db
+      .query("modules")
+      .withIndex("by_year_id", (q) => q.eq("yearId", yearId))
+      .collect();
+    return await ctx.db.insert("modules", { yearId, title: title.trim(), order: all.length });
+  },
+});
+
+export const renameModule = mutation({
+  args: { moduleId: v.id("modules"), title: v.string() },
+  handler: async (ctx, { moduleId, title }) => {
+    const me = await currentUserDoc(ctx);
+    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can rename modules.");
+    await ctx.db.patch(moduleId, { title: title.trim() });
+  },
+});
+
+/** Delete a module and every lecture/exam under it (admin only). */
+export const removeModule = mutation({
+  args: { moduleId: v.id("modules") },
+  handler: async (ctx, { moduleId }) => {
+    const me = await currentUserDoc(ctx);
+    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can delete modules.");
+    await removeExamCascade(ctx, moduleId);
+  },
+});
+
+/** Delete every exam under a module + questions + attempts (helper). */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function removeExamCascade(ctx: any, moduleId: Id<"modules">) {
+  const exams = await ctx.db
+    .query("exams")
+    .filter((q: any) => q.eq(q.field("moduleId"), moduleId))
+    .collect();
+  for (const exam of exams) {
+    for (const q of await ctx.db
+      .query("questions")
+      .withIndex("by_exam", (x: any) => x.eq("examId", exam._id))
+      .collect()) {
+      await ctx.db.delete(q._id);
+    }
+    for (const a of await ctx.db
+      .query("attempts")
+      .withIndex("by_exam_user", (x: any) => x.eq("examId", exam._id))
+      .collect()) {
+      await ctx.db.delete(a._id);
+    }
+    await ctx.db.delete(exam._id);
+  }
+}
+
+// ---------------------------------------------------------------- question editing
+
+/**
+ * Replace the entire question list of an exam (admin only). Used by the
+ * question editor as a simple, atomic save.
+ */
+export const saveExamQuestions = mutation({
+  args: {
+    examId: v.id("exams"),
+    questions: v.array(
+      v.object({
+        prompt: v.string(),
+        options: v.array(v.string()),
+        correctIndex: v.number(),
+        correctIndexes: v.optional(v.array(v.number())),
+        multi: v.optional(v.boolean()),
+        explanation: v.optional(v.string()),
+        difficulty: v.optional(v.union(v.literal("easy"), v.literal("medium"), v.literal("hard"))),
+        points: v.optional(v.number()),
+      }),
+    ),
+  },
+  handler: async (ctx, { examId, questions }) => {
+    const me = await currentUserDoc(ctx);
+    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can edit questions.");
+    const exam = await ctx.db.get(examId);
+    if (!exam) throw new Error("Exam not found");
+
+    for (const q of await ctx.db
+      .query("questions")
+      .withIndex("by_exam", (x) => x.eq("examId", examId))
+      .collect()) {
+      await ctx.db.delete(q._id);
+    }
+    for (let i = 0; i < questions.length; i++) {
+      const q = questions[i];
+      await ctx.db.insert("questions", {
+        examId,
+        order: i,
+        prompt: q.prompt,
+        options: q.options,
+        correctIndex: q.correctIndex,
+        correctIndexes: q.multi && q.correctIndexes && q.correctIndexes.length > 0 ? q.correctIndexes : undefined,
+        multi: q.multi ?? undefined,
+        explanation: q.explanation,
+        difficulty: q.difficulty,
+        points: q.points,
+      });
+    }
+    await ctx.db.patch(examId, { questionCount: questions.length });
+  },
+});
+
+/** Update exam settings from the module page (admin only). */
+export const updateExamSettings = mutation({
+  args: {
+    examId: v.id("exams"),
+    settings: v.object({
+      viewMode: v.optional(v.union(v.literal("slide"), v.literal("list"))),
+      timerEnabled: v.optional(v.boolean()),
+      shuffleQuestions: v.optional(v.boolean()),
+      shuffleOptions: v.optional(v.boolean()),
+      randomCount: v.optional(v.number()),
+      instantFeedback: v.optional(v.boolean()),
+      gradingMode: v.optional(
+        v.union(v.literal("strict"), v.literal("partial"), v.literal("negative")),
+      ),
+      penalty: v.optional(v.number()),
+      passMark: v.optional(v.number()),
+    }),
+  },
+  handler: async (ctx, { examId, settings }) => {
+    const me = await currentUserDoc(ctx);
+    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can change settings.");
+    await ctx.db.patch(examId, { settings });
+  },
+});
+
+/**
+ * Build an exam by pulling questions from the module's lectures — manual pick
+ * (specific question ids) or random N per lecture.
+ */
+export const createExamFromLectures = mutation({
+  args: {
+    moduleId: v.id("modules"),
+    title: v.string(),
+    durationMinutes: v.number(),
+    kind: v.optional(v.union(v.literal("lecture"), v.literal("exam"))),
+    // Either explicit question ids, or {perLecture} to sample N per lecture.
+    questionIds: v.optional(v.array(v.id("questions"))),
+    perLecture: v.optional(v.number()),
+  },
+  handler: async (ctx, { moduleId, title, durationMinutes, kind, questionIds, perLecture }) => {
+    const me = await currentUserDoc(ctx);
+    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can create exams.");
+    const mod = await ctx.db.get(moduleId);
+    if (!mod) throw new Error("Module not found");
+
+    const lectures = await ctx.db
+      .query("exams")
+      .filter((q: any) => q.eq(q.field("moduleId"), moduleId))
+      .collect();
+    const lectureExams = lectures.filter((l: any) => l.kind === "lecture");
+
+    let picked: Doc<"questions">[] = [];
+    if (questionIds && questionIds.length > 0) {
+      const byId = new Map<string, Doc<"questions">>();
+      for (const q of await ctx.db.query("questions").collect()) {
+        byId.set(q._id, q);
+      }
+      picked = questionIds.map((id) => byId.get(id)).filter((q): q is Doc<"questions"> => !!q);
+    } else if (perLecture && perLecture > 0) {
+      for (const lec of lectureExams) {
+        const qs = await ctx.db
+          .query("questions")
+          .withIndex("by_exam", (x) => x.eq("examId", lec._id))
+          .collect();
+        // Fisher–Yates then take N.
+        for (let i = qs.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [qs[i], qs[j]] = [qs[j], qs[i]];
+        }
+        picked.push(...qs.slice(0, perLecture));
+      }
+    }
+    if (picked.length === 0) throw new Error("No questions available to pull.");
+
+    const examId = await ctx.db.insert("exams", {
+      title: title.trim(),
+      durationMinutes,
+      questionCount: picked.length,
+      published: true,
+      yearId: mod.yearId,
+      moduleId,
+      kind: kind ?? "exam",
+      settings: { gradingMode: "partial", passMark: 10 },
+    });
+    for (let i = 0; i < picked.length; i++) {
+      const src = picked[i];
+      await ctx.db.insert("questions", {
+        examId,
+        order: i,
+        prompt: src.prompt,
+        options: src.options,
+        correctIndex: src.correctIndex,
+        correctIndexes: src.correctIndexes,
+        multi: src.multi,
+        explanation: src.explanation,
+        difficulty: src.difficulty,
+        points: src.points,
+        lectureId: src.lectureId ?? undefined,
+      });
+    }
+    return examId;
+  },
+});
+
+/** One module with its lectures and exams, for the module page. */
+export const getModule = query({
+  args: { moduleId: v.id("modules") },
+  handler: async (ctx, { moduleId }) => {
+    const me = await currentUserDoc(ctx);
+    if (!me) return null;
+    const mod = await ctx.db.get(moduleId);
+    if (!mod) return null;
+    const year = await ctx.db.get(mod.yearId);
+    const isAdmin = me.user.appRole === "admin";
+    const exams = await ctx.db
+      .query("exams")
+      .filter((q: any) => q.eq(q.field("moduleId"), moduleId))
+      .collect();
+    const sorted = exams.sort((a: any, b: any) => (b._creationTime ?? 0) - (a._creationTime ?? 0));
+    const visible = isAdmin ? sorted : sorted.filter((e: any) => e.published !== false);
+    return {
+      module: mod,
+      year,
+      isAdmin,
+      lectures: visible.filter((e: any) => e.kind === "lecture"),
+      exams: visible.filter((e: any) => e.kind !== "lecture"),
+    };
+  },
+});
+
+/** A year with its modules (breadcrumb + year page). */
+export const getYear = query({
+  args: { yearId: v.id("years") },
+  handler: async (ctx, { yearId }) => {
+    const me = await currentUserDoc(ctx);
+    if (!me) return null;
+    const year = await ctx.db.get(yearId);
+    if (!year) return null;
+    const modules = await ctx.db
+      .query("modules")
+      .withIndex("by_year_id", (q) => q.eq("yearId", yearId))
+      .collect();
+    return { year, modules: modules.sort((a, b) => a.order - b.order) };
   },
 });
 

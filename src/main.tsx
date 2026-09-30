@@ -15,6 +15,9 @@ import "./index.css";
 const Landing = lazy(() => import("./pages/Landing.tsx"));
 const AuthPage = lazy(() => import("./pages/Auth.tsx"));
 const Dashboard = lazy(() => import("./pages/Dashboard.tsx"));
+const YearPage = lazy(() => import("./pages/YearPage.tsx"));
+const ModulePage = lazy(() => import("./pages/ModulePage.tsx"));
+const QuestionEditor = lazy(() => import("./pages/QuestionEditor.tsx"));
 const CreateExam = lazy(() => import("./pages/CreateExam.tsx"));
 const ExamDetail = lazy(() => import("./pages/ExamDetail.tsx"));
 const TakeExam = lazy(() => import("./pages/TakeExam.tsx"));
@@ -139,6 +142,30 @@ createRoot(document.getElementById("root")!).render(
                 element={
                   <RequireAuth>
                     <Dashboard />
+                  </RequireAuth>
+                }
+              />
+              <Route
+                path="/year/:yearId"
+                element={
+                  <RequireAuth>
+                    <YearPage />
+                  </RequireAuth>
+                }
+              />
+              <Route
+                path="/module/:moduleId"
+                element={
+                  <RequireAuth>
+                    <ModulePage />
+                  </RequireAuth>
+                }
+              />
+              <Route
+                path="/edit/:examId"
+                element={
+                  <RequireAuth>
+                    <QuestionEditor />
                   </RequireAuth>
                 }
               />
