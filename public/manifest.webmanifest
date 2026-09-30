@@ -8,7 +8,7 @@
   "theme_color": "#123260",
   "icons": [
     {
-      "src": "/logo.svg",
+      "src": "/brand-mark.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

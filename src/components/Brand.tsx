@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useI18n } from "@/i18n/i18n";
-import logo from "@/assets/logo.svg";
+import logo from "@/assets/brand-mark.svg";
 import { Link } from "react-router";
 
 /** Logo + wordmark lockup used in every header and on the landing page. */
