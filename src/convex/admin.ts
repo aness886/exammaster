@@ -39,7 +39,7 @@ export const getOverview = query({
         (u) => u.appRole !== "admin" && typeof u.accessUntil === "number" && u.accessUntil > now,
       ).length,
       attemptCount: attempts.filter((a) => a.status === "submitted").length,
-      revenueCents: paid.reduce((s, p) => s + p.amountPaid, 0),
+      revenueDzd: paid.reduce((s, p) => s + p.amountPaid, 0),
       paymentCount: paid.length,
     };
   },

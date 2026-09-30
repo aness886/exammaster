@@ -90,10 +90,14 @@ export function makeDateFormatter(locale: string, options?: Intl.DateTimeFormatO
 }
 
 /** DZD currency from a centimes amount. */
-export function formatDZD(centimes: number, locale: string): string {
+/**
+ * Format a DZD amount. Chargily has no minor unit for DZD, so amounts are
+ * whole dinars throughout the app — do not divide by 100 here.
+ */
+export function formatDZD(amount: number, locale: string): string {
   return new Intl.NumberFormat(locale, {
     style: "currency",
     currency: "DZD",
     maximumFractionDigits: 0,
-  }).format(centimes / 100);
+  }).format(amount);
 }

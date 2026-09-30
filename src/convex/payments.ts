@@ -3,18 +3,21 @@ import { action, httpAction, query } from "./_generated/server";
 import { api, internal } from "./_generated/api";
 import { getAuthUserId } from "@convex-dev/auth/server";
 
-// 350 DZD semester pass — Chargily Pay amounts are in centimes (DZD × 100).
-const SEMESTER_PRICE = 35000; // 350.00 DZD in centimes
+// 350 DZD semester pass.
+// IMPORTANT: Chargily treats DZD amounts as whole dinars — it has no minor
+// unit for this currency. Sending 35000 renders as "35,000.00 DZD" on the
+// hosted checkout, so every amount here must be a plain dinar figure.
+const SEMESTER_PRICE = 350; // DZD
 const CURRENCY = "dzd";
 const SEMESTER_DAYS = 150; // ~ one semester of access
 
 /**
  * Group pricing: buying several passes at once is cheaper per seat.
- * [minimum seats, price per seat in centimes]
+ * [minimum seats, price per seat in DZD]
  */
 const GROUP_TIERS: [number, number][] = [
-  [10, 25000], // 10+ seats → 250 DZD each
-  [5, 30000], // 5–9 seats → 300 DZD each
+  [10, 250], // 10+ seats → 250 DZD each
+  [5, 300], // 5–9 seats → 300 DZD each
 ];
 
 /** Price for `seats` passes, applying the best qualifying tier. */

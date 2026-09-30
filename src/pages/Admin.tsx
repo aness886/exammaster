@@ -100,7 +100,7 @@ export default function Admin() {
         <StatTile
           icon={<TrendingUp className="size-5" />}
           label={t.statRevenue}
-          value={overview ? `${Math.round(overview.revenueCents / 100)} DZD` : "—"}
+          value={overview ? `${overview.revenueDzd} DZD` : "—"}
           tone="violet"
         />
       </div>

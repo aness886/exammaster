@@ -34,7 +34,7 @@ export default function Pricing() {
   const [buying, setBuying] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const SINGLE = tiers?.single.unit ?? 35000;
+  const SINGLE = tiers?.single.unit ?? 350;
 
   /** Per-seat price for the current seat count, using the server's tiers. */
   const unit = tiers
@@ -42,9 +42,9 @@ export default function Pricing() {
         .sort((a, b) => b.minSeats - a.minSeats)
         .find((tier) => seats >= tier.minSeats)?.unit ?? tiers.single.unit
     : seats >= 10
-      ? 25000
+      ? 250
       : seats >= 5
-        ? 30000
+        ? 300
         : SINGLE;
   const total = unit * seats;
   const saved = SINGLE * seats - total;
@@ -73,7 +73,7 @@ export default function Pricing() {
       year: "numeric",
     });
 
-  const dzd = (centimes: number) => Math.round(centimes / 100);
+  const dzd = (amount: number) => amount;
 
   return (
     <AppShell width="max-w-5xl" crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: t.semesterPass }]}>

@@ -191,7 +191,7 @@ const schema = defineSchema(
       // Chargily Pay identifiers for reconciliation with the dashboard.
       chargilyCheckoutId: v.optional(v.string()),
       chargilyPaymentId: v.optional(v.string()),
-      amountPaid: v.number(), // in the smallest currency unit (e.g. centimes for DZD)
+      amountPaid: v.number(), // in whole DZD (Chargily has no minor unit for DZD)
       currency: v.string(),
       paidAt: v.number(),
       // Access window granted by this payment.
