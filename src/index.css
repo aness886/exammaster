@@ -46,9 +46,11 @@
 :root {
   --radius: 1rem;
 
-  /* Brand: vivid teal → electric cyan, with a warm amber counterpoint. */
+  /* Brand: pharmacy navy → teal → clinical green (matches the logo). */
+  --brand-navy: oklch(0.36 0.09 255);
   --brand-teal: oklch(0.62 0.13 197);
   --brand-cyan: oklch(0.66 0.16 215);
+  --brand-green: oklch(0.72 0.16 160);
   --brand-amber: oklch(0.78 0.16 68);
   --brand-violet: oklch(0.6 0.2 292);
 
@@ -86,17 +88,25 @@
   --sidebar-border: oklch(0.91 0.014 205);
   --sidebar-ring: var(--brand-cyan);
 
+  /* Text-safe gradient (navy on light, bright teal on dark). */
   --brand-gradient: linear-gradient(
+    110deg,
+    oklch(0.42 0.12 255) 0%,
+    var(--brand-teal) 55%,
+    var(--brand-green) 100%
+  );
+  /* Background gradient — always deep enough to carry white text. */
+  --brand-gradient-bg: linear-gradient(
     120deg,
-    var(--brand-teal) 0%,
-    var(--brand-cyan) 45%,
-    var(--brand-violet) 100%
+    oklch(0.32 0.1 255) 0%,
+    oklch(0.55 0.13 205) 50%,
+    oklch(0.62 0.14 168) 100%
   );
   --brand-gradient-soft: linear-gradient(
     120deg,
     color-mix(in oklab, var(--brand-teal) 14%, transparent) 0%,
     color-mix(in oklab, var(--brand-cyan) 12%, transparent) 50%,
-    color-mix(in oklab, var(--brand-violet) 12%, transparent) 100%
+    color-mix(in oklab, var(--brand-green) 12%, transparent) 100%
   );
 }
 
@@ -134,6 +144,14 @@
   --sidebar-accent-foreground: oklch(0.97 0.008 200);
   --sidebar-border: oklch(1 0 0 / 11%);
   --sidebar-ring: oklch(0.75 0.13 195);
+
+  /* Keep gradient text readable on dark surfaces. */
+  --brand-gradient: linear-gradient(
+    110deg,
+    oklch(0.82 0.1 205) 0%,
+    oklch(0.78 0.13 190) 50%,
+    oklch(0.84 0.15 160) 100%
+  );
 }
 
 @layer base {
@@ -209,7 +227,7 @@
     color: transparent;
   }
   .grad-bg {
-    background-image: var(--brand-gradient);
+    background-image: var(--brand-gradient-bg);
   }
   .grad-bg-soft {
     background-image: var(--brand-gradient-soft);

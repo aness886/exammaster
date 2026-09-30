@@ -73,7 +73,7 @@ export const createCheckoutSession = action({
         currency: CURRENCY,
         success_url: `${site}/billing?paid=1`,
         failure_url: `${site}/pricing`,
-        description: "QuizHall Semester Pass",
+        description: "QuizPharm Semester Pass",
         metadata: { userId },
       }),
     });

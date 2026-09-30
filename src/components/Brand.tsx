@@ -3,7 +3,7 @@ import { useI18n } from "@/i18n/i18n";
 import logo from "@/assets/logo.svg";
 import { Link } from "react-router";
 
-/** Gradient wordmark + logo lockup used in every header and on the landing page. */
+/** Logo + wordmark lockup used in every header and on the landing page. */
 export function Brand({
   size = "md",
   to = "/",
@@ -15,26 +15,26 @@ export function Brand({
 }) {
   const { t } = useI18n();
   const box = size === "lg" ? "size-12" : size === "sm" ? "size-7" : "size-9";
-  const text =
-    size === "lg"
-      ? "text-2xl"
-      : size === "sm"
-        ? "text-[15px]"
-        : "text-[17px]";
+  const text = size === "lg" ? "text-2xl" : size === "sm" ? "text-[15px]" : "text-[17px]";
 
   return (
     <Link to={to} className={`group flex items-center gap-2.5 ${className}`}>
       <motion.span
         whileHover={{ rotate: -8, scale: 1.06 }}
         transition={{ type: "spring", stiffness: 400, damping: 15 }}
-        className={`relative flex ${box} items-center justify-center rounded-xl bg-gradient-to-br from-primary/15 to-chart-4/15 ring-1 ring-primary/20`}
+        className={`relative flex ${box} shrink-0 items-center justify-center`}
       >
-        <img src={logo} alt="QuizHall" className={`${box} rounded-xl`} />
+        <img
+          src={logo}
+          alt={t.appName}
+          width={512}
+          height={512}
+          className={`${box} rounded-[22%] shadow-[0_4px_14px_-6px_rgba(18,50,96,0.55)] transition-shadow duration-300 group-hover:shadow-[0_8px_22px_-8px_rgba(18,50,96,0.6)]`}
+        />
       </motion.span>
       <span className={`${text} font-extrabold tracking-tight`}>
-        Quiz<span className="grad-text">Hall</span>
+        Quiz<span className="grad-text animate-shimmer">Pharm</span>
       </span>
-      <span className="sr-only">{t.appName}</span>
     </Link>
   );
 }

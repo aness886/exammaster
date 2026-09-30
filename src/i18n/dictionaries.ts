@@ -1,5 +1,5 @@
 /**
- * QuizHall translations — English, French, Arabic.
+ * QuizPharm translations — English, French, Arabic.
  *
  * `en` is the source of truth; every key must exist in `fr` and `ar`.
  * Arabic renders right-to-left; the provider flips <html dir> automatically.
@@ -20,7 +20,7 @@ export function isLang(value: unknown): value is Lang {
 
 const en = {
   // ---------------------------------------------------------------- common
-  appName: "QuizHall",
+  appName: "QuizPharm",
   loading: "Loading…",
   backToDashboard: "Back to dashboard",
   dashboard: "Dashboard",
@@ -502,7 +502,7 @@ export type Dict = typeof en;
 
 const fr: Dict = {
   // ---------------------------------------------------------------- common
-  appName: "QuizHall",
+  appName: "QuizPharm",
   loading: "Chargement…",
   backToDashboard: "Retour au tableau de bord",
   dashboard: "Tableau de bord",
@@ -988,7 +988,7 @@ const fr: Dict = {
 
 const ar: Dict = {
   // ---------------------------------------------------------------- common
-  appName: "كويز هول",
+  appName: "كويز فارم",
   loading: "جارٍ التحميل…",
   backToDashboard: "العودة إلى لوحة التحكم",
   dashboard: "لوحة التحكم",
