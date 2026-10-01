@@ -697,6 +697,13 @@ const en = {
   feedbackCall: "Call us",
   feedbackWhatsApp: "WhatsApp",
   feedbackResponse: "We usually reply within a day.",
+
+  // ---------------------------------------------------------------- nav menu
+  navMenu: "Menu",
+  navLearn: "Learn",
+  navPractise: "Practise",
+  navAccount: "Account",
+  navPass: "Get the semester pass",
 };
 
 export type Dict = typeof en;
@@ -1385,6 +1392,13 @@ const fr: Dict = {
   feedbackCall: "Nous appeler",
   feedbackWhatsApp: "WhatsApp",
   feedbackResponse: "On répond en général sous 24 h.",
+
+  // ---------------------------------------------------------------- nav menu
+  navMenu: "Menu",
+  navLearn: "Apprendre",
+  navPractise: "S'entraîner",
+  navAccount: "Compte",
+  navPass: "Obtenir le pass semestriel",
 };
 
 const ar: Dict = {
@@ -2065,6 +2079,13 @@ const ar: Dict = {
   feedbackCall: "اتصل بنا",
   feedbackWhatsApp: "واتساب",
   feedbackResponse: "نردّ عادةً خلال يوم.",
+
+  // ---------------------------------------------------------------- nav menu
+  navMenu: "القائمة",
+  navLearn: "التعلّم",
+  navPractise: "المراجعة",
+  navAccount: "الحساب",
+  navPass: "احصل على بطاقة السداسي",
 };
 
 export const dictionaries: Record<Lang, Dict> = { en, fr, ar };

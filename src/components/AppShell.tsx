@@ -14,6 +14,7 @@ import {
 import { Brand } from "@/components/Brand";
 import { FeedbackTab } from "@/components/FeedbackTab";
 import { InstallPrompt } from "@/components/InstallPrompt";
+import { NavDrawer } from "@/components/NavDrawer";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useAuth } from "@/hooks/use-auth";
@@ -78,7 +79,10 @@ export function AppShell({
 
       <header className="sticky top-0 z-40 border-b border-border/60 glass">
         <div className={`mx-auto flex h-16 w-full ${width} items-center justify-between gap-3 px-4 sm:px-6`}>
-          <Brand />
+          <div className="flex items-center gap-1.5">
+            <NavDrawer />
+            <Brand />
+          </div>
           <div className="flex items-center gap-1.5">
             {isAdmin && (
               <span className="hidden items-center gap-1 rounded-full bg-chart-2/15 px-2.5 py-1 text-xs font-semibold text-chart-2 sm:inline-flex">

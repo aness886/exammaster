@@ -31,6 +31,7 @@ import { Brand } from "@/components/Brand";
 import { AmbientBackdrop, StatTile } from "@/components/AppShell";
 import { AnswerSheetArt } from "@/components/Illustrations";
 import { FeedbackTab } from "@/components/FeedbackTab";
+import { NavDrawer } from "@/components/NavDrawer";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -69,7 +70,10 @@ export default function Landing() {
       {/* ---------------------------------------------------------------- nav */}
       <header className="sticky top-0 z-40 border-b border-border/50 glass">
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-          <Brand />
+          <div className="flex items-center gap-1.5">
+            <NavDrawer />
+            <Brand />
+          </div>
           <nav className="hidden items-center gap-1 text-sm font-medium text-muted-foreground md:flex">
             <a
               href="#features"
