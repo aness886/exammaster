@@ -40,6 +40,10 @@ const schema = defineSchema(
       leaderboardOptIn: v.optional(v.boolean()),
       // Opt-in to "you haven't practised this week" reminders.
       remindersOptIn: v.optional(v.boolean()),
+      // Opt-in to the in-app daily practice nudge.
+      dailyReminderOptIn: v.optional(v.boolean()),
+      // Earned achievement badges (ids, lowercase). Awarded once, never removed.
+      badges: v.optional(v.array(v.string())),
     }).index("email", ["email"]), // index for the email. do not remove or modify
 
     // Per-user study settings: real exam date, weekly goal, practice defaults.
@@ -98,6 +102,19 @@ const schema = defineSchema(
           passMark: v.optional(v.number()), // out of 20
         }),
       ),
+      // Timed sections (concours style): sequential blocks, each with its own
+      // clock. Question i belongs to section s when prefixSum(counts)[s-1] <= i.
+      sections: v.optional(
+        v.array(
+          v.object({
+            title: v.string(),
+            minutes: v.number(),
+            count: v.number(), // number of questions in this block
+          }),
+        ),
+      ),
+      // Soft delete (trash): set when hidden from students; null/absent = live.
+      deletedAt: v.optional(v.number()),
     }).index("by_published", ["published"]),
 
     // One MCQ inside an exam. `order` is the zero-based position in the exam.
@@ -160,6 +177,18 @@ const schema = defineSchema(
       // How the run was taken: exam (clocked, graded at the end) or
       // practice (untimed, instant feedback).
       mode: v.optional(v.union(v.literal("exam"), v.literal("practice"))),
+      // Sectioned-exam runtime: plan aligned with questionIds order (prefix
+      // sums give each section's slice) and the section the student is in now.
+      sectionPlan: v.optional(
+        v.array(
+          v.object({
+            title: v.string(),
+            count: v.number(),
+            endsAt: v.number(),
+          }),
+        ),
+      ),
+      sectionIndex: v.optional(v.number()),
     })
       .index("by_exam_user", ["examId", "userId"])
       .index("by_user", ["userId"]),

@@ -45,7 +45,8 @@ export const listExams = query({
     if (!me) return [];
     const isAdmin = me.user.appRole === "admin";
     const all = await ctx.db.query("exams").order("desc").collect();
-    return isAdmin ? all : all.filter((e) => e.published !== false);
+    const live = all.filter((e) => e.deletedAt === undefined);
+    return isAdmin ? live : live.filter((e) => e.published !== false);
   },
 });
 
@@ -58,7 +59,7 @@ export const getExam = query({
     const exam = await ctx.db.get(examId);
     if (!exam) return null;
     const isAdmin = me.user.appRole === "admin";
-    if (!isAdmin && exam.published === false) return null;
+    if (!isAdmin && (exam.published === false || exam.deletedAt !== undefined)) return null;
     // Answer keys are withheld from students until their attempt is graded;
     // students need an active pass to even load the exam.
     if (!isAdmin && !hasActiveAccess(me.user)) return { locked: true as const };
@@ -129,6 +130,47 @@ export const createExam = mutation({
       });
     }
     return examId;
+  },
+});
+
+/**
+ * Soft-delete an exam (admin only): hidden from students immediately,
+ * restorable from the trash for 30 days.
+ */
+export const trashExam = mutation({
+  args: { examId: v.id("exams") },
+  handler: async (ctx, { examId }) => {
+    const me = await currentUserDoc(ctx);
+    if (!me || me.user.appRole !== "admin") {
+      throw new Error("Only the admin can delete exams.");
+    }
+    await ctx.db.patch(examId, { deletedAt: Date.now(), published: false });
+  },
+});
+
+/** Restore a soft-deleted exam (admin only). */
+export const restoreExam = mutation({
+  args: { examId: v.id("exams") },
+  handler: async (ctx, { examId }) => {
+    const me = await currentUserDoc(ctx);
+    if (!me || me.user.appRole !== "admin") {
+      throw new Error("Only the admin can restore exams.");
+    }
+    await ctx.db.patch(examId, { deletedAt: undefined });
+  },
+});
+
+/** Trash contents (admin only): exams deleted within the last 30 days. */
+export const listTrashedExams = query({
+  args: {},
+  handler: async (ctx) => {
+    const me = await currentUserDoc(ctx);
+    if (!me || me.user.appRole !== "admin") return [];
+    const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
+    const all = await ctx.db.query("exams").collect();
+    return all
+      .filter((e) => typeof e.deletedAt === "number" && e.deletedAt > cutoff)
+      .sort((a, b) => (b.deletedAt ?? 0) - (a.deletedAt ?? 0));
   },
 });
 
@@ -208,7 +250,9 @@ export const startAttempt = mutation({
       throw new Error("Your semester pass has expired or hasn't been purchased yet.");
     }
     const exam = await ctx.db.get(examId);
-    if (!exam || exam.published === false) throw new Error("Exam not found");
+    if (!exam || exam.published === false || exam.deletedAt !== undefined) {
+      throw new Error("Exam not found");
+    }
     const settings = exam.settings ?? {};
     const runMode = mode ?? "exam";
 
@@ -265,19 +309,39 @@ export const startAttempt = mutation({
 
     const now = Date.now();
     // Practice mode and "timer off" both mean effectively unlimited (24h window
-    // as a safety net).
+    // as a safety net). Sectioned exams use per-section hard clocks in exam
+    // mode; in practice mode sections are advisory only.
     const untimed = runMode === "practice" || settings.timerEnabled === false;
-    const durationMs = untimed ? 24 * 60 * 60 * 1000 : exam.durationMinutes * 60_000;
+    const sections = (exam.sections ?? []).filter((s) => s.count > 0 && s.minutes > 0);
+    const sectioned = runMode === "exam" && !untimed && sections.length > 0;
+
+    let sectionPlan: { title: string; count: number; endsAt: number }[] | undefined;
+    let endsAt: number;
+    if (sectioned) {
+      sectionPlan = [];
+      let cursor = now;
+      for (const s of sections) {
+        cursor += s.minutes * 60_000;
+        sectionPlan.push({ title: s.title, count: s.count, endsAt: cursor });
+      }
+      endsAt = cursor;
+    } else {
+      const durationMs = untimed ? 24 * 60 * 60 * 1000 : exam.durationMinutes * 60_000;
+      endsAt = now + durationMs;
+    }
+
     return await ctx.db.insert("attempts", {
       examId,
       userId: me.userId,
       status: "in_progress",
       startedAt: now,
-      endsAt: now + durationMs,
+      endsAt,
       answers: new Array(qs.length).fill(null),
       questionIds: qs.map((q) => q._id),
       answerSets: qs.map(() => [] as number[]),
       mode: runMode,
+      sectionPlan,
+      sectionIndex: sectioned ? 0 : undefined,
     });
   },
 });
@@ -704,11 +768,27 @@ export const updateExamSettings = mutation({
       penalty: v.optional(v.number()),
       passMark: v.optional(v.number()),
     }),
+    // Timed section blocks (concours style). Total count must match the
+    // exam's question count; empty/absent clears sections.
+    sections: v.optional(
+      v.array(
+        v.object({
+          title: v.string(),
+          minutes: v.number(),
+          count: v.number(),
+        }),
+      ),
+    ),
   },
-  handler: async (ctx, { examId, settings }) => {
+  handler: async (ctx, { examId, settings, sections }) => {
     const me = await currentUserDoc(ctx);
     if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can change settings.");
-    await ctx.db.patch(examId, { settings });
+    await ctx.db.patch(examId, {
+      settings,
+      ...(sections !== undefined
+        ? { sections: sections.length > 0 ? sections : undefined }
+        : {}),
+    });
   },
 });
 

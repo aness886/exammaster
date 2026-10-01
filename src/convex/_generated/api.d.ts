@@ -14,6 +14,7 @@ import type * as auth_emailOtp from "../auth/emailOtp.js";
 import type * as content from "../content.js";
 import type * as crons from "../crons.js";
 import type * as exams from "../exams.js";
+import type * as gamification from "../gamification.js";
 import type * as http from "../http.js";
 import type * as payments from "../payments.js";
 import type * as reminders from "../reminders.js";
@@ -33,6 +34,7 @@ declare const fullApi: ApiFromModules<{
   content: typeof content;
   crons: typeof crons;
   exams: typeof exams;
+  gamification: typeof gamification;
   http: typeof http;
   payments: typeof payments;
   reminders: typeof reminders;
