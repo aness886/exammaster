@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import { ShieldCheck, Sparkles, LogOut, Home } from "lucide-react";
+import { BarChart3, ShieldCheck, Sparkles, LogOut, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -116,6 +116,12 @@ export function AppShell({
                     <Link to="/dashboard">
                       <Sparkles className="size-4" />
                       {t.dashboard}
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild className="gap-2">
+                    <Link to="/stats">
+                      <BarChart3 className="size-4" />
+                      {t.myStats}
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild className="gap-2">

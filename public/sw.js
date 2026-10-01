@@ -1,5 +1,5 @@
 /* QuizPharm service worker — minimal, offline-tolerant app shell cache. */
-const CACHE = "quizpharm-v1";
+const CACHE = "quizpharm-v2";
 const SHELL = ["/", "/index.html", "/manifest.webmanifest", "/brand-mark.svg"];
 
 self.addEventListener("install", (event) => {
