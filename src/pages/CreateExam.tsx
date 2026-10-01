@@ -167,7 +167,7 @@ export default function CreateExam() {
       const examId = await createExam({
         title: title.trim(),
         subject: subject.trim() || undefined,
-        durationMinutes: Number(duration),
+        durationMinutes: 60,
         questions: validQuestions.map((q) => ({
           prompt: q.prompt.trim(),
           options: q.options.map((o) => o.trim()).filter((o) => o),
@@ -318,19 +318,7 @@ export default function CreateExam() {
             />
           </div>
           <div className="sm:col-span-3">
-            <Label>{t.duration}</Label>
-            <Select value={duration} onValueChange={setDuration}>
-              <SelectTrigger className="mt-1.5 w-full sm:w-56">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {["5", "10", "15", "20", "30", "45", "60", "90", "120"].map((m) => (
-                  <SelectItem key={m} value={m}>
-                    {m} {t.minutes}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <p className="text-xs text-muted-foreground">{t.studentSetsTimeHint}</p>
           </div>
         </div>
 

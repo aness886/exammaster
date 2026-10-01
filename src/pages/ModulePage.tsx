@@ -112,7 +112,7 @@ export default function ModulePage() {
 
   const [createOpen, setCreateOpen] = useState<null | "lecture" | "exam">(null);
   const [title, setTitle] = useState("");
-  const [duration, setDuration] = useState(30);
+  
   const [settingsFor, setSettingsFor] = useState<Exam | null>(null);
   const [settings, setSettings] = useState({ ...DEFAULT_SETTINGS });
   const [sections, setSections] = useState<
@@ -247,7 +247,6 @@ export default function ModulePage() {
 
   const openCreate = (kind: "lecture" | "exam") => {
     setTitle("");
-    setDuration(kind === "lecture" ? 20 : 60);
     setCreateOpen(kind);
   };
 
@@ -256,7 +255,9 @@ export default function ModulePage() {
     try {
       const examId = await createExam({
         title: title.trim(),
-        durationMinutes: duration,
+        // Time is set by the student when they start; the stored value is only
+        // a fallback for legacy attempts.
+        durationMinutes: 60,
         // createExam requires at least one question, so seed a clearly-marked
         // placeholder. The editor opens immediately so it gets replaced.
         questions: [
@@ -329,7 +330,7 @@ export default function ModulePage() {
       const examId = await createFromLectures({
         moduleId: moduleId as Id<"modules">,
         title: pullFor.title || t.newExam,
-        durationMinutes: pullFor.durationMinutes || 60,
+        durationMinutes: 60,
         kind: "exam",
         perLecture: pullMode === "random" ? perLecture : undefined,
       });
@@ -451,9 +452,7 @@ export default function ModulePage() {
               <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
                 <span className="flex items-center gap-1.5">
                   <Timer className="size-3.5" />
-                  {exam.settings?.timerEnabled === false
-                    ? t.noTimer
-                    : `${exam.durationMinutes} ${t.min}`}
+                  {t.studentSetsTime}
                 </span>
                 <span className="flex items-center gap-1.5">
                   {exam.settings?.viewMode === "list" ? (
@@ -688,7 +687,7 @@ export default function ModulePage() {
                 onClick={() => {
                   setPullMode("random");
                   setPerLecture(2);
-                  setPullFor({ title: t.newExam, durationMinutes: 60 } as Exam);
+                  setPullFor({ title: t.newExam } as Exam);
                 }}
               >
                 <Sparkles className="size-4" />
@@ -953,16 +952,7 @@ export default function ModulePage() {
               placeholder={t.itemNamePlaceholder}
               autoFocus
             />
-            <label className="block text-sm font-medium text-muted-foreground">
-              {t.durationMinutesLabel}
-              <Input
-                type="number"
-                min={1}
-                value={duration}
-                onChange={(e) => setDuration(Math.max(1, Number(e.target.value) || 1))}
-                className="mt-1"
-              />
-            </label>
+            <p className="text-xs text-muted-foreground">{t.studentSetsTimeHint}</p>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setCreateOpen(null)}>
@@ -1002,30 +992,9 @@ export default function ModulePage() {
                 ))}
               </div>
             </div>
-            <div className="flex items-center justify-between">
-              <p className="text-sm font-medium">{t.timerLabel}</p>
-              <div className="flex items-center gap-2">
-                <span className="text-xs text-muted-foreground">
-                  {settings.timerEnabled ? t.timerOn : t.timerOff}
-                </span>
-                <Switch
-                  checked={settings.timerEnabled}
-                  onCheckedChange={(v) => setSettings((s) => ({ ...s, timerEnabled: v }))}
-                />
-              </div>
-            </div>
-            {settings.timerEnabled && (
-              <label className="block text-sm font-medium text-muted-foreground">
-                {t.durationMinutesLabel}
-                <Input
-                  type="number"
-                  min={1}
-                  value={duration}
-                  onChange={(e) => setDuration(Math.max(1, Number(e.target.value) || 1))}
-                  className="mt-1"
-                />
-              </label>
-            )}
+            <p className="rounded-xl bg-muted/50 px-3 py-2.5 text-xs text-muted-foreground">
+              {t.studentSetsTimeHint}
+            </p>
             {(
               [
                 ["shuffleQuestions", t.shuffleQuestionsLabel],

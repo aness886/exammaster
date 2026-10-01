@@ -816,6 +816,10 @@ const en = {
   navMenu: "Menu",
   navLearn: "Learn",
   navPractise: "Practise",
+  studentSetsTime: "Time set by the student",
+  studentSetsTimeHint:
+    "The duration is not fixed: each student sets their own countdown when they start the paper.",
+
   // ---------------------------------------------------------------- start setup
   setupTitle: "Before you start",
   setupBody: "Choose how the paper is displayed and how time is measured for this run.",
@@ -1716,6 +1720,10 @@ const fr: Dict = {
   navMenu: "Menu",
   navLearn: "Apprendre",
   navPractise: "S'entraîner",
+  studentSetsTime: "Temps défini par l'étudiant",
+  studentSetsTimeHint:
+    "La durée n'est pas imposée : chaque étudiant règle son propre compte à rebours au lancement.",
+
   // ---------------------------------------------------------------- start setup
   setupTitle: "Avant de commencer",
   setupBody: "Choisissez l'affichage du sujet et la mesure du temps pour cette tentative.",
@@ -2605,6 +2613,10 @@ const ar: Dict = {
   navMenu: "القائمة",
   navLearn: "التعلّم",
   navPractise: "المراجعة",
+  studentSetsTime: "الوقت يحدده الطالب",
+  studentSetsTimeHint:
+    "المدة ليست ثابتة: كل طالب يحدّد العدّ التنازلي الخاص به عند بدء الموضوع.",
+
   // ---------------------------------------------------------------- start setup
   setupTitle: "قبل البدء",
   setupBody: "اختر طريقة عرض الموضوع وطريقة قياس الوقت في هذه المحاولة.",

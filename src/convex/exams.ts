@@ -324,12 +324,12 @@ export const startAttempt = mutation({
     questionIds: v.optional(v.array(v.id("questions"))),
     // "practice" runs untimed with instant feedback; "exam" is the real thing.
     mode: v.optional(v.union(v.literal("exam"), v.literal("practice"))),
-    // Start-screen choices: how the paper is laid out and how time is measured.
+    // Start-screen choices: how the paper is laid out and how long the
+    // countdown runs (the admin no longer sets a duration).
     viewMode: v.optional(v.union(v.literal("slide"), v.literal("list"))),
-    timeMode: v.optional(v.union(v.literal("countdown"), v.literal("stopwatch"))),
     limitMinutes: v.optional(v.number()),
   },
-  handler: async (ctx, { examId, questionIds, mode, viewMode, timeMode, limitMinutes }) => {
+  handler: async (ctx, { examId, questionIds, mode, viewMode, limitMinutes }) => {
     const me = await currentUserDoc(ctx);
     if (!me) throw new Error("Not signed in");
     if (!hasActiveAccess(me.user)) {
@@ -345,13 +345,11 @@ export const startAttempt = mutation({
     // Start-screen choices, resolved once and snapshotted on the attempt.
     const chosenView = viewMode ?? settings.viewMode ?? "slide";
     const untimedBySetup = runMode === "practice" || settings.timerEnabled === false;
-    const chosenTime: "countdown" | "stopwatch" = untimedBySetup
-      ? "stopwatch"
-      : (timeMode ?? "countdown");
-    const chosenLimit =
-      untimedBySetup || chosenTime === "stopwatch"
-        ? undefined
-        : Math.max(1, Math.min(600, Math.round(limitMinutes ?? exam.durationMinutes)));
+    // Always a countdown: the student sets the length when they start.
+    const chosenTime = "countdown" as const;
+    const chosenLimit = untimedBySetup
+      ? undefined
+      : Math.max(1, Math.min(600, Math.round(limitMinutes ?? 30)));
 
     // A student may retake; take the latest attempt for this exam+user.
     // A retry-wrong run (explicit questionIds) always starts fresh instead of
@@ -426,7 +424,7 @@ export const startAttempt = mutation({
     const untimed = runMode === "practice" || settings.timerEnabled === false;
     const sections = (exam.sections ?? []).filter((s) => s.count > 0 && s.minutes > 0);
     const sectioned =
-      runMode === "exam" && !untimed && chosenTime === "countdown" && sections.length > 0;
+      runMode === "exam" && !untimed && sections.length > 0;
 
     let sectionPlan: { title: string; count: number; endsAt: number }[] | undefined;
     let endsAt: number;
@@ -439,9 +437,9 @@ export const startAttempt = mutation({
       }
       endsAt = cursor;
     } else {
-      const durationMs = untimed || chosenTime === "stopwatch"
+      const durationMs = untimed
         ? 24 * 60 * 60 * 1000
-        : (chosenLimit ?? exam.durationMinutes) * 60_000;
+        : (chosenLimit ?? 30) * 60_000;
       endsAt = now + durationMs;
     }
 
@@ -461,41 +459,6 @@ export const startAttempt = mutation({
       pausedMs: 0,
       sectionPlan,
       sectionIndex: sectioned ? 0 : undefined,
-    });
-  },
-});
-
-/**
- * Stopwatch pause: the clock freezes and, until the student resumes, answers
- * are rejected (enforced here as well as in the UI so it can't be bypassed).
- */
-export const pauseAttempt = mutation({
-  args: { attemptId: v.id("attempts") },
-  handler: async (ctx, { attemptId }) => {
-    const userId = await getAuthUserId(ctx);
-    if (userId === null) throw new Error("Not signed in");
-    const attempt = await ctx.db.get(attemptId);
-    if (!attempt || attempt.userId !== userId) throw new Error("Attempt not found");
-    if (attempt.status !== "in_progress") return;
-    if (attempt.timeMode !== "stopwatch") throw new Error("Only the stopwatch can be paused.");
-    if (attempt.pausedAt !== undefined) return;
-    await ctx.db.patch(attemptId, { pausedAt: Date.now() });
-  },
-});
-
-/** Resume the stopwatch, banking the paused time so it isn't counted. */
-export const resumeAttempt = mutation({
-  args: { attemptId: v.id("attempts") },
-  handler: async (ctx, { attemptId }) => {
-    const userId = await getAuthUserId(ctx);
-    if (userId === null) throw new Error("Not signed in");
-    const attempt = await ctx.db.get(attemptId);
-    if (!attempt || attempt.userId !== userId) throw new Error("Attempt not found");
-    if (attempt.status !== "in_progress") return;
-    if (attempt.pausedAt === undefined) return;
-    await ctx.db.patch(attemptId, {
-      pausedAt: undefined,
-      pausedMs: (attempt.pausedMs ?? 0) + (Date.now() - attempt.pausedAt),
     });
   },
 });
@@ -562,8 +525,6 @@ export const saveAnswer = mutation({
     const attempt = await ctx.db.get(attemptId);
     if (!attempt || attempt.userId !== userId) throw new Error("Attempt not found");
     if (attempt.status !== "in_progress") return;
-    // Stopwatch pause freezes answering, not just the clock.
-    if (attempt.pausedAt !== undefined) throw new Error("Resume the timer to answer.");
     if (index < 0 || index >= attempt.answers.length) throw new Error("Bad question index");
 
     const questionIds = attempt.questionIds ?? [];

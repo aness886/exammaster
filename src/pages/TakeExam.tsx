@@ -34,8 +34,6 @@ import {
   Layers,
   Lock,
   LogOut,
-  Pause,
-  Play,
   Send,
   Sparkles,
   Star,
@@ -96,12 +94,8 @@ export default function TakeExam() {
   const tutorMode = runMode === "practice" && searchParams.get("tutor") === "1";
   // Start-screen choices, snapshotted on the attempt by startAttempt.
   const viewParam = searchParams.get("view") === "list" ? "list" : "slide";
-  const timeParam =
-    searchParams.get("time") === "stopwatch" ? "stopwatch" : "countdown";
   const minsParam = Number(searchParams.get("mins") ?? "") || undefined;
   const startAttempt = useMutation(api.exams.startAttempt);
-  const pauseAttempt = useMutation(api.exams.pauseAttempt);
-  const resumeAttempt = useMutation(api.exams.resumeAttempt);
   const saveConfidence = useMutation(api.exams.saveConfidence);
   const [attemptId, setAttemptId] = useState<Id<"attempts"> | null>(null);
   const [startError, setStartError] = useState<string | null>(null);
@@ -131,7 +125,6 @@ export default function TakeExam() {
       questionIds,
       mode: runMode,
       viewMode: runMode === "exam" ? viewParam : undefined,
-      timeMode: runMode === "exam" ? timeParam : undefined,
       limitMinutes: runMode === "exam" ? minsParam : undefined,
     })
       .then((id) => {
@@ -170,12 +163,6 @@ export default function TakeExam() {
     (attempt?.viewMode as "slide" | "list" | undefined) ?? settings.viewMode ?? "slide";
   const instantFeedback = settings.instantFeedback === true;
   const timerOn = settings.timerEnabled !== false;
-  const timeMode =
-    (attempt?.timeMode as "countdown" | "stopwatch" | undefined) ??
-    (settings.timerEnabled === false ? "stopwatch" : "countdown");
-  const stopwatch = runMode === "exam" && timeMode === "stopwatch";
-  // A paused stopwatch blocks answering until the student resumes.
-  const paused = attempt?.pausedAt !== undefined && attempt?.pausedAt !== null;
 
   const questions = examData?.questions as Doc<"questions">[] | undefined;
   const answers = attempt?.answers;
@@ -227,25 +214,17 @@ export default function TakeExam() {
     if (current > maxIndex) setCurrent(maxIndex);
   }, [current, maxIndex]);
 
-  // Timer: countdown derives from the authoritative endsAt; the stopwatch
-  // counts elapsed time up, excluding everything spent paused.
+  // Timer: the student-set countdown, derived from the authoritative endsAt.
   useEffect(() => {
     if (!attempt || attempt.status !== "in_progress" || !timerOn) {
       setRemaining(null);
       return;
     }
-    const tick = () => {
-      if (timeMode === "stopwatch") {
-        const frozen = attempt.pausedAt ? Date.now() - attempt.pausedAt : 0;
-        setRemaining(Date.now() - attempt.startedAt - (attempt.pausedMs ?? 0) - frozen);
-        return;
-      }
-      setRemaining(attempt.endsAt - Date.now());
-    };
+    const tick = () => setRemaining(attempt.endsAt - Date.now());
     tick();
     const interval = setInterval(tick, 500);
     return () => clearInterval(interval);
-  }, [attempt, timerOn, timeMode]);
+  }, [attempt, timerOn]);
 
   // Per-section clock (independent cadence from the overall timer).
   const [sectionLeft, setSectionLeft] = useState<number | null>(null);
@@ -274,17 +253,15 @@ export default function TakeExam() {
     }
   }, [attemptId, navigate, submitAttempt]);
 
-  // Auto-submit when time runs out (countdown only — the stopwatch never ends).
+  // Auto-submit when the countdown reaches zero.
   useEffect(() => {
-    if (timeMode === "stopwatch") return;
     if (remaining !== null && remaining <= 0 && attempt?.status === "in_progress") {
       void doSubmit();
     }
-  }, [remaining, attempt, doSubmit, timeMode]);
+  }, [remaining, attempt, doSubmit]);
 
-  // Warnings at 5 min and 1 min (countdown only).
+  // Warnings at 5 min and 1 min.
   useEffect(() => {
-    if (timeMode === "stopwatch") return;
     if (remaining === null || attempt?.status !== "in_progress") return;
     if (remaining <= 5 * 60_000 && remaining > 60_000 && !warned5.current) {
       warned5.current = true;
@@ -294,7 +271,7 @@ export default function TakeExam() {
       warned1.current = true;
       toast.warning(t.timeAlmost1);
     }
-  }, [remaining, attempt, t, timeMode]);
+  }, [remaining, attempt, t]);
 
   // Section boundary: hard-advance to the next block, or submit on the last.
   const handledSection = useRef(-1);
@@ -327,11 +304,7 @@ export default function TakeExam() {
   /** Writes an answer and flips the "Saving… / Saved" indicator. */
   const persist = (index: number, payload: { choice?: number | null; choices?: number[] }) => {
     if (!attemptId) return;
-    // A paused stopwatch means no answering at all.
-    if (paused) {
-      toast.info(t.pausedNoAnswers);
-      return;
-    }
+    if (!attemptId) return;
     setSaving(true);
     void saveAnswer({ attemptId, index, ...payload })
       .then(() => setSavedAt(Date.now()))
@@ -340,13 +313,11 @@ export default function TakeExam() {
 
   const handleSingle = (index: number, choice: number | null) => {
     if (!attemptId || !attempt || attempt.status !== "in_progress") return;
-    if (stopwatch && paused) return;
     persist(index, { choice });
   };
 
   const handleToggleMulti = (index: number, choice: number) => {
     if (!attemptId || !attempt || attempt.status !== "in_progress") return;
-    if (stopwatch && paused) return;
     const cur = selectionFor(index);
     const next = cur.includes(choice)
       ? cur.filter((c) => c !== choice)
@@ -368,10 +339,6 @@ export default function TakeExam() {
   };
 
   const undoLast = () => {
-    if (paused) {
-      toast.info(t.pausedNoAnswers);
-      return;
-    }
     const last = undoStack[undoStack.length - 1];
     if (!last) {
       toast.info(t.nothingToUndo);
@@ -400,8 +367,6 @@ export default function TakeExam() {
 
   useEffect(() => {
     if (!attemptId || attempt?.status !== "in_progress") return;
-    // While paused, only the resume shortcut works — no answering, no movement.
-    if (paused) return;
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) return;
@@ -490,9 +455,8 @@ export default function TakeExam() {
   const selected = selectionFor(current);
 
   const hasMulti = questions.some((qq) => qq.multi === true);
-  // A finished run or a paused stopwatch is the only thing that locks answers.
-  const answersLocked =
-    attempt.status !== "in_progress" || (stopwatch && paused);
+  // Only a finished run locks answers.
+  const answersLocked = attempt.status !== "in_progress";
   // The key is revealed only in practice mode, and only after the student has
   // actually answered that question — never in exam mode.
   const instantResult =
@@ -650,39 +614,6 @@ export default function TakeExam() {
 
   return (
     <div className="relative min-h-screen bg-background">
-      {/* Paused stopwatch: answering is blocked until the student resumes. */}
-      <AnimatePresence>
-        {stopwatch && paused && attempt?.status === "in_progress" && (
-          <motion.div
-            key="paused-overlay"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[60] flex items-center justify-center bg-background/85 px-6 backdrop-blur-sm"
-          >
-            <div className="card-soft w-full max-w-md p-7 text-center">
-              <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-chart-3/15 text-chart-3">
-                <Pause className="size-7 fill-current" />
-              </span>
-              <h2 className="mt-4 text-xl font-extrabold">{t.pausedTitle}</h2>
-              <p className="mt-2 text-sm text-muted-foreground">{t.pausedBody}</p>
-              <p className="mt-4 font-mono text-3xl font-extrabold tabular-nums text-muted-foreground">
-                ⏱ {remaining !== null ? formatTime(remaining) : "--:--"}
-              </p>
-              <Button
-                size="lg"
-                className="mt-5 w-full gap-2"
-                onClick={() => {
-                  if (attemptId) void resumeAttempt({ attemptId });
-                }}
-              >
-                <Play className="size-4 fill-current" />
-                {t.resumeExam}
-              </Button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
       <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <div
           className={
@@ -737,58 +668,20 @@ export default function TakeExam() {
             {timerOn && (
               <div
                 className={
-                  stopwatch
-                    ? paused
-                      ? "rounded-xl bg-muted px-3.5 py-1.5 font-mono text-lg font-bold tabular-nums text-muted-foreground ring-1 ring-border"
-                      : "rounded-xl bg-chart-2/12 px-3.5 py-1.5 font-mono text-lg font-bold tabular-nums text-chart-2 ring-1 ring-chart-2/25"
-                    : timeLow
-                      ? "animate-pulse rounded-xl bg-destructive/12 px-3.5 py-1.5 font-mono text-lg font-bold tabular-nums text-destructive ring-1 ring-destructive/25"
-                      : timeWarn
-                        ? "rounded-xl bg-chart-3/12 px-3.5 py-1.5 font-mono text-lg font-bold tabular-nums text-chart-3 ring-1 ring-chart-3/25"
-                        : "rounded-xl bg-primary/10 px-3.5 py-1.5 font-mono text-lg font-bold tabular-nums text-primary ring-1 ring-primary/20"
+                  timeLow
+                    ? "animate-pulse rounded-xl bg-destructive/12 px-3.5 py-1.5 font-mono text-lg font-bold tabular-nums text-destructive ring-1 ring-destructive/25"
+                    : timeWarn
+                      ? "rounded-xl bg-chart-3/12 px-3.5 py-1.5 font-mono text-lg font-bold tabular-nums text-chart-3 ring-1 ring-chart-3/25"
+                      : "rounded-xl bg-primary/10 px-3.5 py-1.5 font-mono text-lg font-bold tabular-nums text-primary ring-1 ring-primary/20"
                 }
-                title={
-                  stopwatch
-                    ? paused
-                      ? t.pausedClock
-                      : t.stopwatchElapsed
-                    : sectionLeft !== null
-                      ? t.sectionTimeLeft
-                      : t.timeLeftLabel
-                }
+                title={sectionLeft !== null ? t.sectionTimeLeft : t.timeLeftLabel}
               >
-                {stopwatch
-                  ? `⏱ ${remaining !== null ? formatTime(remaining) : "--:--"}`
-                  : sectionLeft !== null
-                    ? formatTime(sectionLeft)
-                    : remaining !== null
-                      ? formatTime(remaining)
-                      : "--:--"}
+                {sectionLeft !== null
+                  ? formatTime(sectionLeft)
+                  : remaining !== null
+                    ? formatTime(remaining)
+                    : "--:--"}
               </div>
-            )}
-            {stopwatch && (
-              <Button
-                size="sm"
-                variant={paused ? "default" : "outline"}
-                className="gap-1.5"
-                onClick={() => {
-                  if (!attemptId) return;
-                  if (paused) void resumeAttempt({ attemptId });
-                  else void pauseAttempt({ attemptId });
-                }}
-              >
-                {paused ? (
-                  <>
-                    <Play className="size-3.5 fill-current" />
-                    {t.resumeExam}
-                  </>
-                ) : (
-                  <>
-                    <Pause className="size-3.5 fill-current" />
-                    {t.pauseExam}
-                  </>
-                )}
-              </Button>
             )}
             <span
               className="hidden items-center gap-1.5 text-xs font-medium text-muted-foreground sm:flex"

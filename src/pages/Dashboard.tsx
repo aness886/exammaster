@@ -487,7 +487,7 @@ export default function Dashboard() {
                         </span>
                         <span className="flex items-center gap-1.5">
                           <Clock className="size-3.5" />
-                          {exam.durationMinutes} {t.min}
+                          {t.studentSetsTime}
                         </span>
                       </p>
                     </Link>
