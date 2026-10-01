@@ -36,6 +36,7 @@ import {
   Check,
   CircleHelp,
   FileText,
+  FileUp,
   Plus,
   Save,
   Search,
@@ -44,9 +45,11 @@ import {
   X,
   Upload,
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import { parseQuestionText } from "@/lib/parse-questions";
+import { guessColumnMap, readStructuredFile, rowsToQuestions } from "@/lib/import-structured";
+import { extractTextFromFile, IMPORT_ACCEPT } from "@/lib/extract-text";
 
 type Q = {
   // Present only for questions that already exist server-side.
@@ -161,6 +164,8 @@ export default function QuestionEditor() {
   const [pickedIds, setPickedIds] = useState<Set<string>>(new Set());
   const [tagDraft, setTagDraft] = useState<Record<number, string>>({});
   const [dragIndex, setDragIndex] = useState<number | null>(null);
+  const [importing, setImporting] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
 
   const exam = examData?.exam;
   const isAdmin = examData?.isAdmin === true;
@@ -315,6 +320,54 @@ export default function QuestionEditor() {
     setImportOpen(false);
   };
 
+  /**
+   * Import a file straight into the editor: HTML tables / list items, CSV/TSV,
+   * Excel and text go through the column mapper; PDF/DOCX/MD via plain text.
+   */
+  const handleFileImport = async (file: File) => {
+    setImporting(true);
+    try {
+      const structured = await readStructuredFile(file);
+      let imported: Q[] = [];
+      if (structured) {
+        const { questions: qs, errors } = rowsToQuestions(
+          structured.grid,
+          guessColumnMap(structured.grid, structured.hasHeader),
+          structured.hasHeader,
+        );
+        imported = qs.map((p) => ({
+          prompt: p.prompt,
+          options: [...p.options],
+          correct: [p.correctIndex],
+          multi: false,
+          explanation: p.explanation ?? "",
+          difficulty: "",
+          points: 1,
+          tags: [],
+        }));
+        if (errors.length > 0) toast.warning(`${errors.length} skipped`);
+      } else {
+        const text = await extractTextFromFile(file);
+        imported = text.trim()
+          ? text.trim().startsWith("[")
+            ? extractFromJson(text)
+            : extractFromText(text)
+          : [];
+      }
+      if (imported.length === 0) {
+        toast.error(t.importFailed);
+        return;
+      }
+      setQuestions((qs) => [...(qs ?? []), ...imported]);
+      toast.success(interpolate(t.importParsed, { n: imported.length }));
+    } catch (err) {
+      console.error("Import failed:", err);
+      toast.error(t.importFailed);
+    } finally {
+      setImporting(false);
+    }
+  };
+
   const handleSave = async () => {
     if (!examId || !questions) return;
     const invalid =
@@ -435,6 +488,26 @@ export default function QuestionEditor() {
           <Upload className="size-4" />
           {t.bulkImportLabel}
         </Button>
+        <Button
+          variant="outline"
+          className="gap-1.5"
+          disabled={importing}
+          onClick={() => fileRef.current?.click()}
+        >
+          <FileUp className="size-4" />
+          {t.importFile}
+        </Button>
+        <input
+          ref={fileRef}
+          type="file"
+          accept={IMPORT_ACCEPT}
+          className="hidden"
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            e.target.value = "";
+            if (f) void handleFileImport(f);
+          }}
+        />
         <span className="ms-auto flex items-center gap-1.5 self-center text-xs text-muted-foreground">
           <CircleHelp className="size-3.5" />
           {t.dragToReorder}
@@ -491,6 +564,15 @@ export default function QuestionEditor() {
           <Button variant="outline" className="gap-1.5" onClick={() => setImportOpen(true)}>
             <Upload className="size-4" />
             {t.bulkImportLabel}
+          </Button>
+          <Button
+            variant="outline"
+            className="gap-1.5"
+            disabled={importing}
+            onClick={() => fileRef.current?.click()}
+          >
+            <FileUp className="size-4" />
+            {t.importFile}
           </Button>
           <Button variant="outline" className="gap-1.5" onClick={() => setBankOpen(true)}>
             <Search className="size-4" />
