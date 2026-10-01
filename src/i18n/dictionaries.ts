@@ -704,6 +704,7 @@ const en = {
   navPractise: "Practise",
   navAccount: "Account",
   navPass: "Get the semester pass",
+  settings: "Settings",
 };
 
 export type Dict = typeof en;
@@ -1399,6 +1400,7 @@ const fr: Dict = {
   navPractise: "S'entraîner",
   navAccount: "Compte",
   navPass: "Obtenir le pass semestriel",
+  settings: "Réglages",
 };
 
 const ar: Dict = {
@@ -2086,6 +2088,7 @@ const ar: Dict = {
   navPractise: "المراجعة",
   navAccount: "الحساب",
   navPass: "احصل على بطاقة السداسي",
+  settings: "الإعدادات",
 };
 
 export const dictionaries: Record<Lang, Dict> = { en, fr, ar };

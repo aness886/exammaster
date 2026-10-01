@@ -1,18 +1,25 @@
 import type { ComponentType } from "react";
 import { Link, useLocation } from "react-router";
+import { useTheme } from "next-themes";
 import {
   Bookmark,
+  FilePlus2,
   FlaskConical,
   GraduationCap,
+  Languages,
   LayoutDashboard,
   Menu,
+  Monitor,
+  Moon,
   Receipt,
   ShieldCheck,
   Sparkles,
+  Sun,
   Zap,
 } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Brand } from "@/components/Brand";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useI18n } from "@/i18n/i18n";
 import { useAccess } from "@/hooks/use-access";
 import { useAuth } from "@/hooks/use-auth";
@@ -57,7 +64,8 @@ const SECTIONS: { titleKey: "navLearn" | "navPractise" | "navAccount"; items: Na
  * closes on navigation, and only shows what the current user can access.
  */
 export function NavDrawer() {
-  const { t, dir } = useI18n();
+  const { t, dir, lang, setLang } = useI18n();
+  const { theme, setTheme } = useTheme();
   const { isAdmin } = useAccess();
   const { isAuthenticated } = useAuth();
   const { pathname } = useLocation();
@@ -105,7 +113,7 @@ export function NavDrawer() {
           </div>
         )}
 
-        <nav className="flex flex-col gap-5 px-3 pb-6 pt-2">
+        <nav className="flex flex-col gap-5 px-3 pb-3 pt-2">
           {SECTIONS.map((section) => {
             const items = section.items.filter(
               (item) => (!item.adminOnly || isAdmin) && (isAuthenticated || item.always),
@@ -148,6 +156,78 @@ export function NavDrawer() {
               </div>
             );
           })}
+
+          {/* Admin quick action: jump straight to exam creation */}
+          {isAdmin && (
+            <div>
+              <p className="px-3 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground/80">
+                {t.admin}
+              </p>
+              <Link
+                to="/create"
+                className="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-foreground/80 transition-colors hover:bg-accent/60 hover:text-foreground"
+              >
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground ring-1 ring-inset ring-foreground/10 transition-colors group-hover:text-foreground">
+                  <FilePlus2 className="size-4" />
+                </span>
+                <span className="truncate">{t.newExam}</span>
+              </Link>
+            </div>
+          )}
+
+          {/* Preferences: language + theme */}
+          <div>
+            <p className="px-3 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground/80">
+              {t.settings}
+            </p>
+            <div className="flex flex-col gap-0.5">
+              <div className="flex items-center justify-between gap-3 rounded-xl px-3 py-2">
+                <span className="flex items-center gap-3 text-sm font-semibold text-foreground/80">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground ring-1 ring-inset ring-foreground/10">
+                    <Languages className="size-4" />
+                  </span>
+                  {t.language}
+                </span>
+                <LanguageSwitcher compact />
+              </div>
+              <div className="flex items-center justify-between gap-3 rounded-xl px-3 py-2">
+                <span className="flex items-center gap-3 text-sm font-semibold text-foreground/80">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground ring-1 ring-inset ring-foreground/10">
+                    {theme === "dark" ? (
+                      <Moon className="size-4" />
+                    ) : theme === "light" ? (
+                      <Sun className="size-4" />
+                    ) : (
+                      <Monitor className="size-4" />
+                    )}
+                  </span>
+                  {t.theme}
+                </span>
+                <div className="flex items-center gap-0.5 rounded-full bg-muted/70 p-0.5">
+                  {([
+                    { value: "light", icon: Sun },
+                    { value: "system", icon: Monitor },
+                    { value: "dark", icon: Moon },
+                  ] as const).map(({ value, icon: Icon }) => (
+                    <button
+                      key={value}
+                      type="button"
+                      onClick={() => setTheme(value)}
+                      aria-label={value}
+                      className={cn(
+                        "flex size-6 items-center justify-center rounded-full transition-colors",
+                        theme === value
+                          ? "bg-background text-foreground shadow-sm"
+                          : "text-muted-foreground hover:text-foreground",
+                      )}
+                    >
+                      <Icon className="size-3.5" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
         </nav>
 
         <div className="mt-auto px-5 pb-6 text-[11px] leading-relaxed text-muted-foreground">
