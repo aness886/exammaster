@@ -830,6 +830,7 @@ const en = {
   navLearn: "Learn",
   navPractise: "Practise",
   studentSetsTime: "Time set by the student",
+  studentSetsView: "Layout chosen by the student",
   studentSetsTimeHint:
     "The duration is not fixed: each student sets their own countdown when they start the paper.",
 
@@ -1747,6 +1748,7 @@ const fr: Dict = {
   navLearn: "Apprendre",
   navPractise: "S'entraîner",
   studentSetsTime: "Temps défini par l'étudiant",
+  studentSetsView: "Affichage choisi par l'étudiant",
   studentSetsTimeHint:
     "La durée n'est pas imposée : chaque étudiant règle son propre compte à rebours au lancement.",
 
@@ -2653,6 +2655,7 @@ const ar: Dict = {
   navLearn: "التعلّم",
   navPractise: "المراجعة",
   studentSetsTime: "الوقت يحدده الطالب",
+  studentSetsView: "طريقة العرض يختارها الطالب",
   studentSetsTimeHint:
     "المدة ليست ثابتة: كل طالب يحدّد العدّ التنازلي الخاص به عند بدء الموضوع.",
 

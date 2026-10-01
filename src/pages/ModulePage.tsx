@@ -439,14 +439,6 @@ export default function ModulePage() {
                   <Timer className="size-3.5" />
                   {t.studentSetsTime}
                 </span>
-                <span className="flex items-center gap-1.5">
-                  {exam.settings?.viewMode === "list" ? (
-                    <List className="size-3.5" />
-                  ) : (
-                    <Eye className="size-3.5" />
-                  )}
-                  {exam.settings?.viewMode === "list" ? t.summaryList : t.summarySlide}
-                </span>
                 {exam.settings?.shuffleQuestions || exam.settings?.shuffleOptions ? (
                   <span className="flex items-center gap-1.5">
                     <Shuffle className="size-3.5" />
@@ -952,25 +944,6 @@ export default function ModulePage() {
             <DialogDescription className="truncate">{settingsFor?.title}</DialogDescription>
           </DialogHeader>
           <div className="space-y-5">
-            <div>
-              <p className="text-sm font-medium">{t.viewModeLabel}</p>
-              <div className="mt-2 grid grid-cols-2 gap-2">
-                {(["slide", "list"] as const).map((mode) => (
-                  <button
-                    key={mode}
-                    type="button"
-                    onClick={() => setSettings((s) => ({ ...s, viewMode: mode }))}
-                    className={
-                      settings.viewMode === mode
-                        ? "rounded-xl border-2 border-primary bg-primary/5 px-3 py-2.5 text-sm font-medium"
-                        : "rounded-xl border border-border px-3 py-2.5 text-sm transition-colors hover:bg-accent/50"
-                    }
-                  >
-                    {mode === "slide" ? t.viewSlide : t.viewList}
-                  </button>
-                ))}
-              </div>
-            </div>
             <p className="rounded-xl bg-muted/50 px-3 py-2.5 text-xs text-muted-foreground">
               {t.studentSetsTimeHint}
             </p>

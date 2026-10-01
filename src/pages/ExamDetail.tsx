@@ -125,8 +125,8 @@ export default function ExamDetail() {
 
   const summaryItems: { icon: React.ComponentType<{ className?: string }>; label: string }[] = [
     {
-      icon: settings.viewMode === "list" ? List : Eye,
-      label: settings.viewMode === "list" ? t.summaryList : t.summarySlide,
+      icon: Presentation,
+      label: t.studentSetsView,
     },
     { icon: Clock, label: t.studentSetsTime },
     ...(settings.shuffleQuestions || settings.shuffleOptions
