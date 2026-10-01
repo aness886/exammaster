@@ -213,7 +213,7 @@ export default function ExamDetail() {
             </div>
           </div>            <Button
               size="lg"
-              onClick={() => startExam("exam")}
+              onClick={() => setSetupOpen(true)}
               className="h-12 shrink-0 gap-2 px-7 text-[15px] glow-primary"
             >
             <Play className="size-4 fill-current" />
@@ -275,7 +275,9 @@ export default function ExamDetail() {
             <button
               key={mode}
               type="button"
-              onClick={() => startExam(mode)}
+              onClick={() =>
+                mode === "exam" ? setSetupOpen(true) : startExam("practice")
+              }
               className="card-lift group flex items-start gap-3 p-4 text-start"
             >
               <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/18 to-chart-4/10 text-primary ring-1 ring-inset ring-foreground/10">
@@ -302,50 +304,6 @@ export default function ExamDetail() {
         {!isAdmin && <Leaderboard examId={exam._id} />}
 
         {/* ---------------------------------------------------------- question map */}
-      <section className="mt-9">
-        <PageTitle
-          icon={<FileText className="size-5" />}
-          title={t.previewQuestions}
-          subtitle={interpolate(t.questionsCount, { n: questions.length })}
-        />
-        <div className="mt-5 space-y-3">
-          {questions.map((q, i) => (
-            <motion.div
-              key={q._id}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: Math.min(i, 10) * 0.035 }}
-            >
-              <Card className="card-lift py-0">
-                <CardContent className="py-4">
-                  <div className="flex items-start gap-3">
-                    <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-chart-4 text-xs font-bold text-white">
-                      {i + 1}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="font-medium leading-relaxed">{q.prompt}</p>
-                      <div className="mt-2.5 grid gap-1.5 sm:grid-cols-2">
-                        {q.options.map((opt, oi) => (
-                          <div
-                            key={oi}
-                            className="flex items-center gap-2 rounded-lg border border-border/60 bg-muted/30 px-2.5 py-1.5 text-sm text-muted-foreground"
-                          >
-                            <span className="flex size-5 shrink-0 items-center justify-center rounded bg-muted text-[10px] font-bold">
-                              {LETTERS[oi]}
-                            </span>
-                            <span className="truncate">{opt}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
       {/* ------------------------------------------------------- start actions */}
       <Card className="card-soft mt-9 py-0">
         <CardContent className="py-5">

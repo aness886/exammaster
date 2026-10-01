@@ -381,6 +381,9 @@ export const startAttempt = mutation({
       (existing.perQuestion?.length ?? 0) === 0;
     if (
       !questionIds &&
+      // Exam runs are never resumed: every "Start exam" click must deal a new
+      // random question order (and a new random option order via startedAt).
+      runMode !== "exam" &&
       existing &&
       existing.status === "in_progress" &&
       existing.endsAt > Date.now() &&
@@ -416,7 +419,8 @@ export const startAttempt = mutation({
       qs = qs.filter((q) => q.deletedAt === undefined);
       if (settings.randomCount && settings.randomCount > 0 && settings.randomCount < qs.length) {
         qs = shuffle(qs).slice(0, settings.randomCount);
-      } else if (settings.shuffleQuestions) {
+      } else if (runMode === "exam" || settings.shuffleQuestions) {
+        // Every exam run gets a fresh question order.
         qs = shuffle(qs);
       }
     }

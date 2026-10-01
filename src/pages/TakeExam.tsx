@@ -165,6 +165,9 @@ export default function TakeExam() {
   const viewMode =
     (attempt?.viewMode as "slide" | "list" | undefined) ?? settings.viewMode ?? "slide";
   const instantFeedback = settings.instantFeedback === true;
+  // Exam runs always deal a fresh option order, seeded from the attempt's own
+  // startedAt so a new run is reshuffled.
+  const shuffleOptions = runMode === "exam" ? true : settings.shuffleOptions === true;
   // "stopwatch" counts the elapsed time up and never auto-submits.
   const timeMode = (attempt?.timeMode as "countdown" | "stopwatch" | undefined) ?? clockParam;
   const stopwatch = timeMode === "stopwatch";
@@ -403,7 +406,7 @@ export default function TakeExam() {
   const timeWarn = !stopwatch && remaining !== null && remaining < 5 * 60_000;
   const seed = attempt.startedAt;
   const q = questions[current];
-  const order = optionOrder(q.options.length, settings.shuffleOptions === true, seed + current * 7);
+  const order = optionOrder(q.options.length, shuffleOptions, seed + current * 7);
   const selected = selectionFor(current);
 
   const hasMulti = questions.some((qq) => qq.multi === true);
@@ -855,7 +858,7 @@ export default function TakeExam() {
             <div className="space-y-4">
               {questions.map((qq, i) => {
                 const sel = selectionFor(i);
-                const ord = optionOrder(qq.options.length, settings.shuffleOptions === true, seed + i * 7);
+                const ord = optionOrder(qq.options.length, shuffleOptions, seed + i * 7);
                 const locked = i > maxIndex;
                 return (
                   <Card
