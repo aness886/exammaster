@@ -78,9 +78,6 @@ export const createCheckoutSession = action({
   handler: async (ctx, args) => {
     const userId = await getAuthUserId(ctx);
     if (!userId) throw new Error("Not signed in");
-    const user = await ctx.runQuery(api.users.currentUser);
-    const email = user?.email ?? undefined;
-    void email;
 
     const { unit, total, seats } = priceForSeats(args.seats ?? 1);
     // Chargily renders its hosted page in whatever locale we pass. Without this

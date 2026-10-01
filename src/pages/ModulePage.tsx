@@ -190,10 +190,12 @@ export default function ModulePage() {
       const examId = await createExam({
         title: title.trim(),
         durationMinutes: duration,
+        // createExam requires at least one question, so seed a clearly-marked
+        // placeholder. The editor opens immediately so it gets replaced.
         questions: [
           {
-            prompt: "Placeholder — replace me in the question editor",
-            options: ["Option A", "Option B"],
+            prompt: t.placeholderQuestion,
+            options: [t.placeholderOptionA, t.placeholderOptionB],
             correctIndex: 0,
           },
         ],

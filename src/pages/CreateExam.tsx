@@ -1,6 +1,5 @@
 import { useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api";
-import { useAccess } from "@/hooks/use-access";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -14,7 +13,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { useAuth } from "@/hooks/use-auth";
 import { useI18n } from "@/i18n/i18n";
 import { AppShell, PageTitle } from "@/components/AppShell";
 import {
@@ -34,9 +32,7 @@ import { extractTextFromFile, IMPORT_ACCEPT } from "@/lib/extract-text";
 const LETTERS = ["A", "B", "C", "D", "E", "F"] as const;
 
 export default function CreateExam() {
-  const { user } = useAuth();
-  const access = useAccess();
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const navigate = useNavigate();
   const createExam = useMutation(api.exams.createExam);
 

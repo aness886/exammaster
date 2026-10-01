@@ -257,6 +257,15 @@ export const reorderQuestions = mutation({
   args: { examId: v.id("exams"), orderedIds: v.array(v.id("questions")) },
   handler: async (ctx, { examId, orderedIds }) => {
     await requireAdmin(ctx);
+    // Verify ownership so a reordered list can't reach across exams.
+    const owned = await ctx.db
+      .query("questions")
+      .filter((q) => q.eq(q.field("examId"), examId))
+      .collect();
+    const ownedIds = new Set(owned.map((q) => q._id));
+    for (const id of orderedIds) {
+      if (!ownedIds.has(id)) throw new Error("Question does not belong to this exam");
+    }
     for (let i = 0; i < orderedIds.length; i++) {
       await ctx.db.patch(orderedIds[i], { order: i });
     }
@@ -282,12 +291,20 @@ export const reorderExams = mutation({
   },
   handler: async (ctx, { moduleId, orderedIds }) => {
     await requireAdmin(ctx);
+    // Verify ownership so a reorder can't reach into another module.
+    const owned = await ctx.db
+      .query("exams")
+      .filter((q) => q.eq(q.field("moduleId"), moduleId))
+      .collect();
+    const ownedIds = new Set(owned.map((e) => e._id));
+    for (const id of orderedIds) {
+      if (!ownedIds.has(id)) throw new Error("Exam does not belong to this module");
+    }
     // `order` is shared across a module's lectures and exams; encode the
     // position so the UI can sort each section by it.
     for (let i = 0; i < orderedIds.length; i++) {
       await ctx.db.patch(orderedIds[i], { order: i });
     }
-    void moduleId;
   },
 });
 
