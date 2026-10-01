@@ -33,6 +33,7 @@ import { EmptyState, NotFoundArt } from "@/components/Illustrations";
 import {
   ChevronLeft,
   ChevronRight,
+  Check,
   CircleHelp,
   FileText,
   Plus,
@@ -149,6 +150,8 @@ export default function QuestionEditor() {
   const trashQuestion = useMutation(api.exams.trashQuestion);
 
   const [questions, setQuestions] = useState<Q[] | null>(null);
+  const [baseline, setBaseline] = useState<string | null>(null);
+  const [initFor, setInitFor] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState<number | null>(null);
   const [importOpen, setImportOpen] = useState(false);
@@ -217,17 +220,24 @@ export default function QuestionEditor() {
     () => (examData?.questions ?? []).filter((q) => q.deletedAt === undefined),
     [examData],
   );
+  // Seed the editor as soon as the exam arrives — including when it has zero
+  // live questions, so a brand-new lecture opens an empty editor (not a spinner).
   useEffect(() => {
-    if (liveDocs.length > 0 && questions === null) {
-      setQuestions(liveDocs.map(fromDoc));
-    }
-  }, [liveDocs, questions]);
+    if (examData === undefined || examData === null || !examId) return;
+    if (examData.exam?._id !== examId) return;
+    if (initFor === examId) return;
+    const seeded = liveDocs.map(fromDoc);
+    setInitFor(examId);
+    setQuestions(seeded);
+    setBaseline(signature(seeded));
+  }, [examData, examId, liveDocs, initFor]);
 
-  const dirty = useMemo(() => {
-    if (liveDocs.length === 0 || !questions) return false;
-    const orig = liveDocs.map(fromDoc);
-    return JSON.stringify(orig) !== JSON.stringify(questions);
-  }, [liveDocs, questions]);
+  // Compared against the snapshot taken on load / after a successful save, so
+  // the save button is live for new exams and for the first added question.
+  const dirty = useMemo(
+    () => questions !== null && baseline !== null && signature(questions) !== baseline,
+    [questions, baseline],
+  );
 
   const patch = (i: number, partial: Partial<Q>) => {
     setQuestions((qs) => qs && qs.map((q, j) => (j === i ? { ...q, ...partial } : q)));
@@ -330,7 +340,12 @@ export default function QuestionEditor() {
           tags: q.tags.length ? q.tags : undefined,
         })),
       });
+      // Snapshot what we just sent so the button switches back to "saved" even
+      // before the reactive query catches up.
+      setBaseline(signature(questions));
       toast.success(t.questionsSaved);
+    } catch {
+      toast.error(t.saveFailed);
     } finally {
       setSaving(false);
     }
@@ -422,8 +437,40 @@ export default function QuestionEditor() {
         </Button>
         <span className="ms-auto flex items-center gap-1.5 self-center text-xs text-muted-foreground">
           <CircleHelp className="size-3.5" />
-          {interpolate(t.questionsCount, { n: questions.length })}
+          {t.dragToReorder}
         </span>
+      </div>
+
+      {/* Sticky save bar — always reachable, also for a brand-new paper. */}
+      <div className="sticky bottom-4 z-30 mt-5">
+        <div className="card-soft flex items-center justify-between gap-3 px-5 py-3.5">
+          <div className="min-w-0">
+            <p className="truncate text-sm font-bold text-foreground">
+              {interpolate(t.questionsCount, { n: questions.length })}
+            </p>
+            <p className="flex items-center gap-1.5 truncate text-xs text-muted-foreground">
+              {dirty ? (
+                <>
+                  <span className="size-1.5 animate-pulse rounded-full bg-chart-3" />
+                  {t.editorUnsaved}
+                </>
+              ) : (
+                <>
+                  <Check className="size-3.5 text-chart-2" />
+                  {t.questionsSaved}
+                </>
+              )}
+            </p>
+          </div>
+          <Button
+            onClick={() => void handleSave()}
+            disabled={saving || !dirty}
+            className="shrink-0 gap-1.5"
+          >
+            <Save className="size-4" />
+            {saving ? t.saving : t.saveQuestions}
+          </Button>
+        </div>
       </div>
 
       <div className="mt-6 space-y-4">
@@ -841,6 +888,22 @@ export default function QuestionEditor() {
         </AlertDialogContent>
       </AlertDialog>
     </AppShell>
+  );
+}
+
+/** Content fingerprint for dirty-tracking; the server id is not content. */
+function signature(list: Q[]): string {
+  return JSON.stringify(
+    list.map((q) => [
+      q.prompt,
+      q.options,
+      q.correct,
+      q.multi,
+      q.explanation,
+      q.difficulty,
+      q.points,
+      q.tags,
+    ]),
   );
 }
 
