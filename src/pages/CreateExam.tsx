@@ -35,7 +35,11 @@ import {
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { parseQuestionText, SAMPLE_QUESTIONS, type ParsedQuestion } from "@/lib/parse-questions";
-import { extractTextFromFile, IMPORT_ACCEPT } from "@/lib/extract-text";
+import {
+  extractTextFromFile,
+  IMPORT_ACCEPT,
+  UnsupportedFileError,
+} from "@/lib/extract-text";
 import {
   guessColumnMap,
   readStructuredFile,
@@ -102,7 +106,9 @@ export default function CreateExam() {
       }
     } catch (err) {
       console.error("Import failed:", err);
-      setImportError(t.importError);
+      setImportError(
+        err instanceof UnsupportedFileError ? t.importUnsupported : t.importError,
+      );
     } finally {
       setImporting(false);
     }

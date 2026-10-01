@@ -329,6 +329,9 @@ export async function readStructuredFile(file: File): Promise<StructuredFile | n
     grid = await parseWorkbook(file);
   } else if (name.endsWith(".html") || name.endsWith(".htm")) {
     grid = parseHtml(await file.text());
+    // A one-column "grid" scraped from <li> items is prose, not a table — let
+    // the plain-text parser read it instead of showing an empty column map.
+    if (!grid.some((row) => row.length >= 2)) return null;
   } else {
     return null;
   }

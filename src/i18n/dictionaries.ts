@@ -190,7 +190,9 @@ const en = {
   importEmptyError:
     "No readable text found in the file. Scanned PDFs (images) can't be read — try a text-based file.",
   importError:
-    "Couldn't read the file. Supported formats: Word (.docx), PDF and plain text.",
+    "Couldn't read the file. Supported formats: Word (.docx/.doc), PDF, HTML and plain text.",
+  importUnsupported:
+    "Legacy Word .doc files can't be read in the browser — re-save it as .docx or PDF and try again.",
   skippedQuestions: "Some questions were skipped:",
 
   // ---------------------------------------------------------------- exam detail
@@ -995,7 +997,9 @@ const fr: Dict = {
   importEmptyError:
     "Aucun texte lisible dans le fichier. Les PDF scannés (images) ne peuvent pas être lus — essayez un fichier texte.",
   importError:
-    "Impossible de lire le fichier. Formats pris en charge : Word (.docx), PDF et texte brut.",
+    "Impossible de lire le fichier. Formats pris en charge : Word (.docx/.doc), PDF, HTML et texte brut.",
+  importUnsupported:
+    "Les anciens fichiers Word .doc ne peuvent pas être lus dans le navigateur — ré-enregistrez-les en .docx ou PDF.",
   skippedQuestions: "Certaines questions ont été ignorées :",
 
 
@@ -1798,7 +1802,9 @@ const ar: Dict = {
   importEmptyError:
     "لا يوجد نص قابل للقراءة في الملف. لا يمكن قراءة ملفات PDF الممسوحة ضوئيًا (صور) — جرّب ملفًا نصيًا.",
   importError:
-    "تعذّرت قراءة الملف. الصيغ المدعومة: Word (.docx) و PDF والنص العادي.",
+    "تعذّرت قراءة الملف. الصيغ المدعومة: Word (.docx/.doc) و PDF و HTML والنص العادي.",
+  importUnsupported:
+    "لا يمكن قراءة ملفات Word القديمة (.doc) في المتصفح — أعد حفظها بصيغة .docx أو PDF.",
   skippedQuestions: "تم تخطي بعض الأسئلة:",
 
 

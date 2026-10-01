@@ -49,7 +49,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import { parseQuestionText } from "@/lib/parse-questions";
 import { guessColumnMap, readStructuredFile, rowsToQuestions } from "@/lib/import-structured";
-import { extractTextFromFile, IMPORT_ACCEPT } from "@/lib/extract-text";
+import {
+  extractTextFromFile,
+  IMPORT_ACCEPT,
+  UnsupportedFileError,
+} from "@/lib/extract-text";
 
 type Q = {
   // Present only for questions that already exist server-side.
@@ -347,12 +351,12 @@ export default function QuestionEditor() {
         }));
         if (errors.length > 0) toast.warning(`${errors.length} skipped`);
       } else {
-        const text = await extractTextFromFile(file);
-        imported = text.trim()
-          ? text.trim().startsWith("[")
-            ? extractFromJson(text)
-            : extractFromText(text)
-          : [];
+        const text = (await extractTextFromFile(file)).trim();
+        if (!text) {
+          toast.error(t.importEmptyError);
+          return;
+        }
+        imported = text.startsWith("[") ? extractFromJson(text) : extractFromText(text);
       }
       if (imported.length === 0) {
         toast.error(t.importFailed);
@@ -362,7 +366,7 @@ export default function QuestionEditor() {
       toast.success(interpolate(t.importParsed, { n: imported.length }));
     } catch (err) {
       console.error("Import failed:", err);
-      toast.error(t.importFailed);
+      toast.error(err instanceof UnsupportedFileError ? t.importUnsupported : t.importFailed);
     } finally {
       setImporting(false);
     }

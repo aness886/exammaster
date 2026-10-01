@@ -12,8 +12,73 @@ export interface ParseResult {
 
 const LETTERS = ["A", "B", "C", "D", "E", "F"] as const;
 
+/** Short all-caps or exam-worded lines are titles, not question stems. */
+function isHeading(prompt: string): boolean {
+  if (!prompt || prompt.length > 90 || /[?؟]/.test(prompt)) return false;
+  if (prompt.split(/\s+/).length > 12) return false;
+  const letters = prompt.replace(/[^A-Za-z]/g, "");
+  if (letters.length > 3 && letters === letters.toUpperCase()) return true;
+  return /^(mcq|qcm|quiz|exam|course|chapter|module|section|correction|sujets?|medicine|pharmacology|physiology|chemistry|anatomy|pathology)\b/i.test(
+    prompt.trim(),
+  );
+}
+
 function stripBullet(line: string): string {
   return line.replace(/^\s*(?:[-*•·]|\d+[.)])\s*/, "").trim();
+}
+
+/**
+ * Pull a trailing "Answer: B" / "Explanation: …" off a line so PDF runs that
+ * flattened them onto the last option become their own lines. Only splits when
+ * the tail really looks like an answer key, never on prose such as
+ * "Which one is correct: the ACE inhibitors…".
+ */
+const TRAILING_KEY =
+  /\s+((?:answers?|correct\s+answers?|correct|ans|key|explanations?|explain|rationale)\s*[:.)\-]\s*\S.*)$/i;
+
+function splitTrailingKeys(text: string): string {
+  return text
+    .split(/\r?\n/)
+    .flatMap((line) => {
+      const m = line.match(TRAILING_KEY);
+      if (!m || m.index === undefined) return [line];
+      const tail = m[1].trim();
+      const head = line.slice(0, m.index).trim();
+      const isAnswerKey =
+        /^(?:answers?|correct\s+answers?|correct|ans|key)\s*[:.)\-]?\s*(?:option\s*)?[A-Fa-f]\s*$/i.test(
+          tail,
+        );
+      const isExplanation =
+        /^(?:explanations?|explain|rationale)\s*[:.)\-]\s+\S/.test(tail);
+      if (!isAnswerKey && !isExplanation) return [line];
+      return head ? [head, tail] : [tail];
+    })
+    .join("\n");
+}
+
+/**
+ * Split lines that carry several options on one physical line — the norm for
+ * PDF text runs and collapsed HTML ("…ATP? A) Ribosome B) Mitochondrion").
+ * Lines with fewer than two option markers are left untouched.
+ */
+function expandInlineOptions(raw: string): string {
+  return raw
+    .split(/\r?\n/)
+    .flatMap((line) => {
+      const marks = Array.from(line.matchAll(/(?:^|\s)([A-Fa-f])[\).:\-]\s+/g));
+      if (marks.length < 2) return [line];
+      const out: string[] = [];
+      const head = line.slice(0, marks[0].index ?? 0).trim();
+      if (head) out.push(head);
+      marks.forEach((m, i) => {
+        const start = (m.index ?? 0) + m[0].length;
+        const end = i + 1 < marks.length ? (marks[i + 1].index ?? line.length) : line.length;
+        const chunk = line.slice(start, end).trim();
+        if (chunk) out.push(`${m[1]}) ${chunk}`);
+      });
+      return out;
+    })
+    .join("\n");
 }
 
 /**
@@ -35,7 +100,9 @@ export function parseQuestionText(raw: string): ParseResult {
   const questions: ParsedQuestion[] = [];
   const errors: string[] = [];
 
-  const lines = raw.split(/\r?\n/).map((l) => l.trimEnd());
+  const lines = expandInlineOptions(splitTrailingKeys(raw.replace(/\r\n?/g, "\n")))
+    .split("\n")
+    .map((l) => l.trimEnd());
   let current: {
     promptLines: string[];
     options: { letter: string; text: string }[];
@@ -48,6 +115,12 @@ export function parseQuestionText(raw: string): ParseResult {
     if (!current) return;
     const lineNo = current.startLine;
     const prompt = current.promptLines.join(" ").trim();
+    if (current.options.length === 0 && isHeading(prompt)) {
+      // Document title / section header ("PHARMACOLOGY MCQ - YEAR 2"), not a
+      // question. Dropped silently so the import panel stays useful.
+      current = null;
+      return;
+    }
     if (current.options.length < 2) {
       errors.push(`Question ${questions.length + 1} (line ${lineNo}): needs at least 2 options.`);
       current = null;
