@@ -1,6 +1,7 @@
 .env.local
 node_modules
 dist
-src/convex/_generated
+# src/convex/_generated is intentionally tracked: Vercel git builds need the
+# generated Convex types to typecheck (bunx tsc -b) before vite build runs.
 .vercel
-.env*
+.env.*.local
