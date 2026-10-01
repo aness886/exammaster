@@ -748,9 +748,111 @@ export const removeModule = mutation({
     const me = await currentUserDoc(ctx);
     if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can delete modules.");
     await removeExamCascade(ctx, moduleId);
+    await removeTermsCascade(ctx, moduleId);
     await ctx.db.delete(moduleId);
   },
 });
+
+// ---------------------------------------------------------------- terms
+
+const TERM_KINDS = ["year", "semester", "trimester", "custom"] as const;
+
+/**
+ * Add a semester / trimester to a module. Modules in Algeria are taught either
+ * yearly or split into semesters or trimestres, so the admin decides how many
+ * terms a module has and names them ("Semestre 1", "Trimestre 2", …).
+ */
+export const createTerm = mutation({
+  args: {
+    moduleId: v.id("modules"),
+    title: v.string(),
+    kind: v.optional(v.union(...TERM_KINDS.map((k) => v.literal(k)))),
+  },
+  handler: async (ctx, { moduleId, title, kind }) => {
+    const me = await currentUserDoc(ctx);
+    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can add terms.");
+    const clean = title.trim();
+    if (!clean) throw new Error("Term title is required.");
+    const all = await ctx.db
+      .query("terms")
+      .withIndex("by_module", (q: any) => q.eq("moduleId", moduleId))
+      .collect();
+    return await ctx.db.insert("terms", {
+      moduleId,
+      title: clean,
+      kind: kind ?? "custom",
+      order: all.length,
+    });
+  },
+});
+
+/** Rename a term and/or change what kind of split it represents. */
+export const updateTerm = mutation({
+  args: {
+    termId: v.id("terms"),
+    title: v.optional(v.string()),
+    kind: v.optional(v.union(...TERM_KINDS.map((k) => v.literal(k)))),
+    order: v.optional(v.number()),
+  },
+  handler: async (ctx, { termId, title, kind, order }) => {
+    const me = await currentUserDoc(ctx);
+    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can edit terms.");
+    const patch: Record<string, unknown> = {};
+    if (title !== undefined) {
+      const clean = title.trim();
+      if (!clean) throw new Error("Term title is required.");
+      patch.title = clean;
+    }
+    if (kind !== undefined) patch.kind = kind;
+    if (order !== undefined) patch.order = order;
+    await ctx.db.patch(termId, patch);
+  },
+});
+
+/** Delete a term; papers filed under it fall back to "no term". */
+export const removeTerm = mutation({
+  args: { termId: v.id("terms") },
+  handler: async (ctx, { termId }) => {
+    const me = await currentUserDoc(ctx);
+    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can delete terms.");
+    for (const exam of await ctx.db
+      .query("exams")
+      .filter((q: any) => q.eq(q.field("termId"), termId))
+      .collect()) {
+      await ctx.db.patch(exam._id, { termId: undefined });
+    }
+    await ctx.db.delete(termId);
+  },
+});
+
+/** File a paper (or lecture) under a term of its module — null clears it. */
+export const setExamTerm = mutation({
+  args: { examId: v.id("exams"), termId: v.union(v.id("terms"), v.null()) },
+  handler: async (ctx, { examId, termId }) => {
+    const me = await currentUserDoc(ctx);
+    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can file papers.");
+    const exam = await ctx.db.get(examId);
+    if (!exam) throw new Error("Exam not found");
+    if (termId) {
+      const term = await ctx.db.get(termId);
+      if (!term || term.moduleId !== exam.moduleId) {
+        throw new Error("That term belongs to a different module.");
+      }
+    }
+    await ctx.db.patch(examId, { termId: termId ?? undefined });
+  },
+});
+
+/** Delete every term of a module (helper). */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function removeTermsCascade(ctx: any, moduleId: Id<"modules">) {
+  for (const term of await ctx.db
+    .query("terms")
+    .withIndex("by_module", (q: any) => q.eq("moduleId", moduleId))
+    .collect()) {
+    await ctx.db.delete(term._id);
+  }
+}
 
 /** Delete every exam under a module + questions + attempts (helper). */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -976,10 +1078,15 @@ export const getModule = query({
       return (b._creationTime ?? 0) - (a._creationTime ?? 0);
     });
     const visible = isAdmin ? sorted : sorted.filter((e: any) => e.published !== false);
+    const terms = await ctx.db
+      .query("terms")
+      .withIndex("by_module", (q: any) => q.eq("moduleId", moduleId))
+      .collect();
     return {
       module: mod,
       year,
       isAdmin,
+      terms,
       lectures: visible.filter((e: any) => e.kind === "lecture"),
       exams: visible.filter((e: any) => e.kind !== "lecture"),
     };

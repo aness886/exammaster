@@ -115,7 +115,27 @@ const schema = defineSchema(
       ),
       // Soft delete (trash): set when hidden from students; null/absent = live.
       deletedAt: v.optional(v.number()),
+      // Which semester/trimester of the module this paper belongs to.
+      termId: v.optional(v.id("terms")),
     }).index("by_published", ["published"]),
+
+    // A teaching term inside a module. Modules are not always taught over a
+    // full year: some run by semester (Semestre 1/2), some by trimester
+    // (Trimestre 1/2/3), some are yearly. Terms let the admin split a module
+    // accordingly and file each lecture/paper under the right one.
+    terms: defineTable({
+      moduleId: v.id("modules"),
+      title: v.string(), // "Semestre 1", "Trimestre 2", …
+      kind: v.optional(
+        v.union(
+          v.literal("year"),
+          v.literal("semester"),
+          v.literal("trimester"),
+          v.literal("custom"),
+        ),
+      ),
+      order: v.number(),
+    }).index("by_module", ["moduleId", "order"]),
 
     // One MCQ inside an exam. `order` is the zero-based position in the exam.
     // Multi-answer questions store their correct options in correctIndexes.

@@ -816,6 +816,31 @@ const en = {
   navMenu: "Menu",
   navLearn: "Learn",
   navPractise: "Practise",
+  // ---------------------------------------------------------------- terms
+  termsTitle: "Semesters & terms",
+  termsBody:
+    "Some modules are taught over a semester or a trimester instead of a full year. Split this module, then file each lecture and paper under the right term.",
+  termsQuickAdd: "Quick add",
+  termsAdd: "Add term",
+  termsCustomTitle: "Custom term",
+  termsPlaceholder: "e.g. Semestre 1",
+  termsYearly: "Yearly",
+  termsSemester: "Semestre",
+  termsTrimester: "Trimestre",
+  termsYear: "Yearly",
+  termsCustom: "Custom",
+  termsNone: "No term",
+  termsLabel: "Semester / term",
+  termsNoTerms:
+    "No terms yet — this module counts as one full year. Add semesters or trimestres to split it.",
+  termsEmptyGroup: "Nothing in this term yet.",
+  termsPapersN: "{n} papers",
+  termAdded: "Term added",
+  termDeleted: "Term deleted",
+  deleteTermTitle: "Delete this term?",
+  deleteTermBody:
+    "Its lectures and papers stay on the module but are no longer filed under a term.",
+
   // ---------------------------------------------------------------- stats
   myStats: "My stats",
   myStatsBody:
@@ -1665,6 +1690,31 @@ const fr: Dict = {
   navMenu: "Menu",
   navLearn: "Apprendre",
   navPractise: "S'entraîner",
+  // ---------------------------------------------------------------- terms
+  termsTitle: "Semestres et périodes",
+  termsBody:
+    "Certains modules sont enseignés sur un semestre ou un trimestre plutôt que sur une année complète. Découpez le module, puis classez chaque cours et sujet dans la bonne période.",
+  termsQuickAdd: "Ajout rapide",
+  termsAdd: "Ajouter",
+  termsCustomTitle: "Période personnalisée",
+  termsPlaceholder: "ex. Semestre 1",
+  termsYearly: "Annuel",
+  termsSemester: "Semestre",
+  termsTrimester: "Trimestre",
+  termsYear: "Année",
+  termsCustom: "Personnalisé",
+  termsNone: "Sans période",
+  termsLabel: "Semestre / période",
+  termsNoTerms:
+    "Aucune période pour l'instant — ce module compte comme une année complète. Ajoutez des semestres ou trimestres pour le découper.",
+  termsEmptyGroup: "Rien dans cette période pour l'instant.",
+  termsPapersN: "{n} sujets",
+  termAdded: "Période ajoutée",
+  termDeleted: "Période supprimée",
+  deleteTermTitle: "Supprimer cette période ?",
+  deleteTermBody:
+    "Ses cours et sujets restent sur le module mais ne sont plus rangés dans une période.",
+
   // ---------------------------------------------------------------- stats
   myStats: "Mes stats",
   myStatsBody:
@@ -2503,6 +2553,30 @@ const ar: Dict = {
   navMenu: "القائمة",
   navLearn: "التعلّم",
   navPractise: "المراجعة",
+  // ---------------------------------------------------------------- terms
+  termsTitle: "فصول وفترة",
+  termsBody:
+    "بعض المقاطع تُدرَّس عبر الفصل أو الثلاثي بدل السنة كاملة. قسّم المقطع، ثم ضع كل محاضرة وامتحان في الفترة المناسبة.",
+  termsQuickAdd: "إضافة سريعة",
+  termsAdd: "إضافة",
+  termsCustomTitle: "فترة مخصصة",
+  termsPlaceholder: "مثال: الفصل 1",
+  termsYearly: "سنوي",
+  termsSemester: "فصل",
+  termsTrimester: "ثلاثي",
+  termsYear: "سنة",
+  termsCustom: "مخصص",
+  termsNone: "بدون فترة",
+  termsLabel: "الفصل / الفترة",
+  termsNoTerms:
+    "لا توجد فترات بعد — يُحسب هذا المقطع سنة كاملة. أضف فصولًا أو ثلاثيات لتقسيمه.",
+  termsEmptyGroup: "لا شيء في هذه الفترة بعد.",
+  termsPapersN: "{n} امتحان",
+  termAdded: "تمت إضافة الفترة",
+  termDeleted: "تم حذف الفترة",
+  deleteTermTitle: "حذف هذه الفترة؟",
+  deleteTermBody: "تبقى المحاضرات والامتحانات في المقطع لكنها لم تعد مصنّفة تحت فترة.",
+
   // ---------------------------------------------------------------- stats
   myStats: "إحصائياتي",
   myStatsBody:

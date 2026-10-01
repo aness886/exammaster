@@ -9,6 +9,13 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
   Dialog,
   DialogContent,
   DialogDescription,
@@ -32,6 +39,7 @@ import { AppShell, PageTitle } from "@/components/AppShell";
 import { EmptyShelfArt, EmptyState, TrophyArt } from "@/components/Illustrations";
 import {
   BookOpen,
+  CalendarRange,
   ClipboardList,
   Copy,
   CopyPlus,
@@ -51,6 +59,11 @@ import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 
 type Exam = Doc<"exams">;
+type Term = Doc<"terms">;
+/** How a module is split: over a year, by semester, by trimester or custom. */
+type TermKind = "year" | "semester" | "trimester" | "custom";
+
+const TERM_KINDS: TermKind[] = ["semester", "trimester", "year", "custom"];
 
 const DEFAULT_SETTINGS: {
   viewMode: "slide" | "list";
@@ -91,6 +104,10 @@ export default function ModulePage() {
   const duplicateExam = useMutation(api.content.duplicateExam);
   const duplicateModule = useMutation(api.content.duplicateModule);
   const copyTo = useMutation(api.content.copyQuestionsToExam);
+  const createTerm = useMutation(api.exams.createTerm);
+  const updateTerm = useMutation(api.exams.updateTerm);
+  const removeTerm = useMutation(api.exams.removeTerm);
+  const setExamTerm = useMutation(api.exams.setExamTerm);
   const allExams = useQuery(api.exams.listExams, isAdmin ? undefined : "skip");
 
   const [createOpen, setCreateOpen] = useState<null | "lecture" | "exam">(null);
@@ -108,6 +125,13 @@ export default function ModulePage() {
   const [dragId, setDragId] = useState<string | null>(null);
   const [copyFor, setCopyFor] = useState<Exam | null>(null);
   const [copyTarget, setCopyTarget] = useState<string>("");
+  const [termsOpen, setTermsOpen] = useState(false);
+  const [termDraft, setTermDraft] = useState<{ title: string; kind: TermKind }>({
+    title: "",
+    kind: "semester",
+  });
+  const [termEdit, setTermEdit] = useState<Record<string, string>>({});
+  const [deleteTermId, setDeleteTermId] = useState<string | null>(null);
 
   const moveRow = async (list: Doc<"exams">[], fromId: string, toId: string) => {
     if (fromId === toId) return;
@@ -182,6 +206,44 @@ export default function ModulePage() {
       </div>
     );
   }
+
+  const runCreateTerm = async (title: string, kind: TermKind) => {
+    if (!moduleId || !title.trim()) return;
+    try {
+      await createTerm({ moduleId: moduleId as Id<"modules">, title: title.trim(), kind });
+      toast.success(t.termAdded);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const runUpdateTerm = async (termId: string, patch: { title?: string; kind?: TermKind }) => {
+    try {
+      await updateTerm({ termId: termId as Id<"terms">, ...patch });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const runSetExamTerm = async (examId: string, termId: string | null) => {
+    try {
+      await setExamTerm({
+        examId: examId as Id<"exams">,
+        termId: termId ? (termId as Id<"terms">) : null,
+      });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const runRemoveTerm = async (termId: string) => {
+    try {
+      await removeTerm({ termId: termId as Id<"terms"> });
+      toast.success(t.termDeleted);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+    }
+  };
 
   const openCreate = (kind: "lecture" | "exam") => {
     setTitle("");
@@ -280,6 +342,34 @@ export default function ModulePage() {
 
   const examList = data.exams;
   const lectureList = data.lectures;
+  const terms: Term[] = data.terms ?? [];
+  const termById = new Map(terms.map((term) => [term._id as string, term]));
+
+  /**
+   * Split a list of papers by semester/trimester. Terms keep their admin order;
+   * anything unfiled lands in a trailing "no term" group. Admins see empty
+   * terms too (so the structure is visible); students only see filled ones.
+   */
+  const groupByTerm = (list: Exam[]) => {
+    if (terms.length === 0 && list.every((e) => !e.termId)) {
+      return [{ key: "", title: "", items: list }];
+    }
+    const groups: { key: string; title: string; items: Exam[] }[] = terms.map((term) => ({
+      key: term._id as string,
+      title: term.title,
+      items: [],
+    }));
+    const loose: Exam[] = [];
+    for (const item of list) {
+      const key = (item.termId ?? "") as string;
+      const group = groups.find((g) => g.key === key);
+      if (group) group.items.push(item);
+      else loose.push(item);
+    }
+    const out = isAdmin ? groups : groups.filter((g) => g.items.length > 0);
+    if (loose.length > 0) out.push({ key: "", title: t.termsNone, items: loose });
+    return out;
+  };
 
   const ExamRow = ({
     exam,
@@ -291,7 +381,9 @@ export default function ModulePage() {
     kind: "lecture" | "exam";
     index: number;
     list: Doc<"exams">[];
-  }) => (
+  }) => {
+    const term = exam.termId ? termById.get(exam.termId as string) : undefined;
+    return (
     <motion.div
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
@@ -341,6 +433,15 @@ export default function ModulePage() {
                 <Badge variant="secondary" className="shrink-0">
                   {interpolate(t.questionsCount, { n: exam.questionCount })}
                 </Badge>
+                {term && (
+                  <Badge
+                    variant="outline"
+                    className="shrink-0 gap-1 border-primary/30 text-primary"
+                  >
+                    <CalendarRange className="size-3" />
+                    {term.title}
+                  </Badge>
+                )}
                 {exam.published === false && (
                   <Badge variant="outline" className="shrink-0">
                     {t.admin}
@@ -384,7 +485,31 @@ export default function ModulePage() {
             </div>
           </Link>
           {isAdmin && (
-            <div className="flex shrink-0 gap-1">
+            <div className="flex shrink-0 items-center gap-1">
+              {terms.length > 0 && (
+                <Select
+                  value={exam.termId ?? "none"}
+                  onValueChange={(v) =>
+                    void runSetExamTerm(exam._id, v === "none" ? null : v)
+                  }
+                >
+                  <SelectTrigger
+                    className="h-8 w-[9.5rem] text-xs"
+                    aria-label={t.termsLabel}
+                  >
+                    <CalendarRange className="size-3.5 text-muted-foreground" />
+                    <SelectValue placeholder={t.termsNone} />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="none">{t.termsNone}</SelectItem>
+                    {terms.map((term) => (
+                      <SelectItem key={term._id} value={term._id as string}>
+                        {term.title}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              )}
               <Button
                 variant="ghost"
                 size="icon"
@@ -431,7 +556,8 @@ export default function ModulePage() {
         </CardContent>
       </Card>
     </motion.div>
-  );
+    );
+  };
 
   return (
     <AppShell
@@ -451,15 +577,29 @@ export default function ModulePage() {
         )}`}
         actions={
           isAdmin ? (
-            <Button
-              variant="outline"
-              size="sm"
-              className="gap-2"
-              onClick={() => void runDuplicateModule()}
-            >
-              <Copy className="size-4" />
-              {t.duplicateModule}
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                className="gap-2"
+                onClick={() => {
+                  setTermDraft({ title: "", kind: "semester" });
+                  setTermsOpen(true);
+                }}
+              >
+                <CalendarRange className="size-4" />
+                {t.termsTitle}
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                className="gap-2"
+                onClick={() => void runDuplicateModule()}
+              >
+                <Copy className="size-4" />
+                {t.duplicateModule}
+              </Button>
+            </div>
           ) : undefined
         }
       />
@@ -500,8 +640,33 @@ export default function ModulePage() {
               }
             />
           ) : (
-            lectureList.map((e, i) => (
-              <ExamRow key={e._id} exam={e} kind="lecture" index={i} list={lectureList} />
+            groupByTerm(lectureList).map((group, gi) => (
+              <div key={group.key || "loose"} className={gi > 0 ? "mt-6" : undefined}>
+                {group.title && (
+                  <div className="mb-2.5 flex items-center gap-2">
+                    <span className="h-px flex-1 bg-border/70" />
+                    <span className="flex items-center gap-1.5 text-xs font-bold text-primary">
+                      <CalendarRange className="size-3.5" />
+                      {group.title}
+                    </span>
+                    <span className="text-xs text-muted-foreground">
+                      {group.items.length}
+                    </span>
+                    <span className="h-px flex-1 bg-border/70" />
+                  </div>
+                )}
+                {group.items.length === 0 ? (
+                  <p className="py-2 text-center text-xs text-muted-foreground">
+                    {t.termsEmptyGroup}
+                  </p>
+                ) : (
+                  group.items.map((e, i) => (
+                    <div key={e._id} className={i > 0 ? "mt-3" : undefined}>
+                      <ExamRow exam={e} kind="lecture" index={i} list={group.items} />
+                    </div>
+                  ))
+                )}
+              </div>
             ))
           )}
         </div>
@@ -560,12 +725,220 @@ export default function ModulePage() {
               }
             />
           ) : (
-            examList.map((e, i) => (
-              <ExamRow key={e._id} exam={e} kind="exam" index={i} list={examList} />
+            groupByTerm(examList).map((group, gi) => (
+              <div key={group.key || "loose"} className={gi > 0 ? "mt-6" : undefined}>
+                {group.title && (
+                  <div className="mb-2.5 flex items-center gap-2">
+                    <span className="h-px flex-1 bg-border/70" />
+                    <span className="flex items-center gap-1.5 text-xs font-bold text-primary">
+                      <CalendarRange className="size-3.5" />
+                      {group.title}
+                    </span>
+                    <span className="text-xs text-muted-foreground">
+                      {group.items.length}
+                    </span>
+                    <span className="h-px flex-1 bg-border/70" />
+                  </div>
+                )}
+                {group.items.length === 0 ? (
+                  <p className="py-2 text-center text-xs text-muted-foreground">
+                    {t.termsEmptyGroup}
+                  </p>
+                ) : (
+                  group.items.map((e, i) => (
+                    <div key={e._id} className={i > 0 ? "mt-3" : undefined}>
+                      <ExamRow exam={e} kind="exam" index={i} list={group.items} />
+                    </div>
+                  ))
+                )}
+              </div>
             ))
           )}
         </div>
       </section>
+
+      {/* Semesters / trimesters dialog */}
+      <Dialog open={termsOpen} onOpenChange={setTermsOpen}>
+        <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle>{t.termsTitle}</DialogTitle>
+            <DialogDescription>{t.termsBody}</DialogDescription>
+          </DialogHeader>
+
+          {/* Quick add: the usual Algerian splits */}
+          <div className="mt-1">
+            <p className="text-xs font-semibold text-muted-foreground">
+              {t.termsQuickAdd}
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {(["semester", "trimester", "year"] as const).map((kind) =>
+                (kind === "year" ? [1] : kind === "semester" ? [1, 2] : [1, 2, 3]).map(
+                  (n) => {
+                    const preset = `${t[kind === "year" ? "termsYearly" : kind === "semester" ? "termsSemester" : "termsTrimester"]} ${n}`;
+                    const exists = terms.some(
+                      (term) => term.title.toLowerCase() === preset.toLowerCase(),
+                    );
+                    return (
+                      <Button
+                        key={preset}
+                        size="sm"
+                        variant={exists ? "ghost" : "outline"}
+                        disabled={exists}
+                        onClick={() => void runCreateTerm(preset, kind)}
+                      >
+                        {preset}
+                      </Button>
+                    );
+                  },
+                ),
+              )}
+            </div>
+          </div>
+
+          {/* Custom term */}
+          <div className="mt-4 flex flex-wrap items-end gap-2">
+            <div className="min-w-[10rem] flex-1">
+              <p className="mb-1.5 text-xs font-semibold text-muted-foreground">
+                {t.termsCustomTitle}
+              </p>
+              <Input
+                value={termDraft.title}
+                onChange={(e) =>
+                  setTermDraft((d) => ({ ...d, title: e.target.value }))
+                }
+                placeholder={t.termsPlaceholder}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    const { title, kind } = termDraft;
+                    setTermDraft((d) => ({ ...d, title: "" }));
+                    void runCreateTerm(title, kind);
+                  }
+                }}
+              />
+            </div>
+            <Select
+              value={termDraft.kind}
+              onValueChange={(v) =>
+                setTermDraft((d) => ({ ...d, kind: v as TermKind }))
+              }
+            >
+              <SelectTrigger className="w-[11rem]">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {TERM_KINDS.map((k) => (
+                  <SelectItem key={k} value={k}>
+                    {t[`terms${k.charAt(0).toUpperCase()}${k.slice(1)}` as
+                      | "termsYear"
+                      | "termsSemester"
+                      | "termsTrimester"
+                      | "termsCustom"]}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Button
+              onClick={() => {
+                const { title, kind } = termDraft;
+                setTermDraft((d) => ({ ...d, title: "" }));
+                void runCreateTerm(title, kind);
+              }}
+            >
+              <Plus className="size-4" />
+              {t.termsAdd}
+            </Button>
+          </div>
+
+          {/* Existing terms */}
+          <div className="mt-5 space-y-2.5">
+            {terms.length === 0 && (
+              <p className="text-sm text-muted-foreground">{t.termsNoTerms}</p>
+            )}
+            {terms.map((term) => {
+              const draft = termEdit[term._id] ?? term.title;
+              const count = [...lectureList, ...examList].filter(
+                (e) => e.termId === term._id,
+              ).length;
+              return (
+                <div
+                  key={term._id}
+                  className="flex flex-wrap items-center gap-2 rounded-xl border border-border/70 p-2.5"
+                >
+                  <Input
+                    value={draft}
+                    onChange={(e) =>
+                      setTermEdit((prev) => ({ ...prev, [term._id]: e.target.value }))
+                    }
+                    onBlur={() => {
+                      if (draft.trim() && draft !== term.title) {
+                        void runUpdateTerm(term._id, { title: draft.trim() });
+                      }
+                    }}
+                    className="h-9 min-w-[9rem] flex-1 text-sm"
+                  />
+                  <Select
+                    value={term.kind ?? "custom"}
+                    onValueChange={(v) => void runUpdateTerm(term._id, { kind: v as TermKind })}
+                  >
+                    <SelectTrigger className="h-9 w-[10.5rem] text-xs">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {TERM_KINDS.map((k) => (
+                        <SelectItem key={k} value={k}>
+                          {t[`terms${k.charAt(0).toUpperCase()}${k.slice(1)}` as
+                            | "termsYear"
+                            | "termsSemester"
+                            | "termsTrimester"
+                            | "termsCustom"]}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <span className="text-xs tabular-nums text-muted-foreground">
+                    {interpolate(t.termsPapersN, { n: count })}
+                  </span>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="size-8 text-muted-foreground hover:text-destructive"
+                    onClick={() => setDeleteTermId(term._id)}
+                    aria-label={t.delete}
+                  >
+                    <Trash2 className="size-4" />
+                  </Button>
+                </div>
+              );
+            })}
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Delete term confirm */}
+      <AlertDialog
+        open={deleteTermId !== null}
+        onOpenChange={(o) => !o && setDeleteTermId(null)}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t.deleteTermTitle}</AlertDialogTitle>
+            <AlertDialogDescription>{t.deleteTermBody}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t.cancel}</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={async () => {
+                if (deleteTermId) await runRemoveTerm(deleteTermId);
+                setDeleteTermId(null);
+              }}
+              className="bg-destructive text-white hover:bg-destructive/90"
+            >
+              {t.delete}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       {/* Create lecture/exam dialog */}
       <Dialog open={createOpen !== null} onOpenChange={(o) => !o && setCreateOpen(null)}>

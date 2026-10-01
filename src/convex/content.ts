@@ -178,6 +178,25 @@ export const duplicateModule = mutation({
       .query("exams")
       .filter((q: any) => q.eq(q.field("moduleId"), moduleId))
       .collect();
+
+    // Copy the module's semesters/trimesters so the clone keeps the same split.
+    const srcTerms = await ctx.db
+      .query("terms")
+      .withIndex("by_module", (q: any) => q.eq("moduleId", moduleId))
+      .collect();
+    const termCopy = new Map<string, Id<"terms">>();
+    for (const term of srcTerms) {
+      termCopy.set(
+        term._id,
+        await ctx.db.insert("terms", {
+          moduleId: newModuleId,
+          title: term.title,
+          kind: term.kind,
+          order: term.order,
+        }),
+      );
+    }
+
     for (const exam of exams) {
       const qs = await ctx.db
         .query("questions")
@@ -194,6 +213,7 @@ export const duplicateModule = mutation({
         moduleId: newModuleId,
         kind: exam.kind,
         settings: exam.settings,
+        termId: exam.termId ? termCopy.get(exam.termId) : undefined,
       });
       for (let i = 0; i < qs.length; i++) {
         await ctx.db.insert("questions", {
