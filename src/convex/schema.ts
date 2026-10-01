@@ -199,6 +199,16 @@ const schema = defineSchema(
       // How the run was taken: exam (clocked, graded at the end) or
       // practice (untimed, instant feedback).
       mode: v.optional(v.union(v.literal("exam"), v.literal("practice"))),
+      // Snapshot of the student's start-screen choices: how the paper is laid
+      // out and how time is measured for this run.
+      viewMode: v.optional(v.union(v.literal("slide"), v.literal("list"))),
+      timeMode: v.optional(v.union(v.literal("countdown"), v.literal("stopwatch"))),
+      // Countdown length the student set (minutes); absent for the stopwatch.
+      limitMinutes: v.optional(v.number()),
+      // Stopwatch pause state: while paused the clock is frozen and answers
+      // are rejected until the student resumes.
+      pausedAt: v.optional(v.number()),
+      pausedMs: v.optional(v.number()),
       // Sectioned-exam runtime: plan aligned with questionIds order (prefix
       // sums give each section's slice) and the section the student is in now.
       sectionPlan: v.optional(

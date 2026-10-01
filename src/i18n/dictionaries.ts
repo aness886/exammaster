@@ -816,6 +816,28 @@ const en = {
   navMenu: "Menu",
   navLearn: "Learn",
   navPractise: "Practise",
+  // ---------------------------------------------------------------- start setup
+  setupTitle: "Before you start",
+  setupBody: "Choose how the paper is displayed and how time is measured for this run.",
+  setupView: "View",
+  setupViewSlide: "Slideshow",
+  setupViewList: "List",
+  setupTime: "Time",
+  setupTimeCountdown: "Countdown timer",
+  setupTimeStopwatch: "Stopwatch",
+  setupMinutes: "Duration",
+  setupStopwatchHint:
+    "The stopwatch counts up. You can pause it — while paused you can't answer until you continue.",
+  startStopwatchExam: "Start with stopwatch",
+  pauseExam: "Pause",
+  resumeExam: "Resume",
+  pausedTitle: "Paused",
+  pausedBody:
+    "The stopwatch is frozen and answering is locked. Continue when you're ready.",
+  pausedClock: "Paused — answers are locked",
+  stopwatchElapsed: "Elapsed time",
+  pausedNoAnswers: "Resume the stopwatch to answer.",
+
   // ---------------------------------------------------------------- terms
   termsTitle: "Semesters & terms",
   termsBody:
@@ -1694,6 +1716,28 @@ const fr: Dict = {
   navMenu: "Menu",
   navLearn: "Apprendre",
   navPractise: "S'entraîner",
+  // ---------------------------------------------------------------- start setup
+  setupTitle: "Avant de commencer",
+  setupBody: "Choisissez l'affichage du sujet et la mesure du temps pour cette tentative.",
+  setupView: "Affichage",
+  setupViewSlide: "Diapositives",
+  setupViewList: "Liste",
+  setupTime: "Temps",
+  setupTimeCountdown: "Minuteur",
+  setupTimeStopwatch: "Chronomètre",
+  setupMinutes: "Durée",
+  setupStopwatchHint:
+    "Le chronomètre décompte le temps écoulé. Vous pouvez le mettre en pause — pendant la pause vous ne pouvez pas répondre tant que vous n'avez pas repris.",
+  startStopwatchExam: "Commencer au chronomètre",
+  pauseExam: "Pause",
+  resumeExam: "Reprendre",
+  pausedTitle: "En pause",
+  pausedBody:
+    "Le chronomètre est figé et les réponses sont verrouillées. Reprenez quand vous êtes prêt.",
+  pausedClock: "En pause — réponses verrouillées",
+  stopwatchElapsed: "Temps écoulé",
+  pausedNoAnswers: "Reprenez le chronomètre pour répondre.",
+
   // ---------------------------------------------------------------- terms
   termsTitle: "Semestres et périodes",
   termsBody:
@@ -2561,6 +2605,27 @@ const ar: Dict = {
   navMenu: "القائمة",
   navLearn: "التعلّم",
   navPractise: "المراجعة",
+  // ---------------------------------------------------------------- start setup
+  setupTitle: "قبل البدء",
+  setupBody: "اختر طريقة عرض الموضوع وطريقة قياس الوقت في هذه المحاولة.",
+  setupView: "العرض",
+  setupViewSlide: "شرائح",
+  setupViewList: "قائمة",
+  setupTime: "الوقت",
+  setupTimeCountdown: "مؤقّت تنازلي",
+  setupTimeStopwatch: "مؤقّت تصاعدي",
+  setupMinutes: "المدة",
+  setupStopwatchHint:
+    "المؤقّت يحسب الوقت المنقضي. يمكنك إيقافه مؤقتًا — أثناء التوقّف لا يمكنك الإجابة حتى تتابع.",
+  startStopwatchExam: "ابدأ بالمؤقّت",
+  pauseExam: "إيقاف مؤقت",
+  resumeExam: "متابعة",
+  pausedTitle: "متوقّف مؤقتًا",
+  pausedBody: "المؤقّت متوقف والإجابات مقفلة. تابع عندما تكون جاهزًا.",
+  pausedClock: "متوقّف — الإجابات مقفلة",
+  stopwatchElapsed: "الوقت المنقضي",
+  pausedNoAnswers: "تابع المؤقّت للإجابة.",
+
   // ---------------------------------------------------------------- terms
   termsTitle: "فصول وفترة",
   termsBody:
