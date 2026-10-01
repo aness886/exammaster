@@ -163,7 +163,12 @@ const schema = defineSchema(
     attempts: defineTable({
       examId: v.id("exams"),
       userId: v.id("users"),
-      status: v.union(v.literal("in_progress"), v.literal("submitted")),
+      status: v.union(
+        v.literal("in_progress"),
+        v.literal("submitted"),
+        // Superseded by a newer run of the same paper (restart or reshuffle).
+        v.literal("abandoned"),
+      ),
       startedAt: v.number(),
       endsAt: v.number(),
       submittedAt: v.optional(v.number()),

@@ -43,9 +43,7 @@ import {
   ClipboardList,
   Copy,
   CopyPlus,
-  Eye,
   GripVertical,
-  Layers,
   List,
   Plus,
   Settings2,
@@ -963,6 +961,7 @@ export default function ModulePage() {
               </div>
             ))}
             <p className="-mt-3 text-xs text-muted-foreground">{t.instantFeedbackHint}</p>
+            <p className="-mt-2 text-xs text-muted-foreground">{t.shuffleHint}</p>
             <label className="block text-sm font-medium text-muted-foreground">
               {t.randomNLabel}
               <Input

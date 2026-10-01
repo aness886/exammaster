@@ -209,9 +209,11 @@ const en = {
   startExam: "Start exam",
   examRules: "Exam rules.",
   examRulesBody:
-    "The timer starts as soon as you begin and won't pause. Move freely between questions and flag any you want to revisit. When time runs out, the exam auto-submits. Progress saves continuously, but the clock keeps running.",
+    "You pick the clock when you start: a countdown that ends the paper at zero, or a stopwatch that only counts how long you take. Move freely between questions and flag any you want to revisit. Progress saves continuously, but the clock keeps running.",
   readyHint: "Ready? The clock starts when you click the button.",
-  startNMinuteExam: "Start {n}-minute exam",
+  continueRun: "Continue run",
+  continueRunBody:
+    "You have an unfinished run from {m} min ago. Continue it, or start a new paper — a new paper reshuffles everything.",
 
   // ---------------------------------------------------------------- take exam
   questionOf: "Question {i} of {n}",
@@ -242,6 +244,9 @@ const en = {
   // ---------------------------------------------------------------- result
   loadingResults: "Loading results…",
   resultNotFound: "Result not found",
+  resultNotReady: "This paper isn't graded yet",
+  resultNotReadyBody:
+    "Results appear once you submit the paper. Head back and finish it — your answers are saved as you go.",
   excellent: "Excellent",
   goodPass: "Good pass",
   needsWork: "Needs work",
@@ -348,15 +353,10 @@ const en = {
 
   // ---------------------------------------------------------------- exam settings
   settingsTitle: "Exam settings",
-  viewModeLabel: "View mode",
-  viewSlide: "Slide show — one question at a time",
-  viewList: "List — all questions on one page",
-  timerLabel: "Timer",
-  timerOn: "On",
-  timerOff: "Off",
-  durationMinutesLabel: "Duration (minutes)",
-  shuffleQuestionsLabel: "Shuffle questions",
-  shuffleOptionsLabel: "Shuffle options",
+  shuffleQuestionsLabel: "Shuffle questions (practice mode)",
+  shuffleOptionsLabel: "Shuffle options (practice mode)",
+  shuffleHint:
+    "Exam runs are always reshuffled — every start deals a new question and option order. These two switches only affect practice mode.",
   randomNLabel: "Random questions (0 = all)",
   instantFeedbackLabel: "Instant feedback (practice mode)",
   instantFeedbackHint: "On = correct answer shown after each question. Off = results at the end (exam mode).",
@@ -369,12 +369,8 @@ const en = {
   setupClockCountdownHint:
     "The clock counts down and the paper is submitted automatically when it reaches zero. You set the duration.",
   setupClockStopwatchHint:
-    "The clock counts up from zero, second by second, so you can see how long you take. Pick a target time below: the clock turns red once you pass it, but nothing is submitted automatically — you finish when you're done.",
+    "The clock counts up from zero, second by second, so you can see how long you take. Nothing is submitted automatically — you finish when you're done.",
   elapsedLabel: "Elapsed",
-  gradingStrict: "Strict — exact match only",
-  gradingPartial: "Partial credit (default)",
-  gradingNegative: "Negative marking",
-  penaltyLabel: "Penalty per wrong option (fraction)",
   passMarkLabel: "Pass mark (out of 20)",
   saveSettings: "Save settings",
   settingsSaved: "Settings saved",
@@ -406,7 +402,6 @@ const en = {
   diffEasy: "Easy",
   diffMedium: "Medium",
   diffHard: "Hard",
-  pointsLabel: "Points",
   bulkImportLabel: "Bulk import",
   bulkImportBody: "Paste JSON (array of questions) or the plain text format, then parse.",
   parseImport: "Parse & add",
@@ -456,6 +451,7 @@ const en = {
   passMarkWas: "Pass mark: {n}/20",
   filterAll: "All",
   filterWrong: "Wrong only",
+  filterWrongN: "Missed ({n})",
   retry: "Retry",
   retryWrong: "Retry wrong only",
   noWrongQuestions: "Nothing to review — everything was correct!",
@@ -509,7 +505,6 @@ const en = {
   lecturesCount: "{n} lectures",
   examsCount: "{n} exams",
   questionsCount: "{n} questions",
-  previewQuestions: "Question preview",
   published: "Published",
   draft: "Draft",
   notFoundHint: "That page doesn't exist — it may have moved or been removed.",
@@ -545,7 +540,7 @@ const en = {
     "These are the ones to look at — you felt sure but it was wrong. That's where real marks are hiding.",
   practiceMode: "Practice",
   examMode: "Exam",
-  practiceModeBody: "No clock, instant feedback after each question.",
+  practiceModeBody: "Stopwatch, instant feedback after each question.",
   startPractice: "Start practice",
   chooseMode: "How do you want to sit this?",
   bookmark: "Bookmark",
@@ -714,22 +709,6 @@ const en = {
   feedbackWhatsApp: "WhatsApp",
   feedbackResponse: "We usually reply within a day.",
 
-  // --------------------------------------------------------------- sections
-  sectionsLabel: "Timed sections",
-  sectionsHint:
-    "Split the paper into blocks, concours style. Each block gets its own clock and locks when it ends.",
-  addSection: "Add section",
-  sectionTitlePlaceholder: "Section title",
-  sectionMinutes: "Minutes",
-  sectionQuestions: "Questions",
-  removeSection: "Remove section",
-  sectionsTotal: "{questions} questions · {minutes} min total",
-  sectionsCount: "{n} sections",
-  sectionOf: "Section {i} of {n}",
-  sectionTimeLeft: "Time left in this section",
-  sectionTimeUp: "Time is up for this section — moving on.",
-  lockedUntilNextSection: "Locked until the next section",
-
   // -------------------------------------------------------------- tutor mode
   tutorMode: "Tutor mode",
   tutorModeBody:
@@ -842,19 +821,9 @@ const en = {
   setupViewList: "List",
   setupTime: "Time",
   setupTimeCountdown: "Countdown timer",
-  setupTimeStopwatch: "Stopwatch",
   setupMinutes: "Duration",
-  setupStopwatchHint:
-    "The stopwatch counts up second by second. The target time you set only colours the clock — nothing is submitted automatically.",
   startStopwatchExam: "Start with stopwatch",
-  pauseExam: "Pause",
-  resumeExam: "Resume",
-  pausedTitle: "Paused",
-  pausedBody:
-    "The stopwatch is frozen and answering is locked. Continue when you're ready.",
-  pausedClock: "Paused — answers are locked",
   stopwatchElapsed: "Elapsed time",
-  pausedNoAnswers: "Resume the stopwatch to answer.",
 
   // ---------------------------------------------------------------- terms
   termsTitle: "Semesters & terms",
@@ -1125,9 +1094,11 @@ const fr: Dict = {
   startExam: "Commencer l'examen",
   examRules: "Règles de l'examen.",
   examRulesBody:
-    "Le chrono démarre dès le début et ne se met pas en pause. Naviguez librement entre les questions et marquez celles à revoir. À la fin du temps, l'examen est remis automatiquement. La progression est sauvegardée en continu, mais le chrono continue.",
+    "Vous choisissez l'horloge au démarrage : un compte à rebours qui remet le sujet à zéro, ou un chronomètre qui mesure seulement votre temps. Naviguez librement entre les questions et marquez celles à revoir. La progression est sauvegardée en continu, mais le chrono continue.",
   readyHint: "Prêt ? Le chrono démarre quand vous cliquez sur le bouton.",
-  startNMinuteExam: "Commencer l'examen ({n} min)",
+  continueRun: "Reprendre la session",
+  continueRunBody:
+    "Vous avez une session commencée il y a {m} min. Reprenez-la, ou lancez un nouveau sujet — un nouveau sujet tout remélange.",
 
 
   // ---------------------------------------------------------------- take exam
@@ -1160,6 +1131,9 @@ const fr: Dict = {
   // ---------------------------------------------------------------- result
   loadingResults: "Chargement des résultats…",
   resultNotFound: "Résultat introuvable",
+  resultNotReady: "Ce sujet n'est pas encore corrigé",
+  resultNotReadyBody:
+    "Le résultat s'affiche une fois le sujet déposé. Retournez le terminer — vos réponses sont enregistrées au fur et à mesure.",
   excellent: "Excellent",
   goodPass: "Bien",
   needsWork: "À retravailler",
@@ -1267,15 +1241,10 @@ const fr: Dict = {
 
   // ---------------------------------------------------------------- réglages d'examen
   settingsTitle: "Réglages de l'examen",
-  viewModeLabel: "Mode d'affichage",
-  viewSlide: "Diaporama — une question à la fois",
-  viewList: "Liste — toutes les questions sur une page",
-  timerLabel: "Minuteur",
-  timerOn: "Activé",
-  timerOff: "Désactivé",
-  durationMinutesLabel: "Durée (minutes)",
-  shuffleQuestionsLabel: "Mélanger les questions",
-  shuffleOptionsLabel: "Mélanger les options",
+  shuffleQuestionsLabel: "Mélanger les questions (mode entraînement)",
+  shuffleOptionsLabel: "Mélanger les options (mode entraînement)",
+  shuffleHint:
+    "Les sessions d'examen sont toujours mélangées : chaque départ tire un nouvel ordre des questions et des options. Ces deux boutons ne concernent que le mode entraînement.",
   randomNLabel: "Questions aléatoires (0 = toutes)",
   instantFeedbackLabel: "Feedback instantané (mode entraînement)",
   instantFeedbackHint: "Activé = bonne réponse affichée après chaque question. Désactivé = résultats à la fin (mode examen).",
@@ -1288,12 +1257,8 @@ const fr: Dict = {
   setupClockCountdownHint:
     "L'horloge décompte et le sujet est déposé automatiquement à zéro. Vous fixez la durée.",
   setupClockStopwatchHint:
-    "L'horloge décompte vers le haut, seconde après seconde, pour voir votre temps. Choisissez un temps cible ci-dessous : l'horloge passe en rouge une fois dépassée, mais rien n'est déposé automatiquement — vous terminez quand vous voulez.",
+    "L'horloge décompte vers le haut, seconde après seconde, pour voir votre temps. Rien n'est déposé automatiquement — vous terminez quand vous voulez.",
   elapsedLabel: "Écoulé",
-  gradingStrict: "Stricte — correspondance exacte uniquement",
-  gradingPartial: "Crédit partiel (défaut)",
-  gradingNegative: "Points négatifs",
-  penaltyLabel: "Pénalité par mauvaise option (fraction)",
   passMarkLabel: "Note de passage (sur 20)",
   saveSettings: "Enregistrer les réglages",
   settingsSaved: "Réglages enregistrés",
@@ -1325,7 +1290,6 @@ const fr: Dict = {
   diffEasy: "Facile",
   diffMedium: "Moyen",
   diffHard: "Difficile",
-  pointsLabel: "Points",
   bulkImportLabel: "Import en masse",
   bulkImportBody: "Collez du JSON (tableau de questions) ou le format texte, puis analysez.",
   parseImport: "Analyser & ajouter",
@@ -1375,6 +1339,7 @@ const fr: Dict = {
   passMarkWas: "Note de passage : {n}/20",
   filterAll: "Toutes",
   filterWrong: "Faux seulement",
+  filterWrongN: "Ratés ({n})",
   retry: "Recommencer",
   retryWrong: "Refaire les erreurs",
   noWrongQuestions: "Rien à revoir — tout est correct !",
@@ -1428,7 +1393,6 @@ const fr: Dict = {
   lecturesCount: "{n} cours",
   examsCount: "{n} examens",
   questionsCount: "{n} questions",
-  previewQuestions: "Aperçu des questions",
   published: "Publié",
   draft: "Brouillon",
   notFoundHint: "Cette page n'existe pas — elle a peut-être été déplacée ou supprimée.",
@@ -1464,7 +1428,7 @@ const fr: Dict = {
     "Ceux-là méritent ton attention : tu étais sûr et c'était faux. C'est là que se cachent les points.",
   practiceMode: "Entraînement",
   examMode: "Examen",
-  practiceModeBody: "Sans chrono, correction immédiate après chaque question.",
+  practiceModeBody: "Chronomètre, correction immédiate après chaque question.",
   startPractice: "Commencer l'entraînement",
   chooseMode: "Comment veux-tu passer cet examen ?",
   bookmark: "Marquer",
@@ -1632,21 +1596,7 @@ const fr: Dict = {
   feedbackWhatsApp: "WhatsApp",
   feedbackResponse: "On répond en général sous 24 h.",
 
-  // --------------------------------------------------------------- sections
-  sectionsLabel: "Sections chronométrées",
-  sectionsHint:
-    "Découpez le sujet en blocs, style concours. Chaque bloc a son propre chrono et se verrouille à la fin.",
-  addSection: "Ajouter une section",
-  sectionTitlePlaceholder: "Titre de la section",
-  sectionMinutes: "Minutes",
-  sectionQuestions: "Questions",
-  removeSection: "Supprimer la section",
-  sectionsTotal: "{questions} questions · {minutes} min au total",
-  sectionsCount: "{n} sections",
-  sectionOf: "Section {i} sur {n}",
-  sectionTimeLeft: "Temps restant dans cette section",
-  sectionTimeUp: "Temps écoulé pour cette section — on passe à la suite.",
-  lockedUntilNextSection: "Verrouillée jusqu'à la section suivante",
+  // --------------------------------------------------------------- tutor mode
 
   // -------------------------------------------------------------- tutor mode
   tutorMode: "Mode tutor",
@@ -1760,19 +1710,9 @@ const fr: Dict = {
   setupViewList: "Liste",
   setupTime: "Temps",
   setupTimeCountdown: "Minuteur",
-  setupTimeStopwatch: "Chronomètre",
   setupMinutes: "Durée",
-  setupStopwatchHint:
-    "Le chronomètre décompte le temps écoulé, seconde par seconde. Le temps cible choisi ne fait que changer la couleur de l'horloge — rien n'est déposé automatiquement.",
   startStopwatchExam: "Commencer au chronomètre",
-  pauseExam: "Pause",
-  resumeExam: "Reprendre",
-  pausedTitle: "En pause",
-  pausedBody:
-    "Le chronomètre est figé et les réponses sont verrouillées. Reprenez quand vous êtes prêt.",
-  pausedClock: "En pause — réponses verrouillées",
   stopwatchElapsed: "Temps écoulé",
-  pausedNoAnswers: "Reprenez le chronomètre pour répondre.",
 
   // ---------------------------------------------------------------- terms
   termsTitle: "Semestres et périodes",
@@ -2038,9 +1978,11 @@ const ar: Dict = {
   startExam: "ابدأ الامتحان",
   examRules: "قواعد الامتحان.",
   examRulesBody:
-    "يبدأ المؤقّت بمجرد البدء ولا يتوقف. تنقّل بحرية بين الأسئلة وميّز ما تريد مراجعته. عند انتهاء الوقت يُسلَّم الامتحان تلقائيًا. يتم حفظ التقدم باستمرار، لكن المؤقّت يستمر في العمل.",
+    "أنت تختار الساعة عند البدء: عدّ تنازلي يسلّم الموضوع عند الصفر، أو مؤقّت تصاعدي يقيس وقتك فقط. تنقّل بحرية بين الأسئلة وميّز ما تريد مراجعته. يتم حفظ التقدم باستمرار، لكن الساعة تستمر في العمل.",
   readyHint: "جاهز؟ يبدأ المؤقّت عند النقر على الزر.",
-  startNMinuteExam: "ابدأ الامتحان ({n} دقيقة)",
+  continueRun: "متابعة المحاولة",
+  continueRunBody:
+    "لديك محاولة لم تُنتهِ قبل {m} دقيقة. تابعها أو ابدأ موضوعًا جديدًا — الموضوع الجديد يُخلط كل شيء من جديد.",
 
 
   // ---------------------------------------------------------------- take exam
@@ -2073,6 +2015,9 @@ const ar: Dict = {
   // ---------------------------------------------------------------- result
   loadingResults: "جارٍ تحميل النتائج…",
   resultNotFound: "النتيجة غير موجودة",
+  resultNotReady: "هذا الموضوع غير مصحَّح بعد",
+  resultNotReadyBody:
+    "تظهر النتيجة بعد التسليم. عُد وأكمل الموضوع — إجاباتك محفوظة أثناء الحل.",
   excellent: "ممتاز",
   goodPass: "جيد",
   needsWork: "يحتاج مراجعة",
@@ -2180,15 +2125,10 @@ const ar: Dict = {
 
   // ---------------------------------------------------------------- إعدادات الامتحان
   settingsTitle: "إعدادات الامتحان",
-  viewModeLabel: "طريقة العرض",
-  viewSlide: "شرائح — سؤال واحد في كل مرة",
-  viewList: "قائمة — كل الأسئلة في صفحة واحدة",
-  timerLabel: "المؤقّت",
-  timerOn: "مفعّل",
-  timerOff: "معطّل",
-  durationMinutesLabel: "المدة (دقائق)",
-  shuffleQuestionsLabel: "خلط الأسئلة",
-  shuffleOptionsLabel: "خلط الخيارات",
+  shuffleQuestionsLabel: "خلط الأسئلة (وضع التدريب)",
+  shuffleOptionsLabel: "خلط الخيارات (وضع التدريب)",
+  shuffleHint:
+    "جلسات الامتحان تُخلط دائمًا: كل محاولة تعطي ترتيبًا جديدًا للأسئلة والخيارات. هذان المفتاحان يخصان وضع التدريب فقط.",
   randomNLabel: "أسئلة عشوائية (0 = الكل)",
   instantFeedbackLabel: "تغذية فورية (وضع التدريب)",
   instantFeedbackHint: "مفعّلة = تظهر الإجابة الصحيحة بعد كل سؤال. معطّلة = النتائج في النهاية (وضع الامتحان).",
@@ -2201,12 +2141,8 @@ const ar: Dict = {
   setupClockCountdownHint:
     "تنزل الساعة وتُودع الإجابة تلقائيًا عند الصفر. أنت تحدّد المدة.",
   setupClockStopwatchHint:
-    "ترتفع الساعة من الصفر، ثانية بعد ثانية، لتعرف الوقت الذي استغرقته. اختر الوقت المستهدف أدناه: تتحوّل الساعة إلى الأحمر بعد تجاوزه، لكن لا يُودع شيء تلقائيًا — أنت تنهي عندما تنتهي.",
+    "ترتفع الساعة من الصفر، ثانية بعد ثانية، لتعرف الوقت الذي استغرقته. لا يُودع شيء تلقائيًا — أنت تنهي عندما تنتهي.",
   elapsedLabel: "المنقضي",
-  gradingStrict: "صارم — مطابقة تامة فقط",
-  gradingPartial: "درجة جزئية (افتراضي)",
-  gradingNegative: "تصحيح بالعقوبات",
-  penaltyLabel: "عقوبة لكل خيار خاطئ (كسر)",
   passMarkLabel: "علامة النجاح (من 20)",
   saveSettings: "حفظ الإعدادات",
   settingsSaved: "تم حفظ الإعدادات",
@@ -2238,7 +2174,6 @@ const ar: Dict = {
   diffEasy: "سهل",
   diffMedium: "متوسط",
   diffHard: "صعب",
-  pointsLabel: "النقاط",
   bulkImportLabel: "استيراد جماعي",
   bulkImportBody: "الصق JSON (مصفوفة أسئلة) أو النص العادي، ثم حلّل.",
   parseImport: "تحليل وإضافة",
@@ -2288,6 +2223,7 @@ const ar: Dict = {
   passMarkWas: "علامة النجاح: {n}/20",
   filterAll: "الكل",
   filterWrong: "الخاطئة فقط",
+  filterWrongN: "التي أخطأت فيها ({n})",
   retry: "إعادة",
   retryWrong: "إعادة الخاطئة فقط",
   noWrongQuestions: "لا شيء للمراجعة — كل شيء صحيح!",
@@ -2341,7 +2277,6 @@ const ar: Dict = {
   lecturesCount: "{n} محاضرة",
   examsCount: "{n} امتحان",
   questionsCount: "{n} سؤال",
-  previewQuestions: "معاينة الأسئلة",
   published: "منشور",
   draft: "مسودة",
   notFoundHint: "هذه الصفحة غير موجودة — ربما تم نقلها أو حذفها.",
@@ -2377,7 +2312,7 @@ const ar: Dict = {
     "هذه هي التي تستحق مراجعتك — شعرت بالثقة وكانت خاطئة. هنا تختبئ النقاط الحقيقية.",
   practiceMode: "تدريب",
   examMode: "امتحان",
-  practiceModeBody: "بدون مؤقّت، تصحيح فوري بعد كل سؤال.",
+  practiceModeBody: "مؤقّت تصاعدي، تصحيح فوري بعد كل سؤال.",
   startPractice: "ابدأ التدريب",
   chooseMode: "كيف تريد أداء هذا الامتحان؟",
   bookmark: "حفظ",
@@ -2542,21 +2477,7 @@ const ar: Dict = {
   feedbackWhatsApp: "واتساب",
   feedbackResponse: "نردّ عادةً خلال يوم.",
 
-  // --------------------------------------------------------------- sections
-  sectionsLabel: "أقسام مؤقّتة",
-  sectionsHint:
-    "قسّم الموضوع إلى أقسام على طريقة المسابقات. لكل قسم ساعة خاصة ويُقفل عند انتهائه.",
-  addSection: "إضافة قسم",
-  sectionTitlePlaceholder: "عنوان القسم",
-  sectionMinutes: "دقائق",
-  sectionQuestions: "أسئلة",
-  removeSection: "حذف القسم",
-  sectionsTotal: "{questions} سؤال · {minutes} دقيقة إجمالاً",
-  sectionsCount: "{n} أقسام",
-  sectionOf: "القسم {i} من {n}",
-  sectionTimeLeft: "الوقت المتبقي في هذا القسم",
-  sectionTimeUp: "انتهى وقت هذا القسم — ننتقل إلى التالي.",
-  lockedUntilNextSection: "مقفل حتى القسم التالي",
+  // --------------------------------------------------------------- tutor mode
 
   // -------------------------------------------------------------- tutor mode
   tutorMode: "وضع المُعلّم",
@@ -2667,18 +2588,9 @@ const ar: Dict = {
   setupViewList: "قائمة",
   setupTime: "الوقت",
   setupTimeCountdown: "مؤقّت تنازلي",
-  setupTimeStopwatch: "مؤقّت تصاعدي",
   setupMinutes: "المدة",
-  setupStopwatchHint:
-    "المؤقّت يحسب الوقت المنقضي ثانية بعد ثانية. الوقت المستهدف الذي تختاره يغيّر لون المؤقّت فقط — لا يُودع شيء تلقائيًا.",
   startStopwatchExam: "ابدأ بالمؤقّت",
-  pauseExam: "إيقاف مؤقت",
-  resumeExam: "متابعة",
-  pausedTitle: "متوقّف مؤقتًا",
-  pausedBody: "المؤقّت متوقف والإجابات مقفلة. تابع عندما تكون جاهزًا.",
-  pausedClock: "متوقّف — الإجابات مقفلة",
   stopwatchElapsed: "الوقت المنقضي",
-  pausedNoAnswers: "تابع المؤقّت للإجابة.",
 
   // ---------------------------------------------------------------- terms
   termsTitle: "فصول وفترة",

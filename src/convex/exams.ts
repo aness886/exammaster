@@ -50,8 +50,7 @@ export const listExams = query({
   },
 });
 
-/** One exam with questions. Students must hold an active pass to view it. */
-export const getExam = query({
+/** One exam with questions. Students must hold an active pass to view it. */export const getExam = query({
   args: { examId: v.id("exams") },
   handler: async (ctx, { examId }) => {
     const me = await currentUserDoc(ctx);
@@ -76,6 +75,85 @@ export const getExam = query({
       questions: isAdmin ? questions : live,
       isAdmin,
     };
+  },
+});
+
+/**
+ * The student-facing view of an exam: the paper, minus the answer keys.
+ *
+ * `getExam` above still serves full documents because the admin question editor
+ * needs them. Nothing on the student side may use it: correctIndex /
+ * correctIndexes / explanation are stripped here, and are only ever released by
+ * getPracticeKeys (practice mode, answered question) and getResult (submitted).
+ */
+export const getStudentExam = query({
+  args: { examId: v.id("exams") },
+  handler: async (ctx, { examId }) => {
+    const me = await currentUserDoc(ctx);
+    if (!me) return null;
+    const exam = await ctx.db.get(examId);
+    if (!exam || exam.published === false || exam.deletedAt !== undefined) return null;
+    if (!hasActiveAccess(me.user)) return { locked: true as const };
+
+    const all = await ctx.db
+      .query("questions")
+      .withIndex("by_exam", (q) => q.eq("examId", examId))
+      .order("asc")
+      .collect();
+    // Answer keys stripped: the student browser never holds them.
+    const questions = all
+      .filter((q) => q.deletedAt === undefined)
+      .map(({ correctIndex, correctIndexes, explanation, ...rest }) => rest);
+
+    // An unfinished run can be picked back up from the exam page.
+    const previous = await ctx.db
+      .query("attempts")
+      .withIndex("by_exam_user", (q) => q.eq("examId", examId).eq("userId", me.userId))
+      .order("desc")
+      .collect();
+    const live = previous.find(
+      (a) => a.status === "in_progress" && (a.perQuestion?.length ?? 0) === 0,
+    );
+    return {
+      exam,
+      questions,
+      resume: live
+        ? {
+            attemptId: live._id,
+            startedAt: live.startedAt,
+            viewMode: live.viewMode ?? "slide",
+            timeMode: live.timeMode ?? "stopwatch",
+            limitMinutes: live.limitMinutes ?? null,
+          }
+        : null,
+    };
+  },
+});
+
+/**
+ * Answer keys for the questions a student has already answered in an in-progress
+ * practice run — the only moment a key is allowed to reach the client before the
+ * paper is graded. Exam runs get nothing here.
+ */
+export const getPracticeKeys = query({
+  args: { attemptId: v.id("attempts") },
+  handler: async (ctx, { attemptId }) => {
+    const userId = await getAuthUserId(ctx);
+    if (userId === null) return {};
+    const attempt = await ctx.db.get(attemptId);
+    if (!attempt || attempt.userId !== userId) return {};
+    if (attempt.status !== "in_progress" || attempt.mode !== "practice") return {};
+
+    const ids = attempt.questionIds ?? [];
+    const sets = attempt.answerSets ?? [];
+    const out: Record<number, { key: number[]; explanation?: string }> = {};
+    for (let i = 0; i < ids.length; i++) {
+      if ((sets[i] ?? []).length === 0) continue;
+      const q = await ctx.db.get(ids[i]);
+      if (!q) continue;
+      out[i] = { key: Array.from(correctSet(q)), explanation: q.explanation };
+    }
+    return out;
   },
 });
 
@@ -329,8 +407,18 @@ export const startAttempt = mutation({
     viewMode: v.optional(v.union(v.literal("slide"), v.literal("list"))),
     timeMode: v.optional(v.union(v.literal("countdown"), v.literal("stopwatch"))),
     limitMinutes: v.optional(v.number()),
+    // Explicit "continue where I left off" from the exam page.
+    resumeAttemptId: v.optional(v.id("attempts")),
   },
-  handler: async (ctx, { examId, questionIds, mode, viewMode, timeMode, limitMinutes }) => {
+  handler: async (ctx, {
+    examId,
+    questionIds,
+    mode,
+    viewMode,
+    timeMode,
+    limitMinutes,
+    resumeAttemptId,
+  }) => {
     const me = await currentUserDoc(ctx);
     if (!me) throw new Error("Not signed in");
     if (!hasActiveAccess(me.user)) {
@@ -342,6 +430,26 @@ export const startAttempt = mutation({
     }
     const settings = exam.settings ?? {};
     const runMode = mode ?? "exam";
+
+    // "Continue" from the exam page: hand back the very same run, whatever its
+    // age, as long as it is still playable.
+    if (resumeAttemptId) {
+      const prev = await ctx.db.get(resumeAttemptId);
+      const resumable =
+        prev &&
+        prev.examId === examId &&
+        prev.userId === me.userId &&
+        prev.status === "in_progress" &&
+        prev.submittedAt === undefined &&
+        (prev.perQuestion?.length ?? 0) === 0 &&
+        (prev.questionIds?.length ?? 0) > 0;
+      if (resumable) {
+        for (const id of prev.questionIds ?? []) {
+          if (!(await ctx.db.get(id))) throw new Error("This run is no longer available.");
+        }
+        return prev._id;
+      }
+    }
 
     // Start-screen choices, resolved once and snapshotted on the attempt.
     const chosenView = viewMode ?? settings.viewMode ?? "slide";
@@ -368,6 +476,7 @@ export const startAttempt = mutation({
       .order("desc")
       .first();
     const sameMode = (existing?.mode ?? "exam") === runMode;
+    const RESUME_WINDOW_MS = 2 * 60_000;
     // A run is only resumed when the student picked the same layout and clock;
     // changing either on the start screen starts a fresh attempt.
     const sameSetup =
@@ -382,12 +491,12 @@ export const startAttempt = mutation({
       (existing.perQuestion?.length ?? 0) === 0;
     if (
       !questionIds &&
-      // Exam runs are never resumed: every "Start exam" click must deal a new
-      // random question order (and a new random option order via startedAt).
-      runMode !== "exam" &&
       existing &&
       existing.status === "in_progress" &&
-      existing.endsAt > Date.now() &&
+      // A very recent run is treated as a reload, not a new attempt, so a
+      // refresh or a dropped connection doesn't wipe the paper. Anything older
+      // is a deliberate restart and gets a freshly reshuffled run.
+      Date.now() - existing.startedAt < RESUME_WINDOW_MS &&
       sameMode &&
       sameSetup &&
       ungraded
@@ -434,6 +543,17 @@ export const startAttempt = mutation({
         ? now + chosenLimit * 60_000
         : now + 24 * 60 * 60 * 1000;
 
+    // This run replaces any earlier unfinished one: mark those abandoned so a
+    // restart never leaves a stale resumable attempt behind.
+    for (const a of await ctx.db
+      .query("attempts")
+      .withIndex("by_exam_user", (q) => q.eq("examId", examId).eq("userId", me.userId))
+      .collect()) {
+      if (a.status === "in_progress" && (a.perQuestion?.length ?? 0) === 0) {
+        await ctx.db.patch(a._id, { status: "abandoned" });
+      }
+    }
+
     return await ctx.db.insert("attempts", {
       examId,
       userId: me.userId,
@@ -447,7 +567,6 @@ export const startAttempt = mutation({
       viewMode: chosenView,
       timeMode: chosenTime,
       limitMinutes: chosenLimit,
-      pausedMs: 0,
     });
   },
 });
@@ -662,6 +781,9 @@ export const getResult = query({
     if (userId === null) return null;
     const attempt = await ctx.db.get(attemptId);
     if (!attempt || attempt.userId !== userId) return null;
+    // Only a graded run has a result: this query is where the answer keys are
+    // released, so an unfinished paper must never render.
+    if (attempt.status !== "submitted" || attempt.submittedAt === undefined) return null;
     const exam = await ctx.db.get(attempt.examId);
     if (!exam) return null;
 

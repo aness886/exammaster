@@ -31,8 +31,6 @@ import {
   Grid3x3,
   GraduationCap,
   Keyboard,
-  Layers,
-  Lock,
   LogOut,
   Send,
   Sparkles,
@@ -95,7 +93,9 @@ export default function TakeExam() {
   // Start-screen choices, snapshotted on the attempt by startAttempt.
   const viewParam = searchParams.get("view") === "list" ? "list" : "slide";
   const clockParam: "countdown" | "stopwatch" =
-    searchParams.get("clock") === "stopwatch" ? "stopwatch" : "countdown";
+    searchParams.get("clock") === "countdown" ? "countdown" : "stopwatch";
+  // "Continue" from the exam page: hand the existing run back untouched.
+  const resumeParam = searchParams.get("resume");
   const minsParam = Number(searchParams.get("mins") ?? "") || undefined;
   const startAttempt = useMutation(api.exams.startAttempt);
   const saveConfidence = useMutation(api.exams.saveConfidence);
@@ -103,9 +103,15 @@ export default function TakeExam() {
   const [startError, setStartError] = useState<string | null>(null);
 
   const attempt = useQuery(api.exams.getAttempt, attemptId ? { attemptId } : "skip");
+  // Student view: the paper without the answer keys.
   const examData = useQuery(
-    api.exams.getExam,
+    api.exams.getStudentExam,
     examId ? { examId: examId as Id<"exams"> } : "skip",
+  );
+  // Keys are only ever released for questions already answered in practice mode.
+  const practiceKeys = useQuery(
+    api.exams.getPracticeKeys,
+    attemptId ? { attemptId } : "skip",
   );
 
   // Start the attempt exactly once per mount. Depends only on stable
@@ -126,9 +132,10 @@ export default function TakeExam() {
       examId: examId as Id<"exams">,
       questionIds,
       mode: runMode,
-      viewMode: runMode === "exam" ? viewParam : undefined,
-      timeMode: runMode === "exam" ? clockParam : undefined,
-      limitMinutes: runMode === "exam" ? minsParam : undefined,
+      viewMode: runMode === "exam" && !resumeParam ? viewParam : undefined,
+      timeMode: runMode === "exam" && !resumeParam ? clockParam : undefined,
+      limitMinutes: runMode === "exam" && !resumeParam ? minsParam : undefined,
+      resumeAttemptId: resumeParam ? (resumeParam as Id<"attempts">) : undefined,
     })
       .then((id) => {
         if (!cancelled) setAttemptId(id);
@@ -175,7 +182,6 @@ export default function TakeExam() {
   const questions = examData?.questions as Doc<"questions">[] | undefined;
   const answers = attempt?.answers;
   const answerSets = attempt?.answerSets;
-  const perQuestion = attempt?.perQuestion;
 
   // ------------------------------------------------------------- navigation
   const maxIndex = (questions?.length ?? 1) - 1;
@@ -414,11 +420,29 @@ export default function TakeExam() {
   // Only a finished run locks answers.
   const answersLocked = attempt.status !== "in_progress";
   // The key is revealed only in practice mode, and only after the student has
-  // actually answered that question — never in exam mode.
-  const instantResult =
-    instantFeedback && runMode === "practice" && !answersLocked && selected.length > 0
-      ? perQuestion?.[current]
-      : undefined;
+  // actually answered that question — the server hands it over for exactly those
+  // questions (see getPracticeKeys), and it never exists for an exam run.
+  const revealed = instantFeedback && runMode === "practice" && !answersLocked;
+  const practiceKey = revealed ? practiceKeys?.[current] : undefined;
+  // Plain computation (no hook — this file has early returns above).
+  let instantResult:
+    | { earned: number; status: "correct" | "partial" | "wrong"; explanation?: string }
+    | undefined;
+  if (practiceKey && selected.length > 0) {
+    const key = new Set(practiceKey.key);
+    let hits = 0;
+    let misses = 0;
+    for (const c of selected) {
+      if (key.has(c)) hits += 1;
+      else misses += 1;
+    }
+    const earned = key.size ? Math.max(0, Math.min(1, (hits - misses) / key.size)) : 0;
+    instantResult = {
+      earned,
+      status: earned >= 1 ? "correct" : earned > 0 ? "partial" : "wrong",
+      explanation: practiceKey.explanation,
+    };
+  }
 
   const navigator = (
     <aside className="lg:sticky lg:top-24 lg:self-start">
@@ -469,16 +493,6 @@ export default function TakeExam() {
               (paletteFilter === "unanswered" && answered) ||
               (paletteFilter === "flagged" && !isFlagged);
             if (hidden) return <span key={i} className="size-8" />;
-            if (i > maxIndex)
-              return (
-                <span
-                  key={i}
-                  title={t.lockedUntilNextSection}
-                  className="flex size-8 items-center justify-center rounded-lg bg-muted/50 text-[10px] font-semibold text-muted-foreground/40"
-                >
-                  <Lock className="size-3" />
-                </span>
-              );
             return (
               <button
                 key={i}
@@ -722,13 +736,8 @@ export default function TakeExam() {
                 <div className="mt-6 space-y-2.5">
                   {order.map((oi) => {
                     const isSel = selected.includes(oi);
-                    const revealed = instantResult != null;
-                    const isKey =
-                      revealed &&
-                      (q.multi
-                        ? (q.correctIndexes ?? [q.correctIndex]).includes(oi)
-                        : oi === q.correctIndex);
-                    const isWrongPick = revealed && isSel && !isKey;
+                    const isKey = !!instantResult && practiceKey!.key.includes(oi);
+                    const isWrongPick = !!instantResult && isSel && !isKey;
                     return (
                       <label
                         key={oi}
@@ -798,10 +807,10 @@ export default function TakeExam() {
                             ? t.instantPartial
                             : t.instantWrong}
                       </p>
-                      {q.explanation && (
+                      {instantResult.explanation && (
                         <p className="mt-1 text-muted-foreground">
                           <span className="font-semibold text-foreground">{t.explanation} </span>
-                          {q.explanation}
+                          {instantResult.explanation}
                         </p>
                       )}
                     </div>

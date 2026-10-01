@@ -17,20 +17,18 @@ import {
 } from "@/components/ui/dialog";
 import { useAccess } from "@/hooks/use-access";
 import { useI18n, interpolate } from "@/i18n/i18n";
-import { AppShell, PageTitle } from "@/components/AppShell";
+import { AppShell } from "@/components/AppShell";
 import { LockArt } from "@/components/Illustrations";
 import {
-  ArrowLeft,
   Clock,
   Copy,
-  Eye,
   EyeOff,
   FileText,
   Hourglass,
   List,
-  Pause,
   Play,
   Presentation,
+  RotateCcw,
   Shuffle,
   Sparkles,
   Target,
@@ -40,8 +38,6 @@ import {
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { Leaderboard } from "@/components/Leaderboard";
 
-const LETTERS = ["A", "B", "C", "D", "E", "F"] as const;
-
 export default function ExamDetail() {
   const { examId } = useParams<{ examId: string }>();
   const navigate = useNavigate();
@@ -50,7 +46,7 @@ export default function ExamDetail() {
   const [searchParams] = useSearchParams();
   const retryWrongParam = searchParams.get("retryWrong");
   const data = useQuery(
-    api.exams.getExam,
+    api.exams.getStudentExam,
     examId ? { examId: examId as Id<"exams"> } : "skip",
   );
   const duplicateExam = useMutation(api.content.duplicateExam);
@@ -63,10 +59,10 @@ export default function ExamDetail() {
   const [timeChoice, setTimeChoice] = useState<"countdown" | "stopwatch">("stopwatch");
   const [minutes, setMinutes] = useState(30);
 
-  // Seed the start screen from the admin's defaults. Must live above the early
-  // returns below — hooks can't be added conditionally once data has loaded.
-  // Guarded by the exam id so a background refetch can't wipe a choice the
-  // student just made.
+  // Seed the start screen from the admin's defaults, then let the student's own
+  // last choice win (remembered per browser). Must live above the early returns
+  // below — hooks can't be added conditionally once data has loaded. Guarded by
+  // the exam id so a background refetch can't wipe a choice just made.
   const seededFor = useRef<string | null>(null);
   useEffect(() => {
     const exam = data && !("locked" in data) ? data.exam : null;
@@ -74,7 +70,35 @@ export default function ExamDetail() {
     seededFor.current = exam._id;
     const s = exam.settings ?? {};
     setViewChoice(s.viewMode === "list" ? "list" : "slide");
+    try {
+      const saved = JSON.parse(
+        window.localStorage.getItem(`qp:setup:${exam._id}`) ?? "null",
+      ) as
+        | { view?: "slide" | "list"; clock?: "countdown" | "stopwatch"; mins?: number }
+        | null;
+      if (saved?.view) setViewChoice(saved.view);
+      if (saved?.clock) setTimeChoice(saved.clock);
+      if (typeof saved?.mins === "number" && saved.mins > 0) setMinutes(saved.mins);
+    } catch {
+      // A corrupt entry just falls back to the defaults.
+    }
   }, [data]);
+
+  // Remember the setup so the dialog opens on the same choices next time.
+  useEffect(() => {
+    const exam = data && !("locked" in data) ? data.exam : null;
+    if (!exam) return;
+    window.localStorage.setItem(
+      `qp:setup:${exam._id}`,
+      JSON.stringify({ view: viewChoice, clock: timeChoice, mins: minutes }),
+    );
+  }, [data, viewChoice, timeChoice, minutes]);
+
+  /** Jump back into an unfinished run instead of dealing a new paper. */
+  const continueRun = () => {
+    if (!examId || !resume) return;
+    navigate(`/take/${examId}?resume=${resume.attemptId}`);
+  };
 
   const startExam = async (mode: "exam" | "practice" = "exam") => {
     if (!examId) return;
@@ -126,7 +150,8 @@ export default function ExamDetail() {
     );
   }
 
-  const { exam, questions, isAdmin } = data;
+  const { exam, questions, resume } = data;
+  const isAdmin = access.isAdmin;
   const settings = exam.settings ?? {};
   const hasMulti = questions.some((q) => q.multi === true);
   const isRetryWrong = !!retryWrongParam;
@@ -224,8 +249,7 @@ export default function ExamDetail() {
           </Button>
         </div>
 
-        {/* Settings chips */}
-        <div className="relative mt-6 flex flex-wrap gap-2">
+        {/* Settings chips */}          <div className="relative mt-6 flex flex-wrap gap-2">
           {summaryItems.map(({ icon: Icon, label }, i) => (
             <motion.span
               key={i}
@@ -244,6 +268,20 @@ export default function ExamDetail() {
             </span>
           )}
         </div>
+
+        {resume && (
+          <div className="relative mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-chart-3/30 bg-chart-3/8 px-4 py-3">
+            <p className="text-sm font-medium">
+              {interpolate(t.continueRunBody, {
+                m: Math.max(0, Math.round((Date.now() - resume.startedAt) / 60000)),
+              })}
+            </p>
+            <Button onClick={continueRun} variant="outline" className="gap-2">
+              <RotateCcw className="size-4" />
+              {t.continueRun}
+            </Button>
+          </div>
+        )}
       </section>
 
       {/* ----------------------------------------------------------- rules card */}

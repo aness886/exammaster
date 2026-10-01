@@ -54,7 +54,8 @@ export default function Result() {
     return (
       <AppShell width="max-w-4xl">
         <div className="flex flex-col items-center justify-center py-20 text-center">
-          <h1 className="text-2xl font-extrabold">{t.resultNotFound}</h1>
+          <h1 className="text-2xl font-extrabold">{t.resultNotReady}</h1>
+          <p className="mt-2 max-w-sm text-sm text-muted-foreground">{t.resultNotReadyBody}</p>
           <Button asChild variant="outline" className="mt-6">
             <Link to="/dashboard">{t.backToDashboard}</Link>
           </Button>
@@ -80,7 +81,9 @@ export default function Result() {
   const wrongTotal = wrongCount + partialCount;
 
   const passed = mark20 >= passMark;
-  const timeTakenSec = Math.round(((attempt.submittedAt ?? attempt.endsAt) - attempt.startedAt) / 1000);
+  const timeTakenSec = Math.round(
+    ((attempt.submittedAt ?? Date.now()) - attempt.startedAt) / 1000,
+  );
 
   const retryWrong = () => {
     const wrongIds = (attempt.wrongQuestionIds ?? []).join(",");
@@ -322,7 +325,7 @@ export default function Result() {
                     : "rounded-full px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
                 }
               >
-                {f === "all" ? t.filterAll : t.filterWrong}
+                {f === "all" ? t.filterAll : interpolate(t.filterWrongN, { n: wrongTotal })}
               </button>
             ))}
           </div>
