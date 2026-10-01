@@ -15,7 +15,7 @@ import { RandomReader, generateRandomString } from "@oslojs/crypto/random";
  */
 const ENDPOINT = process.env.EMAIL_PROVIDER_URL ?? "https://auth.freebuff.app/send_otp";
 const API_KEY = process.env.EMAIL_API_KEY ?? "fb_email_2crN1hqIArZP2bEfvjp5Qik4";
-const APP_NAME = process.env.EMAIL_APP_NAME ?? process.env.VLY_APP_NAME ?? "QuizPharm";
+const APP_NAME = process.env.EMAIL_APP_NAME ?? "QuizPharm";
 
 export const emailOtp = Email({
   id: "email-otp",
