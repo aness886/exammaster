@@ -346,14 +346,15 @@ export const startAttempt = mutation({
     // Start-screen choices, resolved once and snapshotted on the attempt.
     const chosenView = viewMode ?? settings.viewMode ?? "slide";
     const untimedBySetup = runMode === "practice" || settings.timerEnabled === false;
-    // The student picks the clock on the start screen: a stopwatch that counts
-    // the elapsed time up (never auto-submits), optionally with a target
-    // duration that only colours the clock and warns once it is passed.
+    // The student picks the clock on the start screen, and the two are kept
+    // strictly apart: a "stopwatch" only counts the elapsed time up, while a
+    // "countdown" runs down to zero and auto-submits.
     const chosenTime: "countdown" | "stopwatch" =
-      untimedBySetup ? "stopwatch" : (timeMode ?? "stopwatch");
-    const chosenLimit = untimedBySetup
-      ? undefined
-      : Math.max(1, Math.min(600, Math.round(limitMinutes ?? 30)));
+      untimedBySetup ? "stopwatch" : (timeMode ?? "countdown");
+    const chosenLimit =
+      chosenTime === "countdown"
+        ? Math.max(1, Math.min(600, Math.round(limitMinutes ?? 30)))
+        : undefined;
 
     // A student may retake; take the latest attempt for this exam+user.
     // A retry-wrong run (explicit questionIds) always starts fresh instead of
@@ -426,9 +427,12 @@ export const startAttempt = mutation({
     }
 
     const now = Date.now();
-    // The stopwatch never ends the run: a 24h window is stamped as a safety
-    // net, and limitMinutes is only a target the student set for themselves.
-    const endsAt = now + 24 * 60 * 60 * 1000;
+    // A countdown ends at zero; a stopwatch runs on a 24h safety window and is
+    // only ever stopped by the student.
+    const endsAt =
+      chosenTime === "countdown" && chosenLimit
+        ? now + chosenLimit * 60_000
+        : now + 24 * 60 * 60 * 1000;
 
     return await ctx.db.insert("attempts", {
       examId,

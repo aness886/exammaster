@@ -159,7 +159,6 @@ export default function TakeExam() {
   const submittedRef = useRef(false);
   const warned5 = useRef(false);
   const warned1 = useRef(false);
-  const warnedTarget = useRef(false);
 
   const settings = examData?.exam?.settings ?? {};
   // The attempt's snapshot wins; fall back to the exam defaults.
@@ -196,11 +195,6 @@ export default function TakeExam() {
   // Timer: either a countdown to the stamped endsAt, or a stopwatch counting
   // the elapsed time up from startedAt (ticking every second).
   const startedAt = attempt?.startedAt;
-  // The student's own target time: the stopwatch keeps counting up past it, but
-  // the chip turns red and a single warning fires.
-  const targetMs =
-    stopwatch && attempt?.limitMinutes ? attempt.limitMinutes * 60_000 : null;
-  const [overTarget, setOverTarget] = useState(false);
   useEffect(() => {
     if (!attempt || attempt.status !== "in_progress" || !startedAt) {
       setRemaining(null);
@@ -214,19 +208,6 @@ export default function TakeExam() {
     const interval = setInterval(tick, stopwatch ? 250 : 500);
     return () => clearInterval(interval);
   }, [attempt, startedAt, stopwatch]);
-
-  useEffect(() => {
-    if (targetMs === null || remaining === null) {
-      setOverTarget(false);
-      return;
-    }
-    const over = remaining >= targetMs;
-    setOverTarget(over);
-    if (over && !warnedTarget.current) {
-      warnedTarget.current = true;
-      toast.warning(t.timeAlmost1);
-    }
-  }, [remaining, targetMs, t]);
 
   const doSubmit = useCallback(async () => {
     if (submittedRef.current || !attemptId) return;
@@ -421,11 +402,9 @@ export default function TakeExam() {
     );
   }
 
-  const timeLow = stopwatch
-    ? overTarget
-    : remaining !== null && remaining < 60_000;
-  const timeWarn =
-    !stopwatch && remaining !== null && remaining < 5 * 60_000;
+  // Only a countdown warns or reddens; a stopwatch is always neutral.
+  const timeLow = !stopwatch && remaining !== null && remaining < 60_000;
+  const timeWarn = !stopwatch && remaining !== null && remaining < 5 * 60_000;
   const seed = attempt.startedAt;
   const q = questions[current];
   const order = optionOrder(q.options.length, shuffleOptions, seed + current * 7);
