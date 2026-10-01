@@ -12,6 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Brand } from "@/components/Brand";
+import { FeedbackTab } from "@/components/FeedbackTab";
 import { InstallPrompt } from "@/components/InstallPrompt";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -153,6 +154,7 @@ export function AppShell({
       </motion.main>
 
       <InstallPrompt />
+      <FeedbackTab />
     </div>
   );
 }

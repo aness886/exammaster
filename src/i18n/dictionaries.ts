@@ -688,6 +688,15 @@ const en = {
   installHint: "Add QuizPharm to your home screen for offline revision.",
   installDone: "App installed.",
   offlineReady: "Ready to use offline.",
+
+  // -------------------------------------------------------------- feedback
+  feedback: "Feedback",
+  feedbackTitle: "Feedback & support",
+  feedbackBody: "Found a bug or a wrong answer? Have an idea? Message us — we read everything.",
+  feedbackEmail: "Email us",
+  feedbackCall: "Call us",
+  feedbackWhatsApp: "WhatsApp",
+  feedbackResponse: "We usually reply within a day.",
 };
 
 export type Dict = typeof en;
@@ -1367,6 +1376,15 @@ const fr: Dict = {
   installHint: "Ajoute QuizPharm à l'écran d'accueil pour réviser hors ligne.",
   installDone: "App installée.",
   offlineReady: "Prête hors ligne.",
+
+  // -------------------------------------------------------------- feedback
+  feedback: "Votre avis",
+  feedbackTitle: "Avis & assistance",
+  feedbackBody: "Un bug, une erreur dans une question, une idée ? Écrivez-nous — on lit tout.",
+  feedbackEmail: "Nous écrire",
+  feedbackCall: "Nous appeler",
+  feedbackWhatsApp: "WhatsApp",
+  feedbackResponse: "On répond en général sous 24 h.",
 };
 
 const ar: Dict = {
@@ -2038,6 +2056,15 @@ const ar: Dict = {
   installHint: "أضف QuizPharm للشاشة الرئيسية للمراجعة دون اتصال.",
   installDone: "تم تثبيت التطبيق.",
   offlineReady: "جاهزة للعمل دون اتصال.",
+
+  // -------------------------------------------------------------- feedback
+  feedback: "ملاحظات",
+  feedbackTitle: "الملاحظات والدعم",
+  feedbackBody: "وجدتَ خطأً أو سؤالًا فيه خلل؟ لديك اقتراح؟ راسلنا مباشرة — نقرأ كل رسالة.",
+  feedbackEmail: "راسلنا بالبريد",
+  feedbackCall: "اتصل بنا",
+  feedbackWhatsApp: "واتساب",
+  feedbackResponse: "نردّ عادةً خلال يوم.",
 };
 
 export const dictionaries: Record<Lang, Dict> = { en, fr, ar };

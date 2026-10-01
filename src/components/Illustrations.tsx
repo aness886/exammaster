@@ -196,6 +196,88 @@ export function AnswerSheetArt({ className = "" }: { className?: string }) {
   );
 }
 
+/** Chat-bubble + capsule motif for the feedback / support panel. */
+export function SupportArt({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 220 150" className={className} role="img" aria-hidden>
+      <defs>
+        <linearGradient id="fb-a" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="var(--primary)" />
+          <stop offset="100%" stopColor="var(--chart-4)" />
+        </linearGradient>
+        <linearGradient id="fb-b" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="var(--chart-2)" />
+          <stop offset="100%" stopColor="var(--chart-3)" />
+        </linearGradient>
+      </defs>
+      <motion.g
+        initial={{ scale: 0.85, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ type: "spring", stiffness: 150, damping: 14 }}
+        style={{ transformOrigin: "110px 75px" }}
+      >
+        {/* big chat bubble */}
+        <rect x="34" y="26" width="104" height="64" rx="20" fill="url(#fb-a)" />
+        <path d="M60 88l-4 18 22-18Z" fill="url(#fb-a)" />
+        {[58, 82, 106].map((cx) => (
+          <motion.circle
+            key={cx}
+            cx={cx}
+            cy="58"
+            r="6"
+            fill="white"
+            opacity="0.9"
+            animate={{ opacity: [0.35, 0.95, 0.35] }}
+            transition={{
+              duration: 1.6,
+              repeat: Infinity,
+              delay: cx === 58 ? 0 : cx === 82 ? 0.3 : 0.6,
+            }}
+          />
+        ))}
+        {/* reply bubble */}
+        <motion.g
+          animate={{ y: [0, -6, 0] }}
+          transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <rect x="126" y="76" width="68" height="44" rx="14" fill="url(#fb-b)" />
+          <path d="M140 118l-16 16 2-16Z" fill="url(#fb-b)" />
+          <rect x="140" y="90" width="32" height="6" rx="3" fill="white" opacity="0.85" />
+          <rect x="140" y="102" width="42" height="6" rx="3" fill="white" opacity="0.5" />
+        </motion.g>
+        {/* capsule pill */}
+        <motion.g
+          animate={{ rotate: [-10, 6, -10] }}
+          transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
+          style={{ transformOrigin: "182px 36px" }}
+        >
+          <g transform="rotate(-24 182 36)">
+            <rect x="158" y="27" width="48" height="19" rx="9.5" fill="url(#fb-a)" />
+            <rect x="158" y="27" width="24" height="19" rx="9.5" fill="var(--chart-2)" opacity="0.95" />
+            <rect x="180" y="33.5" width="5" height="6" rx="2.5" fill="white" opacity="0.9" />
+          </g>
+        </motion.g>
+      </motion.g>
+      <motion.circle
+        cx="16"
+        cy="112"
+        r="5"
+        className="fill-chart-3"
+        animate={{ y: [0, 8, 0] }}
+        transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.circle
+        cx="206"
+        cy="118"
+        r="4"
+        className="fill-chart-4"
+        animate={{ y: [0, -7, 0] }}
+        transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+      />
+    </svg>
+  );
+}
+
 /** Illustrated empty state wrapper with a soft glow behind the art. */
 export function EmptyState({
   art,

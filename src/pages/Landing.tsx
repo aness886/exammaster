@@ -1,18 +1,24 @@
 import { motion } from "framer-motion";
 import {
   ArrowRight,
+  BookOpen,
   Check,
   Clock,
   FileUp,
   GraduationCap,
   Infinity,
   ListChecks,
+  Mail,
+  MessageCircle,
+  Phone,
   Quote,
   ShieldCheck,
   Sparkles,
   Star,
   Target,
+  Timer,
   TrendingUp,
+  Trophy,
   Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -24,6 +30,7 @@ import { useI18n } from "@/i18n/i18n";
 import { Brand } from "@/components/Brand";
 import { AmbientBackdrop, StatTile } from "@/components/AppShell";
 import { AnswerSheetArt } from "@/components/Illustrations";
+import { FeedbackTab } from "@/components/FeedbackTab";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -348,9 +355,9 @@ export default function Landing() {
               className="absolute inset-x-[16%] top-7 hidden h-px bg-gradient-to-r from-transparent via-primary/35 to-transparent md:block"
             />
             {[
-              { step: "1", title: t.howStep1Title, body: t.howStep1Body },
-              { step: "2", title: t.howStep2Title, body: t.howStep2Body },
-              { step: "3", title: t.howStep3Title, body: t.howStep3Body },
+              { step: "1", icon: BookOpen, title: t.howStep1Title, body: t.howStep1Body },
+              { step: "2", icon: Timer, title: t.howStep2Title, body: t.howStep2Body },
+              { step: "3", icon: Trophy, title: t.howStep3Title, body: t.howStep3Body },
             ].map((s, i) => (
               <motion.div
                 key={s.step}
@@ -360,8 +367,11 @@ export default function Landing() {
                 transition={{ duration: 0.5, delay: i * 0.1 }}
                 className="card-lift relative p-6 text-center"
               >
-                <span className="relative mx-auto flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-chart-4 text-lg font-extrabold text-white shadow-[0_12px_30px_-14px_rgba(16,24,40,0.7)]">
-                  {s.step}
+                <span className="relative mx-auto flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-chart-4 text-white shadow-[0_12px_30px_-14px_rgba(16,24,40,0.7)]">
+                  <s.icon className="size-6" />
+                  <span className="absolute -end-1.5 -top-1.5 flex size-6 items-center justify-center rounded-full bg-background text-[11px] font-extrabold text-primary ring-1 ring-primary/30">
+                    {s.step}
+                  </span>
                 </span>
                 <h3 className="mt-4 font-bold">{s.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
@@ -463,12 +473,39 @@ export default function Landing() {
       </section>
 
       <footer className="border-t border-border/60 py-8">
-        <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-3 px-4 text-sm text-muted-foreground sm:flex-row sm:px-6">
+        <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-4 px-4 text-sm text-muted-foreground sm:flex-row sm:px-6">
           <Brand size="sm" />
           <p>{t.landingFooterTag}</p>
+          <div className="flex items-center gap-2">
+            <a
+              href="mailto:anessme6@gmail.com"
+              aria-label="anessme6@gmail.com"
+              className="flex size-9 items-center justify-center rounded-full border border-border/70 transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
+            >
+              <Mail className="size-4" />
+            </a>
+            <a
+              href="tel:+213798798022"
+              aria-label="0798 79 80 22"
+              className="flex size-9 items-center justify-center rounded-full border border-border/70 transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
+            >
+              <Phone className="size-4 rtl:-scale-x-100" />
+            </a>
+            <a
+              href="https://wa.me/213798798022"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="WhatsApp"
+              className="flex size-9 items-center justify-center rounded-full border border-border/70 transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
+            >
+              <MessageCircle className="size-4" />
+            </a>
+          </div>
         </div>
       </footer>
       </div>
+
+      <FeedbackTab />
     </div>
   );
 }
