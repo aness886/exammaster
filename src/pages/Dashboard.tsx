@@ -33,6 +33,7 @@ import { EmptyShelfArt, EmptyState, LockArt } from "@/components/Illustrations";
 import { StudyPanel } from "@/components/StudyPanel";
 import { ProgressBoard } from "@/components/ProgressBoard";
 import {
+  BarChart3,
   BookOpen,
   Bookmark,
   ChevronRight,
@@ -362,7 +363,7 @@ export default function Dashboard() {
       )}
 
       {!access.isAdmin && (
-        <section className="mt-10 grid gap-3 sm:grid-cols-3">
+        <section className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Button asChild variant="outline" className="h-auto justify-start gap-3 py-4">
             <Link to="/flashcards">
               <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-chart-3/22 to-chart-3/5 text-chart-3">
@@ -392,6 +393,19 @@ export default function Dashboard() {
                 </span>
                 <span className="block text-xs font-normal text-muted-foreground">
                   {t.bookmarksBody}
+                </span>
+              </span>
+            </Link>
+          </Button>
+          <Button asChild variant="outline" className="h-auto justify-start gap-3 py-4">
+            <Link to="/stats">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-chart-2/22 to-chart-2/5 text-chart-2">
+                <BarChart3 className="size-4" />
+              </span>
+              <span className="text-start">
+                <span className="block text-sm font-bold">{t.myStats}</span>
+                <span className="block text-xs font-normal text-muted-foreground">
+                  {t.statsScoreTrend}
                 </span>
               </span>
             </Link>

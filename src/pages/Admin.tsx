@@ -25,11 +25,13 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { AppShell, PageTitle, StatTile } from "@/components/AppShell";
+import { CohortStatsView, StudentStatsView } from "@/components/StatsPanels";
 import { EmptyState } from "@/components/Illustrations";
 import { useAccess } from "@/hooks/use-access";
 import { useI18n, interpolate } from "@/i18n/i18n";
 import {
   Activity,
+  BarChart3,
   Crown,
   CreditCard,
   RotateCcw,
@@ -63,7 +65,13 @@ export default function Admin() {
   const admins = useQuery(api.admin.listAdmins);
   const grantPass = useMutation(api.admin.grantPass);
   const setAdminRole = useMutation(api.admin.setAdminRole);
-  const [tab, setTab] = useState<"students" | "revenue" | "trash">("students");
+  const [tab, setTab] = useState<"students" | "revenue" | "stats" | "trash">("students");
+  const cohort = useQuery(api.stats.getPlatformStats, isAdmin ? {} : "skip");
+  const [drillUser, setDrillUser] = useState<Id<"users"> | null>(null);
+  const drill = useQuery(
+    api.stats.getStudentStats,
+    isAdmin && drillUser ? { userId: drillUser } : "skip",
+  );
   const revenue = useQuery(
     api.gamification.getRevenueAnalytics,
     isAdmin ? { days: 30 } : "skip",
@@ -123,6 +131,7 @@ export default function Admin() {
           [
             ["students", t.studentProgress, Users],
             ["revenue", t.revenueTab, CreditCard],
+            ["stats", t.statsTab, BarChart3],
             ["trash", t.trashTab, Trash2],
           ] as const
         ).map(([key, label, Icon]) => (
@@ -278,6 +287,19 @@ export default function Admin() {
               )}
             </CardContent>
           </Card>
+        </section>
+      )}
+
+      {tab === "stats" && (
+        <section className="mt-8">
+          {cohort === undefined ? (
+            <p className="py-16 text-center text-sm text-muted-foreground">{t.loading}</p>
+          ) : (
+            <CohortStatsView
+              data={cohort}
+              onSelectStudent={(id) => setDrillUser(id as Id<"users">)}
+            />
+          )}
         </section>
       )}
 
@@ -557,6 +579,22 @@ export default function Admin() {
               {interpolate(t.passMarkWas, { n: days })}
             </Button>
           </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* ------------------------------------- per-student stats drill-down */}
+      <Dialog open={!!drillUser} onOpenChange={(o) => !o && setDrillUser(null)}>
+        <DialogContent className="max-h-[88vh] overflow-y-auto sm:max-w-3xl">
+          <DialogHeader>
+            <DialogTitle>
+              {drill?.user.name || drill?.user.email || t.statsViewRecord}
+            </DialogTitle>
+          </DialogHeader>
+          {drill === undefined ? (
+            <p className="py-10 text-center text-sm text-muted-foreground">{t.loading}</p>
+          ) : (
+            <StudentStatsView data={drill ?? undefined} />
+          )}
         </DialogContent>
       </Dialog>
 

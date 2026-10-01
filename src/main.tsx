@@ -29,6 +29,7 @@ const Billing = lazy(() => import("./pages/Billing.tsx"));
 const Bookmarks = lazy(() => import("./pages/Bookmarks.tsx"));
 const Flashcards = lazy(() => import("./pages/Flashcards.tsx"));
 const Admin = lazy(() => import("./pages/Admin.tsx"));
+const Stats = lazy(() => import("./pages/Stats.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 
 // Simple loading fallback for route transitions
@@ -255,6 +256,14 @@ createRoot(document.getElementById("root")!).render(
                 element={
                   <RequireAuth>
                     <Flashcards />
+                  </RequireAuth>
+                }
+              />
+              <Route
+                path="/stats"
+                element={
+                  <RequireAuth>
+                    <Stats />
                   </RequireAuth>
                 }
               />

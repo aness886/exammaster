@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import { Link, useLocation } from "react-router";
 import { useTheme } from "next-themes";
 import {
+  BarChart3,
   Bookmark,
   FilePlus2,
   FlaskConical,
@@ -28,7 +29,7 @@ import { cn } from "@/lib/utils";
 interface NavItem {
   to: string;
   icon: ComponentType<{ className?: string }>;
-  labelKey: "appName" | "dashboard" | "flashcards" | "bookmarks" | "buySemesterPass" | "yourPass" | "paymentHistory" | "admin" | "signIn";
+  labelKey: "appName" | "dashboard" | "flashcards" | "bookmarks" | "buySemesterPass" | "yourPass" | "paymentHistory" | "admin" | "signIn" | "myStats";
   /** Keep visible even when signed out (the target page handles its own auth redirect). */
   always?: boolean;
   adminOnly?: boolean;
@@ -53,6 +54,7 @@ const SECTIONS: { titleKey: "navLearn" | "navPractise" | "navAccount"; items: Na
     titleKey: "navAccount",
     items: [
       { to: "/dashboard", icon: LayoutDashboard, labelKey: "dashboard" },
+      { to: "/stats", icon: BarChart3, labelKey: "myStats" },
       { to: "/admin", icon: ShieldCheck, labelKey: "admin", adminOnly: true },
     ],
   },
