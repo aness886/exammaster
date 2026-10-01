@@ -11,7 +11,7 @@ import { v } from "convex/values";
 import { internal } from "./_generated/api";
 import type { Doc, Id } from "./_generated/dataModel";
 
-const APP_URL = process.env.APP_URL || "https://cozy-forks-pick.freebuff.dev";
+const APP_URL = process.env.APP_URL || "http://localhost:5173";
 const FROM = process.env.REMINDER_FROM || "QuizPharm <reminders@quizpharm.app>";
 const DAY = 24 * 60 * 60 * 1000;
 /** Quiet days before we nudge someone. Doubles as the rate limit. */
