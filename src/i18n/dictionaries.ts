@@ -369,7 +369,7 @@ const en = {
   setupClockCountdownHint:
     "The clock counts down and the paper is submitted automatically when it reaches zero. You set the duration.",
   setupClockStopwatchHint:
-    "The clock counts up from zero, second by second, so you can see how long you take. Nothing is submitted automatically — you finish when you're done.",
+    "The clock counts up from zero, second by second, so you can see how long you take. Pick a target time below: the clock turns red once you pass it, but nothing is submitted automatically — you finish when you're done.",
   elapsedLabel: "Elapsed",
   gradingStrict: "Strict — exact match only",
   gradingPartial: "Partial credit (default)",
@@ -845,7 +845,7 @@ const en = {
   setupTimeStopwatch: "Stopwatch",
   setupMinutes: "Duration",
   setupStopwatchHint:
-    "The stopwatch counts up second by second. Nothing is submitted automatically — you finish when you're done.",
+    "The stopwatch counts up second by second. The target time you set only colours the clock — nothing is submitted automatically.",
   startStopwatchExam: "Start with stopwatch",
   pauseExam: "Pause",
   resumeExam: "Resume",
@@ -1288,7 +1288,7 @@ const fr: Dict = {
   setupClockCountdownHint:
     "L'horloge décompte et le sujet est déposé automatiquement à zéro. Vous fixez la durée.",
   setupClockStopwatchHint:
-    "L'horloge décompte vers le haut, seconde après seconde, pour voir votre temps. Rien n'est déposé automatiquement : vous terminez quand vous voulez.",
+    "L'horloge décompte vers le haut, seconde après seconde, pour voir votre temps. Choisissez un temps cible ci-dessous : l'horloge passe en rouge une fois dépassée, mais rien n'est déposé automatiquement — vous terminez quand vous voulez.",
   elapsedLabel: "Écoulé",
   gradingStrict: "Stricte — correspondance exacte uniquement",
   gradingPartial: "Crédit partiel (défaut)",
@@ -1763,7 +1763,7 @@ const fr: Dict = {
   setupTimeStopwatch: "Chronomètre",
   setupMinutes: "Durée",
   setupStopwatchHint:
-    "Le chronomètre décompte le temps écoulé, seconde par seconde. Rien n'est déposé automatiquement — vous terminez quand vous voulez.",
+    "Le chronomètre décompte le temps écoulé, seconde par seconde. Le temps cible choisi ne fait que changer la couleur de l'horloge — rien n'est déposé automatiquement.",
   startStopwatchExam: "Commencer au chronomètre",
   pauseExam: "Pause",
   resumeExam: "Reprendre",
@@ -2201,7 +2201,7 @@ const ar: Dict = {
   setupClockCountdownHint:
     "تنزل الساعة وتُودع الإجابة تلقائيًا عند الصفر. أنت تحدّد المدة.",
   setupClockStopwatchHint:
-    "ترتفع الساعة من الصفر، ثانية بعد ثانية، لتعرف الوقت الذي استغرقته. لا يُودع شيء تلقائيًا: أنت تنهي عندما تنتهي.",
+    "ترتفع الساعة من الصفر، ثانية بعد ثانية، لتعرف الوقت الذي استغرقته. اختر الوقت المستهدف أدناه: تتحوّل الساعة إلى الأحمر بعد تجاوزه، لكن لا يُودع شيء تلقائيًا — أنت تنهي عندما تنتهي.",
   elapsedLabel: "المنقضي",
   gradingStrict: "صارم — مطابقة تامة فقط",
   gradingPartial: "درجة جزئية (افتراضي)",
@@ -2670,7 +2670,7 @@ const ar: Dict = {
   setupTimeStopwatch: "مؤقّت تصاعدي",
   setupMinutes: "المدة",
   setupStopwatchHint:
-    "المؤقّت يحسب الوقت المنقضي ثانية بعد ثانية. لا يُودع شيء تلقائيًا — أنت تنهي عندما تنتهي.",
+    "المؤقّت يحسب الوقت المنقضي ثانية بعد ثانية. الوقت المستهدف الذي تختاره يغيّر لون المؤقّت فقط — لا يُودع شيء تلقائيًا.",
   startStopwatchExam: "ابدأ بالمؤقّت",
   pauseExam: "إيقاف مؤقت",
   resumeExam: "متابعة",

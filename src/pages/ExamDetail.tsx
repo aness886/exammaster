@@ -59,6 +59,7 @@ export default function ExamDetail() {
   // starting; both are snapshotted on the attempt so the run matches.
   const [viewChoice, setViewChoice] = useState<"slide" | "list">("slide");
   const [setupOpen, setSetupOpen] = useState(false);
+  const [minutes, setMinutes] = useState(30);
 
   // Seed the start screen from the admin's defaults. Must live above the early
   // returns below — hooks can't be added conditionally once data has loaded.
@@ -83,6 +84,7 @@ export default function ExamDetail() {
       params.set("view", viewChoice);
       // The clock always counts up from zero — the student watches their own time.
       params.set("clock", "stopwatch");
+      params.set("mins", String(Math.max(1, Math.min(600, minutes || 30))));
     }
     const suffix = params.toString() ? `?${params.toString()}` : "";
     navigate(`/take/${examId}${suffix}`);
@@ -304,44 +306,8 @@ export default function ExamDetail() {
         {!isAdmin && <Leaderboard examId={exam._id} />}
 
         {/* ---------------------------------------------------------- question map */}
-      {/* ------------------------------------------------------- start actions */}
-      <Card className="card-soft mt-9 py-0">
-        <CardContent className="py-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p className="flex items-center gap-2 text-base font-bold">
-                <Presentation className="size-5 text-primary" />
-                {t.setupTitle}
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground">{t.setupBody}</p>
-            </div>
-          </div>
 
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-4">
-            <p className="text-sm text-muted-foreground">{t.readyHint}</p>
-            <div className="flex flex-wrap gap-2">
-              <Button asChild variant="ghost" className="gap-2">
-                <Link to="/dashboard">
-                  <ArrowLeft className="size-4 rtl:-scale-x-100" />
-                  {t.dashboardShort}
-                </Link>
-              </Button>
-              {settings.instantFeedback && (
-                <Button onClick={() => startExam("practice")} variant="outline" className="gap-2">
-                  <Sparkles className="size-4" />
-                  {t.practiceMode}
-                </Button>
-              )}
-              <Button onClick={() => setSetupOpen(true)} size="lg" className="gap-2">
-                <Play className="size-4 fill-current" />
-                {t.startExam}
-              </Button>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Start dialog — the student picks the layout; the clock counts up. */}
+      {/* Start dialog — the student picks the layout and the timer. */}
       <Dialog open={setupOpen} onOpenChange={setSetupOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
@@ -388,6 +354,39 @@ export default function ExamDetail() {
             <p className="mt-2 rounded-xl bg-muted/50 px-3 py-2.5 text-xs text-muted-foreground">
               {t.setupClockStopwatchHint}
             </p>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              {[15, 30, 45, 60, 90, 120].map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => setMinutes(m)}
+                  className={
+                    minutes === m
+                      ? "rounded-xl border-2 border-primary bg-primary/5 px-3.5 py-2.5 text-sm font-bold text-primary"
+                      : "rounded-xl border border-border px-3.5 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/50"
+                  }
+                >
+                  {m} {t.min}
+                </button>
+              ))}
+            </div>
+            <div className="mt-3 flex items-center gap-3">
+              <label htmlFor="setup-minutes" className="text-sm text-muted-foreground">
+                {t.setupMinutes}
+              </label>
+              <input
+                id="setup-minutes"
+                type="number"
+                min={1}
+                max={600}
+                value={minutes}
+                onChange={(e) =>
+                  setMinutes(Math.max(1, Math.min(600, Number(e.target.value) || 1)))
+                }
+                className="h-10 w-24 rounded-xl border border-border bg-background px-3 text-sm font-bold tabular-nums outline-none focus:border-primary"
+              />
+              <span className="text-sm text-muted-foreground">{t.min}</span>
+            </div>
           </div>
 
           <DialogFooter>
