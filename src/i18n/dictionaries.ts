@@ -364,6 +364,13 @@ const en = {
   gradingAutoBody:
     "Automatic: the 20 points are split equally between the questions (10 questions → 2 points each), and each question's points are divided by the number of correct propositions. Every wrong choice cancels one right choice (1 right + 1 wrong = 0).",
   gradingAutoShort: "Automatic split",
+  setupClockCountdown: "Countdown",
+  setupClockStopwatch: "Stopwatch",
+  setupClockCountdownHint:
+    "The clock counts down and the paper is submitted automatically when it reaches zero. You set the duration.",
+  setupClockStopwatchHint:
+    "The clock counts up from zero, second by second, so you can see how long you take. Nothing is submitted automatically — you finish when you're done.",
+  elapsedLabel: "Elapsed",
   gradingStrict: "Strict — exact match only",
   gradingPartial: "Partial credit (default)",
   gradingNegative: "Negative marking",
@@ -837,7 +844,7 @@ const en = {
   setupTimeStopwatch: "Stopwatch",
   setupMinutes: "Duration",
   setupStopwatchHint:
-    "The stopwatch counts up. You can pause it — while paused you can't answer until you continue.",
+    "The stopwatch counts up second by second. Nothing is submitted automatically — you finish when you're done.",
   startStopwatchExam: "Start with stopwatch",
   pauseExam: "Pause",
   resumeExam: "Resume",
@@ -1275,6 +1282,13 @@ const fr: Dict = {
   gradingAutoBody:
     "Automatique : les 20 points sont répartis également entre les questions (10 questions → 2 points chacune), et les points de chaque question sont divisés par le nombre de propositions justes. Chaque mauvaise réponse annule une bonne réponse (1 bonne + 1 mauvaise = 0).",
   gradingAutoShort: "Répartition auto",
+  setupClockCountdown: "Compte à rebours",
+  setupClockStopwatch: "Chronomètre",
+  setupClockCountdownHint:
+    "L'horloge décompte et le sujet est déposé automatiquement à zéro. Vous fixez la durée.",
+  setupClockStopwatchHint:
+    "L'horloge décompte vers le haut, seconde après seconde, pour voir votre temps. Rien n'est déposé automatiquement : vous terminez quand vous voulez.",
+  elapsedLabel: "Écoulé",
   gradingStrict: "Stricte — correspondance exacte uniquement",
   gradingPartial: "Crédit partiel (défaut)",
   gradingNegative: "Points négatifs",
@@ -1747,7 +1761,7 @@ const fr: Dict = {
   setupTimeStopwatch: "Chronomètre",
   setupMinutes: "Durée",
   setupStopwatchHint:
-    "Le chronomètre décompte le temps écoulé. Vous pouvez le mettre en pause — pendant la pause vous ne pouvez pas répondre tant que vous n'avez pas repris.",
+    "Le chronomètre décompte le temps écoulé, seconde par seconde. Rien n'est déposé automatiquement — vous terminez quand vous voulez.",
   startStopwatchExam: "Commencer au chronomètre",
   pauseExam: "Pause",
   resumeExam: "Reprendre",
@@ -2180,6 +2194,13 @@ const ar: Dict = {
   gradingAutoBody:
     "تلقائي: تتوزّع 20 نقطة بالتساوي على الأسئلة (10 أسئلة ← نقطتان لكل سؤال)، وتُقسَّم نقاط كل سؤال على عدد الخيارات الصحيحة. كل خيار خاطئ يُلغي خيارًا صحيحًا (صحيح واحد + خاطئ واحد = 0).",
   gradingAutoShort: "توزيع تلقائي",
+  setupClockCountdown: "عدّ تنازلي",
+  setupClockStopwatch: "مؤقّت",
+  setupClockCountdownHint:
+    "تنزل الساعة وتُودع الإجابة تلقائيًا عند الصفر. أنت تحدّد المدة.",
+  setupClockStopwatchHint:
+    "ترتفع الساعة من الصفر، ثانية بعد ثانية، لتعرف الوقت الذي استغرقته. لا يُودع شيء تلقائيًا: أنت تنهي عندما تنتهي.",
+  elapsedLabel: "المنقضي",
   gradingStrict: "صارم — مطابقة تامة فقط",
   gradingPartial: "درجة جزئية (افتراضي)",
   gradingNegative: "تصحيح بالعقوبات",
@@ -2646,7 +2667,7 @@ const ar: Dict = {
   setupTimeStopwatch: "مؤقّت تصاعدي",
   setupMinutes: "المدة",
   setupStopwatchHint:
-    "المؤقّت يحسب الوقت المنقضي. يمكنك إيقافه مؤقتًا — أثناء التوقّف لا يمكنك الإجابة حتى تتابع.",
+    "المؤقّت يحسب الوقت المنقضي ثانية بعد ثانية. لا يُودع شيء تلقائيًا — أنت تنهي عندما تنتهي.",
   startStopwatchExam: "ابدأ بالمؤقّت",
   pauseExam: "إيقاف مؤقت",
   resumeExam: "متابعة",

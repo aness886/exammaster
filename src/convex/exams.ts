@@ -324,12 +324,13 @@ export const startAttempt = mutation({
     questionIds: v.optional(v.array(v.id("questions"))),
     // "practice" runs untimed with instant feedback; "exam" is the real thing.
     mode: v.optional(v.union(v.literal("exam"), v.literal("practice"))),
-    // Start-screen choices: how the paper is laid out and how long the
-    // countdown runs (the admin no longer sets a duration).
+    // Start-screen choices: how the paper is laid out, and whether the student
+    // wants a countdown or a count-up stopwatch (the admin sets neither).
     viewMode: v.optional(v.union(v.literal("slide"), v.literal("list"))),
+    timeMode: v.optional(v.union(v.literal("countdown"), v.literal("stopwatch"))),
     limitMinutes: v.optional(v.number()),
   },
-  handler: async (ctx, { examId, questionIds, mode, viewMode, limitMinutes }) => {
+  handler: async (ctx, { examId, questionIds, mode, viewMode, timeMode, limitMinutes }) => {
     const me = await currentUserDoc(ctx);
     if (!me) throw new Error("Not signed in");
     if (!hasActiveAccess(me.user)) {
@@ -345,11 +346,14 @@ export const startAttempt = mutation({
     // Start-screen choices, resolved once and snapshotted on the attempt.
     const chosenView = viewMode ?? settings.viewMode ?? "slide";
     const untimedBySetup = runMode === "practice" || settings.timerEnabled === false;
-    // Always a countdown: the student sets the length when they start.
-    const chosenTime = "countdown" as const;
-    const chosenLimit = untimedBySetup
-      ? undefined
-      : Math.max(1, Math.min(600, Math.round(limitMinutes ?? 30)));
+    // The student picks the clock on the start screen: a countdown that
+    // auto-submits, or a stopwatch that only counts the elapsed time up.
+    const chosenTime: "countdown" | "stopwatch" =
+      untimedBySetup ? "stopwatch" : (timeMode ?? "countdown");
+    const chosenLimit =
+      chosenTime === "countdown"
+        ? Math.max(1, Math.min(600, Math.round(limitMinutes ?? 30)))
+        : undefined;
 
     // A student may retake; take the latest attempt for this exam+user.
     // A retry-wrong run (explicit questionIds) always starts fresh instead of
@@ -418,30 +422,10 @@ export const startAttempt = mutation({
     }
 
     const now = Date.now();
-    // Practice mode and "timer off" both mean effectively unlimited (24h window
-    // as a safety net). Sectioned exams use per-section hard clocks in exam
-    // mode; in practice mode sections are advisory only.
-    const untimed = runMode === "practice" || settings.timerEnabled === false;
-    const sections = (exam.sections ?? []).filter((s) => s.count > 0 && s.minutes > 0);
-    const sectioned =
-      runMode === "exam" && !untimed && sections.length > 0;
-
-    let sectionPlan: { title: string; count: number; endsAt: number }[] | undefined;
-    let endsAt: number;
-    if (sectioned) {
-      sectionPlan = [];
-      let cursor = now;
-      for (const s of sections) {
-        cursor += s.minutes * 60_000;
-        sectionPlan.push({ title: s.title, count: s.count, endsAt: cursor });
-      }
-      endsAt = cursor;
-    } else {
-      const durationMs = untimed
-        ? 24 * 60 * 60 * 1000
-        : (chosenLimit ?? 30) * 60_000;
-      endsAt = now + durationMs;
-    }
+    // A stopwatch (and practice mode) means effectively unlimited: a 24h window
+    // is still stamped as a safety net, but nothing counts down to zero.
+    const untimed = runMode === "practice" || settings.timerEnabled === false || chosenTime === "stopwatch";
+    const endsAt = untimed ? now + 24 * 60 * 60 * 1000 : now + (chosenLimit ?? 30) * 60_000;
 
     return await ctx.db.insert("attempts", {
       examId,
@@ -457,8 +441,6 @@ export const startAttempt = mutation({
       timeMode: chosenTime,
       limitMinutes: chosenLimit,
       pausedMs: 0,
-      sectionPlan,
-      sectionIndex: sectioned ? 0 : undefined,
     });
   },
 });

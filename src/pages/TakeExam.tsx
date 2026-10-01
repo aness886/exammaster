@@ -94,6 +94,8 @@ export default function TakeExam() {
   const tutorMode = runMode === "practice" && searchParams.get("tutor") === "1";
   // Start-screen choices, snapshotted on the attempt by startAttempt.
   const viewParam = searchParams.get("view") === "list" ? "list" : "slide";
+  const clockParam: "countdown" | "stopwatch" =
+    searchParams.get("clock") === "stopwatch" ? "stopwatch" : "countdown";
   const minsParam = Number(searchParams.get("mins") ?? "") || undefined;
   const startAttempt = useMutation(api.exams.startAttempt);
   const saveConfidence = useMutation(api.exams.saveConfidence);
@@ -125,6 +127,7 @@ export default function TakeExam() {
       questionIds,
       mode: runMode,
       viewMode: runMode === "exam" ? viewParam : undefined,
+      timeMode: runMode === "exam" ? clockParam : undefined,
       limitMinutes: runMode === "exam" ? minsParam : undefined,
     })
       .then((id) => {
@@ -162,49 +165,21 @@ export default function TakeExam() {
   const viewMode =
     (attempt?.viewMode as "slide" | "list" | undefined) ?? settings.viewMode ?? "slide";
   const instantFeedback = settings.instantFeedback === true;
-  const timerOn = settings.timerEnabled !== false;
+  // "stopwatch" counts the elapsed time up and never auto-submits.
+  const timeMode = (attempt?.timeMode as "countdown" | "stopwatch" | undefined) ?? clockParam;
+  const stopwatch = timeMode === "stopwatch";
 
   const questions = examData?.questions as Doc<"questions">[] | undefined;
   const answers = attempt?.answers;
   const answerSets = attempt?.answerSets;
   const perQuestion = attempt?.perQuestion;
 
-  // ------------------------------------------------------------- sections
-  // A sectioned attempt has its own hard clock per block. Question ranges are
-  // derived from the plan (prefix sums of counts) so the UI can never drift
-  // from what the server stamped.
-  const sectionPlan = attempt?.sectionPlan as
-    | { title: string; count: number; endsAt: number }[]
-    | undefined;
-  const sections = useMemo(() => {
-    if (!sectionPlan || sectionPlan.length === 0) return null;
-    const total = questions?.length ?? 0;
-    let acc = 0;
-    const out: { title: string; start: number; end: number; endsAt: number }[] = [];
-    for (const s of sectionPlan) {
-      const count = Math.max(0, Math.min(s.count, total - acc));
-      out.push({ title: s.title, start: acc, end: acc + count - 1, endsAt: s.endsAt });
-      acc += count;
-      if (acc >= total) break;
-    }
-    return out.length > 0 ? out : null;
-  }, [sectionPlan, questions]);
-
-  const sectionIdx = useMemo(() => {
-    if (!sections) return -1;
-    const i = sections.findIndex((s) => current >= s.start && current <= s.end);
-    if (i !== -1) return i;
-    // Past the end of the plan (e.g. extra questions) → treat as final block.
-    return current > sections[sections.length - 1].end ? sections.length - 1 : 0;
-  }, [sections, current]);
-
-  const curSection = sectionIdx >= 0 && sections ? sections[sectionIdx] : null;
-  // While a section is open the student cannot reach questions of later ones.
-  const maxIndex = curSection ? curSection.end : (questions?.length ?? 1) - 1;
+  // ------------------------------------------------------------- navigation
+  const maxIndex = (questions?.length ?? 1) - 1;
   const maxIndexRef = useRef(maxIndex);
   maxIndexRef.current = maxIndex;
 
-  /** Navigate, clamped to the questions unlocked by the current section. */
+  /** Navigate, clamped to the paper. */
   const goTo = useCallback(
     (i: number) => setCurrent(Math.max(0, Math.min(maxIndexRef.current, i))),
     [],
@@ -214,31 +189,22 @@ export default function TakeExam() {
     if (current > maxIndex) setCurrent(maxIndex);
   }, [current, maxIndex]);
 
-  // Timer: the student-set countdown, derived from the authoritative endsAt.
+  // Timer: either a countdown to the stamped endsAt, or a stopwatch counting
+  // the elapsed time up from startedAt (ticking every second).
+  const startedAt = attempt?.startedAt;
   useEffect(() => {
-    if (!attempt || attempt.status !== "in_progress" || !timerOn) {
+    if (!attempt || attempt.status !== "in_progress" || !startedAt) {
       setRemaining(null);
       return;
     }
-    const tick = () => setRemaining(attempt.endsAt - Date.now());
+    const tick = () =>
+      setRemaining(
+        stopwatch ? Date.now() - startedAt : Math.max(0, attempt.endsAt - Date.now()),
+      );
     tick();
-    const interval = setInterval(tick, 500);
+    const interval = setInterval(tick, stopwatch ? 250 : 500);
     return () => clearInterval(interval);
-  }, [attempt, timerOn]);
-
-  // Per-section clock (independent cadence from the overall timer).
-  const [sectionLeft, setSectionLeft] = useState<number | null>(null);
-  const sectionEndsAt = curSection?.endsAt ?? null;
-  useEffect(() => {
-    if (sectionEndsAt === null || !timerOn || attempt?.status !== "in_progress") {
-      setSectionLeft(null);
-      return;
-    }
-    const tick = () => setSectionLeft(sectionEndsAt - Date.now());
-    tick();
-    const interval = setInterval(tick, 500);
-    return () => clearInterval(interval);
-  }, [sectionEndsAt, timerOn, attempt?.status]);
+  }, [attempt, startedAt, stopwatch]);
 
   const doSubmit = useCallback(async () => {
     if (submittedRef.current || !attemptId) return;
@@ -253,16 +219,21 @@ export default function TakeExam() {
     }
   }, [attemptId, navigate, submitAttempt]);
 
-  // Auto-submit when the countdown reaches zero.
+  // Auto-submit when the countdown reaches zero (never for a stopwatch).
   useEffect(() => {
-    if (remaining !== null && remaining <= 0 && attempt?.status === "in_progress") {
+    if (
+      !stopwatch &&
+      remaining !== null &&
+      remaining <= 0 &&
+      attempt?.status === "in_progress"
+    ) {
       void doSubmit();
     }
-  }, [remaining, attempt, doSubmit]);
+  }, [remaining, attempt, doSubmit, stopwatch]);
 
   // Warnings at 5 min and 1 min.
   useEffect(() => {
-    if (remaining === null || attempt?.status !== "in_progress") return;
+    if (stopwatch || remaining === null || attempt?.status !== "in_progress") return;
     if (remaining <= 5 * 60_000 && remaining > 60_000 && !warned5.current) {
       warned5.current = true;
       toast.warning(t.timeAlmost5);
@@ -271,26 +242,7 @@ export default function TakeExam() {
       warned1.current = true;
       toast.warning(t.timeAlmost1);
     }
-  }, [remaining, attempt, t]);
-
-  // Section boundary: hard-advance to the next block, or submit on the last.
-  const handledSection = useRef(-1);
-  useEffect(() => {
-    if (!sections || sectionIdx < 0 || sectionLeft === null) return;
-    if (sectionLeft > 0) {
-      handledSection.current = sectionIdx;
-      return;
-    }
-    if (handledSection.current === sectionIdx) return;
-    handledSection.current = sectionIdx;
-    if (sectionIdx >= sections.length - 1) {
-      void doSubmit();
-      return;
-    }
-    toast.warning(t.sectionTimeUp);
-    const next = sections[sectionIdx + 1];
-    setCurrent(next.start);
-  }, [sections, sectionIdx, sectionLeft, doSubmit, t]);
+  }, [remaining, attempt, t, stopwatch]);
 
   // Which options the current question has selected (multi or single).
   const selectionFor = (i: number): number[] => {
@@ -447,8 +399,8 @@ export default function TakeExam() {
     );
   }
 
-  const timeLow = remaining !== null && remaining < 60_000;
-  const timeWarn = remaining !== null && remaining < 5 * 60_000;
+  const timeLow = !stopwatch && remaining !== null && remaining < 60_000;
+  const timeWarn = !stopwatch && remaining !== null && remaining < 5 * 60_000;
   const seed = attempt.startedAt;
   const q = questions[current];
   const order = optionOrder(q.options.length, settings.shuffleOptions === true, seed + current * 7);
@@ -652,20 +604,7 @@ export default function TakeExam() {
             </div>
           </div>
           <div className="flex items-center gap-3">
-            {timerOn && sectionLeft !== null && (
-              <div className="hidden max-w-[38%] sm:block">
-                <p className="truncate text-[10px] font-bold uppercase tracking-wide text-primary">
-                  {curSection?.title}
-                </p>
-                <p className="text-[10px] text-muted-foreground">
-                  {interpolate(t.sectionOf, {
-                    i: sectionIdx + 1,
-                    n: sections?.length ?? 0,
-                  })}
-                </p>
-              </div>
-            )}
-            {timerOn && (
+            {remaining !== null && (
               <div
                 className={
                   timeLow
@@ -674,13 +613,14 @@ export default function TakeExam() {
                       ? "rounded-xl bg-chart-3/12 px-3.5 py-1.5 font-mono text-lg font-bold tabular-nums text-chart-3 ring-1 ring-chart-3/25"
                       : "rounded-xl bg-primary/10 px-3.5 py-1.5 font-mono text-lg font-bold tabular-nums text-primary ring-1 ring-primary/20"
                 }
-                title={sectionLeft !== null ? t.sectionTimeLeft : t.timeLeftLabel}
+                title={stopwatch ? t.elapsedLabel : t.timeLeftLabel}
               >
-                {sectionLeft !== null
-                  ? formatTime(sectionLeft)
-                  : remaining !== null
-                    ? formatTime(remaining)
-                    : "--:--"}
+                {stopwatch && (
+                  <span className="me-1 text-[10px] font-bold uppercase opacity-70">
+                    {t.elapsedLabel}
+                  </span>
+                )}
+                {formatTime(remaining)}
               </div>
             )}
             <span
@@ -719,36 +659,6 @@ export default function TakeExam() {
 
       <main className="relative z-10 mx-auto grid w-full max-w-5xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[1fr_250px]">
         <div>
-          {sections && curSection && (
-            <div className="mb-4 overflow-hidden rounded-2xl border border-border/60 bg-card/70 backdrop-blur">
-              <div className="flex items-center justify-between gap-3 px-4 py-2.5">
-                <p className="flex min-w-0 items-center gap-2 text-sm font-bold">
-                  <Layers className="size-4 shrink-0 text-primary" />
-                  <span className="truncate">{curSection.title}</span>
-                </p>
-                <span className="shrink-0 rounded-full bg-primary/12 px-2.5 py-0.5 text-[11px] font-semibold text-primary">
-                  {interpolate(t.sectionOf, {
-                    i: sectionIdx + 1,
-                    n: sections.length,
-                  })}
-                </span>
-              </div>
-              <div className="flex gap-1 px-4 pb-3">
-                {sections.map((s, si) => (
-                  <span
-                    key={s.title + si}
-                    className={
-                      si < sectionIdx
-                        ? "h-1.5 flex-1 rounded-full bg-chart-2/60"
-                        : si === sectionIdx
-                          ? "h-1.5 flex-1 rounded-full grad-bg"
-                          : "h-1.5 flex-1 rounded-full bg-muted"
-                    }
-                  />
-                ))}
-              </div>
-            </div>
-          )}
           {viewMode === "slide" ? (
             /* ------------------------------ slide view */
             <AnimatePresence mode="wait">
@@ -1058,11 +968,6 @@ export default function TakeExam() {
                 >
                   {t.next}
                   <ChevronRight className="size-4 rtl:-scale-x-100" />
-                </Button>
-              ) : current < questions.length - 1 && sections ? (
-                <Button variant="outline" disabled className="gap-1.5">
-                  <Lock className="size-4" />
-                  {t.lockedUntilNextSection}
                 </Button>
               ) : (
                 <Button onClick={() => setConfirmSubmit(true)} className="gap-1.5">
