@@ -7,6 +7,14 @@ import type { Id } from "@/convex/_generated/dataModel";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { useAccess } from "@/hooks/use-access";
 import { useI18n, interpolate } from "@/i18n/i18n";
 import { AppShell, PageTitle } from "@/components/AppShell";
@@ -26,7 +34,6 @@ import {
   Shuffle,
   Sparkles,
   Target,
-  Timer,
   Zap,
 } from "lucide-react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
@@ -51,8 +58,7 @@ export default function ExamDetail() {
   // The student picks the layout and sets the countdown right before
   // starting; both are snapshotted on the attempt so the run matches.
   const [viewChoice, setViewChoice] = useState<"slide" | "list">("slide");
-  const [timeChoice, setTimeChoice] = useState<"countdown" | "stopwatch">("countdown");
-  const [minutes, setMinutes] = useState(30);
+  const [setupOpen, setSetupOpen] = useState(false);
 
   // Seed the start screen from the admin's defaults. Must live above the early
   // returns below — hooks can't be added conditionally once data has loaded.
@@ -65,7 +71,6 @@ export default function ExamDetail() {
     seededFor.current = exam._id;
     const s = exam.settings ?? {};
     setViewChoice(s.viewMode === "list" ? "list" : "slide");
-    setMinutes(45);
   }, [data]);
 
   const startExam = async (mode: "exam" | "practice" = "exam") => {
@@ -76,8 +81,8 @@ export default function ExamDetail() {
       params.set("mode", "practice");
     } else {
       params.set("view", viewChoice);
-      params.set("clock", timeChoice);
-      params.set("mins", String(Math.max(1, Math.min(600, minutes || 30))));
+      // The clock always counts up from zero — the student watches their own time.
+      params.set("clock", "stopwatch");
     }
     const suffix = params.toString() ? `?${params.toString()}` : "";
     navigate(`/take/${examId}${suffix}`);
@@ -341,7 +346,7 @@ export default function ExamDetail() {
         </div>
       </section>
 
-      {/* ------------------------------------------------- start setup (tab) */}
+      {/* ------------------------------------------------------- start actions */}
       <Card className="card-soft mt-9 py-0">
         <CardContent className="py-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -351,106 +356,6 @@ export default function ExamDetail() {
                 {t.setupTitle}
               </p>
               <p className="mt-1 text-sm text-muted-foreground">{t.setupBody}</p>
-            </div>
-          </div>
-
-          <div className="mt-5 grid gap-5 sm:grid-cols-2">
-            {/* View */}
-            <div>
-              <p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-                {t.setupView}
-              </p>
-              <div className="grid grid-cols-2 gap-2">
-                {(
-                  [
-                    ["slide", Presentation, t.setupViewSlide],
-                    ["list", List, t.setupViewList],
-                  ] as const
-                ).map(([value, Icon, label]) => (
-                  <button
-                    key={value}
-                    type="button"
-                    onClick={() => setViewChoice(value)}
-                    className={
-                      viewChoice === value
-                        ? "flex items-center gap-2 rounded-xl border-2 border-primary bg-primary/5 px-3 py-3 text-sm font-bold text-primary"
-                        : "flex items-center gap-2 rounded-xl border border-border px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/50"
-                    }
-                  >
-                    <Icon className="size-4" />
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Clock — the student picks countdown or a count-up stopwatch */}
-            <div>
-              <p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-                {t.setupTime}
-              </p>
-              <div className="grid grid-cols-2 gap-2">
-                {(
-                  [
-                    ["countdown", Timer, t.setupClockCountdown],
-                    ["stopwatch", Hourglass, t.setupClockStopwatch],
-                  ] as const
-                ).map(([value, Icon, label]) => (
-                  <button
-                    key={value}
-                    type="button"
-                    onClick={() => setTimeChoice(value)}
-                    className={
-                      timeChoice === value
-                        ? "flex items-center gap-2 rounded-xl border-2 border-primary bg-primary/5 px-3 py-3 text-sm font-bold text-primary"
-                        : "flex items-center gap-2 rounded-xl border border-border px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/50"
-                    }
-                  >
-                    <Icon className="size-4" />
-                    {label}
-                  </button>
-                ))}
-              </div>
-              <p className="mt-2 rounded-xl bg-muted/50 px-3 py-2.5 text-xs text-muted-foreground">
-                {timeChoice === "countdown" ? t.setupClockCountdownHint : t.setupClockStopwatchHint}
-              </p>
-              {timeChoice === "countdown" && (
-                <>
-                  <div className="mt-3 flex flex-wrap items-center gap-2">
-                    {[15, 30, 45, 60, 90, 120].map((m) => (
-                      <button
-                        key={m}
-                        type="button"
-                        onClick={() => setMinutes(m)}
-                        className={
-                          minutes === m
-                            ? "rounded-xl border-2 border-primary bg-primary/5 px-3.5 py-2.5 text-sm font-bold text-primary"
-                            : "rounded-xl border border-border px-3.5 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/50"
-                        }
-                      >
-                        {m} {t.min}
-                      </button>
-                    ))}
-                  </div>
-                  <div className="mt-3 flex items-center gap-3">
-                    <label htmlFor="setup-minutes" className="text-sm text-muted-foreground">
-                      {t.setupMinutes}
-                    </label>
-                    <input
-                      id="setup-minutes"
-                      type="number"
-                      min={1}
-                      max={600}
-                      value={minutes}
-                      onChange={(e) =>
-                        setMinutes(Math.max(1, Math.min(600, Number(e.target.value) || 1)))
-                      }
-                      className="h-10 w-24 rounded-xl border border-border bg-background px-3 text-sm font-bold tabular-nums outline-none focus:border-primary"
-                    />
-                    <span className="text-sm text-muted-foreground">{t.min}</span>
-                  </div>
-                </>
-              )}
             </div>
           </div>
 
@@ -469,16 +374,81 @@ export default function ExamDetail() {
                   {t.practiceMode}
                 </Button>
               )}
-              <Button onClick={() => startExam("exam")} size="lg" className="gap-2">
+              <Button onClick={() => setSetupOpen(true)} size="lg" className="gap-2">
                 <Play className="size-4 fill-current" />
-                {timeChoice === "stopwatch"
-                  ? t.startStopwatchExam
-                  : interpolate(t.startNMinuteExam, { n: Math.max(1, minutes || 30) })}
+                {t.startExam}
               </Button>
             </div>
           </div>
         </CardContent>
       </Card>
+
+      {/* Start dialog — the student picks the layout; the clock counts up. */}
+      <Dialog open={setupOpen} onOpenChange={setSetupOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>{t.setupTitle}</DialogTitle>
+            <DialogDescription>{t.setupBody}</DialogDescription>
+          </DialogHeader>
+
+          <div>
+            <p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
+              {t.setupView}
+            </p>
+            <div className="grid gap-2">
+              {(
+                [
+                  ["slide", Presentation, t.setupViewSlide],
+                  ["list", List, t.setupViewList],
+                ] as const
+              ).map(([value, Icon, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  onClick={() => setViewChoice(value)}
+                  className={
+                    viewChoice === value
+                      ? "flex items-center gap-2 rounded-xl border-2 border-primary bg-primary/5 px-3 py-3 text-sm font-bold text-primary"
+                      : "flex items-center gap-2 rounded-xl border border-border px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/50"
+                  }
+                >
+                  <Icon className="size-4" />
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
+              {t.setupTime}
+            </p>
+            <div className="flex items-center gap-2 rounded-xl border-2 border-primary bg-primary/5 px-3 py-3 text-sm font-bold text-primary">
+              <Hourglass className="size-4" />
+              {t.setupClockStopwatch}
+            </div>
+            <p className="mt-2 rounded-xl bg-muted/50 px-3 py-2.5 text-xs text-muted-foreground">
+              {t.setupClockStopwatchHint}
+            </p>
+          </div>
+
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setSetupOpen(false)}>
+              {t.cancel}
+            </Button>
+            <Button
+              onClick={() => {
+                setSetupOpen(false);
+                void startExam("exam");
+              }}
+              className="gap-2"
+            >
+              <Play className="size-4 fill-current" />
+              {t.startExam}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </AppShell>
   );
 }
