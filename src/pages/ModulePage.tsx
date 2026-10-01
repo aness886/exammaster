@@ -37,6 +37,7 @@ import {
   CopyPlus,
   Eye,
   GripVertical,
+  Layers,
   List,
   Plus,
   Settings2,
@@ -44,6 +45,7 @@ import {
   Sparkles,
   Timer,
   Trash2,
+  X,
 } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
@@ -84,7 +86,7 @@ export default function ModulePage() {
   const createExam = useMutation(api.exams.createExam);
   const updateSettings = useMutation(api.exams.updateExamSettings);
   const createFromLectures = useMutation(api.exams.createExamFromLectures);
-  const removeExam = useMutation(api.exams.removeExam);
+  const trashExam = useMutation(api.exams.trashExam);
   const reorderExams = useMutation(api.content.reorderExams);
   const duplicateExam = useMutation(api.content.duplicateExam);
   const duplicateModule = useMutation(api.content.duplicateModule);
@@ -96,6 +98,9 @@ export default function ModulePage() {
   const [duration, setDuration] = useState(30);
   const [settingsFor, setSettingsFor] = useState<Exam | null>(null);
   const [settings, setSettings] = useState({ ...DEFAULT_SETTINGS });
+  const [sections, setSections] = useState<
+    { title: string; minutes: number; count: number }[]
+  >([]);
   const [pullFor, setPullFor] = useState<Exam | null>(null);
   const [pullMode, setPullMode] = useState<"manual" | "random">("random");
   const [perLecture, setPerLecture] = useState(2);
@@ -218,13 +223,37 @@ export default function ModulePage() {
       }
     }
     setSettings(merged);
+    setSections(
+      (exam.sections ?? [])
+        .filter((s) => s && s.title)
+        .map((s) => ({
+          title: String(s.title),
+          minutes: Number(s.minutes) || 0,
+          count: Number(s.count) || 0,
+        })),
+    );
     setSettingsFor(exam);
   };
+
+  const patchSection = (
+    i: number,
+    patch: Partial<{ title: string; minutes: number; count: number }>,
+  ) =>
+    setSections((prev) => prev.map((s, si) => (si === i ? { ...s, ...patch } : s)));
 
   const submitSettings = async () => {
     if (!settingsFor) return;
     try {
-      await updateSettings({ examId: settingsFor._id, settings });
+      // Sections with an empty title or a zero count are dropped so a
+      // half-filled editor row can never create a broken plan.
+      const cleanSections = sections
+        .filter((s) => s.title.trim() && s.minutes > 0 && s.count > 0)
+        .map((s) => ({ ...s, title: s.title.trim() }));
+      await updateSettings({
+        examId: settingsFor._id,
+        settings,
+        sections: cleanSections,
+      });
       toast.success(t.settingsSaved);
       setSettingsFor(null);
     } catch (err) {
@@ -343,6 +372,12 @@ export default function ModulePage() {
                   <span className="flex items-center gap-1.5">
                     <Sparkles className="size-3.5" />
                     {t.feedbackInstant}
+                  </span>
+                )}
+                {exam.sections && exam.sections.length > 0 && (
+                  <span className="flex items-center gap-1.5">
+                    <Layers className="size-3.5" />
+                    {interpolate(t.sectionsCount, { n: exam.sections.length })}
                   </span>
                 )}
               </div>
@@ -634,6 +669,95 @@ export default function ModulePage() {
               </div>
             ))}
             <p className="-mt-3 text-xs text-muted-foreground">{t.instantFeedbackHint}</p>
+            <div className="rounded-xl border border-border/70 p-3">
+              <div className="flex items-center justify-between gap-2">
+                <p className="flex items-center gap-1.5 text-sm font-medium">
+                  <Layers className="size-4 text-primary" />
+                  {t.sectionsLabel}
+                </p>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="h-7 gap-1 px-2 text-xs"
+                  onClick={() =>
+                    setSections((prev) => [
+                      ...prev,
+                      { title: "", minutes: 10, count: 10 },
+                    ])
+                  }
+                >
+                  <Plus className="size-3.5" />
+                  {t.addSection}
+                </Button>
+              </div>
+              <p className="mt-1 text-xs text-muted-foreground">{t.sectionsHint}</p>
+              {sections.length > 0 && (
+                <div className="mt-3 space-y-2">
+                  {sections.map((s, i) => (
+                    <div
+                      key={i}
+                      className="grid grid-cols-[1fr_auto] items-end gap-2 rounded-lg border border-border/60 bg-muted/25 p-2"
+                    >
+                      <div className="grid gap-2 sm:grid-cols-[1fr_84px_84px]">
+                        <Input
+                          value={s.title}
+                          placeholder={t.sectionTitlePlaceholder}
+                          onChange={(e) => patchSection(i, { title: e.target.value })}
+                          className="h-8 text-sm"
+                        />
+                        <label className="text-[10px] font-semibold text-muted-foreground">
+                          {t.sectionMinutes}
+                          <Input
+                            type="number"
+                            min={1}
+                            value={s.minutes || ""}
+                            onChange={(e) =>
+                              patchSection(i, {
+                                minutes: Math.max(0, Number(e.target.value) || 0),
+                              })
+                            }
+                            className="h-8 text-sm"
+                          />
+                        </label>
+                        <label className="text-[10px] font-semibold text-muted-foreground">
+                          {t.sectionQuestions}
+                          <Input
+                            type="number"
+                            min={1}
+                            value={s.count || ""}
+                            onChange={(e) =>
+                              patchSection(i, {
+                                count: Math.max(0, Number(e.target.value) || 0),
+                              })
+                            }
+                            className="h-8 text-sm"
+                          />
+                        </label>
+                      </div>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="size-8 shrink-0 text-muted-foreground hover:text-destructive"
+                        onClick={() =>
+                          setSections((prev) => prev.filter((_, si) => si !== i))
+                        }
+                        aria-label={t.removeSection}
+                      >
+                        <X className="size-4" />
+                      </Button>
+                    </div>
+                  ))}
+                  <p className="text-xs text-muted-foreground">
+                    {interpolate(t.sectionsTotal, {
+                      questions: sections.reduce((n, s) => n + (s.count || 0), 0),
+                      minutes: sections.reduce((n, s) => n + (s.minutes || 0), 0),
+                    })}
+                  </p>
+                </div>
+              )}
+            </div>
             <label className="block text-sm font-medium text-muted-foreground">
               {t.randomNLabel}
               <Input
@@ -808,19 +932,18 @@ export default function ModulePage() {
       <AlertDialog open={!!deleteId} onOpenChange={(open) => !open && setDeleteId(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>{t.deleteExamTitle}</AlertDialogTitle>
-            <AlertDialogDescription>{t.deleteExamBody}</AlertDialogDescription>
+            <AlertDialogTitle>{t.moveToTrashTitle}</AlertDialogTitle>
+            <AlertDialogDescription>{t.moveToTrashBody}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>{t.cancel}</AlertDialogCancel>
             <AlertDialogAction
               onClick={async () => {
-                if (deleteId) await removeExam({ examId: deleteId as Id<"exams"> });
+                if (deleteId) await trashExam({ examId: deleteId as Id<"exams"> });
                 setDeleteId(null);
               }}
-              className="bg-destructive text-white hover:bg-destructive/90"
             >
-              {t.delete}
+              {t.moveToTrash}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

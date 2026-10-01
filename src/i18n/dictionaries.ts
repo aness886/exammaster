@@ -698,6 +698,117 @@ const en = {
   feedbackWhatsApp: "WhatsApp",
   feedbackResponse: "We usually reply within a day.",
 
+  // --------------------------------------------------------------- sections
+  sectionsLabel: "Timed sections",
+  sectionsHint:
+    "Split the paper into blocks, concours style. Each block gets its own clock and locks when it ends.",
+  addSection: "Add section",
+  sectionTitlePlaceholder: "Section title",
+  sectionMinutes: "Minutes",
+  sectionQuestions: "Questions",
+  removeSection: "Remove section",
+  sectionsTotal: "{questions} questions · {minutes} min total",
+  sectionsCount: "{n} sections",
+  sectionOf: "Section {i} of {n}",
+  sectionTimeLeft: "Time left in this section",
+  sectionTimeUp: "Time is up for this section — moving on.",
+  lockedUntilNextSection: "Locked until the next section",
+
+  // -------------------------------------------------------------- tutor mode
+  tutorMode: "Tutor mode",
+  tutorModeBody:
+    "Re-do only the questions you missed, untimed and with the explanation right after each one.",
+  tutorStart: "Retry with a tutor",
+  tutorBadge: "Tutor",
+  tutorPerfect: "Tutor session finished — you got them all.",
+  tutorEmpty: "No mistakes to review. Nice work.",
+
+  // -------------------------------------------------------------- daily nudge
+  dailyNudgeTitle: "Daily practice nudge",
+  dailyNudgeBody:
+    "A gentle reminder in the app when you haven't practised today.",
+  dailyNudgeEnable: "Remind me daily",
+  dailyNudgeOn: "Daily reminder on",
+  dailyNudgeOff: "Daily reminder off",
+  dailyNudgeDismiss: "Not today",
+  dailyNudgeCta: "Practise now",
+
+  // ------------------------------------------------------- leaderboard/badges
+  weeklyBoard: "This week's best",
+  weeklyBoardEmpty: "Nobody on the board yet this week.",
+  weeklyBoardJoin: "Join the board",
+  weeklyBoardLeave: "Leave the board",
+  weeklyBoardName: "Public name",
+  weeklyBoardNamePlaceholder: "Shown to other students",
+  weeklyBoardOptedIn: "You're on the board.",
+  weeklyBoardOptedOut: "You're hidden — opt in to appear.",
+  badgesTitle: "Badges",
+  badgesEmpty: "Sit an exam to unlock your first badge.",
+  badgesLocked: "Locked",
+  badgeFirstExam: "First exam",
+  badgeStreak3: "3-day streak",
+  badgeStreak7: "7-day streak",
+  badgePerfect20: "Perfect 20",
+  badgeTenExams: "Ten exams",
+  badgeNightOwl: "Night owl",
+  badgeNew: "New badge unlocked",
+  you: "You",
+
+  // ---------------------------------------------------------------- stories
+  shareStory: "Story (9:16)",
+  shareSquare: "Post (1:1)",
+  shareCardPreparing: "Preparing your card…",
+
+  // ----------------------------------------------------------------- revenue
+  revenueTab: "Revenue",
+  revenueTotal: "Total revenue",
+  revenueAvgTicket: "Average pass",
+  revenueSignups: "Students",
+  revenuePayers: "Paying students",
+  revenueConversion: "Conversion",
+  revenueActive: "Attempts (7 days)",
+  revenuePayments: "payments",
+  revenueDaily: "Revenue per day",
+  revenueRange: "Last {n} days",
+  revenueEmpty: "No payments in this period yet.",
+
+  // ------------------------------------------------------------------- trash
+  trashTab: "Trash",
+  trashEmpty: "Nothing in the trash.",
+  trashExams: "Exams",
+  trashQuestions: "Questions",
+  trashedOn: "Deleted {date}",
+  restore: "Restore",
+  deleteForever: "Delete forever",
+  deleteForeverTitle: "Delete forever?",
+  deleteForeverBody:
+    "This is permanent — the exam and every attempt on it disappear for good.",
+  moveToTrash: "Move to trash",
+  moveToTrashTitle: "Move to trash?",
+  moveToTrashBody:
+    "Students lose access immediately. You can restore it from the trash for 30 days.",
+  trashRestored: "Restored.",
+  trashPurged: "Deleted forever.",
+  trashTo: "In",
+
+  // ------------------------------------------------------------------ import
+  importFormatsHint:
+    "CSV, Excel (.xlsx / .xls), PDF, Word, HTML or plain text.",
+  importSheet: "Spreadsheet detected",
+  importSheetBody:
+    "Choose which column holds what. We pre-filled our best guess — check it before importing.",
+  colQuestion: "Question",
+  colOptions: "Options",
+  colAnswer: "Correct answer",
+  colExplanation: "Explanation",
+  colIgnore: "Ignore",
+  colNone: "Not mapped",
+  rowsDetected: "{n} rows detected",
+  importFromSheet: "Import {n} questions",
+  importSheetFailed: "Could not read that file.",
+  importHtmlHint: "Tables and list items are read as questions and options.",
+  headerRow: "First row is a header",
+
   // ---------------------------------------------------------------- nav menu
   navMenu: "Menu",
   navLearn: "Learn",
@@ -1394,6 +1505,117 @@ const fr: Dict = {
   feedbackWhatsApp: "WhatsApp",
   feedbackResponse: "On répond en général sous 24 h.",
 
+  // --------------------------------------------------------------- sections
+  sectionsLabel: "Sections chronométrées",
+  sectionsHint:
+    "Découpez le sujet en blocs, style concours. Chaque bloc a son propre chrono et se verrouille à la fin.",
+  addSection: "Ajouter une section",
+  sectionTitlePlaceholder: "Titre de la section",
+  sectionMinutes: "Minutes",
+  sectionQuestions: "Questions",
+  removeSection: "Supprimer la section",
+  sectionsTotal: "{questions} questions · {minutes} min au total",
+  sectionsCount: "{n} sections",
+  sectionOf: "Section {i} sur {n}",
+  sectionTimeLeft: "Temps restant dans cette section",
+  sectionTimeUp: "Temps écoulé pour cette section — on passe à la suite.",
+  lockedUntilNextSection: "Verrouillée jusqu'à la section suivante",
+
+  // -------------------------------------------------------------- tutor mode
+  tutorMode: "Mode tutor",
+  tutorModeBody:
+    "Refais uniquement les questions ratées, sans chrono et avec l'explication juste après.",
+  tutorStart: "Refaire avec un tuteur",
+  tutorBadge: "Tutorat",
+  tutorPerfect: "Séance de tutorat terminée — tout est juste.",
+  tutorEmpty: "Aucune erreur à revoir. Bravo.",
+
+  // -------------------------------------------------------------- daily nudge
+  dailyNudgeTitle: "Rappel quotidien",
+  dailyNudgeBody:
+    "Un rappel discret dans l'app quand tu n'as pas révisé aujourd'hui.",
+  dailyNudgeEnable: "Me rappeler chaque jour",
+  dailyNudgeOn: "Rappel quotidien activé",
+  dailyNudgeOff: "Rappel quotidien désactivé",
+  dailyNudgeDismiss: "Pas aujourd'hui",
+  dailyNudgeCta: "Réviser maintenant",
+
+  // ------------------------------------------------------- leaderboard/badges
+  weeklyBoard: "Meilleur de la semaine",
+  weeklyBoardEmpty: "Personne au classement cette semaine.",
+  weeklyBoardJoin: "Rejoindre le classement",
+  weeklyBoardLeave: "Quitter le classement",
+  weeklyBoardName: "Nom public",
+  weeklyBoardNamePlaceholder: "Visible par les autres étudiants",
+  weeklyBoardOptedIn: "Tu es au classement.",
+  weeklyBoardOptedOut: "Tu es masqué — inscris-toi pour apparaître.",
+  badgesTitle: "Badges",
+  badgesEmpty: "Passe un examen pour débloquer ton premier badge.",
+  badgesLocked: "Verrouillé",
+  badgeFirstExam: "Premier examen",
+  badgeStreak3: "Série de 3 jours",
+  badgeStreak7: "Série de 7 jours",
+  badgePerfect20: "20 parfait",
+  badgeTenExams: "Dix examens",
+  badgeNightOwl: "Oiseau de nuit",
+  badgeNew: "Nouveau badge débloqué",
+  you: "Toi",
+
+  // ---------------------------------------------------------------- stories
+  shareStory: "Story (9:16)",
+  shareSquare: "Post (1:1)",
+  shareCardPreparing: "Préparation de ta carte…",
+
+  // ----------------------------------------------------------------- revenue
+  revenueTab: "Revenus",
+  revenueTotal: "Revenu total",
+  revenueAvgTicket: "Pass moyen",
+  revenueSignups: "Étudiants",
+  revenuePayers: "Étudiants payants",
+  revenueConversion: "Conversion",
+  revenueActive: "Tentatives (7 jours)",
+  revenuePayments: "paiements",
+  revenueDaily: "Revenu par jour",
+  revenueRange: "{n} derniers jours",
+  revenueEmpty: "Aucun paiement sur cette période.",
+
+  // ------------------------------------------------------------------- trash
+  trashTab: "Corbeille",
+  trashEmpty: "La corbeille est vide.",
+  trashExams: "Examens",
+  trashQuestions: "Questions",
+  trashedOn: "Supprimé le {date}",
+  restore: "Restaurer",
+  deleteForever: "Supprimer définitivement",
+  deleteForeverTitle: "Supprimer définitivement ?",
+  deleteForeverBody:
+    "C'est irréversible — l'examen et toutes les tentatives disparaissent pour de bon.",
+  moveToTrash: "Mettre à la corbeille",
+  moveToTrashTitle: "Mettre à la corbeille ?",
+  moveToTrashBody:
+    "Les étudiants perdent l'accès immédiatement. Restaurable depuis la corbeille pendant 30 jours.",
+  trashRestored: "Restauré.",
+  trashPurged: "Supprimé définitivement.",
+  trashTo: "Dans",
+
+  // ------------------------------------------------------------------ import
+  importFormatsHint:
+    "CSV, Excel (.xlsx / .xls), PDF, Word, HTML ou texte brut.",
+  importSheet: "Tableur détecté",
+  importSheetBody:
+    "Choisis quelle colonne contient quoi. On a pré-rempli notre meilleure estimation — vérifie avant d'importer.",
+  colQuestion: "Question",
+  colOptions: "Options",
+  colAnswer: "Bonne réponse",
+  colExplanation: "Explication",
+  colIgnore: "Ignorer",
+  colNone: "Non associé",
+  rowsDetected: "{n} lignes détectées",
+  importFromSheet: "Importer {n} questions",
+  importSheetFailed: "Impossible de lire ce fichier.",
+  importHtmlHint: "Les tableaux et listes sont lus comme questions et options.",
+  headerRow: "La première ligne est un en-tête",
+
   // ---------------------------------------------------------------- nav menu
   navMenu: "Menu",
   navLearn: "Apprendre",
@@ -2081,6 +2303,114 @@ const ar: Dict = {
   feedbackCall: "اتصل بنا",
   feedbackWhatsApp: "واتساب",
   feedbackResponse: "نردّ عادةً خلال يوم.",
+
+  // --------------------------------------------------------------- sections
+  sectionsLabel: "أقسام مؤقّتة",
+  sectionsHint:
+    "قسّم الموضوع إلى أقسام على طريقة المسابقات. لكل قسم ساعة خاصة ويُقفل عند انتهائه.",
+  addSection: "إضافة قسم",
+  sectionTitlePlaceholder: "عنوان القسم",
+  sectionMinutes: "دقائق",
+  sectionQuestions: "أسئلة",
+  removeSection: "حذف القسم",
+  sectionsTotal: "{questions} سؤال · {minutes} دقيقة إجمالاً",
+  sectionsCount: "{n} أقسام",
+  sectionOf: "القسم {i} من {n}",
+  sectionTimeLeft: "الوقت المتبقي في هذا القسم",
+  sectionTimeUp: "انتهى وقت هذا القسم — ننتقل إلى التالي.",
+  lockedUntilNextSection: "مقفل حتى القسم التالي",
+
+  // -------------------------------------------------------------- tutor mode
+  tutorMode: "وضع المُعلّم",
+  tutorModeBody:
+    "أعد فقط الأسئلة التي أخطأت فيها، بدون وقت ومع الشرح مباشرة بعد كل سؤال.",
+  tutorStart: "إعادة مع مُعلّم",
+  tutorBadge: "تدريس",
+  tutorPerfect: "انتهت جلسة التدريس — إجاباتك كلها صحيحة.",
+  tutorEmpty: "لا أخطاء للمراجعة. أحسنت.",
+
+  // -------------------------------------------------------------- daily nudge
+  dailyNudgeTitle: "تذكير يومي",
+  dailyNudgeBody: "تذكير لطيف داخل التطبيق إن لم تدرس اليوم.",
+  dailyNudgeEnable: "ذكّرني يومياً",
+  dailyNudgeOn: "التذكير اليومي مفعّل",
+  dailyNudgeOff: "التذكير اليومي متوقف",
+  dailyNudgeDismiss: "ليس اليوم",
+  dailyNudgeCta: "ادرس الآن",
+
+  // ------------------------------------------------------- leaderboard/badges
+  weeklyBoard: "الأفضل هذا الأسبوع",
+  weeklyBoardEmpty: "لا أحد على اللوحة هذا الأسبوع.",
+  weeklyBoardJoin: "انضم إلى اللوحة",
+  weeklyBoardLeave: "مغادرة اللوحة",
+  weeklyBoardName: "الاسم العام",
+  weeklyBoardNamePlaceholder: "يظهر لبقية الطلبة",
+  weeklyBoardOptedIn: "أنت على اللوحة.",
+  weeklyBoardOptedOut: "أنت مخفي — سجّل للظهور.",
+  badgesTitle: "الأوسمة",
+  badgesEmpty: "أنجز اختباراً للحصول على أول وسام.",
+  badgesLocked: "مقفل",
+  badgeFirstExam: "أول اختبار",
+  badgeStreak3: "سلسلة 3 أيام",
+  badgeStreak7: "سلسلة 7 أيام",
+  badgePerfect20: "20 كامل",
+  badgeTenExams: "عشرة اختبارات",
+  badgeNightOwl: "بومة الليل",
+  badgeNew: "وسام جديد",
+  you: "أنت",
+
+  // ---------------------------------------------------------------- stories
+  shareStory: "ستوري (9:16)",
+  shareSquare: "منشور (1:1)",
+  shareCardPreparing: "جارٍ تحضير البطاقة…",
+
+  // ----------------------------------------------------------------- revenue
+  revenueTab: "المداخيل",
+  revenueTotal: "إجمالي المداخيل",
+  revenueAvgTicket: "متوسط الاشتراك",
+  revenueSignups: "الطلبة",
+  revenuePayers: "الطلبة الدافعون",
+  revenueConversion: "نسبة التحويل",
+  revenueActive: "المحاولات (7 أيام)",
+  revenuePayments: "دفعات",
+  revenueDaily: "المداخيل اليومية",
+  revenueRange: "آخر {n} أيام",
+  revenueEmpty: "لا دفعات في هذه الفترة.",
+
+  // ------------------------------------------------------------------- trash
+  trashTab: "المهملات",
+  trashEmpty: "المهملات فارغة.",
+  trashExams: "الاختبارات",
+  trashQuestions: "الأسئلة",
+  trashedOn: "حُذف في {date}",
+  restore: "استرجاع",
+  deleteForever: "حذف نهائي",
+  deleteForeverTitle: "حذف نهائي؟",
+  deleteForeverBody: "لا رجعة في ذلك — سيختفي الاختبار وكل المحاولات نهائياً.",
+  moveToTrash: "نقل إلى المهملات",
+  moveToTrashTitle: "نقل إلى المهملات؟",
+  moveToTrashBody:
+    "سيفقد الطلبة الوصول فوراً. يمكنك الاسترجاع من المهملات لمدة 30 يوماً.",
+  trashRestored: "تم الاسترجاع.",
+  trashPurged: "تم الحذف نهائياً.",
+  trashTo: "في",
+
+  // ------------------------------------------------------------------ import
+  importFormatsHint: "CSV، Excel (.xlsx / .xls)، PDF، Word، HTML أو نص عادي.",
+  importSheet: "تم اكتشاف جدول",
+  importSheetBody:
+    "اختر أي عمود يحتوي ماذا. عُبّئ مسبقاً بأفضل تخمين — تحقق قبل الاستيراد.",
+  colQuestion: "السؤال",
+  colOptions: "الخيارات",
+  colAnswer: "الإجابة الصحيحة",
+  colExplanation: "الشرح",
+  colIgnore: "تجاهل",
+  colNone: "غير مرتبط",
+  rowsDetected: "تم اكتشاف {n} سطر",
+  importFromSheet: "استيراد {n} سؤال",
+  importSheetFailed: "تعذّرت قراءة الملف.",
+  importHtmlHint: "تُقرأ الجداول والقوائم كأسئلة وخيارات.",
+  headerRow: "السطر الأول هو عناوين",
 
   // ---------------------------------------------------------------- nav menu
   navMenu: "القائمة",

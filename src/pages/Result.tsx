@@ -18,6 +18,7 @@ import {
   CircleDashed,
   Clock,
   Filter,
+  GraduationCap,
   Home,
   ListChecks,
   RotateCcw,
@@ -88,6 +89,12 @@ export default function Result() {
     } else {
       navigate(`/exam/${exam._id}`);
     }
+  };
+
+  /** Tutor mode: the missed questions only, untimed, with explanations. */
+  const startTutor = () => {
+    const wrongIds = (attempt.wrongQuestionIds ?? []).join(",");
+    navigate(`/exam/${exam._id}?mode=practice&tutor=1${wrongIds ? `&retryWrong=${wrongIds}` : ""}`);
   };
 
   const grade = passed
@@ -195,6 +202,12 @@ export default function Result() {
                   {t.retryWrong}
                 </Button>
               )}
+              {wrongTotal > 0 && (
+                <Button onClick={startTutor} variant="outline" className="gap-2">
+                  <GraduationCap className="size-4" />
+                  {t.tutorStart}
+                </Button>
+              )}
               <Button asChild variant="ghost" className="gap-2">
                 <Link to="/dashboard">
                   <Home className="size-4" />
@@ -202,6 +215,17 @@ export default function Result() {
                 </Link>
               </Button>
             </div>
+
+            {/* Tutor mode explainer */}
+            {wrongTotal > 0 && (
+              <section className="mt-6 rounded-2xl border border-chart-4/25 bg-chart-4/8 p-4">
+                <p className="flex items-center gap-1.5 text-sm font-bold">
+                  <GraduationCap className="size-4 text-chart-4" />
+                  {t.tutorMode}
+                </p>
+                <p className="mt-1.5 text-sm text-muted-foreground">{t.tutorModeBody}</p>
+              </section>
+            )}
 
             {/* Shareable score card */}
             <div className="mt-6 border-t border-border/60 pt-5">

@@ -26,13 +26,15 @@ export function ShareResultCard({
 }) {
   const { t } = useI18n();
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<"square" | "story" | null>(null);
 
-  const draw = useCallback(async () => {
+  const draw = useCallback(
+    async (story: boolean) => {
     const canvas = canvasRef.current;
     if (!canvas) return null;
     const W = 1080;
-    const H = 1080;
+    // Story format is 9:16; the default post format is 1:1.
+    const H = story ? 1920 : 1080;
     const dpr = 1;
     canvas.width = W * dpr;
     canvas.height = H * dpr;
@@ -56,10 +58,15 @@ export function ShareResultCard({
 
     ctx.textAlign = "center";
 
+    // Layout anchors scale with the canvas height so both formats share code.
+    const topY = story ? 330 : 130;
+    const ringCy = story ? 880 : 520;
+    const ringR = story ? 240 : 190;
+
     // Wordmark
     ctx.fillStyle = "rgba(255,255,255,0.95)";
     ctx.font = "700 46px Inter, system-ui, sans-serif";
-    ctx.fillText("QuizPharm", W / 2, 130);
+    ctx.fillText("QuizPharm", W / 2, topY);
 
     // Exam title (wrapped)
     ctx.fillStyle = "rgba(255,255,255,0.75)";
@@ -75,12 +82,12 @@ export function ShareResultCard({
       } else line = test;
     }
     if (line) lines.push(line);
-    lines.slice(0, 2).forEach((l, i) => ctx.fillText(l, W / 2, 190 + i * 40));
+    lines.slice(0, story ? 3 : 2).forEach((l, i) => ctx.fillText(l, W / 2, topY + 60 + i * 40));
 
     // Score ring
     const cx = W / 2;
-    const cy = 520;
-    const r = 190;
+    const cy = ringCy;
+    const r = ringR;
     ctx.lineWidth = 34;
     ctx.strokeStyle = "rgba(255,255,255,0.18)";
     ctx.beginPath();
@@ -98,7 +105,7 @@ export function ShareResultCard({
 
     // Mark + percentage
     ctx.fillStyle = "#FFFFFF";
-    ctx.font = "800 120px Inter, system-ui, sans-serif";
+    ctx.font = `800 ${story ? 150 : 120}px Inter, system-ui, sans-serif`;
     ctx.fillText(`${mark20.toFixed(2).replace(/\.00$/, "")}/20`, cx, cy + 30);
     ctx.font = "600 40px Inter, system-ui, sans-serif";
     ctx.fillStyle = "rgba(255,255,255,0.85)";
@@ -107,15 +114,15 @@ export function ShareResultCard({
     // Stat row
     ctx.font = "600 34px Inter, system-ui, sans-serif";
     ctx.fillStyle = "rgba(255,255,255,0.9)";
-    ctx.fillText(`${correct}/${total}`, cx, cy + 260);
+    ctx.fillText(`${correct}/${total}`, cx, cy + r + 70);
     ctx.font = "400 26px Inter, system-ui, sans-serif";
     ctx.fillStyle = "rgba(255,255,255,0.7)";
-    ctx.fillText(t.correctStat, cx, cy + 300);
+    ctx.fillText(t.correctStat, cx, cy + r + 110);
 
     if (typeof rank === "number") {
       ctx.fillStyle = "rgba(255,255,255,0.9)";
       ctx.font = "700 34px Inter, system-ui, sans-serif";
-      ctx.fillText(`#${rank} ${t.rank}`, cx, cy + 360);
+      ctx.fillText(`#${rank} ${t.rank}`, cx, cy + r + 170);
     }
 
     // Footer
@@ -124,16 +131,20 @@ export function ShareResultCard({
     ctx.fillText(t.landingFooterTag, cx, H - 70);
 
     return canvas;
-  }, [examTitle, mark20, pct, correct, total, rank, t]);
+    },
+    [examTitle, mark20, pct, correct, total, rank, t],
+  );
 
-  const download = async () => {
-    setBusy(true);
+  const download = async (story: boolean) => {
+    setBusy(story ? "story" : "square");
     try {
-      const canvas = await draw();
+      const canvas = await draw(story);
       if (!canvas) throw new Error("canvas unavailable");
       const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
       if (!blob) throw new Error("encode failed");
-      const file = new File([blob], "quizpharm-result.png", { type: "image/png" });
+      const file = new File([blob], `quizpharm-${story ? "story" : "post"}.png`, {
+        type: "image/png",
+      });
 
       const navAny = navigator as Navigator & {
         canShare?: (d: { files: File[] }) => boolean;
@@ -153,16 +164,38 @@ export function ShareResultCard({
     } catch {
       toast.error(t.cardDownloaded);
     } finally {
-      setBusy(false);
+      setBusy(null);
     }
   };
 
   return (
-    <div className="text-center">
+    <div className="flex flex-wrap justify-center gap-2">
       <canvas ref={canvasRef} className="hidden" aria-hidden />
-      <Button variant="outline" onClick={download} disabled={busy} className="gap-2">
-        {busy ? <Share2 className="size-4 animate-pulse" /> : <Download className="size-4" />}
-        {t.downloadCard}
+      <Button
+        variant="outline"
+        onClick={() => void download(false)}
+        disabled={busy !== null}
+        className="gap-2"
+      >
+        {busy === "square" ? (
+          <Share2 className="size-4 animate-pulse" />
+        ) : (
+          <Download className="size-4" />
+        )}
+        {t.shareSquare}
+      </Button>
+      <Button
+        variant="outline"
+        onClick={() => void download(true)}
+        disabled={busy !== null}
+        className="gap-2"
+      >
+        {busy === "story" ? (
+          <Share2 className="size-4 animate-pulse" />
+        ) : (
+          <Download className="size-4" />
+        )}
+        {t.shareStory}
       </Button>
     </div>
   );

@@ -13,7 +13,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { useI18n } from "@/i18n/i18n";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { useI18n, interpolate } from "@/i18n/i18n";
 import { AppShell, PageTitle } from "@/components/AppShell";
 import {
   CheckCircle2,
@@ -28,6 +36,13 @@ import { useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { parseQuestionText, SAMPLE_QUESTIONS, type ParsedQuestion } from "@/lib/parse-questions";
 import { extractTextFromFile, IMPORT_ACCEPT } from "@/lib/extract-text";
+import {
+  guessColumnMap,
+  readStructuredFile,
+  rowsToQuestions,
+  type ColumnMap,
+  type Grid,
+} from "@/lib/import-structured";
 
 const LETTERS = ["A", "B", "C", "D", "E", "F"] as const;
 
@@ -48,6 +63,15 @@ export default function CreateExam() {
   const [importing, setImporting] = useState(false);
   const [importError, setImportError] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  // Spreadsheet / HTML-table imports go through the column mapping dialog.
+  const [sheet, setSheet] = useState<{ grid: Grid; hasHeader: boolean } | null>(null);
+  const [colMap, setColMap] = useState<ColumnMap>({
+    question: null,
+    options: [],
+    answer: null,
+    explanation: null,
+  });
+  const [sheetHasHeader, setSheetHasHeader] = useState(true);
 
   const applyParsed = (text: string) => {
     const { questions: qs, errors } = parseQuestionText(text);
@@ -59,6 +83,16 @@ export default function CreateExam() {
     setImporting(true);
     setImportError(null);
     try {
+      // Spreadsheets and HTML tables are read column-by-column instead of
+      // through the free-text parser.
+      const structured = await readStructuredFile(file);
+      if (structured) {
+        setSheet(structured);
+        setSheetHasHeader(structured.hasHeader);
+        setColMap(guessColumnMap(structured.grid, structured.hasHeader));
+        setImporting(false);
+        return;
+      }
       const text = await extractTextFromFile(file);
       if (!text.trim()) {
         setImportError(t.importEmptyError);
@@ -73,6 +107,30 @@ export default function CreateExam() {
       setImporting(false);
     }
   };
+
+  const confirmSheetImport = () => {
+    if (!sheet) return;
+    const { questions: qs, errors } = rowsToQuestions(sheet.grid, colMap, sheetHasHeader);
+    if (qs.length === 0) {
+      setImportError(t.importFailed);
+      return;
+    }
+    setQuestions((prev) => [...prev, ...qs]);
+    setParseErrors(errors);
+    setSheet(null);
+    setPasteOpen(true);
+  };
+
+  const sheetCols = sheet
+    ? sheet.grid.reduce((n, r) => Math.max(n, r.length), 0)
+    : 0;
+  const sheetHeaders =
+    sheet && sheetHasHeader && sheet.grid[0]
+      ? sheet.grid[0]
+      : Array.from({ length: sheetCols }, (_, i) => `${t.option} ${String.fromCharCode(65 + i)}`);
+  const previewRows = sheet
+    ? (sheetHasHeader ? sheet.grid.slice(1, 4) : sheet.grid.slice(0, 3))
+    : [];
 
   const addBlankQuestion = () => {
     setQuestions((prev) => [
@@ -193,7 +251,7 @@ export default function CreateExam() {
                   >
                     {t.loadSample}
                   </Button>
-                  <span className="text-xs text-muted-foreground">{t.formatsHint}</span>
+                  <span className="text-xs text-muted-foreground">{t.importFormatsHint}</span>
                 </div>
               </div>
             )}
@@ -222,6 +280,14 @@ export default function CreateExam() {
             )}
           </CardContent>
         </Card>
+
+        {/* Exam meta */}
+        {(sheet !== null || importError) && (
+          <div className="mt-4 rounded-lg border border-chart-4/30 bg-chart-4/8 p-3">
+            <p className="text-sm font-medium text-chart-4">{t.importFormatsHint}</p>
+            <p className="mt-1 text-xs text-muted-foreground">{t.importHtmlHint}</p>
+          </div>
+        )}
 
         {/* Exam meta */}
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
@@ -399,6 +465,142 @@ export default function CreateExam() {
             </Button>
           </div>
         </div>
+
+      {/* ------------------------------------------- column mapping */}
+      <Dialog open={!!sheet} onOpenChange={(o) => !o && setSheet(null)}>
+        <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-2xl">
+          <DialogHeader>
+            <DialogTitle>{t.importSheet}</DialogTitle>
+            <DialogDescription>{t.importSheetBody}</DialogDescription>
+          </DialogHeader>
+
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-xs text-muted-foreground">
+              {interpolate(t.rowsDetected, {
+                n: sheetHasHeader ? Math.max(0, (sheet?.grid.length ?? 1) - 1) : (sheet?.grid.length ?? 0),
+              })}
+            </p>
+            <label className="flex cursor-pointer items-center gap-2 text-xs font-medium">
+              <input
+                type="checkbox"
+                checked={sheetHasHeader}
+                onChange={(e) => {
+                  setSheetHasHeader(e.target.checked);
+                  if (sheet) setColMap(guessColumnMap(sheet.grid, e.target.checked));
+                }}
+              />
+              {t.headerRow}
+            </label>
+          </div>
+
+          {/* Role → column pickers */}
+          <div className="grid gap-3 sm:grid-cols-2">
+            {(
+              [
+                ["question", t.colQuestion],
+                ["answer", t.colAnswer],
+                ["explanation", t.colExplanation],
+              ] as const
+            ).map(([role, label]) => (
+              <label key={role} className="block text-xs font-semibold text-muted-foreground">
+                {label}
+                <Select
+                  value={colMap[role] === null ? "none" : String(colMap[role])}
+                  onValueChange={(v) =>
+                    setColMap((m) => ({
+                      ...m,
+                      [role]: v === "none" ? null : Number(v),
+                    }))
+                  }
+                >
+                  <SelectTrigger className="mt-1 h-9 w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="none">{t.colNone}</SelectItem>
+                    {sheetHeaders.map((h, i) => (
+                      <SelectItem key={i} value={String(i)}>
+                        {h || `#${i + 1}`}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </label>
+            ))}
+          </div>
+
+          {/* Option columns */}
+          <div>
+            <p className="text-xs font-semibold text-muted-foreground">{t.colOptions}</p>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {Array.from({ length: sheetCols }, (_, i) => i).map((c) => {
+                const on = colMap.options.includes(c);
+                return (
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() =>
+                      setColMap((m) => ({
+                        ...m,
+                        options: on
+                          ? m.options.filter((x) => x !== c)
+                          : [...m.options, c].sort((a, b) => a - b),
+                      }))
+                    }
+                    className={
+                      on
+                        ? "rounded-full grad-bg px-2.5 py-1 text-xs font-semibold text-white"
+                        : "rounded-full border border-border px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/60"
+                    }
+                  >
+                    {sheetHeaders[c] || `#${c + 1}`}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Preview */}
+          <div className="overflow-x-auto rounded-xl border border-border/70">
+            <table className="w-full text-start text-xs">
+              <thead className="bg-muted/40">
+                <tr>
+                  {sheetHeaders.map((h, i) => (
+                    <th key={i} className="whitespace-nowrap px-3 py-2 text-start font-bold">
+                      {h || `#${i + 1}`}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {previewRows.map((r, ri) => (
+                  <tr key={ri} className="border-t border-border/50">
+                    {sheetHeaders.map((_, ci) => (
+                      <td key={ci} className="max-w-[220px] truncate px-3 py-2">
+                        {(r[ci] ?? "").trim()}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setSheet(null)}>
+              {t.cancel}
+            </Button>
+            <Button
+              onClick={confirmSheetImport}
+              disabled={colMap.question === null || colMap.options.length < 2}
+            >
+              {interpolate(t.importFromSheet, {
+                n: sheetHasHeader ? Math.max(0, (sheet?.grid.length ?? 1) - 1) : (sheet?.grid.length ?? 0),
+              })}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </AppShell>
   );
 }

@@ -4,17 +4,37 @@
  * Supports:
  *  - .docx  → via mammoth (Word documents)
  *  - .pdf   → via pdf.js (pdfjs-dist), one page at a time
+ *  - .html  → visible text via DOMParser
  *  - everything else (.txt, .md, .csv, …) → plain text
+ *
+ * Spreadsheets (.csv/.xlsx/.xls) and HTML tables are handled separately by
+ * `import-structured.ts`, which reads them column-by-column.
  */
 
-export const IMPORT_ACCEPT = ".docx,.pdf,.txt,.md,.csv";
+export const IMPORT_ACCEPT =
+  ".docx,.pdf,.txt,.md,.csv,.tsv,.xlsx,.xls,.xlsm,.html,.htm";
 
 export async function extractTextFromFile(file: File): Promise<string> {
   const name = file.name.toLowerCase();
 
   if (name.endsWith(".docx")) return extractDocx(file);
   if (name.endsWith(".pdf")) return extractPdf(file);
+  if (name.endsWith(".html") || name.endsWith(".htm")) return extractHtml(file);
   return file.text();
+}
+
+/** HTML → visible text (scripts, styles and hidden nodes removed). */
+async function extractHtml(file: File): Promise<string> {
+  const doc = new DOMParser().parseFromString(await file.text(), "text/html");
+  for (const el of Array.from(doc.querySelectorAll("script, style, noscript"))) el.remove();
+  const blocks = doc.querySelectorAll("p, div, li, tr, h1, h2, h3, h4, h5, h6");
+  if (blocks.length > 0) {
+    const lines = Array.from(blocks)
+      .map((b) => (b.textContent ?? "").replace(/\s+/g, " ").trim())
+      .filter(Boolean);
+    if (lines.length > 0) return lines.join("\n");
+  }
+  return (doc.body?.textContent ?? "").replace(/[ \t]+/g, " ").trim();
 }
 
 /** Word (.docx) → text, preserving paragraph breaks. */

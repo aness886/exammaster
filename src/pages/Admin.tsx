@@ -14,6 +14,16 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { AppShell, PageTitle, StatTile } from "@/components/AppShell";
 import { EmptyState } from "@/components/Illustrations";
 import { useAccess } from "@/hooks/use-access";
@@ -21,12 +31,24 @@ import { useI18n, interpolate } from "@/i18n/i18n";
 import {
   Activity,
   Crown,
+  CreditCard,
+  RotateCcw,
   ShieldCheck,
   Sparkles,
+  Trash2,
   TrendingUp,
   UserPlus,
   Users,
 } from "lucide-react";
+import {
+  Area,
+  AreaChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 import { Link } from "react-router";
 
 /**
@@ -41,10 +63,28 @@ export default function Admin() {
   const admins = useQuery(api.admin.listAdmins);
   const grantPass = useMutation(api.admin.grantPass);
   const setAdminRole = useMutation(api.admin.setAdminRole);
+  const [tab, setTab] = useState<"students" | "revenue" | "trash">("students");
+  const revenue = useQuery(
+    api.gamification.getRevenueAnalytics,
+    isAdmin ? { days: 30 } : "skip",
+  );
+  const trashedExams = useQuery(
+    api.exams.listTrashedExams,
+    isAdmin ? {} : "skip",
+  );
+  const trashedQuestions = useQuery(
+    api.exams.listTrashedQuestions,
+    isAdmin ? {} : "skip",
+  );
+  const restoreExam = useMutation(api.exams.restoreExam);
+  const removeExam = useMutation(api.exams.removeExam);
+  const restoreQuestion = useMutation(api.exams.restoreQuestion);
+  const purgeQuestion = useMutation(api.exams.purgeQuestion);
 
   const [search, setSearch] = useState("");
   const [grantFor, setGrantFor] = useState<{ _id: Id<"users">; email: string } | null>(null);
   const [days, setDays] = useState(30);
+  const [purgeId, setPurgeId] = useState<Id<"exams"> | null>(null);
 
   if (!isAdmin) {
     return (
@@ -77,7 +117,38 @@ export default function Admin() {
         subtitle={t.adminConsoleBody}
       />
 
+      {/* ----------------------------------------------------------- tabs */}
+      <div className="mt-6 flex gap-1 overflow-x-auto rounded-2xl border border-border/70 bg-muted/40 p-1">
+        {(
+          [
+            ["students", t.studentProgress, Users],
+            ["revenue", t.revenueTab, CreditCard],
+            ["trash", t.trashTab, Trash2],
+          ] as const
+        ).map(([key, label, Icon]) => (
+          <button
+            key={key}
+            type="button"
+            onClick={() => setTab(key)}
+            className={
+              tab === key
+                ? "flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-card px-3 py-2 text-sm font-bold text-primary shadow-sm transition-all"
+                : "flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            }
+          >
+            <Icon className="size-4" />
+            {label}
+            {key === "trash" && (trashedExams?.length ?? 0) + (trashedQuestions?.length ?? 0) > 0 && (
+              <span className="rounded-full bg-destructive/15 px-1.5 text-[10px] font-bold text-destructive">
+                {(trashedExams?.length ?? 0) + (trashedQuestions?.length ?? 0)}
+              </span>
+            )}
+          </button>
+        ))}
+      </div>
+
       {/* ------------------------------------------------------- overview */}
+      {tab !== "trash" && (
       <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <StatTile
           icon={<Users className="size-5" />}
@@ -104,7 +175,224 @@ export default function Admin() {
           tone="violet"
         />
       </div>
+      )}
 
+      {tab === "revenue" && (
+        <section className="mt-8">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <StatTile
+              icon={<CreditCard className="size-5" />}
+              label={t.revenueTotal}
+              value={revenue ? `${revenue.totalRevenue} DZD` : "—"}
+              tone="violet"
+            />
+            <StatTile
+              icon={<TrendingUp className="size-5" />}
+              label={t.revenueAvgTicket}
+              value={revenue ? `${revenue.avgTicket} DZD` : "—"}
+              tone="primary"
+            />
+            <StatTile
+              icon={<Users className="size-5" />}
+              label={t.revenueSignups}
+              value={revenue?.signups ?? "—"}
+              tone="green"
+            />
+            <StatTile
+              icon={<Crown className="size-5" />}
+              label={t.revenuePayers}
+              value={revenue?.payers ?? "—"}
+              tone="amber"
+            />
+            <StatTile
+              icon={<Activity className="size-5" />}
+              label={t.revenueConversion}
+              value={revenue ? `${revenue.conversionPct}%` : "—"}
+              tone="green"
+            />
+            <StatTile
+              icon={<Sparkles className="size-5" />}
+              label={t.revenueActive}
+              value={revenue?.activeAttempts7d ?? "—"}
+              tone="primary"
+            />
+          </div>
+
+          <Card className="card-soft mt-5 py-0">
+            <CardContent className="py-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-sm font-bold">{t.revenueDaily}</p>
+                <p className="text-xs text-muted-foreground">
+                  {interpolate(t.revenueRange, { n: 30 })} · {revenue?.paymentCount ?? 0}{" "}
+                  {t.revenuePayments}
+                </p>
+              </div>
+              {revenue && revenue.daily.length > 0 ? (
+                <div className="mt-4 h-56 w-full">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <AreaChart data={revenue.daily} margin={{ top: 4, right: 4, bottom: 0, left: -18 }}>
+                      <defs>
+                        <linearGradient id="revFill" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="var(--primary)" stopOpacity={0.45} />
+                          <stop offset="100%" stopColor="var(--primary)" stopOpacity={0.02} />
+                        </linearGradient>
+                      </defs>
+                      <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
+                      <XAxis
+                        dataKey="label"
+                        tick={{ fontSize: 10 }}
+                        stroke="var(--muted-foreground)"
+                        interval="preserveStartEnd"
+                        minTickGap={18}
+                      />
+                      <YAxis
+                        tick={{ fontSize: 10 }}
+                        stroke="var(--muted-foreground)"
+                        width={44}
+                        tickFormatter={(v: number) => (v >= 1000 ? `${Math.round(v / 1000)}k` : String(v))}
+                      />
+                      <Tooltip
+                        contentStyle={{
+                          fontSize: 12,
+                          borderRadius: 12,
+                          border: "1px solid var(--border)",
+                          background: "var(--card)",
+                          color: "var(--card-foreground)",
+                        }}
+                        formatter={(v: number | string) => [`${v} DZD`, t.revenueTotal]}
+                      />
+                      <Area
+                        type="monotone"
+                        dataKey="amount"
+                        stroke="var(--primary)"
+                        strokeWidth={2}
+                        fill="url(#revFill)"
+                      />
+                    </AreaChart>
+                  </ResponsiveContainer>
+                </div>
+              ) : (
+                <p className="py-10 text-center text-sm text-muted-foreground">
+                  {revenue ? t.revenueEmpty : t.loading}
+                </p>
+              )}
+            </CardContent>
+          </Card>
+        </section>
+      )}
+
+      {tab === "trash" && (
+        <section className="mt-8 space-y-8">
+          <div>
+            <PageTitle icon={<Trash2 className="size-5" />} title={t.trashExams} />
+            <div className="mt-4 space-y-2.5">
+              {(trashedExams ?? []).length === 0 ? (
+                <p className="text-sm text-muted-foreground">{t.trashEmpty}</p>
+              ) : (
+                (trashedExams ?? []).map((e) => (
+                  <Card key={e._id} className="card-lift py-0">
+                    <CardContent className="flex flex-wrap items-center justify-between gap-3 py-4">
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-semibold">{e.title}</p>
+                        <p className="mt-1 text-xs text-muted-foreground">
+                          {e.questionCount} {t.questionsCount.toLowerCase().replace("{n}", "")} ·{" "}
+                          {interpolate(t.trashedOn, {
+                            date: new Date(e.deletedAt ?? 0).toLocaleDateString(locale, {
+                              day: "numeric",
+                              month: "short",
+                              year: "numeric",
+                            }),
+                          })}
+                        </p>
+                      </div>
+                      <div className="flex shrink-0 gap-1.5">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="gap-1.5 text-xs"
+                          onClick={async () => {
+                            await restoreExam({ examId: e._id });
+                            toast.success(t.trashRestored);
+                          }}
+                        >
+                          <RotateCcw className="size-3.5" />
+                          {t.restore}
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="gap-1.5 text-xs text-destructive hover:bg-destructive/10"
+                          onClick={() => setPurgeId(e._id)}
+                        >
+                          {t.deleteForever}
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))
+              )}
+            </div>
+          </div>
+
+          <div>
+            <PageTitle icon={<Trash2 className="size-5" />} title={t.trashQuestions} />
+            <div className="mt-4 space-y-2">
+              {(trashedQuestions ?? []).length === 0 ? (
+                <p className="text-sm text-muted-foreground">{t.trashEmpty}</p>
+              ) : (
+                (trashedQuestions ?? []).map((q) => (
+                  <div
+                    key={q._id}
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border/70 bg-card px-4 py-3"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <p className="line-clamp-2 text-sm">{q.prompt}</p>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {t.trashTo} {q.examTitle} ·{" "}
+                        {interpolate(t.trashedOn, {
+                          date: new Date(q.deletedAt).toLocaleDateString(locale, {
+                            day: "numeric",
+                            month: "short",
+                            year: "numeric",
+                          }),
+                        })}
+                      </p>
+                    </div>
+                    <div className="flex shrink-0 gap-1.5">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="gap-1.5 text-xs"
+                        onClick={async () => {
+                          await restoreQuestion({ questionId: q._id });
+                          toast.success(t.trashRestored);
+                        }}
+                      >
+                        <RotateCcw className="size-3.5" />
+                        {t.restore}
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="gap-1.5 text-xs text-destructive hover:bg-destructive/10"
+                        onClick={async () => {
+                          await purgeQuestion({ questionId: q._id });
+                          toast.success(t.trashPurged);
+                        }}
+                      >
+                        {t.deleteForever}
+                      </Button>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {tab === "students" && (
+      <>
       {/* ---------------------------------------------------------- admins */}
       <section className="mt-9">
         <PageTitle icon={<Crown className="size-5" />} title={t.admins} subtitle={t.adminsBody} />
@@ -224,6 +512,9 @@ export default function Admin() {
         </div>
       </section>
 
+      </>
+      )}
+
       {/* --------------------------------------------------- grant pass */}
       <Dialog open={!!grantFor} onOpenChange={(o) => !o && setGrantFor(null)}>
         <DialogContent className="sm:max-w-sm">
@@ -268,6 +559,29 @@ export default function Admin() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      {/* ------------------------------------------------ purge exam confirm */}
+      <AlertDialog open={!!purgeId} onOpenChange={(o) => !o && setPurgeId(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t.deleteForeverTitle}</AlertDialogTitle>
+            <AlertDialogDescription>{t.deleteForeverBody}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t.cancel}</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={async () => {
+                if (purgeId) await removeExam({ examId: purgeId });
+                setPurgeId(null);
+                toast.success(t.trashPurged);
+              }}
+              className="bg-destructive text-white hover:bg-destructive/90"
+            >
+              {t.deleteForever}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </AppShell>
   );
 }

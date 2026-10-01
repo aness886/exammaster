@@ -133,6 +133,8 @@ const schema = defineSchema(
       lectureId: v.optional(v.id("exams")), // when an exam question was pulled from a lecture
       // Free-form topic tags (e.g. "Pharmacology"), lowercase, for filtering.
       tags: v.optional(v.array(v.string())),
+      // Soft delete (trash): set when removed from the live paper.
+      deletedAt: v.optional(v.number()),
     })
       .index("by_exam", ["examId", "order"])
       .index("by_tags", ["tags"]),

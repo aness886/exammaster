@@ -68,7 +68,14 @@ export const getExam = query({
       .withIndex("by_exam", (q) => q.eq("examId", examId))
       .order("asc")
       .collect();
-    return { exam, questions, isAdmin };
+    const live = questions.filter((q) => q.deletedAt === undefined);
+    // Admins see trashed questions too, flagged, so the trash can be reviewed
+    // in place; students only ever see live ones.
+    return {
+      exam,
+      questions: isAdmin ? questions : live,
+      isAdmin,
+    };
   },
 });
 
@@ -157,6 +164,78 @@ export const restoreExam = mutation({
       throw new Error("Only the admin can restore exams.");
     }
     await ctx.db.patch(examId, { deletedAt: undefined });
+  },
+});
+
+/** Soft-delete a single question (admin only). */
+export const trashQuestion = mutation({
+  args: { questionId: v.id("questions") },
+  handler: async (ctx, { questionId }) => {
+    const me = await currentUserDoc(ctx);
+    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can delete questions.");
+    const q = await ctx.db.get(questionId);
+    if (!q) return;
+    await ctx.db.patch(questionId, { deletedAt: Date.now() });
+    const remaining = (await ctx.db
+      .query("questions")
+      .withIndex("by_exam", (x) => x.eq("examId", q.examId))
+      .collect()
+    ).filter((x) => x.deletedAt === undefined).length;
+    await ctx.db.patch(q.examId, { questionCount: remaining });
+  },
+});
+
+/** Restore a soft-deleted question (admin only). */
+export const restoreQuestion = mutation({
+  args: { questionId: v.id("questions") },
+  handler: async (ctx, { questionId }) => {
+    const me = await currentUserDoc(ctx);
+    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can restore questions.");
+    const q = await ctx.db.get(questionId);
+    if (!q) return;
+    await ctx.db.patch(questionId, { deletedAt: undefined });
+    const remaining = (await ctx.db
+      .query("questions")
+      .withIndex("by_exam", (x) => x.eq("examId", q.examId))
+      .collect()
+    ).filter((x) => x.deletedAt === undefined).length;
+    await ctx.db.patch(q.examId, { questionCount: remaining });
+  },
+});
+
+/** Permanently delete one trashed question (admin only). */
+export const purgeQuestion = mutation({
+  args: { questionId: v.id("questions") },
+  handler: async (ctx, { questionId }) => {
+    const me = await currentUserDoc(ctx);
+    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can delete questions.");
+    await ctx.db.delete(questionId);
+  },
+});
+
+/** Trashed questions across every exam (admin only, last 30 days). */
+export const listTrashedQuestions = query({
+  args: {},
+  handler: async (ctx) => {
+    const me = await currentUserDoc(ctx);
+    if (!me || me.user.appRole !== "admin") return [];
+    const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
+    const trashed = (await ctx.db.query("questions").collect()).filter(
+      (q) => typeof q.deletedAt === "number" && q.deletedAt > cutoff,
+    );
+    const examIds = [...new Set(trashed.map((q) => q.examId))];
+    const exams = await Promise.all(examIds.map((id) => ctx.db.get(id)));
+    const title = new Map(examIds.map((id, i) => [id as string, exams[i]?.title ?? "—"]));
+    return trashed
+      .map((q) => ({
+        _id: q._id,
+        examId: q.examId,
+        examTitle: title.get(q.examId as string) ?? "—",
+        prompt: q.prompt,
+        deletedAt: q.deletedAt ?? 0,
+      }))
+      .sort((a, b) => b.deletedAt - a.deletedAt)
+      .slice(0, 200);
   },
 });
 
@@ -293,13 +372,14 @@ export const startAttempt = mutation({
         .query("questions")
         .withIndex("by_exam", (q) => q.eq("examId", examId))
         .collect();
-      qs = all.filter((q) => wanted.has(q._id));
+      qs = all.filter((q) => wanted.has(q._id) && q.deletedAt === undefined);
     } else {
       qs = await ctx.db
         .query("questions")
         .withIndex("by_exam", (q) => q.eq("examId", examId))
         .order("asc")
         .collect();
+      qs = qs.filter((q) => q.deletedAt === undefined);
       if (settings.randomCount && settings.randomCount > 0 && settings.randomCount < qs.length) {
         qs = shuffle(qs).slice(0, settings.randomCount);
       } else if (settings.shuffleQuestions) {
@@ -729,6 +809,8 @@ export const saveExamQuestions = mutation({
       .query("questions")
       .withIndex("by_exam", (x) => x.eq("examId", examId))
       .collect()) {
+      // Trashed questions survive an edit; only live ones are replaced.
+      if (q.deletedAt !== undefined) continue;
       await ctx.db.delete(q._id);
     }
     for (let i = 0; i < questions.length; i++) {

@@ -31,6 +31,7 @@ import { useI18n, interpolate } from "@/i18n/i18n";
 import { AppShell, PageTitle, StatTile } from "@/components/AppShell";
 import { EmptyShelfArt, EmptyState, LockArt } from "@/components/Illustrations";
 import { StudyPanel } from "@/components/StudyPanel";
+import { ProgressBoard } from "@/components/ProgressBoard";
 import {
   BookOpen,
   Bookmark,
@@ -68,7 +69,7 @@ export default function Dashboard() {
   const createYear = useMutation(api.exams.createYear);
   const renameYear = useMutation(api.exams.renameYear);
   const removeYear = useMutation(api.exams.removeYear);
-  const removeExam = useMutation(api.exams.removeExam);
+  const trashExam = useMutation(api.exams.trashExam);
   const navigate = useNavigate();
 
   const [yearDialogOpen, setYearDialogOpen] = useState(false);
@@ -118,6 +119,11 @@ export default function Dashboard() {
   const setRemindersOptIn = useMutation(api.study.setRemindersOptIn);
   const remindersOptIn = study?.remindersOptIn === true;
   const moduleToYear = new Map((years ?? []).map((y) => [y._id as string, y._id]));
+  // The nudge only fires when nothing was submitted today.
+  const practisedToday =
+    (attempts ?? []).some(
+      (a) => new Date(a.submittedAt ?? a.startedAt).toDateString() === new Date().toDateString(),
+    );
 
   return (
     <AppShell>
@@ -326,6 +332,13 @@ export default function Dashboard() {
           </div>
         )}
       </section>
+
+      {/* ------------------------------------------------- progress board */}
+      {!access.isAdmin && study && study.totalAttempts > 0 && (
+        <section className="mt-12">
+          <ProgressBoard practisedToday={practisedToday} />
+        </section>
+      )}
 
       {/* ------------------------------------------------ study & shortcuts */}
       {!access.isAdmin && study && study.totalAttempts > 0 && (
@@ -540,19 +553,18 @@ export default function Dashboard() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>{t.deleteExamTitle}</AlertDialogTitle>
-            <AlertDialogDescription>{t.deleteExamBody}</AlertDialogDescription>
+            <AlertDialogTitle>{t.moveToTrashTitle}</AlertDialogTitle>
+            <AlertDialogDescription>{t.moveToTrashBody}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>{t.cancel}</AlertDialogCancel>
             <AlertDialogAction
               onClick={async () => {
-                if (deleteLegacyId) await removeExam({ examId: deleteLegacyId as Id<"exams"> });
+                if (deleteLegacyId) await trashExam({ examId: deleteLegacyId as Id<"exams"> });
                 setDeleteLegacyId(null);
               }}
-              className="bg-destructive text-white hover:bg-destructive/90"
             >
-              {t.delete}
+              {t.moveToTrash}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

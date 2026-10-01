@@ -29,7 +29,10 @@ import {
   FlagOff,
   Gauge,
   Grid3x3,
+  GraduationCap,
   Keyboard,
+  Layers,
+  Lock,
   LogOut,
   Send,
   Sparkles,
@@ -87,6 +90,8 @@ export default function TakeExam() {
   const retryWrongParam = searchParams.get("retryWrong");
   // "practice" runs untimed with instant feedback; "exam" is the real thing.
   const runMode: "exam" | "practice" = searchParams.get("mode") === "practice" ? "practice" : "exam";
+  // Tutor mode: a practice run restricted to the questions the student missed.
+  const tutorMode = runMode === "practice" && searchParams.get("tutor") === "1";
   const startAttempt = useMutation(api.exams.startAttempt);
   const saveConfidence = useMutation(api.exams.saveConfidence);
   const [attemptId, setAttemptId] = useState<Id<"attempts"> | null>(null);
@@ -153,6 +158,51 @@ export default function TakeExam() {
   const answerSets = attempt?.answerSets;
   const perQuestion = attempt?.perQuestion;
 
+  // ------------------------------------------------------------- sections
+  // A sectioned attempt has its own hard clock per block. Question ranges are
+  // derived from the plan (prefix sums of counts) so the UI can never drift
+  // from what the server stamped.
+  const sectionPlan = attempt?.sectionPlan as
+    | { title: string; count: number; endsAt: number }[]
+    | undefined;
+  const sections = useMemo(() => {
+    if (!sectionPlan || sectionPlan.length === 0) return null;
+    const total = questions?.length ?? 0;
+    let acc = 0;
+    const out: { title: string; start: number; end: number; endsAt: number }[] = [];
+    for (const s of sectionPlan) {
+      const count = Math.max(0, Math.min(s.count, total - acc));
+      out.push({ title: s.title, start: acc, end: acc + count - 1, endsAt: s.endsAt });
+      acc += count;
+      if (acc >= total) break;
+    }
+    return out.length > 0 ? out : null;
+  }, [sectionPlan, questions]);
+
+  const sectionIdx = useMemo(() => {
+    if (!sections) return -1;
+    const i = sections.findIndex((s) => current >= s.start && current <= s.end);
+    if (i !== -1) return i;
+    // Past the end of the plan (e.g. extra questions) → treat as final block.
+    return current > sections[sections.length - 1].end ? sections.length - 1 : 0;
+  }, [sections, current]);
+
+  const curSection = sectionIdx >= 0 && sections ? sections[sectionIdx] : null;
+  // While a section is open the student cannot reach questions of later ones.
+  const maxIndex = curSection ? curSection.end : (questions?.length ?? 1) - 1;
+  const maxIndexRef = useRef(maxIndex);
+  maxIndexRef.current = maxIndex;
+
+  /** Navigate, clamped to the questions unlocked by the current section. */
+  const goTo = useCallback(
+    (i: number) => setCurrent(Math.max(0, Math.min(maxIndexRef.current, i))),
+    [],
+  );
+
+  useEffect(() => {
+    if (current > maxIndex) setCurrent(maxIndex);
+  }, [current, maxIndex]);
+
   // Timer: derived from the authoritative endsAt, re-synced each tick.
   useEffect(() => {
     if (!attempt || attempt.status !== "in_progress" || !timerOn) {
@@ -164,6 +214,20 @@ export default function TakeExam() {
     const interval = setInterval(tick, 500);
     return () => clearInterval(interval);
   }, [attempt, timerOn]);
+
+  // Per-section clock (independent cadence from the overall timer).
+  const [sectionLeft, setSectionLeft] = useState<number | null>(null);
+  const sectionEndsAt = curSection?.endsAt ?? null;
+  useEffect(() => {
+    if (sectionEndsAt === null || !timerOn || attempt?.status !== "in_progress") {
+      setSectionLeft(null);
+      return;
+    }
+    const tick = () => setSectionLeft(sectionEndsAt - Date.now());
+    tick();
+    const interval = setInterval(tick, 500);
+    return () => clearInterval(interval);
+  }, [sectionEndsAt, timerOn, attempt?.status]);
 
   const doSubmit = useCallback(async () => {
     if (submittedRef.current || !attemptId) return;
@@ -197,6 +261,25 @@ export default function TakeExam() {
       toast.warning(t.timeAlmost1);
     }
   }, [remaining, attempt, t]);
+
+  // Section boundary: hard-advance to the next block, or submit on the last.
+  const handledSection = useRef(-1);
+  useEffect(() => {
+    if (!sections || sectionIdx < 0 || sectionLeft === null) return;
+    if (sectionLeft > 0) {
+      handledSection.current = sectionIdx;
+      return;
+    }
+    if (handledSection.current === sectionIdx) return;
+    handledSection.current = sectionIdx;
+    if (sectionIdx >= sections.length - 1) {
+      void doSubmit();
+      return;
+    }
+    toast.warning(t.sectionTimeUp);
+    const next = sections[sectionIdx + 1];
+    setCurrent(next.start);
+  }, [sections, sectionIdx, sectionLeft, doSubmit, t]);
 
   // Which options the current question has selected (multi or single).
   const selectionFor = (i: number): number[] => {
@@ -291,7 +374,7 @@ export default function TakeExam() {
       }
       if (e.key === "ArrowRight" || e.key === "Enter") {
         e.preventDefault();
-        if (i < qs.length - 1) setCurrent(i + 1);
+        if (i + 1 <= maxIndexRef.current) setCurrent(i + 1);
         else setReviewOpen(true);
       } else if (e.key === "ArrowLeft") {
         e.preventDefault();
@@ -411,12 +494,22 @@ export default function TakeExam() {
               (paletteFilter === "unanswered" && answered) ||
               (paletteFilter === "flagged" && !isFlagged);
             if (hidden) return <span key={i} className="size-8" />;
+            if (i > maxIndex)
+              return (
+                <span
+                  key={i}
+                  title={t.lockedUntilNextSection}
+                  className="flex size-8 items-center justify-center rounded-lg bg-muted/50 text-[10px] font-semibold text-muted-foreground/40"
+                >
+                  <Lock className="size-3" />
+                </span>
+              );
             return (
               <button
                 key={i}
                 type="button"
                 aria-label={interpolate(t.jumpToQuestion, { n: i + 1 })}
-                onClick={() => setCurrent(i)}
+                onClick={() => goTo(i)}
                 className={
                   isCurrent
                     ? "flex size-8 items-center justify-center rounded-lg text-xs font-extrabold text-white grad-bg shadow-[0_6px_16px_-8px_var(--primary)] transition-transform hover:scale-105"
@@ -515,6 +608,12 @@ export default function TakeExam() {
       </div>
       {/* Exam chrome */}
       <header className="sticky top-0 z-40 border-b border-border/60 glass">
+        {tutorMode && (
+          <div className="flex items-center justify-center gap-2 border-b border-chart-4/25 bg-chart-4/10 px-4 py-1.5 text-center text-xs font-semibold text-chart-4">
+            <GraduationCap className="size-3.5" />
+            {t.tutorMode} — {t.tutorModeBody}
+          </div>
+        )}
         <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <Button
@@ -534,6 +633,19 @@ export default function TakeExam() {
             </div>
           </div>
           <div className="flex items-center gap-3">
+            {timerOn && sectionLeft !== null && (
+              <div className="hidden max-w-[38%] sm:block">
+                <p className="truncate text-[10px] font-bold uppercase tracking-wide text-primary">
+                  {curSection?.title}
+                </p>
+                <p className="text-[10px] text-muted-foreground">
+                  {interpolate(t.sectionOf, {
+                    i: sectionIdx + 1,
+                    n: sections?.length ?? 0,
+                  })}
+                </p>
+              </div>
+            )}
             {timerOn && (
               <div
                 className={
@@ -543,9 +655,13 @@ export default function TakeExam() {
                       ? "rounded-xl bg-chart-3/12 px-3.5 py-1.5 font-mono text-lg font-bold tabular-nums text-chart-3 ring-1 ring-chart-3/25"
                       : "rounded-xl bg-primary/10 px-3.5 py-1.5 font-mono text-lg font-bold tabular-nums text-primary ring-1 ring-primary/20"
                 }
-                title={t.timeLeftLabel}
+                title={sectionLeft !== null ? t.sectionTimeLeft : t.timeLeftLabel}
               >
-                {remaining !== null ? formatTime(remaining) : "--:--"}
+                {sectionLeft !== null
+                  ? formatTime(sectionLeft)
+                  : remaining !== null
+                    ? formatTime(remaining)
+                    : "--:--"}
               </div>
             )}
             <span
@@ -584,6 +700,36 @@ export default function TakeExam() {
 
       <main className="relative z-10 mx-auto grid w-full max-w-5xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[1fr_250px]">
         <div>
+          {sections && curSection && (
+            <div className="mb-4 overflow-hidden rounded-2xl border border-border/60 bg-card/70 backdrop-blur">
+              <div className="flex items-center justify-between gap-3 px-4 py-2.5">
+                <p className="flex min-w-0 items-center gap-2 text-sm font-bold">
+                  <Layers className="size-4 shrink-0 text-primary" />
+                  <span className="truncate">{curSection.title}</span>
+                </p>
+                <span className="shrink-0 rounded-full bg-primary/12 px-2.5 py-0.5 text-[11px] font-semibold text-primary">
+                  {interpolate(t.sectionOf, {
+                    i: sectionIdx + 1,
+                    n: sections.length,
+                  })}
+                </span>
+              </div>
+              <div className="flex gap-1 px-4 pb-3">
+                {sections.map((s, si) => (
+                  <span
+                    key={s.title + si}
+                    className={
+                      si < sectionIdx
+                        ? "h-1.5 flex-1 rounded-full bg-chart-2/60"
+                        : si === sectionIdx
+                          ? "h-1.5 flex-1 rounded-full grad-bg"
+                          : "h-1.5 flex-1 rounded-full bg-muted"
+                    }
+                  />
+                ))}
+              </div>
+            </div>
+          )}
           {viewMode === "slide" ? (
             /* ------------------------------ slide view */
             <AnimatePresence mode="wait">
@@ -783,8 +929,13 @@ export default function TakeExam() {
               {questions.map((qq, i) => {
                 const sel = selectionFor(i);
                 const ord = optionOrder(qq.options.length, settings.shuffleOptions === true, seed + i * 7);
+                const locked = i > maxIndex;
                 return (
-                  <Card key={qq._id} className="card-lift py-0" id={`q-${i}`}>
+                  <Card
+                    key={qq._id}
+                    className={`card-lift py-0 ${locked ? "opacity-45" : ""}`}
+                    id={`q-${i}`}
+                  >
                     <CardContent className="py-5">
                       <div className="flex items-start gap-3">
                         <span
@@ -819,6 +970,7 @@ export default function TakeExam() {
                               }
                               onClick={(e) => {
                                 e.preventDefault();
+                                if (locked) return;
                                 pushUndo(i);
                                 qq.multi === true ? handleToggleMulti(i, oi) : handleSingle(i, oi);
                               }}
@@ -853,7 +1005,7 @@ export default function TakeExam() {
             <div className="mt-5 flex items-center justify-between gap-3">
               <Button
                 variant="outline"
-                onClick={() => setCurrent((c) => Math.max(0, c - 1))}
+                onClick={() => goTo(current - 1)}
                 disabled={current === 0}
                 className="gap-1.5"
               >
@@ -862,29 +1014,38 @@ export default function TakeExam() {
               </Button>
               <div className="no-scrollbar flex max-w-[45%] items-center gap-1.5 overflow-x-auto px-1 py-1">
                 {/* Dot navigation */}
-                {questions.map((_, i) => (
-                  <button
+                {questions.map((_, i) =>
+                  i > maxIndex ? (
+                    <span key={i} className="size-2.5 shrink-0 rounded-full bg-muted/40" />
+                  ) : (
+                    <button
                     key={i}
                     type="button"
                     aria-label={interpolate(t.jumpToQuestion, { n: i + 1 })}
-                    onClick={() => setCurrent(i)}
+                    onClick={() => goTo(i)}
                     className={
                       i === current
                         ? "h-2.5 w-6 rounded-full grad-bg transition-all"
                         : selectionFor(i).length > 0
                           ? "size-2.5 shrink-0 rounded-full bg-primary/45 transition-all hover:bg-primary/70"
                           : "size-2.5 shrink-0 rounded-full bg-muted-foreground/30 transition-all hover:bg-muted-foreground/60"
-                    }
-                  />
-                ))}
+                      }
+                    />
+                  ),
+                )}
               </div>
-              {current < questions.length - 1 ? (
+              {current < maxIndex ? (
                 <Button
-                  onClick={() => setCurrent((c) => Math.min(questions.length - 1, c + 1))}
+                  onClick={() => goTo(current + 1)}
                   className="gap-1.5"
                 >
                   {t.next}
                   <ChevronRight className="size-4 rtl:-scale-x-100" />
+                </Button>
+              ) : current < questions.length - 1 && sections ? (
+                <Button variant="outline" disabled className="gap-1.5">
+                  <Lock className="size-4" />
+                  {t.lockedUntilNextSection}
                 </Button>
               ) : (
                 <Button onClick={() => setConfirmSubmit(true)} className="gap-1.5">
@@ -951,7 +1112,7 @@ export default function TakeExam() {
                   key={i}
                   type="button"
                   onClick={() => {
-                    setCurrent(i);
+                    goTo(i);
                     setReviewOpen(false);
                   }}
                   className={

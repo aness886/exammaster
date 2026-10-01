@@ -48,6 +48,8 @@ import { Link, useParams } from "react-router";
 import { parseQuestionText } from "@/lib/parse-questions";
 
 type Q = {
+  // Present only for questions that already exist server-side.
+  id?: Id<"questions">;
   prompt: string;
   options: string[];
   correct: number[]; // indexes of correct options
@@ -82,6 +84,7 @@ function fromDoc(q: QDoc): Q {
     ? (q.correctIndexes ?? [q.correctIndex])
     : [q.correctIndex];
   return {
+    id: q._id,
     prompt: q.prompt,
     options: [...q.options],
     correct,
@@ -143,6 +146,7 @@ export default function QuestionEditor() {
   );
   const saveQuestions = useMutation(api.exams.saveExamQuestions);
   const setPublished = useMutation(api.exams.setExamPublished);
+  const trashQuestion = useMutation(api.exams.trashQuestion);
 
   const [questions, setQuestions] = useState<Q[] | null>(null);
   const [saving, setSaving] = useState(false);
@@ -206,18 +210,24 @@ export default function QuestionEditor() {
     });
   };
 
-  // Load once when data arrives; afterwards keep local edits.
+  // Load once when data arrives; afterwards keep local edits. Trashed
+  // questions come back from getExam for admins but stay out of the editor
+  // (they are restored from the admin trash tab).
+  const liveDocs = useMemo(
+    () => (examData?.questions ?? []).filter((q) => q.deletedAt === undefined),
+    [examData],
+  );
   useEffect(() => {
-    if (examData && examData.questions && questions === null) {
-      setQuestions(examData.questions.map(fromDoc));
+    if (liveDocs.length > 0 && questions === null) {
+      setQuestions(liveDocs.map(fromDoc));
     }
-  }, [examData, questions]);
+  }, [liveDocs, questions]);
 
   const dirty = useMemo(() => {
-    if (!examData?.questions || !questions) return false;
-    const orig = examData.questions.map(fromDoc);
+    if (liveDocs.length === 0 || !questions) return false;
+    const orig = liveDocs.map(fromDoc);
     return JSON.stringify(orig) !== JSON.stringify(questions);
-  }, [examData, questions]);
+  }, [liveDocs, questions]);
 
   const patch = (i: number, partial: Partial<Q>) => {
     setQuestions((qs) => qs && qs.map((q, j) => (j === i ? { ...q, ...partial } : q)));
@@ -816,6 +826,10 @@ export default function QuestionEditor() {
             <AlertDialogCancel>{t.cancel}</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => {
+                const id = questions?.[confirmDelete ?? -1]?.id;
+                // A question that already exists server-side goes to the trash
+                // (recoverable); a brand-new local one just disappears.
+                if (id) void trashQuestion({ questionId: id }).catch(() => {});
                 setQuestions((qs) => qs && qs.filter((_, j) => j !== confirmDelete));
                 setConfirmDelete(null);
               }}
