@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from "convex/react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
 import { api } from "@/convex/_generated/api";
@@ -53,6 +53,21 @@ export default function ExamDetail() {
   const [viewChoice, setViewChoice] = useState<"slide" | "list">("slide");
   const [timeChoice, setTimeChoice] = useState<"countdown" | "stopwatch">("countdown");
   const [minutes, setMinutes] = useState(0);
+
+  // Seed the start screen from the admin's defaults. Must live above the early
+  // returns below — hooks can't be added conditionally once data has loaded.
+  // Guarded by the exam id so a background refetch can't wipe a choice the
+  // student just made.
+  const seededFor = useRef<string | null>(null);
+  useEffect(() => {
+    const exam = data && !("locked" in data) ? data.exam : null;
+    if (!exam || seededFor.current === exam._id) return;
+    seededFor.current = exam._id;
+    const s = exam.settings ?? {};
+    setViewChoice(s.viewMode === "list" ? "list" : "slide");
+    setTimeChoice(s.timerEnabled === false ? "stopwatch" : "countdown");
+    setMinutes(exam.durationMinutes || 30);
+  }, [data]);
 
   const startExam = async (mode: "exam" | "practice" = "exam") => {
     if (!examId) return;
@@ -110,14 +125,6 @@ export default function ExamDetail() {
   const settings = exam.settings ?? {};
   const hasMulti = questions.some((q) => q.multi === true);
   const isRetryWrong = !!retryWrongParam;
-
-  // Seed the start screen from the admin's defaults the first time it renders.
-  useEffect(() => {
-    setViewChoice(settings.viewMode === "list" ? "list" : "slide");
-    setTimeChoice(settings.timerEnabled === false ? "stopwatch" : "countdown");
-    setMinutes(exam.durationMinutes || 30);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [exam._id]);
 
   const summaryItems: { icon: React.ComponentType<{ className?: string }>; label: string }[] = [
     {
