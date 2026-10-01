@@ -663,8 +663,46 @@ export const saveAnswer = mutation({
 const DEFAULT_POINTS = 1;
 
 /** Correct option indexes of a question (handles multi-answer). */
-function correctSet(q: Doc<"questions">): Set<number> {
-  if (q.multi && q.correctIndexes && q.correctIndexes.length > 0) {
+const DAY = 24 * 60 * 60 * 1000;
+/** Intervals in days: a clean answer walks up this ladder, a miss resets to 0. */
+const REVIEW_LADDER = [1, 3, 7, 16, 35];
+
+/**
+ * Upsert one question's spaced-repetition state. Called on every graded paper,
+ * so the notebook and the review schedule stay in step with real performance.
+ */
+async function scheduleReview(
+  ctx: { db: any },
+  userId: Id<"users">,
+  questionId: Id<"questions">,
+  examId: Id<"exams">,
+  wasCorrect: boolean,
+  now: number,
+) {
+  const existing = await ctx.db
+    .query("reviewStates")
+    .withIndex("by_user_question", (q) => q.eq("userId", userId).eq("questionId", questionId))
+    .first();
+  const streak = wasCorrect ? (existing?.streak ?? 0) + 1 : 0;
+  const step = wasCorrect
+    ? Math.min(streak - 1, REVIEW_LADDER.length - 1)
+    : 0;
+  const intervalDays = wasCorrect ? REVIEW_LADDER[step] : REVIEW_LADDER[0];
+  const doc = {
+    userId,
+    questionId,
+    examId,
+    misses: (existing?.misses ?? 0) + (wasCorrect ? 0 : 1),
+    streak,
+    intervalDays,
+    nextReviewAt: now + intervalDays * DAY,
+    lastGradedAt: now,
+  };
+  if (existing) await ctx.db.patch(existing._id, doc);
+  else await ctx.db.insert("reviewStates", doc);
+}
+
+function correctSet(q: Doc<"questions">): Set<number> {  if (q.multi && q.correctIndexes && q.correctIndexes.length > 0) {
     return new Set(q.correctIndexes);
   }
   return new Set([q.correctIndex]);
@@ -736,7 +774,11 @@ export const submitAttempt = mutation({
     const sets = attempt.answerSets ?? attempt.answers.map((a) => (a == null ? [] : [a]));
 
     let earnedPoints = 0;
-    const perQuestion: { earned: number; status: "correct" | "partial" | "wrong" | "unanswered" }[] = [];
+    const perQuestion: {
+      earned: number;
+      points: number;
+      status: "correct" | "partial" | "wrong" | "unanswered";
+    }[] = [];
     const wrongQuestionIds: Id<"questions">[] = [];
     let correctCount = 0;
 
@@ -750,8 +792,9 @@ export const submitAttempt = mutation({
     for (let i = 0; i < questions.length; i++) {
       const q = questions[i];
       const { earned, status } = gradeQuestion(q, sets[i] ?? []);
+      const points = Math.round(earned * share * 100) / 100;
       earnedPoints += earned * share;
-      perQuestion.push({ earned, status });
+      perQuestion.push({ earned, points, status });
       if (status === "correct") correctCount++;
       if (status === "wrong" || status === "partial") wrongQuestionIds.push(q._id);
     }
@@ -770,6 +813,15 @@ export const submitAttempt = mutation({
       wrongQuestionIds,
       mode: attempt.mode ?? "exam",
     });
+
+    // Spaced repetition: a miss resets the interval, a clean answer grows it.
+    const now = Date.now();
+    for (let i = 0; i < questions.length; i++) {
+      const q = questions[i];
+      const status = perQuestion[i].status;
+      if (status === "unanswered") continue;
+      await scheduleReview(ctx, userId, q._id, attempt.examId, status === "correct", now);
+    }
     void correctCount;
   },
 });

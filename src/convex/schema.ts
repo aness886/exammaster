@@ -249,6 +249,43 @@ const schema = defineSchema(
       .index("by_user", ["userId"])
       .index("by_user_question", ["userId", "questionId"]),
 
+    // Per-student spaced-repetition state for one question, written every time
+    // a paper is graded. Drives the "Missed questions" notebook and the review
+    // schedule shown on the dashboard.
+    reviewStates: defineTable({
+      userId: v.id("users"),
+      questionId: v.id("questions"),
+      examId: v.id("exams"),
+      // How many graded papers this question got wrong or only partly right.
+      misses: v.number(),
+      // Consecutive clean answers, which lengthens the interval.
+      streak: v.number(),
+      // Current interval in days.
+      intervalDays: v.number(),
+      // Unix ms when the question comes up for review again.
+      nextReviewAt: v.number(),
+      lastGradedAt: v.number(),
+    })
+      .index("by_user", ["userId"])
+      .index("by_user_question", ["userId", "questionId"])
+      .index("by_user_due", ["userId", "nextReviewAt"]),
+
+    // A student flagging a question as faulty (bad key, typo, ambiguous).
+    questionReports: defineTable({
+      questionId: v.id("questions"),
+      examId: v.id("exams"),
+      userId: v.id("users"),
+      reason: v.optional(v.string()),
+      // What the student had picked, so the admin can judge the dispute.
+      chosen: v.optional(v.array(v.number())),
+      createdAt: v.number(),
+      status: v.union(v.literal("open"), v.literal("resolved")),
+      resolvedAt: v.optional(v.number()),
+    })
+      .index("by_question", ["questionId"])
+      .index("by_status", ["status"])
+      .index("by_exam", ["examId"]),
+
     // Semester pass purchases.
     payments: defineTable({
       userId: v.id("users"),
