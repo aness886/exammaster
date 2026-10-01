@@ -6,39 +6,162 @@
   <link rel="icon" type="image/svg+xml" href="/brand-mark.svg?v=2" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="QuizPharm — timed MCQ exam practice for pharmacy students." />
   <meta name="theme-color" content="#123260" />
   <link rel="apple-touch-icon" href="/brand-mark.svg" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="QuizPharm" />
 
-  <!-- Open Graph / social share -->
+  <!-- Canonical + hreflang: one URL per locale, so the canonical URL is the
+       only indexable variant and no hreflang alternates are declared. -->
+  <link rel="canonical" href="https://quizpharm.vercel.app/" />
+
+  <meta
+    name="description"
+    content="QuizPharm is the timed MCQ exam simulator for Algerian pharmacy students: full concours papers with per-section timers, instant-feedback practice mode, flashcards from your weakest questions, bookmarks, progress analytics and leaderboards. One semester pass for 350 DZD."
+  />
+  <meta name="keywords"
+    content="pharmacy MCQ, QCM pharmacie, concours pharmacie, timed MCQ exam, pharmacy flashcards, Algérie" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="QuizPharm" />
+
+  <!-- Open Graph / social share (absolute URLs: Facebook, WhatsApp and
+       Telegram need fully-qualified image/link URLs to render a preview). -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="QuizPharm" />
-  <meta property="og:url" content="/" />
-  <meta property="og:title" content="QuizPharm — Timed MCQ Exam Simulator" />
+  <meta property="og:url" content="https://quizpharm.vercel.app/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="QuizPharm — Timed MCQ Exam Simulator for Pharmacy Students" />
   <meta
     property="og:description"
-    content="Practise pharmacy MCQs under real exam conditions. Timed mocks, instant feedback, flashcards and a 350 DZD semester pass."
+    content="Practise pharmacy MCQs under real exam conditions: timed concours papers with per-section timers, instant-feedback practice mode, flashcards built from your weakest questions, bookmarks and progress analytics. 350 DZD per semester pass."
   />
-  <meta property="og:image" content="/og-image.png" />
+  <meta property="og:image" content="https://quizpharm.vercel.app/og-image.png" />
+  <meta property="og:image:secure_url" content="https://quizpharm.vercel.app/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="QuizPharm — MCQ exam practice for pharmacy students" />
+  <meta property="og:image:alt"
+    content="QuizPharm — timed MCQ exam practice for pharmacy students" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="QuizPharm — Timed MCQ Exam Simulator" />
+  <meta name="twitter:title" content="QuizPharm — Timed MCQ Exam Simulator for Pharmacy Students" />
   <meta
     name="twitter:description"
-    content="Timed pharmacy MCQ mocks, instant feedback and flashcards. 350 DZD per semester."
+    content="Timed pharmacy MCQ mocks with per-section timers, instant feedback, flashcards from your weakest questions and full progress analytics. 350 DZD per semester."
   />
-  <meta name="twitter:image" content="/og-image.png" />
-  <title>QuizPharm — Timed MCQ Exam Simulator</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+  <meta name="twitter:image" content="https://quizpharm.vercel.app/og-image.png" />
+  <meta name="twitter:image:alt" content="QuizPharm — MCQ exam practice for pharmacy students" />
+
+  <title>QuizPharm — Timed MCQ Exam Simulator for Pharmacy Students</title>
+
+  <!-- Structured data so search engines understand the product. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalApplication",
+    "name": "QuizPharm",
+    "url": "https://quizpharm.vercel.app/",
+    "inLanguage": ["en", "fr", "ar"],
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any (web, mobile web)",
+    "description": "Timed MCQ exam practice for pharmacy students: concours-style papers with per-section timers, instant-feedback practice mode, flashcards, bookmarks and progress analytics.",
+    "image": "https://quizpharm.vercel.app/og-image.png",
+    "logo": "https://quizpharm.vercel.app/brand-mark.svg",
+    "offers": {
+      "@type": "Offer",
+      "price": "350",
+      "priceCurrency": "DZD",
+      "availability": "https://schema.org/InStock"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is QuizPharm?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "QuizPharm is a timed MCQ exam simulator for Algerian pharmacy students. It serves concours papers year by year with per-section timers, a practice mode with instant feedback, flashcards built from your weakest questions, bookmarks and progress analytics."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does a semester pass cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "One semester pass costs 350 DZD and unlocks every paper on the platform for the whole semester."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which file formats can I import questions from?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Questions can be imported from PDF, Word (.docx/.doc), HTML, CSV/TSV, Excel and plain text files, with an automatic column mapper for tables."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Minimal styling for the pre-rendered copy below. React replaces #root on
+       boot, so these rules only apply for crawlers and the first paint. -->
+  <style>
+    .pr {
+      max-width: 46rem;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 3rem;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #0f1b2d;
+      line-height: 1.6;
+    }
+    .pr-badge {
+      display: inline-block;
+      background: #e8f0fb;
+      color: #123260;
+      border-radius: 999px;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .pr h1 {
+      font-size: clamp(1.9rem, 5vw, 2.75rem);
+      line-height: 1.15;
+      margin: 1.25rem 0 0.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .pr p.lead { font-size: 1.05rem; color: #43536b; }
+    .pr ul { padding-left: 1.1rem; color: #2c3a4f; }
+    .pr li { margin: 0.35rem 0; }
+    .pr-cta { margin: 1.75rem 0; display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .pr-cta a {
+      display: inline-block;
+      border-radius: 0.75rem;
+      padding: 0.7rem 1.25rem;
+      font-weight: 700;
+      text-decoration: none;
+      background: #123260; color: #fff;
+    }
+    .pr-cta a.alt { background: #eef3f9; color: #123260; }
+    .pr small { color: #64748b; }
+    @media (prefers-color-scheme: dark) {
+      .pr { color: #e7eefb; }
+      .pr p.lead, .pr li { color: #b8c6da; }
+      .pr-badge { background: #16304f; color: #cfe0f7; }
+      .pr-cta a.alt { background: #17263a; color: #cfe0f7; }
+      .pr small { color: #8fa3bd; }
+    }
+  </style>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
 </head>
 
 
@@ -57,7 +180,32 @@
       } catch (e) {}
     })();
   </script>
-  <div id="root"></div>
+  <div id="root">
+    <!-- Server-side copy so search engines and link scrapers see real content
+         instead of an empty shell. React replaces it as soon as it mounts. -->
+    <div class="pr">
+      <span class="pr-badge">For pharmacy university students</span>
+      <h1>QuizPharm — Timed MCQ Exam Simulator for Pharmacy Students</h1>
+      <p class="lead">
+        Practise pharmacy MCQs under real exam conditions: timed concours papers with
+        per-section timers, instant-feedback practice mode, flashcards built from your
+        weakest questions, bookmarks and progress analytics. English, French and
+        Arabic — one semester pass for 350&nbsp;DZD.
+      </p>
+      <ul>
+        <li>Timed exam mode with per-section countdowns and strict marking</li>
+        <li>Practice mode with instant feedback and explanations after each question</li>
+        <li>Flashcards from the questions you get wrong most</li>
+        <li>Progress analytics: score trends, accuracy by paper and by topic</li>
+        <li>Import your own QCMs from PDF, Word, HTML, CSV or Excel</li>
+      </ul>
+      <div class="pr-cta">
+        <a href="/auth">Get started</a>
+        <a class="alt" href="/pricing">Get the semester pass — 350 DZD</a>
+      </div>
+      <small>QuizPharm · MCQ exam practice for pharmacy students in Algeria.</small>
+    </div>
+  </div>
   <script type="module" src="/src/main.tsx"></script>
 </body>
 
