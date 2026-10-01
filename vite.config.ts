@@ -5,14 +5,9 @@ import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 
 // https://vite.dev/config/
-export default defineConfig(({ command }) => {
-  // The Vly plugin only makes sense inside the Freebuff preview runtime
-  // (it injects the VlyToolbar). It is skipped for production/CI builds so
-  // the project can be deployed to a normal host like Vercel.
-  const useVly = process.env.VLY_PREVIEW === "true";
-
+export default defineConfig(() => {
   return {
-    plugins: [vlyPlugin(), react(), ...(useVly ? [] : []), tailwindcss()],
+    plugins: [vlyPlugin(), react(), tailwindcss()],
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "./src"),
@@ -21,7 +16,7 @@ export default defineConfig(({ command }) => {
       // Without this, duplicate React copies trigger "Invalid hook call".
       dedupe: ["react", "react/jsx-runtime", "react-dom", "react-dom/client"],
     },
-    define: command === "serve" ? {} : {},
+    define: {},
     build: {
       // Source maps for readable production stack traces.
       sourcemap: true,
@@ -76,7 +71,7 @@ export default defineConfig(({ command }) => {
       // Target modern browsers for better optimization
       target: 'esnext',
       // Minify options - using esbuild for speed
-      minify: 'esbuild',
+      minify: 'esbuild' as const,
     },
     optimizeDeps: {
       // Only scan the app entry HTML; avoids crawling unrelated *.html files
@@ -95,6 +90,7 @@ export default defineConfig(({ command }) => {
       // Bind to all interfaces so the browser runtime's server-ready event fires.
       host: true,
       port: 5173,
+      hmr: false,
     },
   };
 });

@@ -6,7 +6,7 @@
  * call directly with `fetch` — no extra dependency, and with no
  * `RESEND_API_KEY` configured the job resolves to a no-op instead of throwing.
  */
-import { action, internalQuery } from "./_generated/server";
+import { action, internalAction, internalQuery } from "./_generated/server";
 import { v } from "convex/values";
 import { internal } from "./_generated/api";
 import type { Doc, Id } from "./_generated/dataModel";
@@ -139,7 +139,7 @@ async function sendReminderEmail(row: ReminderRow): Promise<boolean> {
 }
 
 /** Called by the cron. Public action so Convex can schedule it unauthenticated. */
-export const runWeeklyReminders = action({
+export const runWeeklyReminders = internalAction({
   args: {},
   handler: async (ctx): Promise<{ sent: number; skipped: boolean; reason?: string }> => {
     if (!process.env.RESEND_API_KEY) {
