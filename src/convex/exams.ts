@@ -370,13 +370,21 @@ export const startAttempt = mutation({
     const sameSetup =
       (existing?.viewMode ?? "slide") === chosenView &&
       (existing?.timeMode ?? "countdown") === chosenTime;
+    // Never resume a run that already carries grading data — otherwise the
+    // student would come back to a paper whose answers are revealed.
+    const ungraded =
+      existing !== null &&
+      existing !== undefined &&
+      existing.submittedAt === undefined &&
+      (existing.perQuestion?.length ?? 0) === 0;
     if (
       !questionIds &&
       existing &&
       existing.status === "in_progress" &&
       existing.endsAt > Date.now() &&
       sameMode &&
-      sameSetup
+      sameSetup &&
+      ungraded
     ) {
       const snapshot = existing.questionIds ?? [];
       let stillValid = snapshot.length > 0;

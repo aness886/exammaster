@@ -339,12 +339,14 @@ export default function TakeExam() {
   };
 
   const handleSingle = (index: number, choice: number | null) => {
-    if (!attemptId || !attempt || attempt.status !== "in_progress" || paused) return;
+    if (!attemptId || !attempt || attempt.status !== "in_progress") return;
+    if (stopwatch && paused) return;
     persist(index, { choice });
   };
 
   const handleToggleMulti = (index: number, choice: number) => {
-    if (!attemptId || !attempt || attempt.status !== "in_progress" || paused) return;
+    if (!attemptId || !attempt || attempt.status !== "in_progress") return;
+    if (stopwatch && paused) return;
     const cur = selectionFor(index);
     const next = cur.includes(choice)
       ? cur.filter((c) => c !== choice)
@@ -488,7 +490,15 @@ export default function TakeExam() {
   const selected = selectionFor(current);
 
   const hasMulti = questions.some((qq) => qq.multi === true);
-  const instantResult = instantFeedback && perQuestion?.[current];
+  // A finished run or a paused stopwatch is the only thing that locks answers.
+  const answersLocked =
+    attempt.status !== "in_progress" || (stopwatch && paused);
+  // The key is revealed only in practice mode, and only after the student has
+  // actually answered that question — never in exam mode.
+  const instantResult =
+    instantFeedback && runMode === "practice" && !answersLocked && selected.length > 0
+      ? perQuestion?.[current]
+      : undefined;
 
   const navigator = (
     <aside className="lg:sticky lg:top-24 lg:self-start">
@@ -905,9 +915,7 @@ export default function TakeExam() {
                 <div className="mt-6 space-y-2.5">
                   {order.map((oi) => {
                     const isSel = selected.includes(oi);
-                    const revealed =
-                      instantResult != null &&
-                      (settings.gradingMode !== "strict" || true);
+                    const revealed = instantResult != null;
                     const isKey =
                       revealed &&
                       (q.multi
@@ -928,7 +936,7 @@ export default function TakeExam() {
                         }
                         onClick={(e) => {
                           e.preventDefault();
-                          if (instantResult != null) return; // locked after feedback
+                          if (answersLocked) return;
                           pushUndo(current);
                           q.multi === true ? handleToggleMulti(current, oi) : handleSingle(current, oi);
                         }}
