@@ -256,7 +256,7 @@ const en = {
   yourAnswer: "Your answer",
   youSkipped: "You skipped this question.",
   explanation: "Explanation:",
-  timeUsed: "Time used: {m}m {s}s of {total}m",
+  timeUsed: "Time used: {m}m {s}s",
 
   // ---------------------------------------------------------------- pricing
   onePaymentSemester: "One payment, one semester",
@@ -361,6 +361,9 @@ const en = {
   instantFeedbackLabel: "Instant feedback (practice mode)",
   instantFeedbackHint: "On = correct answer shown after each question. Off = results at the end (exam mode).",
   gradingLabel: "Grading",
+  gradingAutoBody:
+    "Automatic: the 20 points are split equally between the questions (10 questions → 2 points each), and each question's points are divided by the number of correct propositions.",
+  gradingAutoShort: "Automatic split",
   gradingStrict: "Strict — exact match only",
   gradingPartial: "Partial credit (default)",
   gradingNegative: "Negative marking",
@@ -655,6 +658,9 @@ const en = {
   placeholderQuestion: "Placeholder — replace me in the question editor",
   placeholderOptionA: "Option A",
   placeholderOptionB: "Option B",
+  placeholderOptionC: "Option C",
+  placeholderOptionD: "Option D",
+  placeholderOptionE: "Option E",
   receipt: "Receipt",
   downloadReceipt: "Download receipt",
   receiptNo: "Receipt no.",
@@ -1160,7 +1166,7 @@ const fr: Dict = {
   yourAnswer: "Votre réponse",
   youSkipped: "Vous avez ignoré cette question.",
   explanation: "Explication :",
-  timeUsed: "Temps utilisé : {m} min {s} s sur {total} min",
+  timeUsed: "Temps utilisé : {m} min {s} s",
 
   // ---------------------------------------------------------------- pricing
   onePaymentSemester: "Un paiement, un semestre",
@@ -1266,6 +1272,9 @@ const fr: Dict = {
   instantFeedbackLabel: "Feedback instantané (mode entraînement)",
   instantFeedbackHint: "Activé = bonne réponse affichée après chaque question. Désactivé = résultats à la fin (mode examen).",
   gradingLabel: "Notation",
+  gradingAutoBody:
+    "Automatique : les 20 points sont répartis également entre les questions (10 questions → 2 points chacune), et les points de chaque question sont divisés par le nombre de propositions justes.",
+  gradingAutoShort: "Répartition auto",
   gradingStrict: "Stricte — correspondance exacte uniquement",
   gradingPartial: "Crédit partiel (défaut)",
   gradingNegative: "Points négatifs",
@@ -1560,6 +1569,9 @@ const fr: Dict = {
   placeholderQuestion: "Exemple — à remplacer dans l'éditeur de questions",
   placeholderOptionA: "Option A",
   placeholderOptionB: "Option B",
+  placeholderOptionC: "Option C",
+  placeholderOptionD: "Option D",
+  placeholderOptionE: "Option E",
   receipt: "Reçu",
   downloadReceipt: "Télécharger le reçu",
   receiptNo: "Reçu n°",
@@ -2059,7 +2071,7 @@ const ar: Dict = {
   yourAnswer: "إجابتك",
   youSkipped: "لقد تخطّيت هذا السؤال.",
   explanation: "الشرح:",
-  timeUsed: "الوقت المستخدم: {m} د {s} ث من {total} د",
+  timeUsed: "الوقت المستخدم: {m} د {s} ث",
 
 
   // ---------------------------------------------------------------- pricing
@@ -2165,6 +2177,9 @@ const ar: Dict = {
   instantFeedbackLabel: "تغذية فورية (وضع التدريب)",
   instantFeedbackHint: "مفعّلة = تظهر الإجابة الصحيحة بعد كل سؤال. معطّلة = النتائج في النهاية (وضع الامتحان).",
   gradingLabel: "التصحيح",
+  gradingAutoBody:
+    "تلقائي: تتوزّع 20 نقطة بالتساوي على الأسئلة (10 أسئلة ← نقطتان لكل سؤال)، وتُقسَّم نقاط كل سؤال على عدد الخيارات الصحيحة.",
+  gradingAutoShort: "توزيع تلقائي",
   gradingStrict: "صارم — مطابقة تامة فقط",
   gradingPartial: "درجة جزئية (افتراضي)",
   gradingNegative: "تصحيح بالعقوبات",
@@ -2459,6 +2474,9 @@ const ar: Dict = {
   placeholderQuestion: "نموذج — استبدله في محرر الأسئلة",
   placeholderOptionA: "الخيار أ",
   placeholderOptionB: "الخيار ب",
+  placeholderOptionC: "الخيار ج",
+  placeholderOptionD: "الخيار د",
+  placeholderOptionE: "الخيار ه",
   receipt: "الإيصال",
   downloadReceipt: "تحميل الإيصال",
   receiptNo: "رقم الإيصال",

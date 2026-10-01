@@ -72,7 +72,7 @@ const DEFAULT_SETTINGS: {
   shuffleOptions: boolean;
   randomCount: number;
   instantFeedback: boolean;
-  gradingMode: "strict" | "partial" | "negative";
+  gradingMode: "partial";
   penalty: number;
   passMark: number;
 } = {
@@ -83,7 +83,7 @@ const DEFAULT_SETTINGS: {
   randomCount: 0,
   instantFeedback: false,
   gradingMode: "partial",
-  penalty: 0.5,
+  penalty: 0,
   passMark: 10,
 };
 
@@ -263,7 +263,13 @@ export default function ModulePage() {
         questions: [
           {
             prompt: t.placeholderQuestion,
-            options: [t.placeholderOptionA, t.placeholderOptionB],
+            options: [
+              t.placeholderOptionA,
+              t.placeholderOptionB,
+              t.placeholderOptionC,
+              t.placeholderOptionD,
+              t.placeholderOptionE,
+            ],
             correctIndex: 0,
           },
         ],
@@ -1117,48 +1123,10 @@ export default function ModulePage() {
             </label>
             <div>
               <p className="text-sm font-medium">{t.gradingLabel}</p>
-              <div className="mt-2 space-y-2">
-                {(
-                  [
-                    ["strict", t.gradingStrict],
-                    ["partial", t.gradingPartial],
-                    ["negative", t.gradingNegative],
-                  ] as const
-                ).map(([mode, label]) => (
-                  <button
-                    key={mode}
-                    type="button"
-                    onClick={() => setSettings((s) => ({ ...s, gradingMode: mode }))}
-                    className={
-                      settings.gradingMode === mode
-                        ? "block w-full rounded-xl border-2 border-primary bg-primary/5 px-3 py-2.5 text-start text-sm font-medium"
-                        : "block w-full rounded-xl border border-border px-3 py-2.5 text-start text-sm transition-colors hover:bg-accent/50"
-                    }
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
+              <p className="mt-1.5 rounded-xl bg-muted/50 px-3 py-2.5 text-xs text-muted-foreground">
+                {t.gradingAutoBody}
+              </p>
             </div>
-            {settings.gradingMode === "negative" && (
-              <label className="block text-sm font-medium text-muted-foreground">
-                {t.penaltyLabel}
-                <Input
-                  type="number"
-                  step="0.1"
-                  min={0}
-                  max={1}
-                  value={settings.penalty}
-                  onChange={(e) =>
-                    setSettings((s) => ({
-                      ...s,
-                      penalty: Math.min(1, Math.max(0, Number(e.target.value) || 0)),
-                    }))
-                  }
-                  className="mt-1"
-                />
-              </label>
-            )}
             <label className="block text-sm font-medium text-muted-foreground">
               {t.passMarkLabel}
               <Input

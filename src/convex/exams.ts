@@ -563,40 +563,27 @@ function correctSet(q: Doc<"questions">): Set<number> {
 }
 
 /**
- * Grade one question under the exam's grading mode. Returns the fraction of
- * the question's points earned (0..1), clamped at 0 (never negative overall).
+ * Grade one question as a fraction of its share of the 20 points.
  *
- * - strict: full point only if the selected set exactly matches the correct set.
- * - partial (default): correct ∩ wrong − wrong selected, over total correct,
- *   clamped to [0,1]. Single-answer questions degrade to right/wrong.
- * - negative: like partial but each wrong option costs an extra configurable
- *   penalty fraction; still floored at 0.
+ * A paper of N questions splits the 20 points equally, so each question is
+ * worth 20/N (10 questions → 2 points each, 20 questions → 1 point each).
+ * Inside a question that share is split across the number of correct
+ * propositions: with 3 correct options, picking one earns 1/3 of the
+ * question, and with 4 correct options picking one earns 1/4. Extra wrong
+ * picks never subtract.
  */
 function gradeQuestion(
   q: Doc<"questions">,
   selected: number[],
-  mode: "strict" | "partial" | "negative",
-  penalty: number,
 ): { earned: number; status: "correct" | "partial" | "wrong" | "unanswered" } {
   const key = correctSet(q);
   const chosen = new Set(selected.filter((c) => c >= 0 && c < q.options.length));
   if (chosen.size === 0) return { earned: 0, status: "unanswered" };
 
-  let earned: number;
-  if (mode === "strict") {
-    const exact =
-      chosen.size === key.size && [...chosen].every((c) => key.has(c));
-    earned = exact ? 1 : 0;
-  } else {
-    let hit = 0;
-    let miss = 0;
-    for (const c of chosen) key.has(c) ? hit++ : miss++;
-    earned = (hit - miss) / key.size;
-    if (mode === "negative" && miss > 0) {
-      earned -= miss * penalty;
-    }
-  }
-  earned = Math.max(0, Math.min(1, earned));
+  // One share per correct proposition; wrong picks simply don't add anything.
+  let hit = 0;
+  for (const c of chosen) if (key.has(c)) hit += 1;
+  const earned = Math.max(0, Math.min(1, hit / key.size));
   return {
     earned,
     status: earned >= 1 ? "correct" : earned > 0 ? "partial" : "wrong",
@@ -613,9 +600,6 @@ export const submitAttempt = mutation({
     if (attempt.status === "submitted") return;
 
     const exam = await ctx.db.get(attempt.examId);
-    const settings = exam?.settings ?? {};
-    const mode = settings.gradingMode ?? "partial";
-    const penalty = typeof settings.penalty === "number" ? settings.penalty : 0;
 
     // Load the exact question snapshot taken at start (stable even if the
     // exam is edited later).
@@ -639,24 +623,28 @@ export const submitAttempt = mutation({
     const sets = attempt.answerSets ?? attempt.answers.map((a) => (a == null ? [] : [a]));
 
     let earnedPoints = 0;
-    let totalPoints = 0;
     const perQuestion: { earned: number; status: "correct" | "partial" | "wrong" | "unanswered" }[] = [];
     const wrongQuestionIds: Id<"questions">[] = [];
     let correctCount = 0;
 
+    // The 20 points are split equally across the questions: a paper of 10
+    // questions is worth 2 points each, 20 questions 1 point each. Inside a
+    // question, that share is divided by the number of correct propositions.
+    const count = questions.length;
+    const share = count > 0 ? 20 / count : 0;
+    const totalPoints = 20;
+
     for (let i = 0; i < questions.length; i++) {
       const q = questions[i];
-      const pts = typeof q.points === "number" && q.points > 0 ? q.points : DEFAULT_POINTS;
-      totalPoints += pts;
-      const { earned, status } = gradeQuestion(q, sets[i] ?? [], mode, penalty);
-      earnedPoints += earned * pts;
+      const { earned, status } = gradeQuestion(q, sets[i] ?? []);
+      earnedPoints += earned * share;
       perQuestion.push({ earned, status });
       if (status === "correct") correctCount++;
       if (status === "wrong" || status === "partial") wrongQuestionIds.push(q._id);
     }
 
-    const mark20 = totalPoints > 0 ? (earnedPoints / totalPoints) * 20 : 0;
-    const pct = totalPoints > 0 ? Math.round((earnedPoints / totalPoints) * 100) : 0;
+    const mark20 = count > 0 ? earnedPoints : 0;
+    const pct = count > 0 ? Math.round((earnedPoints / 20) * 100) : 0;
 
     await ctx.db.patch(attemptId, {
       status: "submitted",

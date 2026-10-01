@@ -133,12 +133,7 @@ export default function ExamDetail() {
       : { icon: EyeOff, label: t.feedbackEnd },
     {
       icon: Target,
-      label:
-        settings.gradingMode === "strict"
-          ? t.gradingStrictShort
-          : settings.gradingMode === "negative"
-            ? t.gradingNegativeShort
-            : t.gradingPartialShort,
+      label: t.gradingAutoShort,
     },
   ];
 

@@ -75,7 +75,8 @@ const LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"] as const;
 function blankQuestion(): Q {
   return {
     prompt: "",
-    options: ["", ""],
+    // Five propositions by default (A–E).
+    options: ["", "", "", "", ""],
     correct: [],
     multi: false,
     explanation: "",
@@ -393,7 +394,6 @@ export default function QuestionEditor() {
           multi: q.multi,
           explanation: q.explanation || undefined,
           difficulty: q.difficulty || undefined,
-          points: q.points,
           tags: q.tags.length ? q.tags : undefined,
         })),
       });
@@ -779,16 +779,6 @@ export default function QuestionEditor() {
                         <SelectItem value="hard">{t.diffHard}</SelectItem>
                       </SelectContent>
                     </Select>
-                  </div>
-                  <div>
-                    <p className="text-xs font-medium text-muted-foreground">{t.pointsLabel}</p>
-                    <Input
-                      type="number"
-                      min={1}
-                      value={q.points}
-                      onChange={(e) => patch(i, { points: Math.max(1, Number(e.target.value) || 1) })}
-                      className="mt-1 h-9"
-                    />
                   </div>
                   <div className="flex items-end">
                     <Badge variant={isKeyCount(q) > 0 ? "secondary" : "outline"}>
