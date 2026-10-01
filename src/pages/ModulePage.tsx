@@ -1312,7 +1312,13 @@ export default function ModulePage() {
             <AlertDialogCancel>{t.cancel}</AlertDialogCancel>
             <AlertDialogAction
               onClick={async () => {
-                if (deleteId) await trashExam({ examId: deleteId as Id<"exams"> });
+                if (!deleteId) return;
+                try {
+                  await trashExam({ examId: deleteId as Id<"exams"> });
+                  toast.success(t.moveToTrashDone);
+                } catch (err) {
+                  toast.error(err instanceof Error ? err.message : String(err));
+                }
                 setDeleteId(null);
               }}
             >

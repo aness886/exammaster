@@ -151,6 +151,9 @@ export const trashExam = mutation({
     if (!me || me.user.appRole !== "admin") {
       throw new Error("Only the admin can delete exams.");
     }
+    const exam = await ctx.db.get(examId);
+    if (!exam) throw new Error("Exam not found");
+    if (exam.deletedAt !== undefined) return;
     await ctx.db.patch(examId, { deletedAt: Date.now(), published: false });
   },
 });
@@ -713,6 +716,7 @@ export const removeYear = mutation({
       .withIndex("by_year_id", (q) => q.eq("yearId", yearId))
       .collect()) {
       await removeExamCascade(ctx, m._id);
+      await removeTermsCascade(ctx, m._id);
       await ctx.db.delete(m._id);
     }
     await ctx.db.delete(yearId);
@@ -861,6 +865,22 @@ async function removeExamCascade(ctx: any, moduleId: Id<"modules">) {
     .query("exams")
     .filter((q: any) => q.eq(q.field("moduleId"), moduleId))
     .collect();
+  // Bookmarks and notes point at questions/exams; drop them with the content so
+  // no dangling ids are left behind.
+  for (const exam of exams) {
+    for (const b of await ctx.db
+      .query("bookmarks")
+      .filter((q: any) => q.eq(q.field("examId"), exam._id))
+      .collect()) {
+      await ctx.db.delete(b._id);
+    }
+    for (const n of await ctx.db
+      .query("questionNotes")
+      .filter((q: any) => q.eq(q.field("examId"), exam._id))
+      .collect()) {
+      await ctx.db.delete(n._id);
+    }
+  }
   for (const exam of exams) {
     for (const q of await ctx.db
       .query("questions")
@@ -1070,8 +1090,11 @@ export const getModule = query({
       .query("exams")
       .filter((q: any) => q.eq(q.field("moduleId"), moduleId))
       .collect();
+    // Trashed papers are gone from the module for everyone: they stay
+    // recoverable from the admin trash tab only.
+    const live = exams.filter((e: any) => e.deletedAt === undefined);
     // Manual `order` first (admin drag & drop), newest-first as the fallback.
-    const sorted = exams.sort((a: any, b: any) => {
+    const sorted = live.sort((a: any, b: any) => {
       const ao = typeof a.order === "number" ? a.order : Number.MAX_SAFE_INTEGER;
       const bo = typeof b.order === "number" ? b.order : Number.MAX_SAFE_INTEGER;
       if (ao !== bo) return ao - bo;

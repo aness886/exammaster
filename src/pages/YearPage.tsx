@@ -252,7 +252,13 @@ export default function YearPage() {
             <AlertDialogCancel>{t.cancel}</AlertDialogCancel>
             <AlertDialogAction
               onClick={async () => {
-                if (deleteId) await removeModule({ moduleId: deleteId });
+                if (!deleteId) return;
+                try {
+                  await removeModule({ moduleId: deleteId });
+                  toast.success(t.moduleDeleted);
+                } catch (err) {
+                  toast.error(err instanceof Error ? err.message : String(err));
+                }
                 setDeleteId(null);
               }}
               className="bg-destructive text-white hover:bg-destructive/90"

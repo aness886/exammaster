@@ -549,7 +549,13 @@ export default function Dashboard() {
             <AlertDialogCancel>{t.cancel}</AlertDialogCancel>
             <AlertDialogAction
               onClick={async () => {
-                if (deleteYearId) await removeYear({ yearId: deleteYearId });
+                if (!deleteYearId) return;
+                try {
+                  await removeYear({ yearId: deleteYearId });
+                  toast.success(t.yearDeleted);
+                } catch (err) {
+                  toast.error(err instanceof Error ? err.message : String(err));
+                }
                 setDeleteYearId(null);
               }}
               className="bg-destructive text-white hover:bg-destructive/90"
@@ -574,7 +580,13 @@ export default function Dashboard() {
             <AlertDialogCancel>{t.cancel}</AlertDialogCancel>
             <AlertDialogAction
               onClick={async () => {
-                if (deleteLegacyId) await trashExam({ examId: deleteLegacyId as Id<"exams"> });
+                if (!deleteLegacyId) return;
+                try {
+                  await trashExam({ examId: deleteLegacyId as Id<"exams"> });
+                  toast.success(t.moveToTrashDone);
+                } catch (err) {
+                  toast.error(err instanceof Error ? err.message : String(err));
+                }
                 setDeleteLegacyId(null);
               }}
             >
