@@ -362,7 +362,7 @@ const en = {
   instantFeedbackHint: "On = correct answer shown after each question. Off = results at the end (exam mode).",
   gradingLabel: "Grading",
   gradingAutoBody:
-    "Automatic: the 20 points are split equally between the questions (10 questions → 2 points each), and each question's points are divided by the number of correct propositions.",
+    "Automatic: the 20 points are split equally between the questions (10 questions → 2 points each), and each question's points are divided by the number of correct propositions. Every wrong choice cancels one right choice (1 right + 1 wrong = 0).",
   gradingAutoShort: "Automatic split",
   gradingStrict: "Strict — exact match only",
   gradingPartial: "Partial credit (default)",
@@ -1273,7 +1273,7 @@ const fr: Dict = {
   instantFeedbackHint: "Activé = bonne réponse affichée après chaque question. Désactivé = résultats à la fin (mode examen).",
   gradingLabel: "Notation",
   gradingAutoBody:
-    "Automatique : les 20 points sont répartis également entre les questions (10 questions → 2 points chacune), et les points de chaque question sont divisés par le nombre de propositions justes.",
+    "Automatique : les 20 points sont répartis également entre les questions (10 questions → 2 points chacune), et les points de chaque question sont divisés par le nombre de propositions justes. Chaque mauvaise réponse annule une bonne réponse (1 bonne + 1 mauvaise = 0).",
   gradingAutoShort: "Répartition auto",
   gradingStrict: "Stricte — correspondance exacte uniquement",
   gradingPartial: "Crédit partiel (défaut)",
@@ -2178,7 +2178,7 @@ const ar: Dict = {
   instantFeedbackHint: "مفعّلة = تظهر الإجابة الصحيحة بعد كل سؤال. معطّلة = النتائج في النهاية (وضع الامتحان).",
   gradingLabel: "التصحيح",
   gradingAutoBody:
-    "تلقائي: تتوزّع 20 نقطة بالتساوي على الأسئلة (10 أسئلة ← نقطتان لكل سؤال)، وتُقسَّم نقاط كل سؤال على عدد الخيارات الصحيحة.",
+    "تلقائي: تتوزّع 20 نقطة بالتساوي على الأسئلة (10 أسئلة ← نقطتان لكل سؤال)، وتُقسَّم نقاط كل سؤال على عدد الخيارات الصحيحة. كل خيار خاطئ يُلغي خيارًا صحيحًا (صحيح واحد + خاطئ واحد = 0).",
   gradingAutoShort: "توزيع تلقائي",
   gradingStrict: "صارم — مطابقة تامة فقط",
   gradingPartial: "درجة جزئية (افتراضي)",

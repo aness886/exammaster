@@ -580,10 +580,15 @@ function gradeQuestion(
   const chosen = new Set(selected.filter((c) => c >= 0 && c < q.options.length));
   if (chosen.size === 0) return { earned: 0, status: "unanswered" };
 
-  // One share per correct proposition; wrong picks simply don't add anything.
+  // One share per correct proposition, and every wrong pick cancels one correct
+  // pick: 1 right + 1 wrong = 0, 2 right + 1 wrong = half the question.
   let hit = 0;
-  for (const c of chosen) if (key.has(c)) hit += 1;
-  const earned = Math.max(0, Math.min(1, hit / key.size));
+  let wrong = 0;
+  for (const c of chosen) {
+    if (key.has(c)) hit += 1;
+    else wrong += 1;
+  }
+  const earned = Math.max(0, Math.min(1, (hit - wrong) / key.size));
   return {
     earned,
     status: earned >= 1 ? "correct" : earned > 0 ? "partial" : "wrong",
