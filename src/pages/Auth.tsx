@@ -338,15 +338,7 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
 
           <div className="flex items-center justify-center gap-1.5 border-t bg-muted/50 px-6 py-3.5 text-xs text-muted-foreground">
             <ShieldCheck className="size-3.5" />
-            {t.authSecuredBy}{" "}
-            <a
-              href="https://freebuff.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline transition-colors hover:text-primary"
-            >
-              freebuff.com
-            </a>
+            {t.authSecuredBy} {t.appName}
           </div>
         </Card>
           </motion.div>

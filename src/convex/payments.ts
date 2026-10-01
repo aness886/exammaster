@@ -44,12 +44,7 @@ function chargilyBase() {
 function appUrl() {
   // The URL students are returned to after paying / cancelling — the app
   // (frontend) domain, not the Convex backend domain.
-  return (
-    process.env.APP_URL ??
-    process.env.VLY_APP_URL ??
-    process.env.NEXT_PUBLIC_APP_URL ??
-    "http://localhost:5173"
-  ).replace(/\/$/, "");
+  return (process.env.APP_URL ?? "http://localhost:5173").replace(/\/$/, "");
 }
 
 /** HMAC-SHA256 over the raw webhook body, hex-encoded (Chargily's signature). */
