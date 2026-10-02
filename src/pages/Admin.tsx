@@ -569,7 +569,7 @@ export default function Admin() {
                           {t.guest}
                         </Badge>
                       )}
-                      {s.passes.map((p) => (
+                      {(s.passes ?? []).map((p) => (
                         <Badge
                           key={p.yearId}
                           variant="outline"
