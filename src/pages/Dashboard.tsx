@@ -191,8 +191,8 @@ export default function Dashboard() {
             {stats && (
               <>
                 <StatTile
-            icon={<HistoryIcon className="size-5" />}
-            label={t.attemptsCompleted}
+                  icon={<HistoryIcon className="size-5" />}
+                  label={t.attemptsCompleted}
                   value={stats.count}
                   tone="green"
                 />

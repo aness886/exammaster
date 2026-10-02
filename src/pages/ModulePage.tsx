@@ -459,6 +459,7 @@ export default function ModulePage() {
                   value={exam.termId ?? "none"}
                   onValueChange={(v) =>
                     void runSetExamTerm(exam._id, v === "none" ? null : v)
+                  }
                 >
                   <SelectTrigger
                     className="h-8 w-[9.5rem] text-xs"
@@ -467,7 +468,8 @@ export default function ModulePage() {
                     <CalendarRange className="size-3.5 text-muted-foreground" />
                     <SelectValue placeholder={t.termsNone} />
                   </SelectTrigger>
-                  <SelectItem value="none">{t.termsNone}</SelectItem>
+                  <SelectContent>
+                    <SelectItem value="none">{t.termsNone}</SelectItem>
                     {terms.map((term) => (
                       <SelectItem key={term._id} value={term._id as string}>
                         {term.title}
