@@ -383,7 +383,7 @@ export default function ModulePage() {
       className={dragId === exam._id ? "opacity-60" : undefined}
     >
       <Card className="card-lift group py-0">
-        <CardContent className="flex flex-wrap items-center justify-between gap-3 py-4">
+        <CardContent className="flex flex-col items-stretch gap-3 py-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           {isAdmin && (
             <span
               className="hidden shrink-0 cursor-grab text-muted-foreground/50 sm:block"
@@ -394,7 +394,7 @@ export default function ModulePage() {
           )}
           <Link
             to={isAdmin ? `/edit/${exam._id}` : `/exam/${exam._id}`}
-            className="flex min-w-0 flex-1 items-start gap-3"
+            className="flex w-full min-w-0 flex-1 items-start gap-3 sm:w-auto"
           >
             <span
               className={`flex size-10 shrink-0 items-center justify-center rounded-xl ring-1 ring-inset ring-foreground/10 ${
@@ -453,7 +453,7 @@ export default function ModulePage() {
             </div>
           </Link>
           {isAdmin && (
-            <div className="flex shrink-0 items-center gap-1">
+            <div className="flex w-full shrink-0 flex-wrap items-center gap-1 sm:w-auto sm:justify-end">
               {terms.length > 0 && (
                 <Select
                   value={exam.termId ?? "none"}
@@ -462,7 +462,7 @@ export default function ModulePage() {
                   }
                 >
                   <SelectTrigger
-                    className="h-8 w-[9.5rem] text-xs"
+                    className="h-8 w-full min-w-[8.5rem] text-xs sm:w-[9.5rem]"
                     aria-label={t.termsLabel}
                   >
                     <CalendarRange className="size-3.5 text-muted-foreground" />

@@ -379,14 +379,10 @@ export default function Dashboard() {
                 key={r.attemptId}
                 asChild
                 variant="outline"
-                className="h-auto justify-start gap-3 py-3"
+                className="h-auto w-full items-start justify-start gap-3 py-3"
               >
                 <Link
-                  to={
-                    r.isMock
-                      ? `/take/mock/${r.attemptId}`
-                      : `/take/${r.isMock ? "" : ""}${r.attemptId}`
-                  }
+                  to={r.isMock ? `/take/mock/${r.attemptId}` : `/take/${r.attemptId}`}
                   onClick={(e) => {
                     // A real exam run must carry its exam id, which the resume
                     // query deliberately does not leak; go via the exam page.
@@ -417,7 +413,7 @@ export default function Dashboard() {
 
       {!access.isAdmin && (
         <section className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <Button asChild variant="outline" className="h-auto justify-start gap-3 py-4">
+          <Button asChild variant="outline" className="h-auto w-full items-start justify-start gap-3 py-4">
             <Link to="/missed">
               <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-destructive/20 to-destructive/5 text-destructive">
                 <NotebookPen className="size-4" />
@@ -439,7 +435,7 @@ export default function Dashboard() {
               </span>
             </Link>
           </Button>
-          <Button asChild variant="outline" className="h-auto justify-start gap-3 py-4">
+          <Button asChild variant="outline" className="h-auto w-full items-start justify-start gap-3 py-4">
             <Link to="/flashcards">
               <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-chart-3/22 to-chart-3/5 text-chart-3">
                 <Layers3 className="size-4" />
@@ -452,7 +448,7 @@ export default function Dashboard() {
               </span>
             </Link>
           </Button>
-          <Button asChild variant="outline" className="h-auto justify-start gap-3 py-4">
+          <Button asChild variant="outline" className="h-auto w-full items-start justify-start gap-3 py-4">
             <Link to="/bookmarks">
               <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-chart-4/22 to-chart-4/5 text-chart-4">
                 <Bookmark className="size-4" />
@@ -472,7 +468,7 @@ export default function Dashboard() {
               </span>
             </Link>
           </Button>
-          <Button asChild variant="outline" className="h-auto justify-start gap-3 py-4">
+          <Button asChild variant="outline" className="h-auto w-full items-start justify-start gap-3 py-4">
             <Link to="/stats">
               <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-chart-2/22 to-chart-2/5 text-chart-2">
                 <BarChart3 className="size-4" />
@@ -485,7 +481,7 @@ export default function Dashboard() {
               </span>
             </Link>
           </Button>
-          <Button asChild variant="outline" className="h-auto justify-start gap-3 py-4">
+          <Button asChild variant="outline" className="h-auto w-full items-start justify-start gap-3 py-4">
             <Link to="/pricing">
               <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 text-primary">
                 <Trophy className="size-4" />
@@ -503,7 +499,7 @@ export default function Dashboard() {
 
       {access.isAdmin && (
         <section className="mt-10 grid gap-3 sm:grid-cols-2">
-          <Button asChild variant="outline" className="h-auto justify-start gap-3 py-4">
+          <Button asChild variant="outline" className="h-auto w-full items-start justify-start gap-3 py-4">
             <Link to="/admin">
               <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 text-primary">
                 <Settings2 className="size-4" />
