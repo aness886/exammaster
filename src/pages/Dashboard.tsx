@@ -399,7 +399,7 @@ export default function Dashboard() {
                   <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary/20 to-chart-4/10 text-primary">
                     <RotateCcw className="size-4" />
                   </span>
-                  <span className="min-w-0 text-start">
+                  <span className="min-w-0 text-start whitespace-normal">
                     <span className="block truncate text-sm font-bold">{r.title}</span>
                     <span className="block text-xs font-normal text-muted-foreground">
                       {interpolate(t.unfinishedProgress, {
@@ -422,7 +422,7 @@ export default function Dashboard() {
               <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-destructive/20 to-destructive/5 text-destructive">
                 <NotebookPen className="size-4" />
               </span>
-              <span className="text-start">
+              <span className="min-w-0 text-start whitespace-normal">
                 <span className="block text-sm font-bold">
                   {t.missedNav}
                   {(reviewSummary?.missed ?? 0) > 0 && (
@@ -444,7 +444,7 @@ export default function Dashboard() {
               <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-chart-3/22 to-chart-3/5 text-chart-3">
                 <Layers3 className="size-4" />
               </span>
-              <span className="text-start">
+              <span className="min-w-0 text-start whitespace-normal">
                 <span className="block text-sm font-bold">{t.flashcards}</span>
                 <span className="block text-xs font-normal text-muted-foreground">
                   {t.flashcardsBody}
@@ -457,7 +457,7 @@ export default function Dashboard() {
               <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-chart-4/22 to-chart-4/5 text-chart-4">
                 <Bookmark className="size-4" />
               </span>
-              <span className="text-start">
+              <span className="min-w-0 text-start whitespace-normal">
                 <span className="block text-sm font-bold">
                   {t.bookmarks}
                   {(bookmarkCount?.length ?? 0) > 0 && (
@@ -477,7 +477,7 @@ export default function Dashboard() {
               <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-chart-2/22 to-chart-2/5 text-chart-2">
                 <BarChart3 className="size-4" />
               </span>
-              <span className="text-start">
+              <span className="min-w-0 text-start whitespace-normal">
                 <span className="block text-sm font-bold">{t.myStats}</span>
                 <span className="block text-xs font-normal text-muted-foreground">
                   {t.statsScoreTrend}
@@ -490,7 +490,7 @@ export default function Dashboard() {
               <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 text-primary">
                 <Trophy className="size-4" />
               </span>
-              <span className="text-start">
+              <span className="min-w-0 text-start whitespace-normal">
                 <span className="block text-sm font-bold">{t.yourPass}</span>
                 <span className="block text-xs font-normal text-muted-foreground">
                   {t.paymentHistory}
@@ -508,7 +508,7 @@ export default function Dashboard() {
               <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 text-primary">
                 <Settings2 className="size-4" />
               </span>
-              <span className="text-start">
+              <span className="min-w-0 text-start whitespace-normal">
                 <span className="block text-sm font-bold">{t.adminConsole}</span>
                 <span className="block text-xs font-normal text-muted-foreground">
                   {t.studentProgress}

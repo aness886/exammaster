@@ -409,7 +409,7 @@ export default function ModulePage() {
                 <ClipboardList className="size-[18px]" />
               )}
             </span>
-            <div className="min-w-0">
+            <div className="min-w-0 whitespace-normal">
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="truncate font-bold transition-colors group-hover:text-primary">
                   {exam.title}
