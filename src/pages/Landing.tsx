@@ -69,12 +69,12 @@ export default function Landing() {
       <div className="relative z-10">
       {/* ---------------------------------------------------------------- nav */}
       <header className="sticky top-0 z-40 border-b border-border/50 glass">
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-          <div className="flex items-center gap-1.5">
+        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6">
+          <div className="flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2">
             <NavDrawer />
-            <Brand />
+            <Brand className="min-w-0" />
           </div>
-          <nav className="hidden items-center gap-1 text-sm font-medium text-muted-foreground md:flex">
+          <nav className="hidden min-w-0 shrink items-center gap-1 text-sm font-medium text-muted-foreground md:flex">
             <a
               href="#features"
               className="rounded-lg px-3 py-2 transition-colors hover:bg-accent/60 hover:text-foreground"
@@ -88,14 +88,15 @@ export default function Landing() {
               {t.landingHowNav}
             </a>
           </nav>
-          <div className="flex items-center gap-1.5">
+          <div className="flex min-w-0 shrink items-center gap-1 sm:gap-1.5">
             <LanguageSwitcher compact />
             <ThemeToggle />
             {!isLoading && isAuthenticated ? (
               <Button asChild size="sm" className="ms-1 gap-1.5">
-                <a href="/dashboard">
-                  {t.goToDashboard}
-                  <ArrowRight className="size-4 rtl:-scale-x-100" />
+                <a href="/dashboard" aria-label={t.goToDashboard}>
+                  {/* Label only fits from sm up; below that the arrow carries it. */}
+                  <span className="hidden sm:inline">{t.goToDashboard}</span>
+                  <ArrowRight className="size-4 shrink-0 rtl:-scale-x-100" />
                 </a>
               </Button>
             ) : (
@@ -104,9 +105,9 @@ export default function Landing() {
                   <a href="/auth">{t.signIn}</a>
                 </Button>
                 <Button asChild size="sm" className="ms-1 gap-1.5">
-                  <a href="/auth">
-                    {t.getStarted}
-                    <ArrowRight className="size-4 rtl:-scale-x-100" />
+                  <a href="/auth" aria-label={t.getStarted}>
+                    <span className="hidden sm:inline">{t.getStarted}</span>
+                    <ArrowRight className="size-4 shrink-0 rtl:-scale-x-100" />
                   </a>
                 </Button>
               </>

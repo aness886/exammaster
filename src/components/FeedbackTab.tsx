@@ -82,7 +82,7 @@ export function FeedbackTab() {
               style={{ transformOrigin: "bottom center" }}
               role="dialog"
               aria-label={t.feedbackTitle}
-              className="card-soft absolute bottom-full end-0 mb-3 w-[calc(100vw-2rem)] max-w-[19.5rem] overflow-hidden p-0"
+              className="card-soft absolute bottom-full end-0 mb-3 w-[min(19.5rem,calc(100vw-2rem))] overflow-hidden p-0"
             >
               <div className="relative overflow-hidden pb-1 pt-4">
                 <div

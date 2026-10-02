@@ -18,7 +18,7 @@ export function Brand({
   const text = size === "lg" ? "text-2xl" : size === "sm" ? "text-[15px]" : "text-[17px]";
 
   return (
-    <Link to={to} className={`group flex items-center gap-2.5 ${className}`}>
+    <Link to={to} className={`group flex min-w-0 items-center gap-2.5 ${className}`}>
       <motion.span
         whileHover={{ rotate: -8, scale: 1.06 }}
         transition={{ type: "spring", stiffness: 400, damping: 15 }}
@@ -32,7 +32,7 @@ export function Brand({
           className={`${box} rounded-[22%] shadow-[0_4px_14px_-6px_rgba(18,50,96,0.55)] transition-shadow duration-300 group-hover:shadow-[0_8px_22px_-8px_rgba(18,50,96,0.6)]`}
         />
       </motion.span>
-      <span className={`${text} font-extrabold tracking-tight`}>
+      <span className={`${text} truncate font-extrabold tracking-tight`}>
         Quiz<span className="grad-text animate-shimmer">Pharm</span>
       </span>
     </Link>

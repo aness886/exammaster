@@ -791,7 +791,7 @@ export default function ModulePage() {
                 setTermDraft((d) => ({ ...d, kind: v as TermKind }))
               }
             >
-              <SelectTrigger className="w-[11rem]">
+              <SelectTrigger className="w-full sm:w-[11rem]">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -849,7 +849,7 @@ export default function ModulePage() {
                     value={term.kind ?? "custom"}
                     onValueChange={(v) => void runUpdateTerm(term._id, { kind: v as TermKind })}
                   >
-                    <SelectTrigger className="h-9 w-[10.5rem] text-xs">
+                    <SelectTrigger className="h-9 w-full text-xs sm:w-[10.5rem]">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>

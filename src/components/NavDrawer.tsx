@@ -106,7 +106,7 @@ export function NavDrawer() {
 
       <SheetContent
         side={side}
-        className="w-[19rem] gap-0 overflow-y-auto border-border/70 p-0 sm:max-w-[19rem]"
+        className="w-[min(19rem,85vw)] gap-0 overflow-y-auto border-border/70 p-0"
       >
         <SheetTitle className="sr-only">{t.navMenu}</SheetTitle>
 

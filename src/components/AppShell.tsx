@@ -88,8 +88,8 @@ export function AppShell({
       <AmbientBackdrop />
 
       <header className="sticky top-0 z-40 border-b border-border/60 glass">
-        <div className={`mx-auto flex h-16 w-full ${width} items-center justify-between gap-3 px-4 sm:px-6`}>
-          <div className="flex items-center gap-1.5">
+        <div className={`mx-auto flex h-16 w-full ${width} items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6`}>
+          <div className="flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2">
             <NavDrawer />
             {showBack && (
               <Button
@@ -103,9 +103,9 @@ export function AppShell({
                 <ArrowLeft className="size-4 rtl:-scale-x-100" />
               </Button>
             )}
-            <Brand />
+            <Brand className="min-w-0" />
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="flex min-w-0 shrink items-center gap-1 sm:gap-1.5">
             {isAdmin && (
               <span className="hidden items-center gap-1 rounded-full bg-chart-2/15 px-2.5 py-1 text-xs font-semibold text-chart-2 sm:inline-flex">
                 <ShieldCheck className="size-3.5" />
