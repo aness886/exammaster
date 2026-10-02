@@ -491,9 +491,10 @@ export default function Dashboard() {
                 <Trophy className="size-4" />
               </span>
               <span className="text-start">
-                <span className="block text-sm font-bold">{t.yourPass}</span>                  <span className="block text-xs font-normal text-muted-foreground">
-                    {t.paymentHistory}
-                  </span>
+                <span className="block text-sm font-bold">{t.yourPass}</span>
+                <span className="block text-xs font-normal text-muted-foreground">
+                  {t.paymentHistory}
+                </span>
               </span>
             </Link>
           </Button>
