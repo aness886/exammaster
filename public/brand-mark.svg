@@ -1,29 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="QuizPharm">
-  <!-- Same composition as src/assets/brand-mark.svg: centred cross, diagonal
-       capsule, "?" knocked out of the cross's free lower-right arm. -->
   <rect width="512" height="512" rx="112" fill="#FFFFFF"/>
   <defs>
     <clipPath id="qpCapsulePub">
-      <rect x="86" y="190" width="340" height="132" rx="66"/>
+      <rect x="105" y="180" width="300" height="120" rx="60"/>
     </clipPath>
   </defs>
   <rect x="1.5" y="1.5" width="509" height="509" rx="110.5" fill="none" stroke="#E6EDF5" stroke-width="3"/>
   <path
-    d="M212 86 H300 A30 30 0 0 1 330 116 V182 H396 A30 30 0 0 1 426 212 V300 A30 30 0 0 1 396 330 H330 V396 A30 30 0 0 1 300 426 H212 A30 30 0 0 1 182 396 V330 H116 A30 30 0 0 1 86 300 V212 A30 30 0 0 1 116 182 H182 V116 A30 30 0 0 1 212 86 Z"
+    d="M160 70 H275 A20 20 0 0 1 295 90 V140 H345 A20 20 0 0 1 365 160 V235 A20 20 0 0 1 345 255 H295 V380 A20 20 0 0 1 275 400 H160 A20 20 0 0 1 140 380 V255 H85 A20 20 0 0 1 65 235 V160 A20 20 0 0 1 85 140 H140 V90 A20 20 0 0 1 160 70 Z"
     fill="#123260"/>
-  <g transform="rotate(-45 256 256)">
+  <g transform="rotate(-45 255 240)">
     <g clip-path="url(#qpCapsulePub)">
-      <rect x="86" y="190" width="340" height="132" fill="#37C48F"/>
-      <rect x="256" y="190" width="170" height="132" fill="#0E8C6E"/>
-      <rect x="130" y="226" width="90" height="14" rx="7" fill="#FFFFFF" opacity="0.45"/>
-      <rect x="248" y="190" width="16" height="132" fill="#FFFFFF"/>
+      <rect x="105" y="180" width="300" height="120" fill="#37C48F"/>
+      <rect x="255" y="180" width="150" height="120" fill="#0E8C6E"/>
+      <rect x="246" y="180" width="14" height="120" fill="#FFFFFF"/>
+      <path d="M296 210 H344" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" fill="none"/>
     </g>
   </g>
-  <path
-    d="M354 364 C354 346 402 346 402 364 C402 380 378 382 378 398"
-    fill="none"
-    stroke="#FFFFFF"
-    stroke-width="15"
-    stroke-linecap="round"/>
-  <circle cx="378" cy="414" r="8" fill="#FFFFFF"/>
+  <g>
+    <path d="M296 366 L268 414 L330 386 Z" fill="#123260"/>
+    <circle cx="348" cy="305" r="84" fill="#123260"/>
+    <path
+      d="M318 282 C318 260 378 260 378 282 C378 299 348 305 348 325"
+      stroke="#FFFFFF" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <circle cx="348" cy="349" r="10.5" fill="#FFFFFF"/>
+  </g>
 </svg>
