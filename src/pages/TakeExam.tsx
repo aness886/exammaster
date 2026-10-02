@@ -40,6 +40,7 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BookmarkButton } from "@/components/BookmarkButton";
+import { cachePaper, readCachedPaper, type CachedPaper } from "@/lib/offline-paper";
 import {
   Dialog,
   DialogContent,
@@ -80,7 +81,7 @@ function optionOrder(len: number, shuffle: boolean, seed: number): number[] {
 }
 
 export default function TakeExam() {
-  const { examId } = useParams<{ examId: string }>();
+  const { examId, mock } = useParams<{ examId?: string; mock?: string }>();
   const navigate = useNavigate();
   const { hasAccess, state } = useAccess();
   const { t } = useI18n();
@@ -96,17 +97,28 @@ export default function TakeExam() {
     searchParams.get("clock") === "countdown" ? "countdown" : "stopwatch";
   // "Continue" from the exam page: hand the existing run back untouched.
   const resumeParam = searchParams.get("resume");
+  // Opt-in focus mode from the start dialog.
+  const focusParam = searchParams.get("focus") === "1";
   const minsParam = Number(searchParams.get("mins") ?? "") || undefined;
+  // A concours run is addressed by its attempt id instead of an exam id, and is
+  // already started, so nothing to create here.
+  const mockAttemptId = mock ?? null;
   const startAttempt = useMutation(api.exams.startAttempt);
   const saveConfidence = useMutation(api.exams.saveConfidence);
-  const [attemptId, setAttemptId] = useState<Id<"attempts"> | null>(null);
+  const [attemptId, setAttemptId] = useState<Id<"attempts"> | null>(
+    (mockAttemptId as Id<"attempts"> | null) ?? null,
+  );
   const [startError, setStartError] = useState<string | null>(null);
 
   const attempt = useQuery(api.exams.getAttempt, attemptId ? { attemptId } : "skip");
   // Student view: the paper without the answer keys.
   const examData = useQuery(
     api.exams.getStudentExam,
-    examId ? { examId: examId as Id<"exams"> } : "skip",
+    examId && !mockAttemptId ? { examId: examId as Id<"exams"> } : "skip",
+  );
+  const mockPaper = useQuery(
+    api.mock.getAttemptPaper,
+    mockAttemptId ? { attemptId: mockAttemptId as Id<"attempts"> } : "skip",
   );
   // Keys are only ever released for questions already answered in practice mode.
   const practiceKeys = useQuery(
@@ -119,7 +131,7 @@ export default function TakeExam() {
   // re-fire this effect (and re-call startAttempt) on every mutation.
   const signedIn = !!state?.signedIn;
   useEffect(() => {
-    if (!examId || !signedIn) return;
+    if (!examId || !signedIn || mockAttemptId) return;
     if (!hasAccess) {
       navigate("/pricing", { replace: true });
       return;
@@ -167,7 +179,7 @@ export default function TakeExam() {
   const warned5 = useRef(false);
   const warned1 = useRef(false);
 
-  const settings = examData?.exam?.settings ?? {};
+  const settings = (mockAttemptId ? mockPaper?.settings : examData?.exam?.settings) ?? {};
   // The attempt's snapshot wins; fall back to the exam defaults.
   const viewMode =
     (attempt?.viewMode as "slide" | "list" | undefined) ?? settings.viewMode ?? "slide";
@@ -179,7 +191,84 @@ export default function TakeExam() {
   const timeMode = (attempt?.timeMode as "countdown" | "stopwatch" | undefined) ?? clockParam;
   const stopwatch = timeMode === "stopwatch";
 
-  const questions = examData?.questions as Doc<"questions">[] | undefined;
+  const questions = (
+    mockAttemptId ? mockPaper?.questions : examData?.questions
+  ) as Doc<"questions">[] | undefined;
+  const paperTitle = mockAttemptId ? mockPaper?.title : examData?.exam?.title;
+
+  // ---------------------------------------------------------- focus mode
+  // Opt-in exam discipline: fullscreen, a visible tab-switch counter and no
+  // copy/paste. It never blocks answering — it only records and warns.
+  const [focusMode, setFocusMode] = useState(focusParam);
+  const [tabSwitches, setTabSwitches] = useState(0);
+  const [questionMs, setQuestionMs] = useState(0);
+  const [offlineCopy, setOfflineCopy] = useState<CachedPaper | null>(null);
+
+  // Cache the paper so a dropped connection doesn't lose the run.
+  useEffect(() => {
+    if (!attemptId || !questions || questions.length === 0) return;
+    void cachePaper({
+      id: attemptId,
+      title: paperTitle ?? "",
+      savedAt: Date.now(),
+      questions: questions.map((q) => ({
+        _id: q._id as string,
+        prompt: q.prompt,
+        options: q.options,
+        multi: q.multi === true,
+      })),
+    });
+  }, [attemptId, questions, paperTitle]);
+
+  // Fall back to the cached copy if the network can't deliver the paper.
+  useEffect(() => {
+    if (questions && questions.length > 0) {
+      setOfflineCopy(null);
+      return;
+    }
+    if (!attemptId) return;
+    let cancelled = false;
+    void readCachedPaper(attemptId).then((cached) => {
+      if (!cancelled && cached) setOfflineCopy(cached);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [questions, attemptId]);
+
+  // Tab switches + per-question dwell time while the run is live.
+  useEffect(() => {
+    if (attempt?.status !== "in_progress") return;
+    const onVisibility = () => {
+      if (document.hidden) setTabSwitches((n) => n + 1);
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    const startedAt = Date.now();
+    const tick = setInterval(() => setQuestionMs(Date.now() - startedAt), 1000);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      clearInterval(tick);
+    };
+  }, [attempt?.status, current, focusMode]);
+
+  // Focus mode also asks for fullscreen and blocks copy/paste in the paper.
+  useEffect(() => {
+    if (!focusMode) return;
+    const block = (e: ClipboardEvent) => e.preventDefault();
+    document.addEventListener("copy", block);
+    document.addEventListener("cut", block);
+    document.addEventListener("paste", block);
+    return () => {
+      document.removeEventListener("copy", block);
+      document.removeEventListener("cut", block);
+      document.removeEventListener("paste", block);
+    };
+  }, [focusMode]);
+
+  const exitFocus = () => {
+    setFocusMode(false);
+    if (document.fullscreenElement) void document.exitFullscreen?.().catch(() => {});
+  };
   const answers = attempt?.answers;
   const answerSets = attempt?.answerSets;
 
@@ -615,11 +704,31 @@ export default function TakeExam() {
               <LogOut className="size-4 rtl:-scale-x-100" />
             </Button>
             <div className="min-w-0">
-              <p className="truncate text-sm font-bold">{examData.exam?.title}</p>
+              <p className="truncate text-sm font-bold">{paperTitle}</p>
               <p className="text-xs text-muted-foreground">
                 {interpolate(t.questionOf, { i: current + 1, n: questions.length })}
               </p>
             </div>
+            {focusMode && (
+              <div className="flex items-center gap-2">
+                <span
+                  title={t.focusTabSwitches}
+                  className={
+                    tabSwitches > 0
+                      ? "rounded-full bg-destructive/12 px-2.5 py-1 text-[11px] font-semibold text-destructive ring-1 ring-destructive/25"
+                      : "rounded-full bg-chart-2/12 px-2.5 py-1 text-[11px] font-semibold text-chart-2 ring-1 ring-chart-2/25"
+                  }
+                >
+                  {interpolate(t.focusSwitches, { n: tabSwitches })}
+                </span>
+                <span className="rounded-full bg-muted px-2.5 py-1 font-mono text-[11px] font-semibold tabular-nums text-muted-foreground">
+                  {formatTime(questionMs)}
+                </span>
+                <Button variant="ghost" size="sm" onClick={exitFocus} className="h-7 px-2 text-xs">
+                  {t.focusExit}
+                </Button>
+              </div>
+            )}
           </div>
           <div className="flex items-center gap-3">
             {remaining !== null && (
@@ -676,6 +785,12 @@ export default function TakeExam() {
       </header>
 
       <main className="relative z-10 mx-auto grid w-full max-w-5xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[1fr_250px]">
+        {/* Offline fallback: the paper is served from this device. */}
+        {!questions && offlineCopy && (
+          <div className="col-span-full rounded-xl border border-chart-3/40 bg-chart-3/10 px-4 py-2.5 text-sm font-medium text-chart-3">
+            {t.offlineBanner}
+          </div>
+        )}
         <div>
           {viewMode === "slide" ? (
             /* ------------------------------ slide view */
@@ -856,7 +971,10 @@ export default function TakeExam() {
                         );
                       })}
                     </div>
-                    <BookmarkButton questionId={q._id} examId={examData.exam?._id} />
+                    <BookmarkButton
+                      questionId={q._id}
+                      examId={examData.exam?._id ?? (q.examId as Id<"exams"> | undefined)}
+                    />
                   </div>
                 )}
               </CardContent>

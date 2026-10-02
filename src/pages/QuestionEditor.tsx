@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from "convex/react";
+import { useAction, useMutation, useQuery } from "convex/react";
 import { motion } from "framer-motion";
 import { api } from "@/convex/_generated/api";
 import type { Doc, Id } from "@/convex/_generated/dataModel";
@@ -31,6 +31,7 @@ import { useI18n, interpolate } from "@/i18n/i18n";
 import { AppShell, PageTitle } from "@/components/AppShell";
 import { EmptyState, NotFoundArt } from "@/components/Illustrations";
 import {
+  Bell,
   ChevronLeft,
   ChevronRight,
   Check,
@@ -48,6 +49,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import { parseQuestionText } from "@/lib/parse-questions";
+import { findDuplicates, withoutDuplicates } from "@/lib/dedupe";
 import { guessColumnMap, readStructuredFile, rowsToQuestions } from "@/lib/import-structured";
 import {
   extractTextFromFile,
@@ -155,6 +157,7 @@ export default function QuestionEditor() {
   );
   const saveQuestions = useMutation(api.exams.saveExamQuestions);
   const setPublished = useMutation(api.exams.setExamPublished);
+  const announce = useAction(api.notifications.announceExam);
   const trashQuestion = useMutation(api.exams.trashQuestion);
 
   const [questions, setQuestions] = useState<Q[] | null>(null);
@@ -170,6 +173,7 @@ export default function QuestionEditor() {
   const [tagDraft, setTagDraft] = useState<Record<number, string>>({});
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const [importing, setImporting] = useState(false);
+  const [notifying, setNotifying] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const exam = examData?.exam;
@@ -319,8 +323,22 @@ export default function QuestionEditor() {
       toast.error(t.importFailed);
       return;
     }
-    setQuestions((qs) => [...(qs ?? []), ...imported]);
-    toast.success(interpolate(t.importParsed, { n: imported.length }));
+    // Never add the same question twice: within this batch or against the paper.
+    const hits = findDuplicates(
+      imported.map((q) => q.prompt),
+      (questions ?? []).map((q) => q.prompt),
+    );
+    const clean = withoutDuplicates(imported, (q) => q.prompt, hits);
+    if (hits.length > 0) {
+      toast.warning(interpolate(t.importDuplicatesSkipped, { n: hits.length }));
+    }
+    if (clean.length === 0) {
+      setImportText("");
+      setImportOpen(false);
+      return;
+    }
+    setQuestions((qs) => [...(qs ?? []), ...clean]);
+    toast.success(interpolate(t.importParsed, { n: clean.length }));
     setImportText("");
     setImportOpen(false);
   };
@@ -363,8 +381,17 @@ export default function QuestionEditor() {
         toast.error(t.importFailed);
         return;
       }
-      setQuestions((qs) => [...(qs ?? []), ...imported]);
-      toast.success(interpolate(t.importParsed, { n: imported.length }));
+      const hits = findDuplicates(
+        imported.map((q) => q.prompt),
+        (questions ?? []).map((q) => q.prompt),
+      );
+      const clean = withoutDuplicates(imported, (q) => q.prompt, hits);
+      if (hits.length > 0) {
+        toast.warning(interpolate(t.importDuplicatesSkipped, { n: hits.length }));
+      }
+      if (clean.length === 0) return;
+      setQuestions((qs) => [...(qs ?? []), ...clean]);
+      toast.success(interpolate(t.importParsed, { n: clean.length }));
     } catch (err) {
       console.error("Import failed:", err);
       toast.error(err instanceof UnsupportedFileError ? t.importUnsupported : t.importFailed);
@@ -434,6 +461,25 @@ export default function QuestionEditor() {
 
   const published = exam.published !== false;
 
+  /** Feature 12: email every student holding an active pass about this paper. */
+  const notifyStudents = async () => {
+    setNotifying(true);
+    try {
+      const res = await announce({ examId: exam._id });
+      if (res.skipped) {
+        toast.error(t.notifyNoKey);
+      } else if (res.total === 0) {
+        toast.info(t.notifyNone);
+      } else {
+        toast.success(interpolate(t.notifySent, { n: res.sent, total: res.total }));
+      }
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+    } finally {
+      setNotifying(false);
+    }
+  };
+
   return (
     <AppShell
       width="max-w-4xl"
@@ -455,21 +501,34 @@ export default function QuestionEditor() {
         title={exam.title}
         subtitle={t.editorBody}
         actions={
-          <label className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-border/70 bg-card px-3.5 py-2 text-sm">
-            <span
-              className={
-                published
-                  ? "font-semibold text-chart-2"
-                  : "font-semibold text-muted-foreground"
-              }
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Button
+              variant="outline"
+              size="sm"
+              className="gap-1.5"
+              disabled={notifying || !published}
+              title={t.notifyBody}
+              onClick={() => void notifyStudents()}
             >
-              {published ? t.published : t.draft}
-            </span>
-            <Switch
-              checked={published}
-              onCheckedChange={(v) => void setPublished({ examId: exam._id, published: v })}
-            />
-          </label>
+              <Bell className="size-3.5" />
+              {notifying ? t.notifySending : t.notifyStudents}
+            </Button>
+            <label className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-border/70 bg-card px-3.5 py-2 text-sm">
+              <span
+                className={
+                  published
+                    ? "font-semibold text-chart-2"
+                    : "font-semibold text-muted-foreground"
+                }
+              >
+                {published ? t.published : t.draft}
+              </span>
+              <Switch
+                checked={published}
+                onCheckedChange={(v) => void setPublished({ examId: exam._id, published: v })}
+              />
+            </label>
+          </div>
         }
       />
 

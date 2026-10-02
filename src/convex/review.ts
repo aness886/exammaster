@@ -99,6 +99,40 @@ export const getMissedQuestions = query({
   },
 });
 
+/**
+ * The student's unfinished runs, so the dashboard can offer to resume one
+ * instead of silently dealing a fresh paper.
+ */
+export const listUnfinishedRuns = query({
+  args: {},
+  handler: async (ctx) => {
+    const userId = await requireUser(ctx);
+    if (!(await hasPass(ctx, userId))) return [];
+    const attempts = await ctx.db
+      .query("attempts")
+      .withIndex("by_user", (q) => q.eq("userId", userId))
+      .collect();
+    const live = attempts.filter(
+      (a) => a.status === "in_progress" && (a.perQuestion?.length ?? 0) === 0,
+    );
+    const exams = new Map(
+      (await ctx.db.query("exams").collect()).map((e) => [e._id, e] as const),
+    );
+    return live
+      .map((a) => ({
+        attemptId: a._id,
+        examId: a.examId ?? null,
+        startedAt: a.startedAt,
+        isMock: !!a.mockTitle,
+        title: a.mockTitle ?? (a.examId ? exams.get(a.examId)?.title : undefined) ?? "",
+        answered: (a.answerSets ?? []).filter((s) => s.length > 0).length,
+        total: (a.questionIds ?? []).length,
+      }))
+      .sort((a, b) => b.startedAt - a.startedAt)
+      .slice(0, 3);
+  },
+});
+
 /** Just the counters, for the dashboard card. */
 export const getReviewSummary = query({
   args: {},

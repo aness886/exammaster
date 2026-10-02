@@ -103,6 +103,8 @@ export const getWeeklyLeaderboard = query({
       if (a.status !== "submitted") continue;
       if ((a.submittedAt ?? 0) < weekStart) continue;
       if (typeof a.score !== "number") continue;
+      // Concours runs belong to no paper, so they stay off the weekly board.
+      if (!a.examId) continue;
       const prev = best.get(a.userId);
       if (prev === undefined || a.score > prev.pct) {
         best.set(a.userId, { pct: a.score, examId: a.examId });
@@ -174,6 +176,8 @@ export const getRevenueAnalytics = query({
     if (adminId === null) return null;
     const admin = await ctx.db.get(adminId);
     if (admin?.appRole !== "admin") return null;
+    // Revenue is owner-only: editors and viewers never see the money.
+    if ((admin.adminTier ?? "owner") !== "owner") return null;
 
     const payments = await ctx.db.query("payments").collect();
     const paid = payments.filter((p) => p.status === "paid");

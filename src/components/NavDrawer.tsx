@@ -18,6 +18,7 @@ import {
   Search,
   ShieldCheck,
   Sparkles,
+  Swords,
   Sun,
   Zap,
 } from "lucide-react";
@@ -32,7 +33,7 @@ import { cn } from "@/lib/utils";
 interface NavItem {
   to: string;
   icon: ComponentType<{ className?: string }>;
-  labelKey: "appName" | "dashboard" | "flashcards" | "bookmarks" | "buySemesterPass" | "yourPass" | "paymentHistory" | "admin" | "signIn" | "myStats" | "missedNav" | "searchNav" | "home";
+  labelKey: "appName" | "dashboard" | "flashcards" | "bookmarks" | "buySemesterPass" | "yourPass" | "paymentHistory" | "admin" | "signIn" | "myStats" | "missedNav" | "searchNav" | "home" | "concoursNav";
   /** Keep visible even when signed out (the target page handles its own auth redirect). */
   always?: boolean;
   adminOnly?: boolean;
@@ -64,6 +65,7 @@ const SECTIONS: {
   {
     titleKey: "navPractise",
     items: [
+      { to: "/concours", icon: Swords, labelKey: "concoursNav" },
       { to: "/pricing", icon: Zap, labelKey: "buySemesterPass", always: true },
       { to: "/billing", icon: Receipt, labelKey: "paymentHistory" },
     ],

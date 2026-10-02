@@ -26,6 +26,14 @@ import {
 } from "@/components/ui/alert-dialog";
 import { AppShell, PageTitle, StatTile } from "@/components/AppShell";
 import { CohortStatsView, StudentStatsView } from "@/components/StatsPanels";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { QuestionHealthPanel, ReportsPanel } from "@/components/AdminQualityPanels";
 import { EmptyState } from "@/components/Illustrations";
 import { useAccess } from "@/hooks/use-access";
 import { useI18n, interpolate } from "@/i18n/i18n";
@@ -34,10 +42,12 @@ import {
   BarChart3,
   Crown,
   CreditCard,
+  Flag,
   RotateCcw,
   ShieldCheck,
   Sparkles,
   Trash2,
+  TriangleAlert,
   TrendingUp,
   UserPlus,
   Users,
@@ -65,7 +75,11 @@ export default function Admin() {
   const admins = useQuery(api.admin.listAdmins);
   const grantPass = useMutation(api.admin.grantPass);
   const setAdminRole = useMutation(api.admin.setAdminRole);
-  const [tab, setTab] = useState<"students" | "revenue" | "stats" | "trash">("students");
+  const setAdminTier = useMutation(api.admin.setAdminTier);
+  const [tab, setTab] = useState<"students" | "revenue" | "stats" | "quality" | "trash">(
+    "students",
+  );
+  const openReports = useQuery(api.quality.listOpenReports, "skip");
   const cohort = useQuery(api.stats.getPlatformStats, isAdmin ? {} : "skip");
   const [drillUser, setDrillUser] = useState<Id<"users"> | null>(null);
   const drill = useQuery(
@@ -132,6 +146,7 @@ export default function Admin() {
             ["students", t.studentProgress, Users],
             ["revenue", t.revenueTab, CreditCard],
             ["stats", t.statsTab, BarChart3],
+            ["quality", t.qualityTab, Flag],
             ["trash", t.trashTab, Trash2],
           ] as const
         ).map(([key, label, Icon]) => (
@@ -147,6 +162,11 @@ export default function Admin() {
           >
             <Icon className="size-4" />
             {label}
+            {key === "quality" && (openReports?.length ?? 0) > 0 && (
+              <span className="rounded-full bg-destructive/15 px-1.5 text-[10px] font-bold text-destructive">
+                {openReports?.length}
+              </span>
+            )}
             {key === "trash" && (trashedExams?.length ?? 0) + (trashedQuestions?.length ?? 0) > 0 && (
               <span className="rounded-full bg-destructive/15 px-1.5 text-[10px] font-bold text-destructive">
                 {(trashedExams?.length ?? 0) + (trashedQuestions?.length ?? 0)}
@@ -157,7 +177,7 @@ export default function Admin() {
       </div>
 
       {/* ------------------------------------------------------- overview */}
-      {tab !== "trash" && (
+      {tab !== "trash" && tab !== "quality" && (
       <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <StatTile
           icon={<Users className="size-5" />}
@@ -303,6 +323,23 @@ export default function Admin() {
         </section>
       )}
 
+      {tab === "quality" && (
+        <section className="mt-8 space-y-8">
+          <div>
+            <PageTitle icon={<TriangleAlert className="size-5" />} title={t.healthTitle} />
+            <div className="mt-4">
+              <QuestionHealthPanel />
+            </div>
+          </div>
+          <div>
+            <PageTitle icon={<Flag className="size-5" />} title={t.reportsTitle} />
+            <div className="mt-4">
+              <ReportsPanel />
+            </div>
+          </div>
+        </section>
+      )}
+
       {tab === "trash" && (
         <section className="mt-8 space-y-8">
           <div>
@@ -428,6 +465,30 @@ export default function Admin() {
                 {(a.email ?? "?").slice(0, 1).toUpperCase()}
               </span>
               <span className="text-sm">{a.email}</span>
+              {/* Owner / editor / viewer */}
+              <Select
+                value={a.tier}
+                onValueChange={async (v: string) => {
+                  try {
+                    await setAdminTier({
+                      userId: a._id,
+                      tier: v as "owner" | "editor" | "viewer",
+                    });
+                    toast.success(t.settingsSaved);
+                  } catch (e) {
+                    toast.error(e instanceof Error ? e.message : String(e));
+                  }
+                }}
+              >
+                <SelectTrigger className="h-7 w-32 text-xs">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="owner">{t.tierOwner}</SelectItem>
+                  <SelectItem value="editor">{t.tierEditor}</SelectItem>
+                  <SelectItem value="viewer">{t.tierViewer}</SelectItem>
+                </SelectContent>
+              </Select>
               {(admins ?? []).length > 1 && (
                 <Button
                   variant="ghost"

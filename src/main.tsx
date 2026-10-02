@@ -30,6 +30,7 @@ const Bookmarks = lazy(() => import("./pages/Bookmarks.tsx"));
 const Flashcards = lazy(() => import("./pages/Flashcards.tsx"));
 const Missed = lazy(() => import("./pages/Missed.tsx"));
 const SearchPage = lazy(() => import("./pages/Search.tsx"));
+const Concours = lazy(() => import("./pages/Concours.tsx"));
 const Admin = lazy(() => import("./pages/Admin.tsx"));
 const Stats = lazy(() => import("./pages/Stats.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
@@ -274,6 +275,23 @@ createRoot(document.getElementById("root")!).render(
                 element={
                   <RequireAuth>
                     <SearchPage />
+                  </RequireAuth>
+                }
+              />
+              <Route
+                path="/concours"
+                element={
+                  <RequireAuth>
+                    <Concours />
+                  </RequireAuth>
+                }
+              />
+              {/* A concours run is addressed by its attempt id. */}
+              <Route
+                path="/take/mock/:mock"
+                element={
+                  <RequireAuth>
+                    <TakeExam />
                   </RequireAuth>
                 }
               />

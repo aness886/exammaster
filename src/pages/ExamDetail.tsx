@@ -7,6 +7,7 @@ import type { Id } from "@/convex/_generated/dataModel";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { Switch } from "@/components/ui/switch";
 import {
   Dialog,
   DialogContent,
@@ -24,10 +25,12 @@ import {
   Copy,
   EyeOff,
   FileText,
+  Focus,
   Hourglass,
   List,
   Play,
   Presentation,
+  Printer,
   RotateCcw,
   Shuffle,
   Sparkles,
@@ -37,6 +40,7 @@ import {
 } from "lucide-react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { Leaderboard } from "@/components/Leaderboard";
+import { printPaper } from "@/lib/print-paper";
 
 export default function ExamDetail() {
   const { examId } = useParams<{ examId: string }>();
@@ -51,12 +55,44 @@ export default function ExamDetail() {
   );
   const duplicateExam = useMutation(api.content.duplicateExam);
 
+  // ------------------------------------------------------------ print / PDF
+  // A student prints the stripped paper they already have. An admin can ask for
+  // the keyed copy, which is fetched once on demand and printed automatically.
+  const [printMode, setPrintMode] = useState<"none" | "plain" | "keyed">("none");
+  const keyedDocs = useQuery(
+    api.exams.getExam,
+    access.isAdmin && printMode === "keyed" && examId ? { examId: examId as Id<"exams"> } : "skip",
+  );
+  useEffect(() => {
+    if (printMode === "none") return;
+    if (printMode === "keyed" && !keyedDocs) return;
+    const live = data && !("locked" in data) ? data : null;
+    if (!live) return;
+    const rows =
+      printMode === "keyed" && keyedDocs?.questions
+        ? keyedDocs.questions.map((q) => ({
+            prompt: q.prompt,
+            options: q.options,
+            key: q.multi && q.correctIndexes?.length ? q.correctIndexes : [q.correctIndex],
+          }))
+        : live.questions.map((q) => ({ prompt: q.prompt, options: q.options, key: [] as number[] }));
+    printPaper({
+      title: live.exam.title,
+      subtitle: interpolate(t.questionsCount, { n: rows.length }),
+      questions: rows,
+      answerKey: rows.map((r) => r.key),
+      withAnswers: printMode === "keyed",
+    });
+    setPrintMode("none");
+  }, [printMode, keyedDocs, data, t]);
+
   // ------------------------------------------------------ start setup
   // The student picks the layout and sets the countdown right before
   // starting; both are snapshotted on the attempt so the run matches.
   const [viewChoice, setViewChoice] = useState<"slide" | "list">("slide");
   const [setupOpen, setSetupOpen] = useState(false);
   const [timeChoice, setTimeChoice] = useState<"countdown" | "stopwatch">("stopwatch");
+  const [focusChoice, setFocusChoice] = useState(false);
   const [minutes, setMinutes] = useState(30);
 
   // Seed the start screen from the admin's defaults, then let the student's own
@@ -109,6 +145,7 @@ export default function ExamDetail() {
     } else {
       params.set("view", viewChoice);
       params.set("clock", timeChoice);
+      if (focusChoice) params.set("focus", "1");
       params.set("mins", String(Math.max(1, Math.min(600, minutes || 30))));
     }
     const suffix = params.toString() ? `?${params.toString()}` : "";
@@ -267,6 +304,19 @@ export default function ExamDetail() {
               {t.typeMultiple}
             </span>
           )}
+        </div>
+
+        {/* Print / PDF */}
+        <div className="relative mt-4 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-muted-foreground">{t.printBody}</p>
+          <Button
+            variant="outline"
+            className="gap-2"
+            onClick={() => setPrintMode(isAdmin ? "keyed" : "plain")}
+          >
+            <Printer className="size-4" />
+            {isAdmin ? t.printWithAnswers : t.printButton}
+          </Button>
         </div>
 
         {resume && (
@@ -456,6 +506,21 @@ export default function ExamDetail() {
             <Button variant="outline" onClick={() => setSetupOpen(false)}>
               {t.cancel}
             </Button>
+            <div className="flex items-center justify-between gap-3 rounded-xl border border-border/70 px-3 py-2.5">
+              <div className="min-w-0">
+                <p className="flex items-center gap-1.5 text-sm font-bold">
+                  <Focus className="size-4" />
+                  {t.focusMode}
+                </p>
+                <p className="mt-0.5 text-xs text-muted-foreground">{t.focusHint}</p>
+              </div>
+              <Switch
+                checked={focusChoice}
+                onCheckedChange={(v) => setFocusChoice(v)}
+                aria-label={t.focusMode}
+              />
+            </div>
+
             <Button
               onClick={() => {
                 setSetupOpen(false);

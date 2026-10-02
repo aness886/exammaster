@@ -1,6 +1,6 @@
 import { getAuthUserId } from "@convex-dev/auth/server";
 import type { Auth } from "convex/server";
-import { query, mutation, internalMutation } from "./_generated/server";
+import { query, mutation, internalMutation, internalQuery } from "./_generated/server";
 import { v } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
 
@@ -181,7 +181,7 @@ export const createExam = mutation({
   },
   handler: async (ctx, { title, subject, durationMinutes, questions, moduleId, kind, settings }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin") {
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") {
       throw new Error("Only the admin can upload exams.");
     }
     if (questions.length === 0) throw new Error("An exam needs at least one question");
@@ -226,7 +226,7 @@ export const trashExam = mutation({
   args: { examId: v.id("exams") },
   handler: async (ctx, { examId }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin") {
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") {
       throw new Error("Only the admin can delete exams.");
     }
     const exam = await ctx.db.get(examId);
@@ -241,7 +241,7 @@ export const restoreExam = mutation({
   args: { examId: v.id("exams") },
   handler: async (ctx, { examId }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin") {
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") {
       throw new Error("Only the admin can restore exams.");
     }
     await ctx.db.patch(examId, { deletedAt: undefined });
@@ -253,7 +253,7 @@ export const trashQuestion = mutation({
   args: { questionId: v.id("questions") },
   handler: async (ctx, { questionId }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can delete questions.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can delete questions.");
     const q = await ctx.db.get(questionId);
     if (!q) return;
     await ctx.db.patch(questionId, { deletedAt: Date.now() });
@@ -271,7 +271,7 @@ export const restoreQuestion = mutation({
   args: { questionId: v.id("questions") },
   handler: async (ctx, { questionId }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can restore questions.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can restore questions.");
     const q = await ctx.db.get(questionId);
     if (!q) return;
     await ctx.db.patch(questionId, { deletedAt: undefined });
@@ -289,7 +289,7 @@ export const purgeQuestion = mutation({
   args: { questionId: v.id("questions") },
   handler: async (ctx, { questionId }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can delete questions.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can delete questions.");
     await ctx.db.delete(questionId);
   },
 });
@@ -299,7 +299,7 @@ export const listTrashedQuestions = query({
   args: {},
   handler: async (ctx) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin") return [];
+    if (!me || me.user.appRole !== "admin") return []; // viewers read too
     const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
     const trashed = (await ctx.db.query("questions").collect()).filter(
       (q) => typeof q.deletedAt === "number" && q.deletedAt > cutoff,
@@ -325,7 +325,7 @@ export const listTrashedExams = query({
   args: {},
   handler: async (ctx) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin") return [];
+    if (!me || me.user.appRole !== "admin") return []; // viewers read too
     const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
     const all = await ctx.db.query("exams").collect();
     return all
@@ -339,7 +339,7 @@ export const removeExam = mutation({
   args: { examId: v.id("exams") },
   handler: async (ctx, { examId }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin") {
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") {
       throw new Error("Only the admin can delete exams.");
     }
     for (const q of await ctx.db
@@ -358,12 +358,48 @@ export const removeExam = mutation({
   },
 });
 
+/**
+ * Who should hear about this paper, and what it is called.
+ *
+ * Lives here (not in the node action) because an action has no `ctx.db`: the
+ * audience is read in a normal Convex function and the mail is sent from the
+ * action. Only students with a verified email and an unexpired pass are
+ * included — they are exactly the people who can open the paper on arrival.
+ */
+export const announceAudience = internalQuery({
+  args: { callerId: v.id("users"), examId: v.id("exams") },
+  handler: async (ctx, { callerId, examId }) => {
+    const me = await ctx.db.get(callerId);
+    if (!me || me.appRole !== "admin" || me.adminTier === "viewer") {
+      throw new Error("Only the admin can notify students.");
+    }
+    const exam = await ctx.db.get(examId);
+    if (!exam) throw new Error("Paper not found.");
+
+    const now = Date.now();
+    const users = await ctx.db.query("users").collect();
+    const recipients = users
+      .filter(
+        (u) =>
+          u.appRole !== "admin" &&
+          !u.isAnonymous &&
+          typeof u.email === "string" &&
+          u.email.length > 3 &&
+          typeof u.accessUntil === "number" &&
+          u.accessUntil > now,
+      )
+      .map((u) => u.email as string);
+
+    return { title: exam.title, recipients };
+  },
+});
+
 /** Publish / unpublish an exam (admin only). */
 export const setExamPublished = mutation({
   args: { examId: v.id("exams"), published: v.boolean() },
   handler: async (ctx, { examId, published }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin") {
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") {
       throw new Error("Only the admin can publish exams.");
     }
     await ctx.db.patch(examId, { published });
@@ -616,7 +652,10 @@ export const getAttempt = query({
     if (userId === null) return null;
     const attempt = await ctx.db.get(attemptId);
     if (!attempt || attempt.userId !== userId) return null;
-    return attempt;
+    // The mock's answer key never leaves the server.
+    const { mockKeys, ...safe } = attempt;
+    void mockKeys;
+    return safe;
   },
 });
 
@@ -752,7 +791,7 @@ export const submitAttempt = mutation({
     if (!attempt || attempt.userId !== userId) throw new Error("Attempt not found");
     if (attempt.status === "submitted") return;
 
-    const exam = await ctx.db.get(attempt.examId);
+    const exam = attempt.examId ? await ctx.db.get(attempt.examId) : null;
 
     // Load the exact question snapshot taken at start (stable even if the
     // exam is edited later).
@@ -764,10 +803,11 @@ export const submitAttempt = mutation({
     }
     // Legacy attempts without a snapshot (or with every question deleted):
     // fall back to the exam's current questions.
-    if (questions.length === 0) {
+    if (questions.length === 0 && attempt.examId) {
+      const examId = attempt.examId;
       const fallback = await ctx.db
         .query("questions")
-        .withIndex("by_exam", (q) => q.eq("examId", attempt.examId))
+        .withIndex("by_exam", (q) => q.eq("examId", examId))
         .order("asc")
         .collect();
       questions.push(...fallback);
@@ -822,7 +862,7 @@ export const submitAttempt = mutation({
       const q = questions[i];
       const status = perQuestion[i].status;
       if (status === "unanswered") continue;
-      await scheduleReview(ctx, userId, q._id, attempt.examId, status === "correct", now);
+      await scheduleReview(ctx, userId, q._id, q.examId, status === "correct", now);
     }
     void correctCount;
   },
@@ -838,8 +878,9 @@ export const getResult = query({
     // Only a graded run has a result: this query is where the answer keys are
     // released, so an unfinished paper must never render.
     if (attempt.status !== "submitted" || attempt.submittedAt === undefined) return null;
-    const exam = await ctx.db.get(attempt.examId);
-    if (!exam) return null;
+    // A concours blanc has no exam row; the attempt carries its own title.
+    const exam = attempt.examId ? await ctx.db.get(attempt.examId) : null;
+    if (attempt.examId && !exam) return null;
 
     const qIds = attempt.questionIds ?? [];
     // Keep snapshot positions: deleted questions stay as null placeholders so
@@ -847,10 +888,11 @@ export const getResult = query({
     const questions: (Doc<"questions"> | null)[] = await Promise.all(
       qIds.map((id) => ctx.db.get(id)),
     );
-    if (questions.every((q) => q === null)) {
+    if (questions.every((q) => q === null) && attempt.examId) {
+      const examId = attempt.examId;
       const fallback = await ctx.db
         .query("questions")
-        .withIndex("by_exam", (q) => q.eq("examId", attempt.examId))
+        .withIndex("by_exam", (q) => q.eq("examId", examId))
         .order("asc")
         .collect();
       return { attempt, exam, questions: fallback };
@@ -882,7 +924,7 @@ export const createYear = mutation({
   args: { title: v.string() },
   handler: async (ctx, { title }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can add years.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can add years.");
     const all = await ctx.db.query("years").collect();
     return await ctx.db.insert("years", { title: title.trim(), order: all.length });
   },
@@ -892,7 +934,7 @@ export const renameYear = mutation({
   args: { yearId: v.id("years"), title: v.string() },
   handler: async (ctx, { yearId, title }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can rename years.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can rename years.");
     await ctx.db.patch(yearId, { title: title.trim() });
   },
 });
@@ -902,7 +944,7 @@ export const removeYear = mutation({
   args: { yearId: v.id("years") },
   handler: async (ctx, { yearId }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can delete years.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can delete years.");
     for (const m of await ctx.db
       .query("modules")
       .withIndex("by_year_id", (q) => q.eq("yearId", yearId))
@@ -919,7 +961,7 @@ export const createModule = mutation({
   args: { yearId: v.id("years"), title: v.string() },
   handler: async (ctx, { yearId, title }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can add modules.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can add modules.");
     const all = await ctx.db
       .query("modules")
       .withIndex("by_year_id", (q) => q.eq("yearId", yearId))
@@ -932,7 +974,7 @@ export const renameModule = mutation({
   args: { moduleId: v.id("modules"), title: v.string() },
   handler: async (ctx, { moduleId, title }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can rename modules.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can rename modules.");
     await ctx.db.patch(moduleId, { title: title.trim() });
   },
 });
@@ -942,7 +984,7 @@ export const removeModule = mutation({
   args: { moduleId: v.id("modules") },
   handler: async (ctx, { moduleId }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can delete modules.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can delete modules.");
     await removeExamCascade(ctx, moduleId);
     await removeTermsCascade(ctx, moduleId);
     await ctx.db.delete(moduleId);
@@ -966,7 +1008,7 @@ export const createTerm = mutation({
   },
   handler: async (ctx, { moduleId, title, kind }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can add terms.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can add terms.");
     const clean = title.trim();
     if (!clean) throw new Error("Term title is required.");
     const all = await ctx.db
@@ -992,7 +1034,7 @@ export const updateTerm = mutation({
   },
   handler: async (ctx, { termId, title, kind, order }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can edit terms.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can edit terms.");
     const patch: Record<string, unknown> = {};
     if (title !== undefined) {
       const clean = title.trim();
@@ -1010,7 +1052,7 @@ export const removeTerm = mutation({
   args: { termId: v.id("terms") },
   handler: async (ctx, { termId }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can delete terms.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can delete terms.");
     for (const exam of await ctx.db
       .query("exams")
       .filter((q: any) => q.eq(q.field("termId"), termId))
@@ -1026,7 +1068,7 @@ export const setExamTerm = mutation({
   args: { examId: v.id("exams"), termId: v.union(v.id("terms"), v.null()) },
   handler: async (ctx, { examId, termId }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can file papers.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can file papers.");
     const exam = await ctx.db.get(examId);
     if (!exam) throw new Error("Exam not found");
     if (termId) {
@@ -1115,7 +1157,7 @@ export const saveExamQuestions = mutation({
   },
   handler: async (ctx, { examId, questions }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can edit questions.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can edit questions.");
     const exam = await ctx.db.get(examId);
     if (!exam) throw new Error("Exam not found");
 
@@ -1178,7 +1220,7 @@ export const updateExamSettings = mutation({
   },
   handler: async (ctx, { examId, settings, sections }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can change settings.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can change settings.");
     await ctx.db.patch(examId, {
       settings,
       ...(sections !== undefined
@@ -1204,7 +1246,7 @@ export const createExamFromLectures = mutation({
   },
   handler: async (ctx, { moduleId, title, durationMinutes, kind, questionIds, perLecture }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can create exams.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can create exams.");
     const mod = await ctx.db.get(moduleId);
     if (!mod) throw new Error("Module not found");
 

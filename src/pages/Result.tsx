@@ -40,6 +40,9 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Link, useNavigate, useParams } from "react-router";
 import { Textarea } from "@/components/ui/textarea";
+import { useAuth } from "@/hooks/use-auth";
+import { printCertificate } from "@/lib/certificate";
+import { Award, Printer } from "lucide-react";
 
 const LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"] as const;
 
@@ -51,7 +54,8 @@ function fmt(n: number): string {
 export default function Result() {
   const { attemptId } = useParams<{ attemptId: string }>();
   const navigate = useNavigate();
-  const { t } = useI18n();
+  const { t, locale, dir } = useI18n();
+  const { user } = useAuth();
   const [filter, setFilter] = useState<"all" | "wrong">("all");
   // Report-a-faulty-question flow.
   const [reportFor, setReportFor] = useState<{ id: string; exam: string; chosen: number[] } | null>(null);
@@ -106,9 +110,13 @@ export default function Result() {
   }
 
   const { attempt, exam, questions } = data;
+  // A concours blanc has no exam row; the attempt carries its own title.
+  const isMock = !!attempt.mockTitle;
+  const paperTitle = attempt.mockTitle ?? exam?.title ?? t.concoursTitle;
+  const examRef = exam?._id;
   const per = attempt.perQuestion;
   const sets = attempt.answerSets ?? attempt.answers.map((a) => (a == null || a < 0 ? [] : [a]));
-  const passMark = exam.settings?.passMark ?? 10;
+  const passMark = exam?.settings?.passMark ?? 10;
   const mark20 = attempt.mark20 ?? 0;
   const pct = attempt.score ?? 0;
   const earned = attempt.earnedPoints ?? 0;
@@ -128,19 +136,52 @@ export default function Result() {
     ((attempt.submittedAt ?? Date.now()) - attempt.startedAt) / 1000,
   );
 
+  /** Feature 13: a printable certificate for a passed run. */
+  const downloadCertificate = () => {
+    const submitted = attempt.submittedAt ?? Date.now();
+    // Short, stable, printable reference derived from the attempt id.
+    const reference = (attemptId ?? "").replace(/[^a-zA-Z0-9]/g, "").slice(-8).toUpperCase();
+    const ok = printCertificate({
+      studentName: user?.name ?? t.certificateStudent,
+      paperTitle,
+      mark20,
+      pct,
+      dateLabel: new Date(submitted).toLocaleDateString(locale, {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      }),
+      reference: `QP-${reference}`,
+      labels: {
+        title: t.certificateTitle,
+        awardedTo: t.certificateAwardedTo,
+        completed: t.certificateCompleted,
+        mark: t.certificateMark,
+        date: t.certificateDate,
+        ref: t.certificateRef,
+        footer: t.certificateFooter,
+        seal: t.certificateSeal,
+      },
+      dir,
+    });
+    if (!ok) toast.error(t.certificatePopupBlocked);
+  };
+
   const retryWrong = () => {
     const wrongIds = (attempt.wrongQuestionIds ?? []).join(",");
+    if (!examRef) return;
     if (wrongIds) {
-      navigate(`/exam/${exam._id}?retryWrong=${wrongIds}`);
+      navigate(`/exam/${examRef}?retryWrong=${wrongIds}`);
     } else {
-      navigate(`/exam/${exam._id}`);
+      navigate(`/exam/${examRef}`);
     }
   };
 
   /** Tutor mode: the missed questions only, untimed, with explanations. */
   const startTutor = () => {
+    if (!examRef) return;
     const wrongIds = (attempt.wrongQuestionIds ?? []).join(",");
-    navigate(`/exam/${exam._id}?mode=practice&tutor=1${wrongIds ? `&retryWrong=${wrongIds}` : ""}`);
+    navigate(`/exam/${examRef}?mode=practice&tutor=1${wrongIds ? `&retryWrong=${wrongIds}` : ""}`);
   };
 
   const grade = passed
@@ -182,7 +223,13 @@ export default function Result() {
   ).length ?? 0;
 
   return (
-    <AppShell width="max-w-4xl" crumbs={[{ label: exam.title, to: `/exam/${exam._id}` }, { label: t.answerReview }]}>
+    <AppShell
+      width="max-w-4xl"
+      crumbs={[
+        ...(examRef ? [{ label: paperTitle, to: `/exam/${examRef}` }] : [{ label: paperTitle }]),
+        { label: t.answerReview },
+      ]}
+    >
       {/* --------------------------------------------------------- score hero */}
       <section className="card-lift relative overflow-hidden p-6 sm:p-10">
         <div aria-hidden className="grad-bg-soft absolute inset-0" />
@@ -212,7 +259,7 @@ export default function Result() {
             <h1 className="text-balance text-2xl font-extrabold tracking-tight sm:text-3xl">
               {grade.headline}
             </h1>
-            <p className="mt-2 truncate text-sm text-muted-foreground">{exam.title}</p>
+            <p className="mt-2 truncate text-sm text-muted-foreground">{paperTitle}</p>
             <div className="mt-5 flex flex-wrap justify-center gap-2.5 md:justify-start">
               <span className="flex items-center gap-1.5 rounded-full border border-border/70 bg-background/70 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur">
                 <Target className="size-3.5" />
@@ -230,29 +277,39 @@ export default function Result() {
                 {interpolate(t.timeUsed, {
                   m: Math.floor(timeTakenSec / 60),
                   s: timeTakenSec % 60,
-                  total: exam.durationMinutes,
                 })}
               </span>
             </div>
 
             <div className="mt-7 flex flex-wrap justify-center gap-2.5 md:justify-start">
-              <Button asChild className="gap-2">
-                <Link to={`/exam/${exam._id}`}>
+              <Button asChild className="gap-2" disabled={!examRef}>
+                <Link to={examRef ? `/exam/${examRef}` : "/concours"}>
                   <RotateCcw className="size-4" />
-                  {t.retry}
+                  {examRef ? t.retry : t.concoursRunAgain}
                 </Link>
               </Button>
-              {wrongTotal > 0 && (
+              {wrongTotal > 0 && examRef && (
                 <Button onClick={retryWrong} variant="outline" className="gap-2">
                   <Filter className="size-4" />
                   {t.retryWrong}
                 </Button>
               )}
-              {wrongTotal > 0 && (
+              {wrongTotal > 0 && examRef && (
                 <Button onClick={startTutor} variant="outline" className="gap-2">
                   <GraduationCap className="size-4" />
                   {t.tutorStart}
                 </Button>
+              )}
+              {passed ? (
+                <Button onClick={downloadCertificate} variant="outline" className="gap-2">
+                  <Award className="size-4" />
+                  {t.certificateAction}
+                </Button>
+              ) : (
+                <span className="flex items-center gap-1.5 rounded-xl border border-dashed border-border/70 px-3 py-2 text-xs text-muted-foreground">
+                  <Printer className="size-3.5" />
+                  {t.certificateLocked}
+                </span>
               )}
               <Button asChild variant="ghost" className="gap-2">
                 <Link to="/dashboard">
@@ -280,7 +337,7 @@ export default function Result() {
                 {t.shareResultBody}
               </p>
               <ShareResultCard
-                examTitle={exam.title}
+                examTitle={paperTitle}
                 mark20={mark20}
                 pct={pct}
                 correct={correctCount}
@@ -498,7 +555,9 @@ export default function Result() {
                               variant="ghost"
                               size="sm"
                               className="h-7 gap-1.5 px-2 text-xs text-muted-foreground"
-                              onClick={() => openReport(q._id, exam._id, chosen)}
+                              onClick={() =>
+                                openReport(q._id, examRef ?? (q as { examId?: string }).examId ?? "", chosen)
+                              }
                             >
                               <Flag className="size-3" />
                               {t.reportQuestion}

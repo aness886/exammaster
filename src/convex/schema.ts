@@ -32,6 +32,11 @@ const schema = defineSchema(
       role: v.optional(roleValidator), // role of the user. do not remove
       // "student" | "admin" — set on first sign-in. Only admins can upload exams.
       appRole: v.optional(v.union(v.literal("student"), v.literal("admin"))),
+      // What an admin may do: owner = everything (users, money, roles),
+      // editor = content only, viewer = read-only. Absent = owner.
+      adminTier: v.optional(
+        v.union(v.literal("owner"), v.literal("editor"), v.literal("viewer")),
+      ),
       // Unix ms when the student's semester pass expires. Absent = no pass.
       accessUntil: v.optional(v.number()),
       // Opt-in public name shown on the leaderboard (absent = hidden).
@@ -161,7 +166,9 @@ const schema = defineSchema(
 
     // One student's timed run of an exam.
     attempts: defineTable({
-      examId: v.id("exams"),
+      // Absent for a "concours blanc": a generated mock that draws questions
+      // from several papers at once, so it belongs to no single exam.
+      examId: v.optional(v.id("exams")),
       userId: v.id("users"),
       status: v.union(
         v.literal("in_progress"),
@@ -226,6 +233,10 @@ const schema = defineSchema(
         ),
       ),
       sectionIndex: v.optional(v.number()),
+      // Concours blanc: the drawn paper and its answer key. The key is stripped
+      // from every student-facing read (see getAttempt), so it stays server-side.
+      mockTitle: v.optional(v.string()),
+      mockKeys: v.optional(v.array(v.array(v.number()))),
     })
       .index("by_exam_user", ["examId", "userId"])
       .index("by_user", ["userId"]),

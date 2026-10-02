@@ -1,7 +1,7 @@
 import { getAuthUserId } from "@convex-dev/auth/server";
 import { query, mutation } from "./_generated/server";
 import { v } from "convex/values";
-import type { Id } from "./_generated/dataModel";
+import type { Doc, Id } from "./_generated/dataModel";
 
 /** Does any admin account exist yet? Used to show the one-time claim button. */
 export const adminExists = query({
@@ -95,6 +95,10 @@ export const grantPass = mutation({
     if (adminId === null) throw new Error("Not signed in");
     const admin = await ctx.db.get(adminId);
     if (admin?.appRole !== "admin") throw new Error("Admin only.");
+    // Money and access: owners only.
+    if ((admin.adminTier ?? "owner") !== "owner") {
+      throw new Error("Only the owner can grant passes.");
+    }
     const target = await ctx.db.get(userId);
     if (!target) throw new Error("User not found");
     const base = Math.max(Date.now(), target.accessUntil ?? 0);
@@ -135,7 +139,10 @@ export const listStudentProgress = query({
           ? Math.round(scored.reduce((s, a) => s + (a.score ?? 0), 0) / scored.length)
           : 0;
         const failures = mine.filter(
-          (a) => (a.mark20 ?? 0) < passMarkFor(a.examId) && typeof a.score === "number",
+          (a) =>
+            typeof a.score === "number" &&
+            a.examId !== undefined &&
+            (a.mark20 ?? 0) < passMarkFor(a.examId),
         ).length;
         const lastAt = mine.length
           ? Math.max(...mine.map((a) => a.submittedAt ?? a.endsAt))
@@ -169,10 +176,49 @@ export const setAdminRole = mutation({
     if (adminId === null) throw new Error("Not signed in");
     const admin = await ctx.db.get(adminId);
     if (admin?.appRole !== "admin") throw new Error("Admin only.");
+    // Only an owner may hand out or take away admin access.
+    if ((admin.adminTier ?? "owner") !== "owner") {
+      throw new Error("Only the owner can change admin access.");
+    }
     if (userId === adminId && !isAdmin) throw new Error("You cannot remove your own admin access.");
     const target = await ctx.db.get(userId);
     if (!target) throw new Error("User not found");
-    await ctx.db.patch(userId, { appRole: isAdmin ? "admin" : "student" });
+    await ctx.db.patch(userId, {
+      appRole: isAdmin ? "admin" : "student",
+      adminTier: isAdmin ? (target.adminTier ?? "owner") : undefined,
+    });
+  },
+});
+
+/**
+ * Change what an admin is allowed to do. Owner = everything, editor = content
+ * only, viewer = read-only.
+ */
+export const setAdminTier = mutation({
+  args: {
+    userId: v.id("users"),
+    tier: v.union(v.literal("owner"), v.literal("editor"), v.literal("viewer")),
+  },
+  handler: async (ctx, { userId, tier }) => {
+    const adminId = await getAuthUserId(ctx);
+    if (adminId === null) throw new Error("Not signed in");
+    const admin = await ctx.db.get(adminId);
+    if (admin?.appRole !== "admin") throw new Error("Admin only.");
+    if ((admin.adminTier ?? "owner") !== "owner") {
+      throw new Error("Only the owner can change roles.");
+    }
+    const target = await ctx.db.get(userId);
+    if (!target) throw new Error("User not found");
+    if (target.appRole !== "admin") throw new Error("That account is not an admin.");
+    // Never leave the team without an owner.
+    if ((target.adminTier ?? "owner") === "owner" && tier !== "owner") {
+      const admins = (await ctx.db.query("users").collect()) as Doc<"users">[];
+      const owners = admins.filter(
+        (u) => u.appRole === "admin" && (u.adminTier ?? "owner") === "owner",
+      );
+      if (owners.length <= 1) throw new Error("Keep at least one owner.");
+    }
+    await ctx.db.patch(userId, { adminTier: tier });
   },
 });
 
@@ -187,6 +233,11 @@ export const listAdmins = query({
     const users = await ctx.db.query("users").collect();
     return users
       .filter((u) => u.appRole === "admin")
-      .map((u) => ({ _id: u._id, email: u.email ?? "(no email)", name: u.name }));
+      .map((u) => ({
+        _id: u._id,
+        email: u.email ?? "(no email)",
+        name: u.name,
+        tier: (u.adminTier ?? "owner") as "owner" | "editor" | "viewer",
+      }));
   },
 });

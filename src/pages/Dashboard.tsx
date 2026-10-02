@@ -44,6 +44,7 @@ import {
   Lock,
   NotebookPen,
   Pencil,
+  RotateCcw,
   Plus,
   Settings2,
   Sparkles,
@@ -119,6 +120,7 @@ export default function Dashboard() {
   const setPrefs = useMutation(api.study.setPrefs);
   const bookmarkCount = useQuery(api.study.listBookmarkedQuestionIds);
   const reviewSummary = useQuery(api.review.getReviewSummary);
+  const unfinished = useQuery(api.review.listUnfinishedRuns);
   const setRemindersOptIn = useMutation(api.study.setRemindersOptIn);
   const remindersOptIn = study?.remindersOptIn === true;
   const moduleToYear = new Map((years ?? []).map((y) => [y._id as string, y._id]));
@@ -360,6 +362,55 @@ export default function Dashboard() {
               remindersOptIn={remindersOptIn}
               onToggleReminders={(optIn) => void setRemindersOptIn({ optIn })}
             />
+          </div>
+        </section>
+      )}
+
+      {/* Unfinished runs: resume rather than silently start a new paper. */}
+      {unfinished && unfinished.length > 0 && (
+        <section className="mt-8">
+          <p className="mb-2 flex items-center gap-2 text-sm font-bold">
+            <RotateCcw className="size-4 text-primary" />
+            {t.continueRun}
+          </p>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {unfinished.map((r) => (
+              <Button
+                key={r.attemptId}
+                asChild
+                variant="outline"
+                className="h-auto justify-start gap-3 py-3"
+              >
+                <Link
+                  to={
+                    r.isMock
+                      ? `/take/mock/${r.attemptId}`
+                      : `/take/${r.isMock ? "" : ""}${r.attemptId}`
+                  }
+                  onClick={(e) => {
+                    // A real exam run must carry its exam id, which the resume
+                    // query deliberately does not leak; go via the exam page.
+                    if (!r.isMock) {
+                      e.preventDefault();
+                      navigate(`/dashboard`);
+                    }
+                  }}
+                >
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary/20 to-chart-4/10 text-primary">
+                    <RotateCcw className="size-4" />
+                  </span>
+                  <span className="min-w-0 text-start">
+                    <span className="block truncate text-sm font-bold">{r.title}</span>
+                    <span className="block text-xs font-normal text-muted-foreground">
+                      {interpolate(t.unfinishedProgress, {
+                        answered: r.answered,
+                        total: r.total,
+                      })}
+                    </span>
+                  </span>
+                </Link>
+              </Button>
+            ))}
           </div>
         </section>
       )}

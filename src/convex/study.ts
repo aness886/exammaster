@@ -273,6 +273,8 @@ export const getStudyStats = query({
       { moduleId: string; title: string; yearTitle: string; pct: number; runs: number }
     >();
     for (const a of attempts) {
+      // Concours runs (no exam row) don't belong to a module bucket.
+      if (!a.examId) continue;
       const exam = examById.get(a.examId);
       const mod = exam?.moduleId ? moduleById.get(exam.moduleId) : undefined;
       const key = mod?._id ?? "loose";
