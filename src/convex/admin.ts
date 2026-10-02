@@ -154,6 +154,9 @@ export const listStudentProgress = query({
     const examById = new Map(exams.map((e) => [e._id, e]));
     const passMarkFor = (examId: Id<"exams">) =>
       examById.get(examId)?.settings?.passMark ?? 10;
+    const yearTitle = new Map(
+      (await ctx.db.query("years").collect()).map((y) => [y._id as string, y.title]),
+    );
 
     return users
       .filter((u) => u.appRole !== "admin")
@@ -178,6 +181,14 @@ export const listStudentProgress = query({
           name: u.name,
           hasPass: hasAnyPass(u, now),
           accessUntil: u.accessUntil ?? null,
+          // Which years they hold — the console grants and revokes per year.
+          passes: activePasses(u, now).map((p) => ({
+            yearId: p.yearId,
+            yearTitle: yearTitle.get(p.yearId as string) ?? "",
+            accessUntil: p.accessUntil,
+          })),
+          // Guests signed in without an account: no email, never emailed.
+          isGuest: u.isAnonymous === true || !u.email,
           attempts: mine.length,
           avgScore: avg,
           failures,
@@ -190,6 +201,57 @@ export const listStudentProgress = query({
         if (b.attempts === 0 && a.attempts !== 0) return 1;
         return b.lastAt! - a.lastAt!;
       });
+  },
+});
+
+/**
+ * Permanently remove a student or guest account (owner only).
+ *
+ * Deletes everything tied to the account: attempts, bookmarks, notes, review
+ * schedules, question reports and their settings. Payment rows are kept — they
+ * are the revenue record and must survive an account removal. Admins can only
+ * be demoted, never deleted, so the console can never lose its last owner.
+ */
+export const removeUser = mutation({
+  args: { userId: v.id("users") },
+  handler: async (ctx, { userId }) => {
+    const adminId = await getAuthUserId(ctx);
+    if (adminId === null) throw new Error("Not signed in");
+    const admin = await ctx.db.get(adminId);
+    if (admin?.appRole !== "admin") throw new Error("Admin only.");
+    if ((admin.adminTier ?? "owner") !== "owner") {
+      throw new Error("Only the owner can remove accounts.");
+    }
+    if (userId === adminId) throw new Error("You can't remove your own account.");
+    const target = await ctx.db.get(userId);
+    if (!target) throw new Error("User not found");
+    if (target.appRole === "admin") {
+      throw new Error("Demote this admin to a student before removing them.");
+    }
+
+    const byUser = <T extends { userId: Id<"users"> }>(rows: T[]) =>
+      rows.filter((r) => r.userId === userId);
+
+    for (const row of byUser(await ctx.db.query("attempts").collect())) {
+      await ctx.db.delete(row._id);
+    }
+    for (const row of byUser(await ctx.db.query("bookmarks").collect())) {
+      await ctx.db.delete(row._id);
+    }
+    for (const row of byUser(await ctx.db.query("questionNotes").collect())) {
+      await ctx.db.delete(row._id);
+    }
+    for (const row of byUser(await ctx.db.query("reviewStates").collect())) {
+      await ctx.db.delete(row._id);
+    }
+    for (const row of byUser(await ctx.db.query("questionReports").collect())) {
+      await ctx.db.delete(row._id);
+    }
+    for (const row of byUser(await ctx.db.query("userPrefs").collect())) {
+      await ctx.db.delete(row._id);
+    }
+    await ctx.db.delete(userId);
+    return { deleted: true as const, email: target.email ?? null };
   },
 });
 

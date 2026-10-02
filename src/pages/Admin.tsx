@@ -74,6 +74,8 @@ export default function Admin() {
   const progress = useQuery(api.admin.listStudentProgress);
   const admins = useQuery(api.admin.listAdmins);
   const grantPass = useMutation(api.admin.grantPass);
+  const removeUser = useMutation(api.admin.removeUser);
+  const years = useQuery(api.exams.listYears);
   const setAdminRole = useMutation(api.admin.setAdminRole);
   const setAdminTier = useMutation(api.admin.setAdminTier);
   const [tab, setTab] = useState<"students" | "revenue" | "stats" | "quality" | "trash">(
@@ -105,7 +107,11 @@ export default function Admin() {
 
   const [search, setSearch] = useState("");
   const [grantFor, setGrantFor] = useState<{ _id: Id<"users">; email: string } | null>(null);
-  const [days, setDays] = useState(30);
+  const [days, setDays] = useState(90);
+  // Which year the grant covers; ALL = every year (manual comp).
+  const ALL_YEARS = "all";
+  const [grantYearId, setGrantYearId] = useState<string>(ALL_YEARS);
+  const [removeFor, setRemoveFor] = useState<{ _id: Id<"users">; email: string } | null>(null);
   const [purgeId, setPurgeId] = useState<Id<"exams"> | null>(null);
 
   if (!isAdmin) {
@@ -555,6 +561,23 @@ export default function Admin() {
                           {t.notAttempted}
                         </Badge>
                       )}
+                      {s.isGuest && (
+                        <Badge
+                          variant="outline"
+                          className="border-muted-foreground/30 bg-muted text-[10px] text-muted-foreground"
+                        >
+                          {t.guest}
+                        </Badge>
+                      )}
+                      {s.passes.map((p) => (
+                        <Badge
+                          key={p.yearId}
+                          variant="outline"
+                          className="border-primary/30 bg-primary/10 text-[10px] text-primary"
+                        >
+                          {p.yearTitle}
+                        </Badge>
+                      ))}
                     </div>
                     <p className="mt-1 text-xs text-muted-foreground">
                       {s.attempts} {t.attemptsCompleted.toLowerCase()} · {t.avgScoreCol} {s.avgScore}% ·{" "}
@@ -567,9 +590,12 @@ export default function Admin() {
                       variant="outline"
                       size="sm"
                       className="gap-1.5 text-xs"
-                      onClick={() => setGrantFor({ _id: s._id, email: s.email })}
+                      onClick={() => {
+                          setGrantYearId(ALL_YEARS);
+                          setGrantFor({ _id: s._id, email: s.email });
+                        }}
                     >
-                      {t.grantDaysHint.split(" ")[0]}
+                      {t.grantPass}
                     </Button>
                     <Button
                       variant="ghost"
@@ -586,6 +612,16 @@ export default function Admin() {
                     >
                       <UserPlus className="size-3.5" />
                       {t.makeAdmin}
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="gap-1.5 px-2 text-xs text-destructive hover:bg-destructive/10 hover:text-destructive"
+                      onClick={() => setRemoveFor({ _id: s._id, email: s.email })}
+                      aria-label={interpolate(t.removeAccountFor, { email: s.email })}
+                      title={t.removeAccount}
+                    >
+                      <Trash2 className="size-3.5" />
                     </Button>
                   </div>
                 </CardContent>
@@ -605,6 +641,28 @@ export default function Admin() {
             <DialogTitle>{grantFor?.email}</DialogTitle>
           </DialogHeader>
           <p className="text-sm text-muted-foreground">{t.grantDaysHint}</p>
+          {/* Which year the pass covers: students buy one year at a time. */}
+          <div className="space-y-2">
+            <label className="text-sm font-semibold" htmlFor="grant-year">
+              {t.whichYear}
+            </label>
+            <Select value={grantYearId} onValueChange={setGrantYearId}>
+              <SelectTrigger id="grant-year" className="h-10 w-full">
+                <SelectValue placeholder={t.pickYear} />
+              </SelectTrigger>
+              <SelectContent>
+                {(years ?? []).map((y) => (
+                  <SelectItem key={y._id} value={y._id as string}>
+                    {y.title}
+                  </SelectItem>
+                ))}
+                <SelectItem value={ALL_YEARS}>{t.allYears}</SelectItem>
+              </SelectContent>
+            </Select>
+            <p className="text-xs text-muted-foreground">
+              {grantYearId === ALL_YEARS ? t.allYearsHint : t.oneYearHint}
+            </p>
+          </div>
           <div className="grid grid-cols-4 gap-2">
             {[7, 30, 90, 150].map((n) => (
               <button
@@ -629,7 +687,11 @@ export default function Admin() {
               onClick={async () => {
                 if (!grantFor) return;
                 try {
-                  await grantPass({ userId: grantFor._id, days });
+                  await grantPass({
+                    userId: grantFor._id,
+                    days,
+                    yearId: grantYearId === ALL_YEARS ? undefined : (grantYearId as Id<"years">),
+                  });
                   toast.success(t.settingsSaved);
                 } catch (e) {
                   toast.error(e instanceof Error ? e.message : String(e));
@@ -642,6 +704,36 @@ export default function Admin() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      {/* ------------------------------------------- remove account confirm */}
+      <AlertDialog open={!!removeFor} onOpenChange={(o) => !o && setRemoveFor(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t.removeAccountTitle}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {removeFor ? interpolate(t.removeAccountBody, { email: removeFor.email }) : ""}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t.cancel}</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-white hover:bg-destructive/90"
+              onClick={async () => {
+                if (!removeFor) return;
+                try {
+                  await removeUser({ userId: removeFor._id });
+                  toast.success(t.accountRemoved);
+                } catch (e) {
+                  toast.error(e instanceof Error ? e.message : String(e));
+                }
+                setRemoveFor(null);
+              }}
+            >
+              {t.removeAccount}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       {/* ------------------------------------- per-student stats drill-down */}
       <Dialog open={!!drillUser} onOpenChange={(o) => !o && setDrillUser(null)}>

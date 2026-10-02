@@ -416,6 +416,21 @@ const en = {
   activePasses: "Active passes",
   studentProgressShort: "Progress",
 
+  // ------------------------------------------------- admin: accounts & passes
+  grantPass: "Give pass",
+  whichYear: "Which year?",
+  pickYear: "Pick a year",
+  allYears: "All years",
+  allYearsHint: "Opens every year, like a full-access comp.",
+  oneYearHint: "Opens only the selected year, exactly like a purchase.",
+  guest: "Guest",
+  removeAccount: "Remove account",
+  removeAccountFor: "Remove {email}",
+  removeAccountTitle: "Remove this account?",
+  removeAccountBody:
+    "{email} and all of their attempts, bookmarks, notes and review history will be deleted for good. Payment records are kept. This cannot be undone.",
+  accountRemoved: "Account removed.",
+
   // ---------------------------------------------------------------- years & modules
   yearsTitle: "Choose your year",
   yearsBody: "Pick a year, then a module, then drill lectures and sit exams.",
@@ -1433,6 +1448,21 @@ const fr: Dict = {
   activePasses: "Passes actives",
   studentProgressShort: "Progrès",
 
+  // ------------------------------------------------- admin: comptes & passs
+  grantPass: "Donner un pass",
+  whichYear: "Quelle année ?",
+  pickYear: "Choisir une année",
+  allYears: "Toutes les années",
+  allYearsHint: "Ouvre toutes les années, comme un accès complet offert.",
+  oneYearHint: "Ouvre uniquement l'année sélectionnée, comme un achat.",
+  guest: "Invité",
+  removeAccount: "Supprimer le compte",
+  removeAccountFor: "Supprimer {email}",
+  removeAccountTitle: "Supprimer ce compte ?",
+  removeAccountBody:
+    "{email} ainsi que toutes ses tentatives, favoris, notes et historique de révision seront définitivement supprimés. Les paiements sont conservés. Action irréversible.",
+  accountRemoved: "Compte supprimé.",
+
   // ---------------------------------------------------------------- années & modules
   yearsTitle: "Choisissez votre année",
   yearsBody: "Choisissez une année, puis un module, puis révisez les cours et passez les examens.",
@@ -2440,6 +2470,18 @@ const ar: Dict = {
   billingSupport: "سؤال حول مبلغ مدفوع؟ تواصل مع مسؤول مؤسستك مع التاريخ والمبلغ.",
   activePasses: "اشتراكات فعّالة",
   studentProgressShort: "التقدم",
+  grantPass: "منح اشتراك",
+  whichYear: "أي سنة؟",
+  pickYear: "اختر سنة",
+  allYears: "كل السنوات",
+  allYearsHint: "يفتح كل السنوات، مثل هدية وصول كامل.",
+  oneYearHint: "يفتح السنة المختارة فقط، تمامًا مثل عملية شراء.",
+  guest: "ضيف",
+  removeAccount: "حذف الحساب",
+  removeAccountFor: "حذف {email}",
+  removeAccountTitle: "حذف هذا الحساب؟",
+  removeAccountBody: "سيتم حذف {email} وكل محاولاته ووسومه وملاحظاته وسجل مراجعته نهائيًا. تُحفظ سجلات الدفع.",
+  accountRemoved: "تم حذف الحساب.",
 
   // ---------------------------------------------------------------- السنوات والمواد
   yearsTitle: "اختر سنتك الدراسية",
