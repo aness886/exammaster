@@ -2,6 +2,7 @@ import { getAuthUserId } from "@convex-dev/auth/server";
 import { query, mutation } from "./_generated/server";
 import { v } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
+import { canAccessYear, hasAnyPass } from "./access";
 
 /**
  * Revision loop: the "missed questions" notebook, the spaced-repetition due
@@ -17,11 +18,11 @@ async function requireUser(ctx: any): Promise<Id<"users">> {
   return userId;
 }
 
+/** The notebook is the student's own history: any live year pass unlocks it. */
 async function hasPass(ctx: any, userId: Id<"users">): Promise<boolean> {
   const user = await ctx.db.get(userId);
   if (!user) return false;
-  if (user.appRole === "admin") return true;
-  return typeof user.accessUntil === "number" && user.accessUntil > Date.now();
+  return hasAnyPass(user);
 }
 
 /** Question doc without the answer key. */
@@ -181,6 +182,13 @@ export const searchQuestions = query({
     );
     const user = await ctx.db.get(userId);
     const isAdmin = user?.appRole === "admin";
+    // Search only reaches the years the student holds a pass for, so it cannot
+    // be used to browse content they have not bought.
+    if (!isAdmin) {
+      for (const [id, e] of exams) {
+        if (!canAccessYear(user, e.yearId as Id<"years"> | undefined)) exams.delete(id);
+      }
+    }
 
     const questions = await ctx.db.query("questions").collect();
     const needle = (text ?? "").trim().toLowerCase();
@@ -230,9 +238,19 @@ export const listFilterModules = query({
   args: {},
   handler: async (ctx) => {
     const userId = await requireUser(ctx);
-    if (!(await hasPass(ctx, userId))) return [];
+    const user = await ctx.db.get(userId);
+    if (!user || !hasAnyPass(user)) return [];
     const exams = await ctx.db.query("exams").collect();
-    const used = new Set(exams.filter((e) => e.deletedAt === undefined).map((e) => e.moduleId));
+    // Only offer filters for modules the student can actually open.
+    const used = new Set(
+      exams
+        .filter(
+          (e) =>
+            e.deletedAt === undefined &&
+            (user.appRole === "admin" || canAccessYear(user, e.yearId as Id<"years"> | undefined)),
+        )
+        .map((e) => e.moduleId),
+    );
     return (await ctx.db.query("modules").collect())
       .filter((m) => used.has(m._id))
       .map((m) => ({ _id: m._id, title: m.title }));

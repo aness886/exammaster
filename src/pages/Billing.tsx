@@ -60,7 +60,7 @@ export default function Billing() {
       paidOn: formatDate(p.paidAt),
       amount: formatDZD(p.amountPaid, locale),
       seats: p.seats ?? 1,
-      item: t.semesterPassItem,
+      item: p.yearTitle ? `${t.yearPassItem} · ${p.yearTitle}` : t.semesterPassItem,
       student: access.name ?? "—",
       email: access.email ?? "—",
       accessUntil: formatDate(p.accessUntil),
@@ -154,9 +154,29 @@ export default function Billing() {
       </div>
 
       {hasActivePass && (
-        <p className="mt-4 rounded-xl border border-border/60 bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
-          {t.unlimitedAccessNote}
-        </p>
+        <div className="mt-4 rounded-xl border border-border/60 bg-muted/40 px-4 py-3 text-sm">
+          <p className="font-semibold text-foreground">{t.yourYears}</p>
+          {access.hasAllYears ? (
+            <p className="mt-0.5 text-muted-foreground">{t.unlimitedAccessNote}</p>
+          ) : (
+            <ul className="mt-2 space-y-1.5">
+              {access.passes.map((p) => (
+                <li key={p.yearId} className="flex items-center justify-between gap-3">
+                  <span className="min-w-0 truncate font-medium">{p.yearTitle}</span>
+                  <span className="shrink-0 text-xs text-muted-foreground">
+                    {t.validThrough} {formatDate(p.accessUntil)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <Button asChild variant="outline" className="mt-3 h-9 w-full gap-2">
+            <Link to="/pricing">
+              <Sparkles className="size-3.5" />
+              {t.addAnotherYear}
+            </Link>
+          </Button>
+        </div>
       )}
 
       {/* Payment history */}
@@ -188,11 +208,13 @@ export default function Billing() {
                 <CardContent className="flex items-center justify-between py-4">
                   <div>
                     <p className="text-sm font-bold">
-                      {formatDZD(p.amountPaid, locale)} · {t.semesterPassItem}
+                      {formatDZD(p.amountPaid, locale)} ·{" "}
+                      {p.yearTitle ? `${t.yearPassItem} · ${p.yearTitle}` : t.semesterPassItem}
                     </p>
                     <p className="mt-0.5 text-xs text-muted-foreground">
                       {formatDate(p.paidAt)}
                       {p.seats && p.seats > 1 ? ` · ${interpolate(t.seatsLabel, { n: p.seats })}` : ""}
+                      {` · ${t.validThrough} ${formatDate(p.accessUntil)}`}
                     </p>
                   </div>
                   <div className="flex items-center gap-2">

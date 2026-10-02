@@ -2,6 +2,7 @@ import { getAuthUserId } from "@convex-dev/auth/server";
 import { query, mutation } from "./_generated/server";
 import { v } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
+import { activePasses, hasAnyPass, withYearPass } from "./access";
 
 /** Does any admin account exist yet? Used to show the one-time claim button. */
 export const adminExists = query({
@@ -36,7 +37,7 @@ export const getOverview = query({
       publishedCount: exams.filter((e) => e.published !== false).length,
       studentCount: users.filter((u) => u.appRole !== "admin").length,
       activePasses: users.filter(
-        (u) => u.appRole !== "admin" && typeof u.accessUntil === "number" && u.accessUntil > now,
+        (u) => u.appRole !== "admin" && hasAnyPass(u, now),
       ).length,
       attemptCount: attempts.filter((a) => a.status === "submitted").length,
       revenueDzd: paid.reduce((s, p) => s + p.amountPaid, 0),
@@ -54,12 +55,20 @@ export const listUsers = query({
     const me = await ctx.db.get(userId);
     if (me?.appRole !== "admin") return null;
     const users = await ctx.db.query("users").collect();
+    const yearTitles = new Map<string, string>();
+    for (const y of await ctx.db.query("years").collect()) yearTitles.set(y._id, y.title);
     return users.map((u) => ({
       _id: u._id,
       email: u.email ?? "(no email)",
       name: u.name,
       appRole: u.appRole ?? "student",
       accessUntil: u.accessUntil ?? null,
+      // Which years this student holds, for the console's pass column.
+      passes: activePasses(u).map((p) => ({
+        yearId: p.yearId,
+        yearTitle: yearTitles.get(p.yearId) ?? "",
+        accessUntil: p.accessUntil,
+      })),
     }));
   },
 });
@@ -87,10 +96,18 @@ export const claimAdmin = mutation({
   },
 });
 
-/** Manually grant or extend a student's semester pass (admin only). */
+/**
+ * Manually grant or extend a student's pass (admin only).
+ * With `yearId` the grant covers that year only, exactly like a purchase; with
+ * no year it stays the old all-years comp.
+ */
 export const grantPass = mutation({
-  args: { userId: v.id("users"), days: v.number() },
-  handler: async (ctx, { userId, days }) => {
+  args: {
+    userId: v.id("users"),
+    days: v.number(),
+    yearId: v.optional(v.id("years")),
+  },
+  handler: async (ctx, { userId, days, yearId }) => {
     const adminId = await getAuthUserId(ctx);
     if (adminId === null) throw new Error("Not signed in");
     const admin = await ctx.db.get(adminId);
@@ -101,7 +118,15 @@ export const grantPass = mutation({
     }
     const target = await ctx.db.get(userId);
     if (!target) throw new Error("User not found");
-    const base = Math.max(Date.now(), target.accessUntil ?? 0);
+    const now = Date.now();
+    const until = now + days * 24 * 60 * 60 * 1000;
+    if (yearId) {
+      await ctx.db.patch(userId, {
+        passes: withYearPass(target.passes, yearId, until, now),
+      });
+      return;
+    }
+    const base = Math.max(now, target.accessUntil ?? 0);
     await ctx.db.patch(userId, { accessUntil: base + days * 24 * 60 * 60 * 1000 });
   },
 });
@@ -151,7 +176,7 @@ export const listStudentProgress = query({
           _id: u._id,
           email: u.email ?? "(no email)",
           name: u.name,
-          hasPass: typeof u.accessUntil === "number" && u.accessUntil > now,
+          hasPass: hasAnyPass(u, now),
           accessUntil: u.accessUntil ?? null,
           attempts: mine.length,
           avgScore: avg,

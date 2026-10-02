@@ -26,12 +26,13 @@ import {
 import { useI18n, interpolate } from "@/i18n/i18n";
 import { useAccess } from "@/hooks/use-access";
 import { AppShell, PageTitle } from "@/components/AppShell";
-import { EmptyShelfArt, EmptyState } from "@/components/Illustrations";
+import { EmptyShelfArt, EmptyState, LockArt } from "@/components/Illustrations";
 import {
   BookOpen,
   ChevronRight,
   GripVertical,
   Layers,
+  Lock,
   Pencil,
   Plus,
   Trash2,
@@ -105,7 +106,7 @@ export default function YearPage() {
       <PageTitle
         icon={<Layers className="size-5" />}
         title={data.year.title}
-        subtitle={interpolate(t.modulesCount, { n: data.modules.length })}
+        subtitle={interpolate(t.modulesCount, { n: data.moduleCount })}
         actions={
           isAdmin ? (
             <Button onClick={openNew} className="gap-2">
@@ -116,7 +117,24 @@ export default function YearPage() {
         }
       />
 
-      {data.modules.length === 0 ? (
+      {data.locked && !isAdmin ? (
+        // Nothing of the year is revealed until it is bought: just the offer.
+        <div className="mt-8">
+          <EmptyState
+            art={<LockArt className="w-full" />}
+            title={t.yearLockedTitle}
+            body={t.yearLockedBody}
+            action={
+              <Button asChild className="h-11 gap-2 px-6">
+                <Link to="/pricing">
+                  <Lock className="size-4" />
+                  {t.buyYearPass}
+                </Link>
+              </Button>
+            }
+          />
+        </div>
+      ) : data.modules.length === 0 ? (
         <div className="mt-8">
           <EmptyState
             art={<EmptyShelfArt className="w-full" />}

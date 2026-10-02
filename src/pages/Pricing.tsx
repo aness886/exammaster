@@ -1,6 +1,7 @@
 import { useAction, useQuery } from "convex/react";
 import { motion } from "framer-motion";
 import { api } from "@/convex/_generated/api";
+import type { Id } from "@/convex/_generated/dataModel";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -11,6 +12,7 @@ import { TrophyArt } from "@/components/Illustrations";
 import {
   Check,
   CreditCard,
+  GraduationCap,
   Loader2,
   Lock,
   Minus,
@@ -31,14 +33,25 @@ export default function Pricing() {
   const { t, locale } = useI18n();
   const createCheckout = useAction(api.payments.createCheckoutSession);
   const tiers = useQuery(api.payments.getPricingTiers);
+  const years = useQuery(api.exams.listYears);
 
   const [groupOpen, setGroupOpen] = useState(false);
   const [seats, setSeats] = useState(10);
   const [buying, setBuying] = useState(false);
+  const [buyingYear, setBuyingYear] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  // Chargily has no minor unit for DZD — amounts are whole dinars.
-  const SINGLE = tiers?.single.unit ?? 350;
+  // Every year costs the same, so one price drives the whole page.
+  const SINGLE = tiers?.yearPrice ?? tiers?.single.unit ?? 350;
+
+  const yearRows = years ?? [];
+  const [selectedYearId, setSelectedYearId] = useState<string | null>(null);
+  /** The year whose card is expanded: the first one still to buy, else the first. */
+  const selected =
+    yearRows.find((y) => y._id === selectedYearId) ??
+    yearRows.find((y) => !access.hasPassFor(y._id)) ??
+    yearRows[0];
+
   const unit = groupOpen
     ? [...(tiers?.tiers ?? [])]
         .sort((a, b) => b.minSeats - a.minSeats)
@@ -47,11 +60,12 @@ export default function Pricing() {
   const total = unit * seats;
   const saved = SINGLE * seats - total;
 
-  const buy = async (seatCount: number) => {
-    setBuying(true);
+  const buy = async (seatCount: number, yearId: Id<"years">) => {
+    setBuyingYear(String(yearId));
+    if (seatCount > 1) setBuying(true);
     setError(null);
     try {
-      const url = await createCheckout({ seats: seatCount, locale });
+      const url = await createCheckout({ seats: seatCount, locale, yearId });
       if (url) window.location.href = url;
       else setError(t.checkoutFailed);
     } catch (err) {
@@ -59,6 +73,7 @@ export default function Pricing() {
       const msg = err instanceof Error ? err.message : "";
       setError(msg.includes("not configured") ? t.paymentsNotReady : t.checkoutFailed);
       setBuying(false);
+      setBuyingYear(null);
     }
   };
 
@@ -90,19 +105,91 @@ export default function Pricing() {
         </p>
       </div>
 
+      {/* ----------------------------------------------------- year picker */}
+      <section className="mt-10">
+        <h2 className="text-center text-sm font-bold uppercase tracking-wide text-muted-foreground">
+          {t.chooseYear}
+        </h2>
+        {years === undefined ? (
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="card-soft h-36 animate-pulse" />
+            ))}
+          </div>
+        ) : yearRows.length === 0 ? (
+          <p className="mt-4 text-center text-sm text-muted-foreground">
+            {t.noYearsYet}
+          </p>
+        ) : (
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {yearRows.map((y, i) => {
+              const owned = access.hasPassFor(y._id);
+              const until = access.expiryFor(y._id);
+              const isOpen = selected?._id === y._id;
+              return (
+                <motion.button
+                  key={y._id}
+                  type="button"
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, delay: i * 0.05 }}
+                  onClick={() => setSelectedYearId(y._id as string)}
+                  aria-pressed={isOpen}
+                  className={`card-soft relative flex flex-col items-start gap-2 p-4 text-start transition-shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                    isOpen ? "ring-2 ring-primary" : "hover:ring-1 hover:ring-primary/40"
+                  }`}
+                >
+                  <span className="flex w-full items-center gap-2">
+                    <GraduationCap
+                      className={`size-4 shrink-0 ${owned ? "text-primary" : "text-muted-foreground"}`}
+                    />
+                    <span className="min-w-0 flex-1 truncate text-sm font-bold">{y.title}</span>
+                    {owned ? (
+                      <Badge
+                        variant="outline"
+                        className="shrink-0 gap-1 border-chart-2/40 px-2 py-0.5 text-[11px] text-chart-2"
+                      >
+                        <Check className="size-3" />
+                        {t.yearOwned}
+                      </Badge>
+                    ) : (
+                      <Lock className="size-3.5 shrink-0 text-muted-foreground/60" />
+                    )}
+                  </span>
+                  <span className="text-xs text-muted-foreground">
+                    {interpolate(t.modulesCount, { n: y.moduleCount })}
+                  </span>
+                  <span className="mt-auto flex w-full items-baseline gap-1.5 pt-1">
+                    <span className="text-xl font-extrabold tabular-nums leading-none">
+                      {SINGLE}
+                    </span>
+                    <span className="text-xs font-semibold text-muted-foreground">DZD</span>
+                  </span>
+                  {owned && until && (
+                    <span className="text-[11px] font-medium text-chart-2">
+                      {t.validThrough} {formatDate(until)}
+                    </span>
+                  )}
+                </motion.button>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
       {/* ------------------------------------------------------- the offer */}
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.1, ease: [0.21, 0.47, 0.32, 0.98] }}
-        className="mx-auto mt-10 max-w-md"
+        className="mx-auto mt-6 max-w-md"
       >
         <Card className="card-lift relative overflow-hidden py-0 glow-primary">
           <div aria-hidden className="grad-bg h-1.5" />
           <CardContent className="px-6 py-8 text-center">
             <TrophyArt className="mx-auto w-24" />
             <p className="mt-1 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-              {t.allAccessPass}
+              {selected ? selected.title : t.allAccessPass}
             </p>
 
             <div className="mt-2 flex items-end justify-center gap-1.5">
@@ -112,31 +199,37 @@ export default function Pricing() {
               <span className="mb-1.5 text-lg font-bold text-muted-foreground">DZD</span>
             </div>
             <p className="mt-2 text-sm font-medium text-muted-foreground">
-              {t.perSemester} · {t.daysOfAccess}
+              {t.perYear} · {interpolate(t.daysOfAccess, { n: String(tiers?.passDays ?? 90) })}
             </p>
 
-            {access.hasAccess ? (
+            {!selected ? (
+              <div className="mt-8">
+                <p className="text-sm text-muted-foreground">{t.noYearsYet}</p>
+              </div>
+            ) : access.hasPassFor(selected._id) ? (
               <div className="mt-8 space-y-3">
                 <div className="rounded-xl border border-chart-2/30 bg-chart-2/10 px-4 py-3 text-sm">
                   <p className="font-semibold text-chart-2">{t.passActive}</p>
                   <p className="mt-0.5 text-muted-foreground">
                     {t.validThrough}{" "}
-                    {access.accessUntil ? formatDate(access.accessUntil) : "—"}
+                    {access.expiryFor(selected._id)
+                      ? formatDate(access.expiryFor(selected._id) as number)
+                      : "—"}
                   </p>
                 </div>
                 <Button asChild className="h-12 w-full" size="lg">
-                  <Link to="/dashboard">{t.goToExams}</Link>
+                  <Link to={`/year/${selected._id}`}>{t.goToExams}</Link>
                 </Button>
               </div>
             ) : (
               <div className="mt-8 space-y-3">
                 <Button
-                  onClick={() => void buy(1)}
-                  disabled={buying}
+                  onClick={() => void buy(1, selected._id)}
+                  disabled={buyingYear !== null}
                   className="h-12 w-full gap-2"
                   size="lg"
                 >
-                  {buying ? (
+                  {buyingYear === selected._id ? (
                     <>
                       <Loader2 className="size-4 animate-spin" />
                       {t.startingCheckout}
@@ -177,7 +270,7 @@ export default function Pricing() {
       </motion.div>
 
       {/* ------------------------------------------------- group purchase */}
-      {!access.hasAccess && (
+      {!access.hasAllYears && selected && !access.hasPassFor(selected._id) && (
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -208,6 +301,9 @@ export default function Pricing() {
 
               {groupOpen && (
                 <div className="mt-4 border-t border-border/60 pt-4">
+                  <p className="mb-3 text-xs text-muted-foreground">
+                    {interpolate(t.groupForYear, { year: selected.title })}
+                  </p>
                   <div className="flex items-center justify-between rounded-xl border border-border bg-muted/40 p-2">
                     <Button
                       variant="outline"
@@ -275,7 +371,7 @@ export default function Pricing() {
                   )}
 
                   <Button
-                    onClick={() => void buy(seats)}
+                    onClick={() => void buy(seats, selected._id)}
                     disabled={buying}
                     variant="outline"
                     className="mt-3 h-11 w-full gap-2"

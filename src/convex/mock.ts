@@ -2,6 +2,7 @@ import { getAuthUserId } from "@convex-dev/auth/server";
 import { query, mutation } from "./_generated/server";
 import { v } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
+import { canAccessYear, hasAnyPass } from "./access";
 
 /**
  * Concours blanc: a generated mock paper that draws questions from several
@@ -21,8 +22,7 @@ async function requireUser(ctx: any): Promise<Id<"users">> {
 async function hasPass(ctx: any, userId: Id<"users">): Promise<boolean> {
   const user = await ctx.db.get(userId);
   if (!user) return false;
-  if (user.appRole === "admin") return true;
-  return typeof user.accessUntil === "number" && user.accessUntil > Date.now();
+  return hasAnyPass(user);
 }
 
 function keyOf(q: Doc<"questions">): number[] {
@@ -44,13 +44,16 @@ export const listMockSources = query({
   args: { yearId: v.optional(v.id("years")) },
   handler: async (ctx, { yearId }) => {
     const userId = await requireUser(ctx);
-    if (!(await hasPass(ctx, userId))) return [];
+    const user = await ctx.db.get(userId);
+    if (!user || !hasAnyPass(user)) return [];
+    // A mock may only be built from years the student holds a pass for.
+    if (yearId && !canAccessYear(user, yearId)) return [];
 
     const modules = await ctx.db.query("modules").collect();
     const scope = new Set(
-      yearId
-        ? modules.filter((m) => m.yearId === yearId).map((m) => m._id as string)
-        : modules.map((m) => m._id as string),
+      modules
+        .filter((m) => (yearId ? m.yearId === yearId : canAccessYear(user, m.yearId)))
+        .map((m) => m._id as string),
     );
     const exams = await ctx.db.query("exams").collect();
     const counts = new Map<string, number>();
@@ -81,12 +84,22 @@ export const startMockAttempt = mutation({
   },
   handler: async (ctx, { moduleIds, perModule, totalMinutes, viewMode, timeMode }) => {
     const userId = await requireUser(ctx);
-    if (!(await hasPass(ctx, userId))) {
-      throw new Error("Your semester pass has expired or hasn't been purchased yet.");
+    const user = await ctx.db.get(userId);
+    if (!user || !hasAnyPass(user)) {
+      throw new Error("Your year pass has expired or hasn't been purchased yet.");
     }
     if (moduleIds.length === 0) throw new Error("Pick at least one module.");
 
     const wanted = Math.max(1, Math.min(20, Math.round(perModule ?? 5)));
+    const allModules = await ctx.db.query("modules").collect();
+    // Reject modules from years this student hasn't paid for, even if the id
+    // was passed in by hand.
+    for (const id of moduleIds) {
+      const mod = allModules.find((m) => m._id === id);
+      if (mod && !canAccessYear(user, mod.yearId)) {
+        throw new Error("That module belongs to a year you don't have a pass for.");
+      }
+    }
     const exams = await ctx.db.query("exams").collect();
     const allowed = new Set(moduleIds as unknown as string[]);
     const pool = exams.filter(
@@ -110,7 +123,7 @@ export const startMockAttempt = mutation({
     const endsAt =
       clock === "countdown" ? now + minutes * 60_000 : now + 24 * 60 * 60 * 1000;
 
-    const modules = await ctx.db.query("modules").collect();
+    const modules = allModules;
     const names = moduleIds
       .map((id) => modules.find((m) => m._id === id)?.title)
       .filter(Boolean)

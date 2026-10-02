@@ -3,13 +3,19 @@ import { action, httpAction, query } from "./_generated/server";
 import { api, internal } from "./_generated/api";
 import { getAuthUserId } from "@convex-dev/auth/server";
 
-// 350 DZD semester pass.
+// 350 DZD per university year. Every year costs the same: a pass unlocks one
+// year of the bank, never the whole catalogue.
 // IMPORTANT: Chargily treats DZD amounts as whole dinars — it has no minor
 // unit for this currency. Sending 35000 renders as "35,000.00 DZD" on the
 // hosted checkout, so every amount here must be a plain dinar figure.
-const SEMESTER_PRICE = 350; // DZD
+const YEAR_PRICE = 350; // DZD, same for every year
 const CURRENCY = "dzd";
-const SEMESTER_DAYS = 150; // ~ one semester of access
+const PASS_DAYS = 90; // three months of access per year pass
+
+/** Unix ms a pass bought right now would expire at. */
+function passExpiry(from = Date.now()): number {
+  return from + PASS_DAYS * 24 * 60 * 60 * 1000;
+}
 
 /**
  * Group pricing: buying several passes at once is cheaper per seat.
@@ -26,7 +32,7 @@ export function priceForSeats(seats: number): { unit: number; total: number; sea
   for (const [min, unit] of GROUP_TIERS) {
     if (n >= min) return { unit, total: unit * n, seats: n };
   }
-  return { unit: SEMESTER_PRICE, total: SEMESTER_PRICE * n, seats: n };
+  return { unit: YEAR_PRICE, total: YEAR_PRICE * n, seats: n };
 }
 
 function chargilySecret() {
@@ -64,15 +70,25 @@ async function hmacSha256Hex(secret: string, payload: string): Promise<string> {
 }
 
 /**
- * Create a Chargily Pay checkout (hosted page) for the semester pass.
+ * Create a Chargily Pay checkout (hosted page) for one year's pass.
  * Students pay with their CIB / Edahabia card — the same rails as Baridi Mob.
- * Called from the client when the student clicks "Buy semester pass".
+ * `yearId` is what the pass unlocks: the student gets that year and nothing
+ * else, so it is recorded on the payment before checkout is returned.
  */
 export const createCheckoutSession = action({
-  args: { seats: v.optional(v.number()), locale: v.optional(v.string()) },
+  args: {
+    seats: v.optional(v.number()),
+    locale: v.optional(v.string()),
+    yearId: v.optional(v.id("years")),
+  },
   handler: async (ctx, args) => {
     const userId = await getAuthUserId(ctx);
     if (!userId) throw new Error("Not signed in");
+
+    const yearId = args.yearId ?? null;
+    if (!yearId) throw new Error("Pick the year you want a pass for.");
+    const year = await ctx.runQuery(api.content.getYearTitle, { yearId });
+    if (!year) throw new Error("That year no longer exists.");
 
     const { unit, total, seats } = priceForSeats(args.seats ?? 1);
     // Chargily renders its hosted page in whatever locale we pass. Without this
@@ -96,9 +112,9 @@ export const createCheckoutSession = action({
         locale,
         description:
           seats > 1
-            ? `QuizPharm - Pass semestriel x${seats}`
-            : "QuizPharm - Pass semestriel",
-        metadata: { userId, seats, unit },
+            ? `QuizPharm - Pass ${year} x${seats}`
+            : `QuizPharm - Pass ${year}`,
+        metadata: { userId, seats, unit, yearId },
       }),
     });
     const checkout = await res.json();
@@ -115,7 +131,8 @@ export const createCheckoutSession = action({
       amountPaid: total,
       currency: CURRENCY,
       seats,
-      accessUntil: Date.now() + SEMESTER_DAYS * 24 * 60 * 60 * 1000,
+      yearId,
+      accessUntil: passExpiry(),
     });
 
     return checkoutUrl;
@@ -126,7 +143,10 @@ export const createCheckoutSession = action({
 export const getPricingTiers = query({
   args: {},
   handler: async () => ({
-    single: { seats: 1, unit: SEMESTER_PRICE, total: SEMESTER_PRICE },
+    // Every year costs the same, so one number drives the whole pricing page.
+    yearPrice: YEAR_PRICE,
+    passDays: PASS_DAYS,
+    single: { seats: 1, unit: YEAR_PRICE, total: YEAR_PRICE },
     tiers: GROUP_TIERS.map(([min, unit]) => ({
       minSeats: min,
       unit,
@@ -158,7 +178,7 @@ export const verifyLatestPendingCheckout = action({
     const site = appUrl();
     const headers = { Authorization: `Bearer ${chargilySecret()}` };
 
-    for (const { chargilyCheckoutId, amountPaid, currency, accessUntil } of pending) {
+    for (const { chargilyCheckoutId, amountPaid, currency, accessUntil, yearId } of pending) {
       const res = await fetch(`${chargilyBase()}/checkouts/${chargilyCheckoutId}`, { headers });
       const checkout = await res.json();
       if (!res.ok) continue; // missing/unknown checkout — try the next one
@@ -181,7 +201,7 @@ export const verifyLatestPendingCheckout = action({
           chargilyPaymentId:
             typeof checkout.invoice_id === "string" ? checkout.invoice_id : undefined,
           paidAt: Date.now(),
-          ensureFor: { userId, amountPaid, currency, accessUntil },
+          ensureFor: { userId, amountPaid, currency, accessUntil, yearId },
         });
         return true;
       }

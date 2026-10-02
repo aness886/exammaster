@@ -104,7 +104,7 @@ export default function Dashboard() {
   };
 
   const done = attempts ?? [];
-  const totalModules = (years ?? []).reduce((s, y) => s + y.modules.length, 0);
+  const totalModules = (years ?? []).reduce((s, y) => s + y.moduleCount, 0);
   const totalExams = legacyExams?.length ?? 0;
   const stats =
     done.length > 0
@@ -209,7 +209,7 @@ export default function Dashboard() {
       </section>
 
       {/* ----------------------------------------------------- pass callout */}
-      {!access.isAdmin && !access.hasAccess && (
+      {!access.isAdmin && !access.hasAllYears && (
         <motion.section
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -286,7 +286,11 @@ export default function Dashboard() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: Math.min(i, 6) * 0.06 }}
               >
-                <Card className="card-lift group relative overflow-hidden py-0">
+                <Card
+                    className={`card-lift group relative overflow-hidden py-0 ${
+                      y.locked && !access.isAdmin ? "opacity-95" : ""
+                    }`}
+                  >
                   <div
                     aria-hidden
                     className="pointer-events-none absolute -end-12 -top-12 size-40 rounded-full bg-primary/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
@@ -296,18 +300,38 @@ export default function Dashboard() {
                       <span
                         className={`flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${yearTones[i % yearTones.length]} ring-1 ring-inset ring-foreground/10`}
                       >
-                        <GraduationCap className="size-5" />
+                        {y.locked && !access.isAdmin ? (
+                          <Lock className="size-5" />
+                        ) : (
+                          <GraduationCap className="size-5" />
+                        )}
                       </span>
                       <div className="min-w-0 flex-1">
                         <p className="text-base font-bold leading-snug transition-colors group-hover:text-primary">
                           {y.title}
                         </p>
                         <p className="mt-1 text-sm text-muted-foreground">
-                          {interpolate(t.modulesCount, { n: y.modules.length })}
+                          {interpolate(t.modulesCount, { n: y.moduleCount })}
                         </p>
                       </div>
                       <ChevronRight className="mt-3 size-4 shrink-0 text-muted-foreground/50 transition-transform duration-300 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
                     </Link>
+                    {y.locked && !access.isAdmin && (
+                      <div className="mt-4 flex items-center justify-between gap-3 border-t border-border/60 pt-3">
+                        <span className="text-xs text-muted-foreground">{t.yearLocked}</span>
+                        <Button asChild size="sm" className="h-8 shrink-0 gap-1.5 px-3 text-xs">
+                          <Link to="/pricing">
+                            <Lock className="size-3.5" />
+                            {t.buyYearPass}
+                          </Link>
+                        </Button>
+                      </div>
+                    )}
+                    {!y.locked && !access.isAdmin && (
+                      <p className="mt-4 border-t border-border/60 pt-3 text-xs font-medium text-chart-2">
+                        {t.yearOwned}
+                      </p>
+                    )}
                     {access.isAdmin && (
                       <div className="mt-4 flex gap-1 border-t border-border/60 pt-3">
                         <Button

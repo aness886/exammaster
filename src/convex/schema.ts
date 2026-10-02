@@ -37,8 +37,20 @@ const schema = defineSchema(
       adminTier: v.optional(
         v.union(v.literal("owner"), v.literal("editor"), v.literal("viewer")),
       ),
-      // Unix ms when the student's semester pass expires. Absent = no pass.
+      // Unix ms when an all-years pass expires. Set by the admin console only
+      // (a manual grant / comped access); students buy per-year passes below.
       accessUntil: v.optional(v.number()),
+      // Year passes: one entry per university year the student paid for. Each
+      // entry unlocks only that year's content until its own accessUntil.
+      passes: v.optional(
+        v.array(
+          v.object({
+            yearId: v.id("years"),
+            accessUntil: v.number(),
+            grantedAt: v.number(),
+          }),
+        ),
+      ),
       // Opt-in public name shown on the leaderboard (absent = hidden).
       leaderboardName: v.optional(v.string()),
       // Opt-in to appear on the leaderboard at all.
@@ -311,12 +323,16 @@ const schema = defineSchema(
       paidAt: v.number(),
       // Access window granted by this payment.
       accessUntil: v.number(),
+      // Which university year this payment unlocked. Absent on pre-year-pass
+      // rows, which granted every year.
+      yearId: v.optional(v.id("years")),
       // How many passes this payment bought (group purchase).
       seats: v.optional(v.number()),
       status: v.union(v.literal("pending"), v.literal("paid")),
     })
       .index("by_user", ["userId"])
-      .index("by_session", ["chargilyCheckoutId"]),
+      .index("by_session", ["chargilyCheckoutId"])
+      .index("by_year", ["yearId"]),
   },
   {
     schemaValidation: false,

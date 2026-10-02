@@ -3,6 +3,16 @@ import type { Auth } from "convex/server";
 import { query, mutation, internalMutation, internalQuery } from "./_generated/server";
 import { v } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
+import {
+  activePasses,
+  activeYearIds,
+  bestAccessUntil,
+  canAccessYear,
+  hasAllYearsAccess,
+  hasAnyPass,
+  hasPassForYear,
+  withYearPass,
+} from "./access";
 
 const examFields = {
   title: v.string(),
@@ -29,15 +39,21 @@ async function currentUserDoc(ctx: { auth: Auth; db: any }) {
   return { userId, user };
 }
 
-/** Does this user hold an unexpired semester pass (or is admin)? */
+/**
+ * Does this user hold any live pass (or is admin)? Passes are per year; this is
+ * the coarse "is this student a paying student at all" check. Use
+ * canAccessYear / hasPassForYear when the year matters.
+ */
 export function hasActiveAccess(user: any, now = Date.now()): boolean {
-  if (user?.appRole === "admin") return true;
-  return typeof user?.accessUntil === "number" && user.accessUntil > now;
+  return hasAnyPass(user, now);
 }
 
 // ---------------------------------------------------------------- exams
 
-/** Exams visible to the caller: admins see all, students see published ones. */
+/**
+ * Exams visible to the caller: admins see all; students see published papers
+ * from the years they hold a pass for.
+ */
 export const listExams = query({
   args: {},
   handler: async (ctx) => {
@@ -46,7 +62,10 @@ export const listExams = query({
     const isAdmin = me.user.appRole === "admin";
     const all = await ctx.db.query("exams").order("desc").collect();
     const live = all.filter((e) => e.deletedAt === undefined);
-    return isAdmin ? live : live.filter((e) => e.published !== false);
+    if (isAdmin) return live;
+    return live.filter(
+      (e) => e.published !== false && canAccessYear(me.user, e.yearId as Id<"years"> | undefined),
+    );
   },
 });
 
@@ -61,7 +80,9 @@ export const listExams = query({
     if (!isAdmin && (exam.published === false || exam.deletedAt !== undefined)) return null;
     // Answer keys are withheld from students until their attempt is graded;
     // students need an active pass to even load the exam.
-    if (!isAdmin && !hasActiveAccess(me.user)) return { locked: true as const };
+    if (!isAdmin && !canAccessYear(me.user, exam.yearId as Id<"years"> | undefined)) {
+      return { locked: true as const };
+    }
     const questions = await ctx.db
       .query("questions")
       .withIndex("by_exam", (q) => q.eq("examId", examId))
@@ -93,7 +114,9 @@ export const getStudentExam = query({
     if (!me) return null;
     const exam = await ctx.db.get(examId);
     if (!exam || exam.published === false || exam.deletedAt !== undefined) return null;
-    if (!hasActiveAccess(me.user)) return { locked: true as const };
+    if (!canAccessYear(me.user, exam.yearId as Id<"years"> | undefined)) {
+      return { locked: true as const };
+    }
 
     const all = await ctx.db
       .query("questions")
@@ -457,12 +480,12 @@ export const startAttempt = mutation({
   }) => {
     const me = await currentUserDoc(ctx);
     if (!me) throw new Error("Not signed in");
-    if (!hasActiveAccess(me.user)) {
-      throw new Error("Your semester pass has expired or hasn't been purchased yet.");
-    }
     const exam = await ctx.db.get(examId);
     if (!exam || exam.published === false || exam.deletedAt !== undefined) {
       throw new Error("Exam not found");
+    }
+    if (!canAccessYear(me.user, exam.yearId as Id<"years"> | undefined)) {
+      throw new Error("This paper belongs to a year you don't have a pass for.");
     }
     const settings = exam.settings ?? {};
     const runMode = mode ?? "exam";
@@ -903,20 +926,29 @@ export const getResult = query({
 
 // ---------------------------------------------------------------- years & modules
 
-/** All years in order, plus their modules — the home screen content tree. */
+/**
+ * All years in order, plus their modules — the home screen content tree.
+ * Locked years stay in the list (the student can buy them) but their modules
+ * are withheld so nothing about the content leaks before purchase.
+ */
 export const listYears = query({
   args: {},
   handler: async (ctx) => {
     const me = await currentUserDoc(ctx);
     if (!me) return null;
+    const isAdmin = me.user.appRole === "admin";
     const years = await ctx.db.query("years").withIndex("by_order").order("asc").collect();
     const modules = await ctx.db.query("modules").collect();
-    return years.map((y) => ({
-      ...y,
-      modules: modules
-        .filter((m) => m.yearId === y._id)
-        .sort((a, b) => a.order - b.order),
-    }));
+    return years.map((y) => {
+      const unlocked = hasPassForYear(me.user, y._id);
+      const own = modules.filter((m) => m.yearId === y._id).sort((a, b) => a.order - b.order);
+      return {
+        ...y,
+        locked: !unlocked,
+        moduleCount: own.length,
+        modules: unlocked || isAdmin ? own : [],
+      };
+    });
   },
 });
 
@@ -1350,7 +1382,7 @@ export const getModule = query({
   },
 });
 
-/** A year with its modules (breadcrumb + year page). */
+/** A year with its modules (breadcrumb + year page). Locked years report it. */
 export const getYear = query({
   args: { yearId: v.id("years") },
   handler: async (ctx, { yearId }) => {
@@ -1358,17 +1390,29 @@ export const getYear = query({
     if (!me) return null;
     const year = await ctx.db.get(yearId);
     if (!year) return null;
-    const modules = await ctx.db
+    const isAdmin = me.user.appRole === "admin";
+    const unlocked = hasPassForYear(me.user, yearId);
+    const all = await ctx.db
       .query("modules")
       .withIndex("by_year_id", (q) => q.eq("yearId", yearId))
       .collect();
-    return { year, modules: modules.sort((a, b) => a.order - b.order) };
+    const modules = all.sort((a, b) => a.order - b.order);
+    return {
+      year,
+      locked: !unlocked,
+      moduleCount: modules.length,
+      modules: unlocked || isAdmin ? modules : [],
+    };
   },
 });
 
 // ---------------------------------------------------------------- billing
 
-/** The caller's access state, for gating the UI. */
+/**
+ * The caller's access state, for gating the UI.
+ * `passes` lists the years they actually bought, so the pricing page can mark
+ * them as owned instead of selling the same year twice.
+ */
 export const getAccessState = query({
   args: {},
   handler: async (ctx) => {
@@ -1376,13 +1420,35 @@ export const getAccessState = query({
     if (!me) return { signedIn: false as const };
     const now = Date.now();
     const isAdmin = me.user.appRole === "admin";
-    const accessUntil = me.user.accessUntil;
+    const active = activePasses(me.user, now);
+    const yearTitles = new Map<string, string>();
+    for (const p of active) {
+      const year = await ctx.db.get(p.yearId);
+      if (year) yearTitles.set(p.yearId as string, year.title);
+    }
     return {
       signedIn: true as const,
       appRole: me.user.appRole ?? "student",
       isAdmin,
-      hasAccess: isAdmin || (typeof accessUntil === "number" && accessUntil > now),
-      accessUntil: accessUntil ?? null,
+      // True when at least one year is open (admins always).
+      hasAccess: isAdmin || active.length > 0 || bestAccessUntil(me.user, now) !== null,
+      // Farthest live expiry across every pass — the "valid through" label.
+      accessUntil: bestAccessUntil(me.user, now),
+      // Per-year passes, soonest first.
+      passes: isAdmin
+        ? []
+        : active
+            .map((p) => ({
+              yearId: p.yearId,
+              yearTitle: yearTitles.get(p.yearId as string) ?? "",
+              accessUntil: p.accessUntil,
+            }))
+            .sort((a, b) => a.accessUntil - b.accessUntil),
+      // Ids of open years (empty for admins / all-years holders).
+      activeYearIds: isAdmin ? [] : activeYearIds(me.user, now),
+      // True when every year is open (admin, or an all-years grant), which is
+      // how the UI knows not to render per-year buy buttons.
+      allYears: isAdmin || hasAllYearsAccess(me.user, now),
       name: me.user.name ?? null,
       email: me.user.email ?? null,
     };
@@ -1397,8 +1463,10 @@ export const recordPendingPayment = mutation({
     currency: v.string(),
     accessUntil: v.number(),
     seats: v.optional(v.number()),
+    // Which year this checkout unlocks.
+    yearId: v.optional(v.id("years")),
   },
-  handler: async (ctx, { chargilyCheckoutId, amountPaid, currency, accessUntil, seats }) => {
+  handler: async (ctx, { chargilyCheckoutId, amountPaid, currency, accessUntil, seats, yearId }) => {
     const me = await currentUserDoc(ctx);
     if (!me) throw new Error("Not signed in");
     return await ctx.db.insert("payments", {
@@ -1409,6 +1477,7 @@ export const recordPendingPayment = mutation({
       paidAt: Date.now(),
       accessUntil,
       seats,
+      yearId,
       status: "pending",
     });
   },
@@ -1431,6 +1500,7 @@ export const fulfillPayment = internalMutation({
         amountPaid: v.number(),
         currency: v.string(),
         accessUntil: v.number(),
+        yearId: v.optional(v.id("years")),
       }),
     ),
   },
@@ -1447,6 +1517,7 @@ export const fulfillPayment = internalMutation({
         currency: ensureFor.currency,
         paidAt,
         accessUntil: ensureFor.accessUntil,
+        yearId: ensureFor.yearId,
         status: "pending",
       });
       payment = await ctx.db
@@ -1463,9 +1534,15 @@ export const fulfillPayment = internalMutation({
       chargilyPaymentId,
     });
 
-    // Extend the student's pass from the later of now / current expiry.
+    // Grant exactly what was paid for: the year this checkout was created for.
+    // Renewing the same year stacks onto the time already left on it.
     const user = await ctx.db.get(payment.userId);
-    if (user) {
+    if (user && payment.yearId) {
+      await ctx.db.patch(user._id, {
+        passes: withYearPass(user.passes, payment.yearId, payment.accessUntil, paidAt),
+      });
+    } else if (user) {
+      // Row without a year (pre-year-pass data): keep the old all-years grant.
       const base = Math.max(Date.now(), user.accessUntil ?? 0);
       await ctx.db.patch(user._id, { accessUntil: Math.max(base, payment.accessUntil) });
     }
@@ -1491,6 +1568,7 @@ export const listMyPendingPayments = query({
         amountPaid: p.amountPaid,
         currency: p.currency,
         accessUntil: p.accessUntil,
+        yearId: p.yearId,
       }));
   },
 });
@@ -1501,10 +1579,17 @@ export const listMyPayments = query({
   handler: async (ctx) => {
     const userId = await getAuthUserId(ctx);
     if (userId === null) return [];
-    return await ctx.db
+    const rows = await ctx.db
       .query("payments")
       .withIndex("by_user", (q) => q.eq("userId", userId))
       .order("desc")
       .collect();
+    // Resolve the year title so receipts read "Year 3 — pass", not an id.
+    return await Promise.all(
+      rows.map(async (p) => {
+        const year = p.yearId ? await ctx.db.get(p.yearId) : null;
+        return { ...p, yearTitle: year?.title ?? null };
+      }),
+    );
   },
 });

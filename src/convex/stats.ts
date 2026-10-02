@@ -3,6 +3,7 @@ import { query } from "./_generated/server";
 import { v } from "convex/values";
 import type { Id } from "./_generated/dataModel";
 import type { CohortStats, StudentStats } from "../lib/stats-types";
+import { bestAccessUntil, hasAnyPass } from "./access";
 
 /**
  * The statistics "database".
@@ -213,8 +214,8 @@ async function buildStudentStats(
       _id: user._id,
       name: user.name ?? "",
       email: user.email ?? "",
-      hasPass: typeof user.accessUntil === "number" && user.accessUntil > Date.now(),
-      accessUntil: user.accessUntil ?? null,
+      hasPass: hasAnyPass(user),
+      accessUntil: bestAccessUntil(user),
       streak: streakOf(days, today),
       activeDays: days.size,
       active7,
@@ -378,7 +379,7 @@ export const getPlatformStats = query({
         _id: u._id,
         name: u.name ?? "",
         email: u.email ?? "",
-        hasPass: typeof u.accessUntil === "number" && u.accessUntil > now,
+        hasPass: hasAnyPass(u, now),
         attempts: mine.length,
         questions,
         accuracy: questions ? Math.round((correct / questions) * 100) : null,

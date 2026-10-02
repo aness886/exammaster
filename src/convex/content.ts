@@ -22,6 +22,19 @@ async function requireUser(ctx: any): Promise<Id<"users">> {
   return identity.subject as Id<"users">;
 }
 
+/**
+ * The title of a year, or null if it is gone. Public on purpose: the checkout
+ * action labels the pass with the year it unlocks, and any signed-in student
+ * may read year names (they are already shown on the pricing page).
+ */
+export const getYearTitle = query({
+  args: { yearId: v.id("years") },
+  handler: async (ctx, { yearId }) => {
+    const year = await ctx.db.get(yearId);
+    return year ? { title: year.title } : null;
+  },
+});
+
 /** Fields copied when cloning a question into another exam. */
 function questionPayload(q: Doc<"questions">) {
   return {
