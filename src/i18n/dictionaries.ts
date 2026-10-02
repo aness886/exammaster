@@ -844,6 +844,8 @@ const en = {
 
   // ---------------------------------------------------------------- nav menu
   navMenu: "Menu",
+  navMain: "Main",
+  goBack: "Go back",
   navLearn: "Learn",
   navPractise: "Practise",
   studentSetsTime: "Time set by the student",
@@ -1771,6 +1773,8 @@ const fr: Dict = {
 
   // ---------------------------------------------------------------- nav menu
   navMenu: "Menu",
+  navMain: "Principal",
+  goBack: "Retour",
   navLearn: "Apprendre",
   navPractise: "S'entraîner",
   studentSetsTime: "Temps défini par l'étudiant",
@@ -2686,6 +2690,8 @@ const ar: Dict = {
 
   // ---------------------------------------------------------------- nav menu
   navMenu: "القائمة",
+  navMain: "الرئيسي",
+  goBack: "رجوع",
   navLearn: "التعلّم",
   navPractise: "المراجعة",
   studentSetsTime: "الوقت يحدده الطالب",

@@ -7,6 +7,7 @@ import {
   FilePlus2,
   FlaskConical,
   GraduationCap,
+  Home,
   Languages,
   LayoutDashboard,
   Menu,
@@ -31,20 +32,33 @@ import { cn } from "@/lib/utils";
 interface NavItem {
   to: string;
   icon: ComponentType<{ className?: string }>;
-  labelKey: "appName" | "dashboard" | "flashcards" | "bookmarks" | "buySemesterPass" | "yourPass" | "paymentHistory" | "admin" | "signIn" | "myStats" | "missedNav" | "searchNav";
+  labelKey: "appName" | "dashboard" | "flashcards" | "bookmarks" | "buySemesterPass" | "yourPass" | "paymentHistory" | "admin" | "signIn" | "myStats" | "missedNav" | "searchNav" | "home";
   /** Keep visible even when signed out (the target page handles its own auth redirect). */
   always?: boolean;
   adminOnly?: boolean;
 }
 
-const SECTIONS: { titleKey: "navLearn" | "navPractise" | "navAccount"; items: NavItem[] }[] = [
+// Ordered by how often each destination is actually needed: home first, then
+// the day-to-day study loop, then anything administrative.
+const SECTIONS: {
+  titleKey: "navMain" | "navLearn" | "navPractise" | "navAccount";
+  items: NavItem[];
+}[] = [
+  {
+    titleKey: "navMain",
+    items: [
+      { to: "/", icon: Home, labelKey: "home", always: true },
+      { to: "/dashboard", icon: LayoutDashboard, labelKey: "dashboard" },
+    ],
+  },
   {
     titleKey: "navLearn",
     items: [
       { to: "/missed", icon: NotebookPen, labelKey: "missedNav" },
       { to: "/flashcards", icon: Sparkles, labelKey: "flashcards" },
-      { to: "/bookmarks", icon: Bookmark, labelKey: "bookmarks" },
       { to: "/search", icon: Search, labelKey: "searchNav" },
+      { to: "/bookmarks", icon: Bookmark, labelKey: "bookmarks" },
+      { to: "/stats", icon: BarChart3, labelKey: "myStats" },
     ],
   },
   {
@@ -56,11 +70,7 @@ const SECTIONS: { titleKey: "navLearn" | "navPractise" | "navAccount"; items: Na
   },
   {
     titleKey: "navAccount",
-    items: [
-      { to: "/dashboard", icon: LayoutDashboard, labelKey: "dashboard" },
-      { to: "/stats", icon: BarChart3, labelKey: "myStats" },
-      { to: "/admin", icon: ShieldCheck, labelKey: "admin", adminOnly: true },
-    ],
+    items: [{ to: "/admin", icon: ShieldCheck, labelKey: "admin", adminOnly: true }],
   },
 ];
 

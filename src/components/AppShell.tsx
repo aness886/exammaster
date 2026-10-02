@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
-import { Link } from "react-router";
-import { BarChart3, ShieldCheck, Sparkles, LogOut, Home } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router";
+import { ArrowLeft, BarChart3, ShieldCheck, Sparkles, LogOut, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -72,6 +72,16 @@ export function AppShell({
   const { user, signOut, isAuthenticated } = useAuth();
   const { isAdmin } = useAccess();
   const { t } = useI18n();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+
+  /** Back button: rewind one step inside the app, else fall back to the hub. */
+  const goBack = () => {
+    // window.history.length <= 1 means there is nothing of ours to go back to.
+    if (window.history.length > 1 && window.history.state?.idx > 0) navigate(-1);
+    else navigate(isAuthenticated ? "/dashboard" : "/");
+  };
+  const showBack = pathname !== "/";
 
   return (
     <div className="relative min-h-screen">
@@ -81,6 +91,18 @@ export function AppShell({
         <div className={`mx-auto flex h-16 w-full ${width} items-center justify-between gap-3 px-4 sm:px-6`}>
           <div className="flex items-center gap-1.5">
             <NavDrawer />
+            {showBack && (
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={goBack}
+                aria-label={t.goBack}
+                title={t.goBack}
+                className="size-9 shrink-0 rounded-full text-muted-foreground hover:text-foreground"
+              >
+                <ArrowLeft className="size-4 rtl:-scale-x-100" />
+              </Button>
+            )}
             <Brand />
           </div>
           <div className="flex items-center gap-1.5">
