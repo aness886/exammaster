@@ -171,7 +171,8 @@
     font-family: "Cairo", "Inter", ui-sans-serif, system-ui, sans-serif;
   }
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-background text-foreground antialiased overscroll-none;
+    touch-action: pan-y pan-x;
   }
   button:not([disabled]),
   [role="button"]:not([disabled]) {
