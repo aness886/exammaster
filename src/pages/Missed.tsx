@@ -13,7 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { AppShell, PageTitle } from "@/components/AppShell";
-import { EmptyState, TrophyArt } from "@/components/Illustrations";
+import { EmptyState, MissedArt } from "@/components/Illustrations";
 import { useI18n, interpolate } from "@/i18n/i18n";
 import { Link } from "react-router";
 import { CalendarClock, Flame, NotebookPen, RotateCcw } from "lucide-react";
@@ -114,7 +114,7 @@ export default function Missed() {
           <p className="text-sm text-muted-foreground">{t.loading}</p>
         ) : rows.length === 0 ? (
           <EmptyState
-            art={<TrophyArt className="w-full" />}
+            art={<MissedArt className="w-full" />}
             title={dueOnly ? t.missedEmptyDueTitle : t.missedEmptyTitle}
             body={dueOnly ? t.missedEmptyDueBody : t.missedEmptyBody}
           />

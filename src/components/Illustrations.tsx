@@ -278,6 +278,302 @@ export function SupportArt({ className = "" }: { className?: string }) {
   );
 }
 
+/** Flashcard-stack motif for the flashcards empty state. */
+export function FlashcardsArt({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 220 180" className={className} role="img" aria-hidden>
+      <defs>
+        <linearGradient id="fc-a" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="var(--primary)" />
+          <stop offset="100%" stopColor="var(--chart-4)" stopOpacity="0.75" />
+        </linearGradient>
+        <linearGradient id="fc-b" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="var(--chart-3)" />
+          <stop offset="100%" stopColor="var(--primary)" stopOpacity="0.7" />
+        </linearGradient>
+      </defs>
+      {/* back card, tilted left */}
+      <motion.g
+        initial={{ x: -14, y: 10, rotate: -12, opacity: 0 }}
+        animate={{ x: 0, y: 0, rotate: -10, opacity: 1 }}
+        transition={{ type: "spring", stiffness: 130, damping: 14 }}
+        style={{ transformOrigin: "110px 100px" }}
+      >
+        <rect x="46" y="34" width="128" height="96" rx="16" fill="url(#fc-b)" opacity="0.7" />
+      </motion.g>
+      {/* middle card, tilted right */}
+      <motion.g
+        initial={{ x: 14, y: 6, rotate: 12, opacity: 0 }}
+        animate={{ x: 0, y: 0, rotate: 8, opacity: 1 }}
+        transition={{ type: "spring", stiffness: 130, damping: 14, delay: 0.08 }}
+        style={{ transformOrigin: "110px 100px" }}
+      >
+        <rect x="46" y="40" width="128" height="96" rx="16" fill="url(#fc-a)" opacity="0.85" />
+        <rect x="62" y="60" width="70" height="7" rx="3.5" fill="white" opacity="0.5" />
+        <rect x="62" y="76" width="48" height="7" rx="3.5" fill="white" opacity="0.32" />
+      </motion.g>
+      {/* front card with Q / A flip cue */}
+      <motion.g
+        initial={{ y: 16, opacity: 0, scale: 0.94 }}
+        animate={{ y: 0, opacity: 1, scale: 1 }}
+        transition={{ type: "spring", stiffness: 150, damping: 13, delay: 0.16 }}
+        style={{ transformOrigin: "110px 100px" }}
+      >
+        <rect x="42" y="30" width="136" height="104" rx="18" fill="url(#fc-a)" />
+        <rect x="42" y="30" width="136" height="104" rx="18" className="fill-primary/10" />
+        <rect x="60" y="48" width="100" height="9" rx="4.5" fill="white" opacity="0.85" />
+        <rect x="60" y="68" width="64" height="8" rx="4" fill="white" opacity="0.45" />
+        <rect x="60" y="86" width="78" height="8" rx="4" fill="white" opacity="0.3" />
+        <g transform="translate(126 96)">
+          <motion.g
+            animate={{ rotateY: [0, 180, 360] }}
+            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+            style={{ transformOrigin: "16px 16px" }}
+          >
+            <rect x="0" y="0" width="32" height="32" rx="9" fill="white" opacity="0.92" />
+            <path
+              d="M13 11a4 4 0 0 1 6 0c1.6 1.8 0 3.6-1.4 4.8-1.1 1-1.6 1.6-1.6 2.7"
+              fill="none"
+              stroke="var(--primary)"
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
+            <circle cx="16" cy="23" r="1.9" fill="var(--primary)" />
+          </motion.g>
+        </g>
+      </motion.g>
+      <motion.circle
+        cx="28"
+        cy="34"
+        r="5"
+        className="fill-chart-3"
+        animate={{ y: [0, -8, 0] }}
+        transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.circle
+        cx="196"
+        cy="52"
+        r="4"
+        className="fill-chart-4"
+        animate={{ y: [0, 8, 0] }}
+        transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
+      />
+    </svg>
+  );
+}
+
+/** Notebook-with-wrong-answers motif for the missed-questions empty state. */
+export function MissedArt({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 220 180" className={className} role="img" aria-hidden>
+      <defs>
+        <linearGradient id="ms-a" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="var(--chart-3)" />
+          <stop offset="100%" stopColor="var(--primary)" stopOpacity="0.7" />
+        </linearGradient>
+        <linearGradient id="ms-b" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="var(--chart-4)" />
+          <stop offset="100%" stopColor="var(--chart-2)" stopOpacity="0.8" />
+        </linearGradient>
+      </defs>
+      <motion.g
+        initial={{ rotate: -6, opacity: 0, y: 12 }}
+        animate={{ rotate: -4, opacity: 1, y: 0 }}
+        transition={{ type: "spring", stiffness: 130, damping: 14 }}
+        style={{ transformOrigin: "104px 120px" }}
+      >
+        {/* back page */}
+        <rect x="52" y="22" width="120" height="140" rx="14" fill="url(#ms-b)" opacity="0.45" />
+        {/* front page */}
+        <rect x="44" y="16" width="120" height="140" rx="14" fill="url(#ms-a)" />
+        {/* spine rings */}
+        {[42, 66, 90, 114, 138].map((cy) => (
+          <rect key={cy} x="36" y={cy} width="18" height="7" rx="3.5" fill="white" opacity="0.55" />
+        ))}
+        {/* answer lines: two right, one wrong */}
+        <rect x="62" y="44" width="66" height="8" rx="4" fill="white" opacity="0.7" />
+        <rect x="62" y="72" width="48" height="8" rx="4" fill="white" opacity="0.45" />
+        <rect x="62" y="100" width="58" height="8" rx="4" fill="white" opacity="0.45" />
+        <motion.g
+          initial={{ scale: 0.4, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ type: "spring", stiffness: 200, damping: 12, delay: 0.2 }}
+          style={{ transformOrigin: "96px 74px" }}
+        >
+          <circle cx="96" cy="74" r="15" fill="var(--chart-4)" />
+          <path d="M90 68l12 12M102 68l-12 12" stroke="white" strokeWidth="4.5" strokeLinecap="round" />
+        </motion.g>
+        {/* pencil */}
+        <motion.g
+          animate={{ rotate: [0, -6, 0] }}
+          transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+          style={{ transformOrigin: "176px 84px" }}
+        >
+          <g transform="rotate(28 176 84)">
+            <rect x="168" y="30" width="16" height="70" rx="4" fill="url(#ms-b)" />
+            <rect x="168" y="30" width="8" height="70" rx="4" fill="white" opacity="0.28" />
+            <path d="M168 100h16l-8 16Z" fill="var(--chart-2)" />
+            <path d="M172.5 110h7l-3.5 6Z" fill="var(--chart-4)" />
+          </g>
+        </motion.g>
+      </motion.g>
+      <motion.circle
+        cx="30"
+        cy="120"
+        r="4"
+        className="fill-chart-3"
+        animate={{ y: [0, 7, 0] }}
+        transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.circle
+        cx="196"
+        cy="140"
+        r="5"
+        className="fill-chart-4"
+        animate={{ y: [0, -7, 0] }}
+        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+      />
+    </svg>
+  );
+}
+
+/** Ribbon bookmark + star motif for the bookmarks empty state. */
+export function BookmarkArt({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 200 190" className={className} role="img" aria-hidden>
+      <defs>
+        <linearGradient id="bm-a" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="var(--primary)" />
+          <stop offset="100%" stopColor="var(--chart-4)" stopOpacity="0.8" />
+        </linearGradient>
+        <linearGradient id="bm-b" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="var(--chart-3)" />
+          <stop offset="100%" stopColor="var(--primary)" stopOpacity="0.6" />
+        </linearGradient>
+      </defs>
+      {/* second bookmark peeking behind */}
+      <motion.rect
+        x="52"
+        y="28"
+        width="76"
+        height="118"
+        rx="12"
+        fill="url(#bm-b)"
+        opacity="0.55"
+        initial={{ rotate: 0, opacity: 0 }}
+        animate={{ rotate: 10, opacity: 0.55 }}
+        transition={{ type: "spring", stiffness: 130, damping: 14 }}
+        style={{ transformOrigin: "90px 90px" }}
+      />
+      {/* front bookmark */}
+      <motion.g
+        initial={{ y: 14, opacity: 0, scale: 0.94 }}
+        animate={{ y: 0, opacity: 1, scale: 1 }}
+        transition={{ type: "spring", stiffness: 150, damping: 13, delay: 0.08 }}
+        style={{ transformOrigin: "80px 90px" }}
+      >
+        <path
+          d="M50 26h60a10 10 0 0 1 10 10v124l-40-30-40 30V36a10 10 0 0 1 10-10Z"
+          fill="url(#bm-a)"
+        />
+        <path d="M70 62h40" stroke="white" strokeWidth="7" strokeLinecap="round" opacity="0.7" />
+        <path d="M70 82h26" stroke="white" strokeWidth="7" strokeLinecap="round" opacity="0.4" />
+      </motion.g>
+      {/* floating star */}
+      <motion.g
+        initial={{ scale: 0.5, opacity: 0, rotate: -20 }}
+        animate={{ scale: 1, opacity: 1, rotate: 0 }}
+        transition={{ type: "spring", stiffness: 180, damping: 12, delay: 0.2 }}
+        style={{ transformOrigin: "150px 52px" }}
+      >
+        <motion.path
+          d="m150 32 6.4 13 14.3 2.1-10.4 10.1 2.5 14.3L150 64.6l-12.8 6.9 2.5-14.3-10.4-10.1 14.3-2.1L150 32Z"
+          fill="var(--chart-3)"
+          animate={{ y: [0, -7, 0], rotate: [0, 6, 0] }}
+          transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+        />
+      </motion.g>
+      <motion.circle
+        cx="30"
+        cy="76"
+        r="5"
+        className="fill-chart-4"
+        animate={{ opacity: [0.4, 1, 0.4] }}
+        transition={{ duration: 2.6, repeat: Infinity }}
+      />
+      <motion.circle
+        cx="176"
+        cy="120"
+        r="4"
+        className="fill-chart-2"
+        animate={{ opacity: [1, 0.3, 1] }}
+        transition={{ duration: 3, repeat: Infinity, delay: 0.4 }}
+      />
+    </svg>
+  );
+}
+
+/** Receipt + coin motif for the billing / payment-history empty state. */
+export function ReceiptArt({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 200 190" className={className} role="img" aria-hidden>
+      <defs>
+        <linearGradient id="rc-a" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="var(--primary)" />
+          <stop offset="100%" stopColor="var(--chart-4)" stopOpacity="0.75" />
+        </linearGradient>
+      </defs>
+      <motion.g
+        initial={{ y: 12, opacity: 0, rotate: -3 }}
+        animate={{ y: 0, opacity: 1, rotate: -2 }}
+        transition={{ type: "spring", stiffness: 140, damping: 14 }}
+        style={{ transformOrigin: "88px 100px" }}
+      >
+        <path
+          d="M44 26h88a8 8 0 0 1 8 8v128l-13-9-13 9-13-9-13 9-13-9-13 9-13-9-14 9V34a8 8 0 0 1 8-8Z"
+          fill="url(#rc-a)"
+        />
+        <rect x="62" y="48" width="60" height="9" rx="4.5" fill="white" opacity="0.85" />
+        <rect x="62" y="70" width="40" height="7" rx="3.5" fill="white" opacity="0.5" />
+        <rect x="62" y="86" width="52" height="7" rx="3.5" fill="white" opacity="0.35" />
+        <path d="M62 106h60" stroke="white" strokeWidth="3" opacity="0.3" strokeLinecap="round" />
+        <rect x="62" y="116" width="34" height="9" rx="4.5" fill="white" opacity="0.7" />
+      </motion.g>
+      <motion.g
+        initial={{ scale: 0.4, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ type: "spring", stiffness: 190, damping: 12, delay: 0.2 }}
+        style={{ transformOrigin: "146px 128px" }}
+      >
+        <motion.g
+          animate={{ y: [0, -5, 0] }}
+          transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <circle cx="146" cy="128" r="28" fill="var(--chart-3)" />
+          <circle cx="146" cy="128" r="21" fill="none" stroke="white" strokeWidth="3" opacity="0.6" />
+          <path d="M137 121h18M137 129h18M137 137h11" stroke="white" strokeWidth="4" strokeLinecap="round" opacity="0.9" />
+        </motion.g>
+      </motion.g>
+      <motion.circle
+        cx="28"
+        cy="66"
+        r="4"
+        className="fill-chart-3"
+        animate={{ y: [0, -7, 0] }}
+        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.circle
+        cx="180"
+        cy="42"
+        r="5"
+        className="fill-chart-4"
+        animate={{ opacity: [0.4, 1, 0.4] }}
+        transition={{ duration: 2.6, repeat: Infinity, delay: 0.4 }}
+      />
+    </svg>
+  );
+}
+
 /** Illustrated empty state wrapper with a soft glow behind the art. */
 export function EmptyState({
   art,

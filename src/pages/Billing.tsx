@@ -8,7 +8,7 @@ import { Separator } from "@/components/ui/separator";
 import { useAccess } from "@/hooks/use-access";
 import { useI18n, formatDZD, interpolate } from "@/i18n/i18n";
 import { AppShell, PageTitle } from "@/components/AppShell";
-import { EmptyState, TrophyArt } from "@/components/Illustrations";
+import { EmptyState, ReceiptArt } from "@/components/Illustrations";
 import { CheckCircle2, CreditCard, Download, History, Loader2, Sparkles } from "lucide-react";
 import { printReceipt } from "@/lib/receipt";
 import { useEffect, useState } from "react";
@@ -168,7 +168,7 @@ export default function Billing() {
           <div className="mt-5">
             <EmptyState
               compact
-              art={<TrophyArt className="w-full" />}
+              art={<ReceiptArt className="w-full" />}
               title={t.noPaymentsYet}
               body={t.billingSupport}
               action={

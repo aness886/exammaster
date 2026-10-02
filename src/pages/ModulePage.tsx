@@ -36,7 +36,7 @@ import {
 import { useI18n, interpolate } from "@/i18n/i18n";
 import { useAccess } from "@/hooks/use-access";
 import { AppShell, PageTitle } from "@/components/AppShell";
-import { EmptyShelfArt, EmptyState, TrophyArt } from "@/components/Illustrations";
+import { AnswerSheetArt, EmptyShelfArt, EmptyState } from "@/components/Illustrations";
 import {
   BookOpen,
   CalendarRange,
@@ -680,7 +680,7 @@ export default function ModulePage() {
           {examList.length === 0 ? (
             <EmptyState
               compact
-              art={<TrophyArt className="w-full" />}
+              art={<AnswerSheetArt className="w-full" />}
               title={t.emptyExamsTitle}
               body={t.emptyExamsBody}
               action={

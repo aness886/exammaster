@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { AppShell, PageTitle } from "@/components/AppShell";
-import { EmptyState, TrophyArt } from "@/components/Illustrations";
+import { BookmarkArt, EmptyState } from "@/components/Illustrations";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { useI18n } from "@/i18n/i18n";
 import { Lightbulb, NotebookPen, Sparkles } from "lucide-react";
@@ -39,7 +39,7 @@ export default function Bookmarks() {
         {bookmarks === undefined ? (
           <p className="text-sm text-muted-foreground">{t.loading}</p>
         ) : items.length === 0 ? (
-          <EmptyState art={<TrophyArt className="w-full" />} title={t.noBookmarks} body={t.noteEmpty} />
+          <EmptyState art={<BookmarkArt className="w-full" />} title={t.noBookmarks} body={t.noteEmpty} />
         ) : (
           <div className="space-y-3">
             {items.map((b) => {

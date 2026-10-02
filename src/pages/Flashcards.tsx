@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { AppShell, PageTitle } from "@/components/AppShell";
-import { EmptyState, TrophyArt } from "@/components/Illustrations";
+import { EmptyState, FlashcardsArt } from "@/components/Illustrations";
 import { useI18n, interpolate } from "@/i18n/i18n";
 import { ArrowRight, Eye, RotateCcw, Sparkles, ThumbsDown, ThumbsUp } from "lucide-react";
 
@@ -43,7 +43,7 @@ export default function Flashcards() {
         {cards === undefined ? (
           <p className="text-sm text-muted-foreground">{t.loading}</p>
         ) : !card ? (
-          <EmptyState art={<TrophyArt className="w-full" />} title={t.noFlashcards} body={t.noHistory} />
+          <EmptyState art={<FlashcardsArt className="w-full" />} title={t.noFlashcards} body={t.noHistory} />
         ) : (
           <>
             <div className="flex items-center justify-between gap-3">
