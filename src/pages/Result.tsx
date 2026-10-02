@@ -1,8 +1,16 @@
-import { useQuery } from "convex/react";
+import { useMutation, useQuery } from "convex/react";
 import { motion } from "framer-motion";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { useI18n, interpolate } from "@/i18n/i18n";
@@ -18,6 +26,7 @@ import {
   CircleDashed,
   Clock,
   Filter,
+  Flag,
   GraduationCap,
   Home,
   ListChecks,
@@ -28,15 +37,47 @@ import {
   XCircle,
 } from "lucide-react";
 import { useState } from "react";
+import { toast } from "sonner";
 import { Link, useNavigate, useParams } from "react-router";
+import { Textarea } from "@/components/ui/textarea";
 
 const LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"] as const;
+
+/** Trim a point value to at most 2 decimals without trailing zeroes. */
+function fmt(n: number): string {
+  return String(Math.round(n * 100) / 100);
+}
 
 export default function Result() {
   const { attemptId } = useParams<{ attemptId: string }>();
   const navigate = useNavigate();
   const { t } = useI18n();
   const [filter, setFilter] = useState<"all" | "wrong">("all");
+  // Report-a-faulty-question flow.
+  const [reportFor, setReportFor] = useState<{ id: string; exam: string; chosen: number[] } | null>(null);
+  const [reportReason, setReportReason] = useState("");
+  const reportQuestion = useMutation(api.review.reportQuestion);
+  const reportedIds = useQuery(api.review.listMyReportedIds);
+
+  const openReport = (id: string, exam: string, chosen: number[]) => {
+    setReportFor({ id, exam, chosen });
+    setReportReason("");
+  };
+  const sendReport = async () => {
+    if (!reportFor) return;
+    try {
+      await reportQuestion({
+        questionId: reportFor.id as Id<"questions">,
+        examId: reportFor.exam as Id<"exams">,
+        reason: reportReason.trim() || undefined,
+        chosen: reportFor.chosen,
+      });
+      toast.success(t.reportSent);
+      setReportFor(null);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+    }
+  };
   const data = useQuery(
     api.exams.getResult,
     attemptId ? { attemptId: attemptId as Id<"attempts"> } : "skip",
@@ -79,6 +120,8 @@ export default function Result() {
   const wrongCount = countBy("wrong");
   const unansweredCount = countBy("unanswered");
   const wrongTotal = wrongCount + partialCount;
+  // Each question's share of the 20 points, for the per-question breakdown.
+  const share = questions.length > 0 ? 20 / questions.length : 0;
 
   const passed = mark20 >= passMark;
   const timeTakenSec = Math.round(
@@ -418,10 +461,48 @@ export default function Result() {
                           </p>
                         )}
 
+                        {/* Per-question points: the 20 split, made explicit. */}
+                        <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+                          <span
+                            className={
+                              status === "correct"
+                                ? "rounded-full bg-chart-2/12 px-2.5 py-1 font-semibold text-chart-2"
+                                : status === "partial"
+                                  ? "rounded-full bg-chart-3/15 px-2.5 py-1 font-semibold text-chart-3"
+                                  : "rounded-full bg-muted px-2.5 py-1 font-semibold text-muted-foreground"
+                            }
+                          >
+                            {interpolate(t.pointsEarned, {
+                              got: fmt(per?.[i]?.points ?? 0),
+                              max: fmt(share),
+                            })}
+                          </span>
+                          <span className="text-muted-foreground/80">
+                            {interpolate(t.questionShare, {
+                              n: correctCount === 0 ? 0 : keys.length,
+                              pts: fmt(share),
+                            })}
+                          </span>
+                        </div>
+
                         {q.explanation && (
                           <div className="mt-3 rounded-xl border border-border/60 bg-muted/40 px-3.5 py-2.5 text-sm leading-relaxed text-muted-foreground">
                             <span className="font-semibold text-foreground">{t.explanation} </span>
                             {q.explanation}
+                          </div>
+                        )}
+
+                        {!reportedIds?.includes(q._id) && (
+                          <div className="mt-3">
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              className="h-7 gap-1.5 px-2 text-xs text-muted-foreground"
+                              onClick={() => openReport(q._id, exam._id, chosen)}
+                            >
+                              <Flag className="size-3" />
+                              {t.reportQuestion}
+                            </Button>
                           </div>
                         )}
                       </div>
@@ -434,6 +515,28 @@ export default function Result() {
           })()}
         </div>
       </section>
+
+      {/* Report-a-question dialog */}
+      <Dialog open={!!reportFor} onOpenChange={(o) => !o && setReportFor(null)}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>{t.reportQuestionTitle}</DialogTitle>
+            <DialogDescription>{t.reportQuestionBody}</DialogDescription>
+          </DialogHeader>
+          <Textarea
+            value={reportReason}
+            onChange={(e) => setReportReason(e.target.value)}
+            placeholder={t.reportQuestionPlaceholder}
+            rows={4}
+          />
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setReportFor(null)}>
+              {t.cancel}
+            </Button>
+            <Button onClick={() => void sendReport()}>{t.reportSend}</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </AppShell>
   );
 }

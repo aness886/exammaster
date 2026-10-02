@@ -12,7 +12,9 @@ import {
   Menu,
   Monitor,
   Moon,
+  NotebookPen,
   Receipt,
+  Search,
   ShieldCheck,
   Sparkles,
   Sun,
@@ -29,7 +31,7 @@ import { cn } from "@/lib/utils";
 interface NavItem {
   to: string;
   icon: ComponentType<{ className?: string }>;
-  labelKey: "appName" | "dashboard" | "flashcards" | "bookmarks" | "buySemesterPass" | "yourPass" | "paymentHistory" | "admin" | "signIn" | "myStats";
+  labelKey: "appName" | "dashboard" | "flashcards" | "bookmarks" | "buySemesterPass" | "yourPass" | "paymentHistory" | "admin" | "signIn" | "myStats" | "missedNav" | "searchNav";
   /** Keep visible even when signed out (the target page handles its own auth redirect). */
   always?: boolean;
   adminOnly?: boolean;
@@ -39,8 +41,10 @@ const SECTIONS: { titleKey: "navLearn" | "navPractise" | "navAccount"; items: Na
   {
     titleKey: "navLearn",
     items: [
+      { to: "/missed", icon: NotebookPen, labelKey: "missedNav" },
       { to: "/flashcards", icon: Sparkles, labelKey: "flashcards" },
       { to: "/bookmarks", icon: Bookmark, labelKey: "bookmarks" },
+      { to: "/search", icon: Search, labelKey: "searchNav" },
     ],
   },
   {

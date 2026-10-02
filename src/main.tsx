@@ -28,6 +28,8 @@ const Pricing = lazy(() => import("./pages/Pricing.tsx"));
 const Billing = lazy(() => import("./pages/Billing.tsx"));
 const Bookmarks = lazy(() => import("./pages/Bookmarks.tsx"));
 const Flashcards = lazy(() => import("./pages/Flashcards.tsx"));
+const Missed = lazy(() => import("./pages/Missed.tsx"));
+const SearchPage = lazy(() => import("./pages/Search.tsx"));
 const Admin = lazy(() => import("./pages/Admin.tsx"));
 const Stats = lazy(() => import("./pages/Stats.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
@@ -256,6 +258,22 @@ createRoot(document.getElementById("root")!).render(
                 element={
                   <RequireAuth>
                     <Flashcards />
+                  </RequireAuth>
+                }
+              />
+              <Route
+                path="/missed"
+                element={
+                  <RequireAuth>
+                    <Missed />
+                  </RequireAuth>
+                }
+              />
+              <Route
+                path="/search"
+                element={
+                  <RequireAuth>
+                    <SearchPage />
                   </RequireAuth>
                 }
               />

@@ -672,7 +672,7 @@ const REVIEW_LADDER = [1, 3, 7, 16, 35];
  * so the notebook and the review schedule stay in step with real performance.
  */
 async function scheduleReview(
-  ctx: { db: any },
+  ctx: { db: { query: (t: any) => any; patch: (id: any, doc: any) => Promise<any>; insert: (t: any, doc: any) => Promise<any> } },
   userId: Id<"users">,
   questionId: Id<"questions">,
   examId: Id<"exams">,
@@ -681,7 +681,9 @@ async function scheduleReview(
 ) {
   const existing = await ctx.db
     .query("reviewStates")
-    .withIndex("by_user_question", (q) => q.eq("userId", userId).eq("questionId", questionId))
+    .withIndex("by_user_question", (q: any) =>
+      q.eq("userId", userId).eq("questionId", questionId),
+    )
     .first();
   const streak = wasCorrect ? (existing?.streak ?? 0) + 1 : 0;
   const step = wasCorrect

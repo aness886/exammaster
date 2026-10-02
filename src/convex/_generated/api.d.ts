@@ -18,6 +18,7 @@ import type * as gamification from "../gamification.js";
 import type * as http from "../http.js";
 import type * as payments from "../payments.js";
 import type * as reminders from "../reminders.js";
+import type * as review from "../review.js";
 import type * as stats from "../stats.js";
 import type * as study from "../study.js";
 import type * as users from "../users.js";
@@ -39,6 +40,7 @@ declare const fullApi: ApiFromModules<{
   http: typeof http;
   payments: typeof payments;
   reminders: typeof reminders;
+  review: typeof review;
   stats: typeof stats;
   study: typeof study;
   users: typeof users;

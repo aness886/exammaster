@@ -42,6 +42,7 @@ import {
   Layers,
   Layers3,
   Lock,
+  NotebookPen,
   Pencil,
   Plus,
   Settings2,
@@ -117,6 +118,7 @@ export default function Dashboard() {
   const study = useQuery(api.study.getStudyStats);
   const setPrefs = useMutation(api.study.setPrefs);
   const bookmarkCount = useQuery(api.study.listBookmarkedQuestionIds);
+  const reviewSummary = useQuery(api.review.getReviewSummary);
   const setRemindersOptIn = useMutation(api.study.setRemindersOptIn);
   const remindersOptIn = study?.remindersOptIn === true;
   const moduleToYear = new Map((years ?? []).map((y) => [y._id as string, y._id]));
@@ -364,6 +366,28 @@ export default function Dashboard() {
 
       {!access.isAdmin && (
         <section className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <Button asChild variant="outline" className="h-auto justify-start gap-3 py-4">
+            <Link to="/missed">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-destructive/20 to-destructive/5 text-destructive">
+                <NotebookPen className="size-4" />
+              </span>
+              <span className="text-start">
+                <span className="block text-sm font-bold">
+                  {t.missedNav}
+                  {(reviewSummary?.missed ?? 0) > 0 && (
+                    <span className="ms-1.5 text-xs font-normal text-muted-foreground">
+                      {reviewSummary?.missed}
+                    </span>
+                  )}
+                </span>
+                <span className="block text-xs font-normal text-muted-foreground">
+                  {(reviewSummary?.due ?? 0) > 0
+                    ? interpolate(t.missedDueCount, { n: reviewSummary?.due ?? 0 })
+                    : t.missedBody}
+                </span>
+              </span>
+            </Link>
+          </Button>
           <Button asChild variant="outline" className="h-auto justify-start gap-3 py-4">
             <Link to="/flashcards">
               <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-chart-3/22 to-chart-3/5 text-chart-3">

@@ -185,6 +185,8 @@ const schema = defineSchema(
         v.array(
           v.object({
             earned: v.number(), // fraction 0..1 of the question's points
+            // The question's actual point value on the /20 scale (earned * share).
+            points: v.optional(v.number()),
             status: v.union(
               v.literal("correct"),
               v.literal("partial"),
@@ -283,6 +285,7 @@ const schema = defineSchema(
       resolvedAt: v.optional(v.number()),
     })
       .index("by_question", ["questionId"])
+      .index("by_user", ["userId"])
       .index("by_status", ["status"])
       .index("by_exam", ["examId"]),
 
