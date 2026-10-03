@@ -91,7 +91,31 @@ export const claimAdmin = mutation({
       .filter((q) => q.eq(q.field("appRole"), "admin"))
       .first();
     if (existingAdmin) throw new Error("An admin already exists.");
-
+    // Convex Auth keeps its own records. Deleting only the `users` document
+    // leaves `authAccounts` pointing at a user that no longer exists, so the
+    // same email can never sign in again — auth follows the dangling
+    // reference and bounces the browser back to the sign-in page in a loop.
+    // Clearing these makes removal complete: the address is genuinely free to
+    // register again.
+    //
+    // Sessions are keyed by userId; refresh tokens and verifiers hang off a
+    // session, so they have to be collected before the sessions go.
+    const sessionIds = new Set<Id<"authSessions">>();
+    for (const row of await ctx.db.query("authSessions").collect()) {
+      if (row.userId === userId) sessionIds.add(row._id);
+    }
+    for (const id of sessionIds) {
+      for (const row of await ctx.db.query("authRefreshTokens").collect()) {
+        if (row.sessionId === id) await ctx.db.delete(row._id);
+      }
+      for (const row of await ctx.db.query("authVerifiers").collect()) {
+        if (row.sessionId === id) await ctx.db.delete(row._id);
+      }
+      await ctx.db.delete(id);
+    }
+    for (const row of await ctx.db.query("authAccounts").collect()) {
+      if (row.userId === userId) await ctx.db.delete(row._id);
+    }
     await ctx.db.patch(userId, { appRole: "admin" });
   },
 });
