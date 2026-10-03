@@ -113,8 +113,18 @@ export const claimAdmin = mutation({
       }
       await ctx.db.delete(id);
     }
+        // Pending sign-in codes (OTP, OAuth) hang off the account, not the user,
+    // so they have to go with it. A code left behind points at a deleted
+    // account and every later attempt to redeem it is rejected.
+    const accountIds = new Set<Id<"authAccounts">>();
     for (const row of await ctx.db.query("authAccounts").collect()) {
-      if (row.userId === userId) await ctx.db.delete(row._id);
+      if (row.userId === userId) accountIds.add(row._id);
+    }
+    for (const id of accountIds) {
+      for (const row of await ctx.db.query("authVerificationCodes").collect()) {
+        if (row.accountId === id) await ctx.db.delete(row._id);
+      }
+      await ctx.db.delete(id);
     }
     await ctx.db.patch(userId, { appRole: "admin" });
   },
