@@ -183,29 +183,18 @@ export const verifyLatestPendingCheckout = action({
       const checkout = await res.json();
       if (!res.ok) continue; // missing/unknown checkout — try the next one
 
-      const paid = checkout.status === "paid";
-      const amountMatches =
-        typeof checkout.amount === "number" ? checkout.amount === amountPaid : true;
-      const currencyMatches =
-        typeof checkout.currency === "string"
-          ? checkout.currency.toLowerCase() === currency.toLowerCase()
-          : true;
-      const fromOurSite =
-        typeof checkout.success_url === "string"
-          ? checkout.success_url.startsWith(`${site}/billing`)
-          : true;
-
-      if (paid && amountMatches && currencyMatches && fromOurSite) {
+            // The grant rules live in paymentMatch.ts so they can be unit tested.
+      const match = matchCheckout({ amountPaid, currency, yearId }, checkout, site);
+      if (match.ok) {
         await ctx.runMutation(internal.exams.fulfillPayment, {
           chargilyCheckoutId,
-          chargilyPaymentId:
-            typeof checkout.invoice_id === "string" ? checkout.invoice_id : undefined,
+          chargilyPaymentId: match.invoiceId,
           paidAt: Date.now(),
           ensureFor: { userId, amountPaid, currency, accessUntil, yearId },
         });
         return true;
       }
-      if (paid) {
+      if (match.reason === "gateway_mismatch") {
         throw new Error("Payment verification failed (gateway mismatch).");
       }
     }
