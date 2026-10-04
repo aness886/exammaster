@@ -144,7 +144,7 @@ async function buildStudentStats(
     prev.lastAt = Math.max(prev.lastAt, at);
     if (typeof a.mark20 === "number") {
       prev.marked += 1;
-      prev.markSum += prev.markSum + a.mark20;
+      prev.markSum += a.mark20;
       if (a.mark20 >= passMark) prev.passedCount += 1;
       prev.bestMark = Math.max(prev.bestMark, a.mark20);
     }
