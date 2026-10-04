@@ -2,6 +2,7 @@ import { getAuthUserId } from "@convex-dev/auth/server";
 import { query, mutation } from "./_generated/server";
 import { v } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
+import { buildCohortBreakdown, findMislabelled } from "./cohortAnalytics";
 
 /**
  * Admin-only content quality tools: the question health report and the inbox of
@@ -116,6 +117,119 @@ export const getHealthSummary = query({
       unseen: rows.filter((r) => r.flag === "unseen").length,
       ok: rows.filter((r) => r.flag === "ok").length,
     };
+  },
+});
+
+/**
+ * How the whole student body is doing, per module and per paper, plus the
+ * questions whose results contradict their difficulty label.
+ *
+ * The mislabelled list is the actionable half: an "easy" question that almost
+ * nobody gets right is usually a wrong answer key, not a hard paper. The
+ * aggregation rules and that judgement both live in cohortAnalytics.ts, where
+ * they are unit tested.
+ */
+export const getCohortAnalytics = query({
+  args: { examId: v.optional(v.id("exams")) },
+  handler: async (ctx, { examId }) => {
+    await requireAdmin(ctx);
+
+    const exams = new Map(
+      ((await ctx.db.query("exams").collect()) as Doc<"exams">[])
+        .filter((e) => e.deletedAt === undefined)
+        .map((e) => [e._id, e] as const),
+    );
+    const questions = (await ctx.db.query("questions").collect()) as Doc<"questions">[];
+    const modules = new Map(
+      (await ctx.db.query("modules").collect()).map((m) => [m._id, m] as const),
+    );
+    const years = new Map(
+      (await ctx.db.query("years").collect()).map((y) => [y._id, y] as const),
+    );
+
+    // attempts + correct per question, across every graded paper.
+    const seen = new Map<string, { attempts: number; correct: number }>();
+    for (const a of (await ctx.db.query("attempts").collect()) as Doc<"attempts">[]) {
+      if (a.status !== "submitted") continue;
+      const results = a.perQuestion ?? [];
+      (a.questionIds ?? []).forEach((id: Id<"questions">, i: number) => {
+        const r = results[i];
+        if (!r || r.status === "unanswered") return;
+        const row = seen.get(id as string) ?? { attempts: 0, correct: 0 };
+        row.attempts += 1;
+        if (r.status === "correct") row.correct += 1;
+        seen.set(id as string, row);
+      });
+    }
+
+    // Group questions by module where one exists, else by paper, so legacy
+    // exams without a module still appear somewhere.
+    const byModule = new Map<string, { title: string; yearTitle: string; ids: Id<"questions">[] }>();
+    const byPaper = new Map<string, { title: string; ids: Id<"questions">[] }>();
+    const mislabelInput: Parameters<typeof findMislabelled>[0] = [];
+
+    for (const q of questions) {
+      if (q.deletedAt !== undefined) continue;
+      const exam = exams.get(q.examId);
+      if (!exam) continue;
+      if (examId && q.examId !== examId) continue;
+
+      const mod = exam.moduleId ? modules.get(exam.moduleId) : undefined;
+      if (mod) {
+        const key = mod._id as string;
+        const g = byModule.get(key) ?? {
+          title: mod.title,
+          yearTitle: years.get(mod.yearId)?.title ?? "",
+          ids: [],
+        };
+        g.ids.push(q._id);
+        byModule.set(key, g);
+      } else {
+        const key = exam._id as string;
+        const g = byPaper.get(key) ?? { title: exam.title, ids: [] };
+        g.ids.push(q._id);
+        byPaper.set(key, g);
+      }
+
+      const stat = seen.get(q._id as string);
+      mislabelInput.push({
+        questionId: q._id,
+        examTitle: exam.title,
+        prompt: q.prompt,
+        difficulty: q.difficulty ?? "medium",
+        attempts: stat?.attempts ?? 0,
+        correct: stat?.correct ?? 0,
+      });
+    }
+
+    const resultFor = (ids: Id<"questions">[]) =>
+      ids.map((id) => {
+        const q = questions.find((x) => x._id === id)!;
+        const stat = seen.get(id as string);
+        return {
+          attempts: stat?.attempts ?? 0,
+          correct: stat?.correct ?? 0,
+          difficulty: q.difficulty ?? ("medium" as const),
+        };
+      });
+
+    const modules_ = buildCohortBreakdown(
+      [...byModule.entries()].map(([key, g]) => ({
+        key,
+        title: g.title,
+        yearTitle: g.yearTitle,
+        results: resultFor(g.ids),
+      })),
+    );
+    const papers = buildCohortBreakdown(
+      [...byPaper.entries()].map(([key, g]) => ({
+        key,
+        title: g.title,
+        results: resultFor(g.ids),
+      })),
+    );
+
+    return { modules: modules_, papers, mislabelled: findMislabelled(mislabelInput) };
   },
 });
 
