@@ -2,6 +2,10 @@ import { getAuthUserId } from "@convex-dev/auth/server";
 import { query, mutation } from "./_generated/server";
 import { v } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
+import {
+  isReviewPreset,
+  type ReviewPresetId,
+} from "./studyAnalytics";
 
 /**
  * Student-facing study data: streaks, weekly goal, per-module accuracy,
@@ -70,6 +74,34 @@ export const setPrefs = mutation({
       weeklyGoal: patch.weeklyGoal as number | undefined,
       defaultPracticeMode: patch.defaultPracticeMode as boolean | undefined,
     });
+  },
+});
+
+/**
+ * How aggressively missed questions come back. Stored on the user, not in
+ * userPrefs, because it is a study-behaviour choice rather than a paper default.
+ *
+ * An unrecognised value falls back to "standard" instead of being written, so
+ * a stale client can never leave a student with a broken ladder.
+ */
+export const setReviewPreset = mutation({
+  args: { preset: v.string() },
+  handler: async (ctx, { preset }) => {
+    const userId = await requireUser(ctx);
+    if (!isReviewPreset(preset)) throw new Error("Unknown review preset.");
+    await ctx.db.patch(userId, { reviewPreset: preset });
+    return preset;
+  },
+});
+
+/** The student's current preset, for the settings control. */
+export const getReviewPreset = query({
+  args: {},
+  handler: async (ctx) => {
+    const userId = await requireUser(ctx);
+    const user = await ctx.db.get(userId);
+    const preset = (user as { reviewPreset?: unknown } | null)?.reviewPreset;
+    return (isReviewPreset(preset) ? preset : "standard") as ReviewPresetId;
   },
 });
 
@@ -294,6 +326,33 @@ export const getStudyStats = query({
       .map((b) => ({ ...b, pct: Math.round(b.pct / b.runs) }))
       .sort((a, b) => a.pct - b.pct);
 
+    // Per-module question counts, so "weakest" reflects what was actually
+    // answered wrong rather than only how the paper scored.
+    const missBuckets = new Map<string, { misses: number; answered: number }>();
+    for (const a of attempts) {
+      if (!a.examId) continue;
+      const exam = examById.get(a.examId);
+      const mod = exam?.moduleId ? moduleById.get(exam.moduleId) : undefined;
+      const key = mod?._id ?? "loose";
+      const prev = missBuckets.get(key) ?? { misses: 0, answered: 0 };
+      const per = a.perQuestion ?? [];
+      for (const p of per) {
+        prev.answered += 1;
+        if (p.status === "wrong" || p.status === "partial") prev.misses += 1;
+      }
+      if (per.length === 0) prev.answered += a.answers.length;
+      missBuckets.set(key, prev);
+    }
+
+    // Per-module question counts, exposed alongside the buckets so the stats
+    // page can rank modules by what was missed, not just by paper score. The
+    // ranking itself lives in stats.getMyStats — one source of truth.
+    const byModuleMisses = [...missBuckets.entries()].map(([moduleId, v]) => ({
+      moduleId,
+      misses: v.misses,
+      answered: v.answered,
+    }));
+
     const scored = attempts.filter((a) => typeof a.score === "number");
     const avg = scored.length
       ? Math.round(scored.reduce((s, a) => s + (a.score ?? 0), 0) / scored.length)
@@ -315,6 +374,8 @@ export const getStudyStats = query({
       examDate: prefs?.examDate ?? null,
       history,
       byModule,
+      byModuleMisses,
+      reviewPreset: (me as { reviewPreset?: unknown } | null)?.reviewPreset ?? "standard",
       practicedThisWeek: days.size,
     };
   },
