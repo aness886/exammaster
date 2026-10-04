@@ -5,7 +5,41 @@
  * the query's inferred return type is checked against these.
  */
 
-export type StudentStats = {
+/**
+ * Per-student study analytics, shared by the student's own record and the
+ * admin's view of that student.
+ */
+export type StudyInsights = {
+  /** Modules ranked worst-first by how much the student is getting wrong. */
+  weakTopics: {
+    moduleId: string;
+    title: string;
+    yearTitle?: string;
+    /** Average score across runs, 0-100. */
+    pct: number;
+    runs: number;
+    misses?: number;
+    answered?: number;
+    rank: number;
+    /** Share of questions missed, 0-100. Null when unknown. */
+    missRate: number | null;
+    /** Room left to gain, in points out of 100. */
+    headroom: number;
+    /** False on a single run, when the mean means little. */
+    confident: boolean;
+  }[];
+  /** Recent-form mark estimate on the /20 scale. */
+  prediction: {
+    mid: number;
+    low: number;
+    high: number;
+    sampleSize: number;
+    /** False until there are enough graded runs to mean anything. */
+    reliable: boolean;
+  };
+};
+
+export type StudentStats = StudyInsights & {
   user: {
     _id: string;
     name: string;
