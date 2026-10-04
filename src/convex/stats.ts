@@ -4,6 +4,7 @@ import { v } from "convex/values";
 import type { Id } from "./_generated/dataModel";
 import type { CohortStats, StudentStats } from "../lib/stats-types";
 import { bestAccessUntil, hasAnyPass } from "./access";
+import { predictMark, rankWeakTopics } from "./studyAnalytics";
 
 /**
  * The statistics "database".
@@ -55,6 +56,9 @@ async function buildStudentStats(
   const moduleById = new Map<string, any>(
     modules.map((m: any) => [m._id as string, m]),
   );
+  const yearById = new Map<string, any>(
+    (await ctx.db.query("years").collect()).map((y: any) => [y._id as string, y]),
+  );
 
   // --------------------------------------------------------------- totals
   let questionsAnswered = 0;
@@ -66,6 +70,20 @@ async function buildStudentStats(
 
   const history: any[] = [];
   const byExam = new Map<string, any>();
+  // Per-module rollup for the weak-topic radar, plus the question counts that
+  // make "weakest" reflect what was missed rather than only the paper score.
+  const byModule = new Map<
+    string,
+    {
+      moduleId: string;
+      title: string;
+      yearTitle: string;
+      pctSum: number;
+      runs: number;
+      misses: number;
+      answered: number;
+    }
+  >();
   const byTopic = new Map<string, { seen: number; correct: number }>();
   const byDifficulty = new Map<string, { seen: number; correct: number }>();
   const byQuestion = new Map<string, { seen: number; correct: number; prompt: string }>();
@@ -126,12 +144,37 @@ async function buildStudentStats(
     prev.lastAt = Math.max(prev.lastAt, at);
     if (typeof a.mark20 === "number") {
       prev.marked += 1;
-      prev.markSum += a.mark20;
+      prev.markSum += prev.markSum + a.mark20;
       if (a.mark20 >= passMark) prev.passedCount += 1;
       prev.bestMark = Math.max(prev.bestMark, a.mark20);
     }
     prev.best = Math.max(prev.best, a.score ?? 0);
     byExam.set(exKey, prev);
+
+    // Module bucket for the weak-topic radar. Concours runs have no exam and
+    // therefore no module, so they are skipped rather than pooled together.
+    if (exam && mod) {
+      const mKey = String(mod._id);
+      const mb =
+        byModule.get(mKey) ??
+        {
+          moduleId: mKey,
+          title: mod.title,
+          yearTitle: yearById.get(String(mod.yearId))?.title ?? "",
+          pctSum: 0,
+          runs: 0,
+          misses: 0,
+          answered: 0,
+        };
+      mb.runs += 1;
+      mb.pctSum += a.score ?? 0;
+      for (const r of results) {
+        if (r.status === "unanswered") continue;
+        mb.answered += 1;
+        if (r.status === "wrong" || r.status === "partial") mb.misses += 1;
+      }
+      byModule.set(mKey, mb);
+    }
 
     // Day bucket
     const d = dayIndex(at);
@@ -269,6 +312,24 @@ async function buildStudentStats(
       }))
       .sort((a, b) => b.lastAt - a.lastAt),
     byTopic: topicRows,
+    // The five modules worth the student's time next, worst-first.
+    weakTopics: rankWeakTopics(
+      [...byModule.values()].map((m) => ({
+        moduleId: m.moduleId,
+        title: m.title,
+        yearTitle: m.yearTitle,
+        pct: Math.round(m.pctSum / m.runs),
+        runs: m.runs,
+        misses: m.misses,
+        answered: m.answered,
+      })),
+      { limit: 5 },
+    ),
+    // Recent-form estimate on the /20 scale. `reliable` is false until there
+    // are enough graded runs for the number to mean anything.
+    prediction: predictMark(
+      history.map((h: any) => h.pct).filter((p: unknown): p is number => typeof p === "number"),
+    ),
     byDifficulty: [...byDifficulty.entries()].map(([level, v]) => ({
       level,
       seen: v.seen,
