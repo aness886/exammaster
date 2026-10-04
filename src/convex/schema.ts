@@ -16,7 +16,7 @@ export const roleValidator = v.union(
 );
 export type Role = Infer<typeof roleValidator>;
 
-const schema = defineSchema(
+export const schema = defineSchema(
   {
     // default auth tables using convex auth.
     ...authTables, // do not remove or modify
@@ -56,6 +56,8 @@ const schema = defineSchema(
       // Opt-in to appear on the leaderboard at all.
       leaderboardOptIn: v.optional(v.boolean()),
       // How aggressively missed questions come back. Absent = "standard".
+      badges: v.optional(v.array(v.string())),
+      // Review preset: how aggressively missed questions come back.
       reviewPreset: v.optional(
         v.union(v.literal("intensive"), v.literal("standard"), v.literal("relaxed")),
       ),
@@ -63,8 +65,6 @@ const schema = defineSchema(
       remindersOptIn: v.optional(v.boolean()),
       // Opt-in to the in-app daily practice nudge.
       dailyReminderOptIn: v.optional(v.boolean()),
-      // Earned achievement badges (ids, lowercase). Awarded once, never removed.
-      badges: v.optional(v.array(v.string())),
     }).index("email", ["email"]), // index for the email. do not remove or modify
 
     // Per-user study settings: real exam date, weekly goal, practice defaults.

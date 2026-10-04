@@ -183,4 +183,4 @@ export function reviewIntervalDays(
   if (!wasCorrect) return ladder[0];
   const step = Math.min(Math.max(streak - 1, 0), ladder.length - 1);
   return ladder[step];
-    }
+}

@@ -162,4 +162,4 @@ export function findMislabelled(
 
   // Biggest disagreement first — those are the keys most worth checking.
   return out.sort((a, b) => b.gap - a.gap);
-  }
+}

@@ -347,11 +347,7 @@ export const getStudyStats = query({
     // Per-module question counts, exposed alongside the buckets so the stats
     // page can rank modules by what was missed, not just by paper score. The
     // ranking itself lives in stats.getMyStats — one source of truth.
-    const byModuleMisses = [...missBuckets.entries()].map(([moduleId, v]) => ({
-      moduleId,
-      misses: v.misses,
-      answered: v.answered,
-    }));
+    const byModuleMisses = [...missBuckets.entries()];
 
     const scored = attempts.filter((a) => typeof a.score === "number");
     const avg = scored.length

@@ -3,6 +3,7 @@ import type { Auth } from "convex/server";
 import { query, mutation, internalMutation, internalQuery } from "./_generated/server";
 import { v } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
+import { buildCohortBreakdown, findMislabelled } from "./cohortAnalytics";
 import {
   activePasses,
   activeYearIds,
@@ -1605,4 +1606,146 @@ export const listMyPayments = query({
       }),
     );
   },
+});
+
+// Cohort analytics query for admin dashboard
+export const getCohortAnalytics = query({
+  args: {},
+  handler: async (ctx) => {
+    const me = await getAuthUserId(ctx);
+    if (!me) throw new Error("Not signed in");
+    const user = await ctx.db.get(me);
+    if (!user || user.appRole !== "admin") throw new Error("Only admins can view cohort analytics.");
+
+    // Build breakdowns for modules and exams
+    const modules = await ctx.db.query("modules").collect();
+    const exams = await ctx.db.query("exams").collect();
+    const attempts = await ctx.db.query("attempts").collect();
+
+    // Per-question results for module breakdown
+    const moduleQuestionResults: { key: string; title: string; yearTitle: string; results: { attempts: number; correct: number; difficulty: "easy" | "medium" | "hard" }[] }[] = [];
+
+    for (const module of modules) {
+      let yearTitle = "";
+      if (module.yearId) {
+        const year = await ctx.db.get(module.yearId);
+        yearTitle = year?.title ?? "";
+      }
+      const questions = await ctx.db
+        .query("questions")
+        .collect();
+
+      const results = [];
+      for (const question of questions) {
+        const questionAttempts = attempts.filter(a => a.questionIds?.includes(question._id));
+        let correct = 0;
+        for (const attempt of questionAttempts) {
+          const set = attempt.answerSets?.[question.order] ?? [];
+          if (set.length > 0 && set[0] === question.correctIndex) {
+            correct++;
+          }
+        }
+        results.push({
+          attempts: questionAttempts.length,
+          correct,
+          difficulty: question.difficulty ?? "medium"
+        });
+      }
+
+      moduleQuestionResults.push({
+        key: module._id,
+        title: module.title,
+        yearTitle,
+        results
+      });
+    }
+
+    // Per-question results for exam breakdown (ungrouped papers)
+    const examQuestionResults: { key: string; title: string; yearTitle: string; results: { attempts: number; correct: number; difficulty: "easy" | "medium" | "hard" }[] }[] = [];
+
+    for (const exam of exams) {
+      if (exam.kind === "lecture") continue; // Skip lectures as per original function
+      let yearTitle = "";
+      if (exam.yearId) {
+        const year = await ctx.db.get(exam.yearId);
+        yearTitle = year?.title ?? "";
+      }
+      const questions = await ctx.db
+        .query("questions")
+        .withIndex("by_exam", (q) => q.eq("examId", exam._id))
+        .collect();
+
+      const results = [];
+      for (const question of questions) {
+        const questionAttempts = attempts.filter(a => a.questionIds?.includes(question._id));
+        let correct = 0;
+        for (const attempt of questionAttempts) {
+          const set = attempt.answerSets?.[question.order] ?? [];
+          if (set.length > 0 && set[0] === question.correctIndex) {
+            correct++;
+          }
+        }
+        results.push({
+          attempts: questionAttempts.length,
+          correct,
+          difficulty: question.difficulty ?? "medium"
+        });
+      }
+
+      examQuestionResults.push({
+        key: exam._id,
+        title: exam.title,
+        yearTitle,
+        results
+      });
+    }
+
+    // Build breakdowns
+    const moduleBreakdown = buildCohortBreakdown(moduleQuestionResults);
+    const examBreakdown = buildCohortBreakdown(examQuestionResults);
+
+    // Flatten all questions for mislabelled detection
+    const allQuestions: {
+      questionId: string;
+      examTitle: string;
+      prompt: string;
+      difficulty: "easy" | "medium" | "hard";
+      attempts: number;
+      correct: number;
+    }[] = [];
+
+    for (const exam of exams) {
+      const questions = await ctx.db
+        .query("questions")
+        .withIndex("by_exam", (q) => q.eq("examId", exam._id))
+        .collect();
+
+      for (const question of questions) {
+        const questionAttempts = attempts.filter(a => a.questionIds?.includes(question._id));
+        let correct = 0;
+        for (const attempt of questionAttempts) {
+          const set = attempt.answerSets?.[question.order] ?? [];
+          if (set.length > 0 && set[0] === question.correctIndex) {
+            correct++;
+          }
+        }
+        allQuestions.push({
+          questionId: question._id,
+          examTitle: exam.title,
+          prompt: question.prompt,
+          difficulty: question.difficulty ?? "medium",
+          attempts: questionAttempts.length,
+          correct
+        });
+      }
+    }
+
+    const mislabelled = findMislabelled(allQuestions);
+
+    return {
+      moduleBreakdown,
+      examBreakdown,
+      mislabelled
+    };
+  }
 });
