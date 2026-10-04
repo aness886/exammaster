@@ -55,6 +55,10 @@ const schema = defineSchema(
       leaderboardName: v.optional(v.string()),
       // Opt-in to appear on the leaderboard at all.
       leaderboardOptIn: v.optional(v.boolean()),
+      // How aggressively missed questions come back. Absent = "standard".
+      reviewPreset: v.optional(
+        v.union(v.literal("intensive"), v.literal("standard"), v.literal("relaxed")),
+      ),
       // Opt-in to "you haven't practised this week" reminders.
       remindersOptIn: v.optional(v.boolean()),
       // Opt-in to the in-app daily practice nudge.
