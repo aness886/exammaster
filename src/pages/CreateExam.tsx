@@ -50,6 +50,16 @@ import {
 
 const LETTERS = ["A", "B", "C", "D", "E", "F"] as const;
 
+const GRADING_MODE_LABELS = {
+  strict: { short: "correctionStrictShort", help: "correctionStrictHelp" },
+  partial: { short: "correctionPartialShort", help: "correctionPartialHelp" },
+  negative: { short: "correctionNegativeShort", help: "correctionNegativeHelp" },
+  all_or_nothing: { short: "correctionAllOrNothingShort", help: "correctionAllOrNothingHelp" },
+  general: { short: "correctionGeneralShort", help: "correctionGeneralHelp" },
+} as const;
+
+type GradingMode = keyof typeof GRADING_MODE_LABELS;
+
 export default function CreateExam() {
   const { t } = useI18n();
   const navigate = useNavigate();
@@ -66,6 +76,7 @@ export default function CreateExam() {
   const [saveError, setSaveError] = useState<string | null>(null);
   const [importing, setImporting] = useState(false);
   const [importError, setImportError] = useState<string | null>(null);
+  const [gradingPickerOpen, setGradingPickerOpen] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   // Spreadsheet / HTML-table imports go through the column mapping dialog.
   const [sheet, setSheet] = useState<{ grid: Grid; hasHeader: boolean } | null>(null);
@@ -76,6 +87,13 @@ export default function CreateExam() {
     explanation: null,
   });
   const [sheetHasHeader, setSheetHasHeader] = useState(true);
+
+  const [gradingMode, setGradingMode] = useState<GradingMode>("partial");
+  const gradingHelpText = GRADING_MODE_LABELS[gradingMode]?.help;
+  const gradingShortLabel = GRADING_MODE_LABELS[gradingMode]?.short;
+  const gradingOptions = Object.entries(GRADING_MODE_LABELS).map(
+    ([mode, labels]) => [mode, labels.short, labels.help] as const,
+  );
 
   const applyParsed = (text: string) => {
     const { questions: qs, errors } = parseQuestionText(text);
@@ -174,6 +192,16 @@ export default function CreateExam() {
           correctIndex: Math.min(q.correctIndex, q.options.filter((o) => o.trim()).length - 1),
           explanation: q.explanation?.trim() || undefined,
         })),
+        settings: {
+          gradingMode,
+          viewMode: "slide",
+          timerEnabled: true,
+          shuffleQuestions: false,
+          shuffleOptions: false,
+          randomCount: 0,
+          instantFeedback: false,
+          passMark: 10,
+        },
       });
       navigate(`/exam/${examId}`);
     } catch (err) {
@@ -181,6 +209,8 @@ export default function CreateExam() {
       setSaving(false);
     }
   };
+
+  const durationMinutes = Number(duration) || 30;
 
   return (
     <AppShell
@@ -199,266 +229,283 @@ export default function CreateExam() {
       />
 
       {/* Import panel */}
-        <Card className="mt-8 card-lift py-0">
-          <CardContent className="py-5">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <h2 className="font-semibold">{t.importQuestions}</h2>
-                <p className="mt-0.5 text-sm text-muted-foreground">{t.importQuestionsBody}</p>
-              </div>
-              <div className="flex shrink-0 gap-2">
+      <Card className="mt-8 card-lift py-0">
+        <CardContent className="py-5">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="font-semibold">{t.importQuestions}</h2>
+              <p className="mt-0.5 text-sm text-muted-foreground">{t.importQuestionsBody}</p>
+            </div>
+            <div className="flex shrink-0 gap-2">
+              <Button
+                variant="outline"
+                onClick={() => fileRef.current?.click()}
+                disabled={importing}
+                className="gap-2"
+              >
+                {importing ? (
+                  <Loader2 className="size-4 animate-spin" />
+                ) : (
+                  <FileUp className="size-4" />
+                )}
+                {importing ? t.readingFile : t.importFile}
+              </Button>
+              <Button onClick={() => setPasteOpen((o) => !o)} className="gap-2">
+                <Plus className="size-4" />
+                {pasteOpen ? t.hidePasteBox : t.pasteQuestions}
+              </Button>
+            </div>
+          </div>
+          <input
+            ref={fileRef}
+            type="file"
+            accept={IMPORT_ACCEPT}
+            className="hidden"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) void handleFile(f);
+              e.target.value = "";
+            }}
+          />
+
+          {pasteOpen && (
+            <div className="mt-5">
+              <Textarea
+                value={rawText}
+                onChange={(e) => setRawText(e.target.value)}
+                placeholder={"1. Which organelle produces ATP?\nA) Ribosome\nB) Mitochondrion\nC) Golgi apparatus\nD) Lysosome\nAnswer: B"}
+                className="min-h-40 font-mono text-xs"
+              />
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <Button size="sm" onClick={() => applyParsed(rawText)} disabled={!rawText.trim()}>
+                  {t.parseAdd}
+                </Button>
                 <Button
+                  size="sm"
                   variant="outline"
-                  onClick={() => fileRef.current?.click()}
-                  disabled={importing}
-                  className="gap-2"
+                  onClick={() => setRawText(SAMPLE_QUESTIONS)}
                 >
-                  {importing ? (
-                    <Loader2 className="size-4 animate-spin" />
-                  ) : (
-                    <FileUp className="size-4" />
-                  )}
-                  {importing ? t.readingFile : t.importFile}
+                  {t.loadSample}
                 </Button>
-                <Button onClick={() => setPasteOpen((o) => !o)} className="gap-2">
-                  <Plus className="size-4" />
-                  {pasteOpen ? t.hidePasteBox : t.pasteQuestions}
-                </Button>
+                <span className="text-xs text-muted-foreground">{t.importFormatsHint}</span>
               </div>
-            </div>
-            <input
-              ref={fileRef}
-              type="file"
-              accept={IMPORT_ACCEPT}
-              className="hidden"
-              onChange={(e) => {
-                const f = e.target.files?.[0];
-                if (f) void handleFile(f);
-                e.target.value = "";
-              }}
- />
-
-            {pasteOpen && (
-              <div className="mt-5">
-                <Textarea
-                  value={rawText}
-                  onChange={(e) => setRawText(e.target.value)}
-                  placeholder={"1. Which organelle produces ATP?\nA) Ribosome\nB) Mitochondrion\nC) Golgi apparatus\nD) Lysosome\nAnswer: B"}
-                  className="min-h-40 font-mono text-xs"
-                />
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <Button size="sm" onClick={() => applyParsed(rawText)} disabled={!rawText.trim()}>
-                    {t.parseAdd}
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => setRawText(SAMPLE_QUESTIONS)}
-                  >
-                    {t.loadSample}
-                  </Button>
-                  <span className="text-xs text-muted-foreground">{t.importFormatsHint}</span>
-                </div>
-              </div>
-            )}
-
-            {importError && (
-              <div className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 p-3">
-                <p className="flex items-center gap-2 text-sm font-medium text-destructive">
-                  <TriangleAlert className="size-4" />
-                  {importError}
-                </p>
-              </div>
-            )}
-
-            {parseErrors.length > 0 && (
-              <div className="mt-4 rounded-lg border border-chart-3/40 bg-chart-3/10 p-3">
-                <p className="flex items-center gap-2 text-sm font-medium text-chart-3">
-                  <TriangleAlert className="size-4" />
-                  {t.skippedQuestions}
-                </p>
-                <ul className="mt-1.5 list-inside list-disc text-xs text-muted-foreground">
-                  {parseErrors.map((e) => (
-                    <li key={e}>{e}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-
-        {/* Exam meta */}
-        {(sheet !== null || importError) && (
-          <div className="mt-4 rounded-lg border border-chart-4/30 bg-chart-4/8 p-3">
-            <p className="text-sm font-medium text-chart-4">{t.importFormatsHint}</p>
-            <p className="mt-1 text-xs text-muted-foreground">{t.importHtmlHint}</p>
-          </div>
-        )}
-
-        {/* Exam meta */}
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          <div className="sm:col-span-2">
-            <Label htmlFor="exam-title">{t.examTitleLabel}</Label>
-            <Input
-              id="exam-title"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder={t.examTitlePlaceholder}
-              className="mt-1.5"
-            />
-          </div>
-          <div>
-            <Label htmlFor="exam-subject">{t.subjectOptional}</Label>
-            <Input
-              id="exam-subject"
-              value={subject}
-              onChange={(e) => setSubject(e.target.value)}
-              placeholder={t.subjectPlaceholder}
-              className="mt-1.5"
-            />
-          </div>
-          <div className="sm:col-span-3">
-            <p className="text-xs text-muted-foreground">{t.studentSetsTimeHint}</p>
-          </div>
-        </div>
-
-        {/* Question list */}
-        <div className="mt-8">
-          <div className="flex items-center justify-between">
-            <h2 className="font-semibold">
-              {t.questionCountLabel}{" "}
-              <span className="ms-1 text-sm font-normal text-muted-foreground">
-                ({questions.length})
-              </span>
-            </h2>
-            <Button variant="outline" size="sm" onClick={addBlankQuestion} className="gap-2">
-              <Plus className="size-4" />
-              {t.addBlankQuestion}
-            </Button>
-          </div>
-
-          {questions.length === 0 ? (
-            <div className="mt-4 rounded-xl border border-dashed border-border bg-card/50 py-12 text-center">
-              <p className="text-sm text-muted-foreground">{t.noQuestionsYet}</p>
-            </div>
-          ) : (
-            <div className="mt-4 space-y-4">
-              {questions.map((q, qi) => {
-                const valid =
-                  q.prompt.trim() && q.options.filter((o) => o.trim()).length >= 2;
-                return (
-                  <Card key={qi} className="border-border/70 py-0">
-                    <CardContent className="py-5">
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex items-center gap-2">
-                          <span className="flex size-7 items-center justify-center rounded-md bg-primary/10 text-xs font-bold text-primary">
-                            {qi + 1}
-                          </span>
-                          {valid ? (
-                            <CheckCircle2 className="size-4 text-chart-2" />
-                          ) : (
-                            <span className="text-xs text-chart-3">{t.needsPromptAndOptions}</span>
-                          )}
-                        </div>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="size-7 text-muted-foreground hover:text-destructive"
-                          onClick={() => removeQuestion(qi)}
-                          aria-label="Remove question"
-                        >
-                          <Trash2 className="size-4" />
-                        </Button>
-                      </div>
-
-                      <Textarea
-                        value={q.prompt}
-                        onChange={(e) => updateQuestion(qi, { prompt: e.target.value })}
-                        placeholder={t.questionText}
-                        className="mt-3 min-h-16"
-                      />
-
-                      <div className="mt-3 space-y-2">
-                        {q.options.map((opt, oi) => (
-                          <div key={oi} className="flex items-center gap-2">
-                            <button
-                              type="button"
-                              onClick={() => updateQuestion(qi, { correctIndex: oi })}
-                              className={
-                                q.correctIndex === oi
-                                  ? "flex size-8 shrink-0 items-center justify-center rounded-md bg-chart-2 text-xs font-bold text-white"
-                                  : "flex size-8 shrink-0 items-center justify-center rounded-md border border-border bg-muted text-xs font-semibold text-muted-foreground hover:border-chart-2/60"
-                              }
-                              title={q.correctIndex === oi ? t.correct : `${t.option} ${LETTERS[oi]}`}
-                            >
-                              {LETTERS[oi]}
-                            </button>
-                            <Input
-                              value={opt}
-                              onChange={(e) => {
-                                const options = [...q.options];
-                                options[oi] = e.target.value;
-                                updateQuestion(qi, { options });
-                              }}
-                              placeholder={`${t.option} ${LETTERS[oi]}`}
-                            />
-                            {q.correctIndex === oi && (
-                              <Badge variant="outline" className="shrink-0 border-chart-2/40 bg-chart-2/10 text-chart-2">
-                                {t.correct}
-                              </Badge>
-                            )}
-                          </div>
-                        ))}
-                        {q.options.length < 6 && (
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() =>
-                              updateQuestion(qi, { options: [...q.options, ""] })
-                            }
-                            className="gap-1.5 text-xs text-muted-foreground"
-                          >
-                            <Plus className="size-3.5" />
-                            {t.addOption}
-                          </Button>
-                        )}
-                      </div>
-
-                      <div className="mt-3">
-                        <Label className="text-xs text-muted-foreground">
-                          {t.explanationOptional}
-                        </Label>
-                        <Input
-                          value={q.explanation ?? ""}
-                          onChange={(e) => updateQuestion(qi, { explanation: e.target.value })}
-                          placeholder={t.explanationPlaceholder}
-                          className="mt-1.5"
-                        />
-                      </div>
-                    </CardContent>
-                  </Card>
-                );
-              })}
             </div>
           )}
+
+          {importError && (
+            <div className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 p-3">
+              <p className="flex items-center gap-2 text-sm font-medium text-destructive">
+                <TriangleAlert className="size-4" />
+                {importError}
+              </p>
+            </div>
+          )}
+
+          {parseErrors.length > 0 && (
+            <div className="mt-4 rounded-lg border border-chart-3/40 bg-chart-3/10 p-3">
+              <p className="flex items-center gap-2 text-sm font-medium text-chart-3">
+                <TriangleAlert className="size-4" />
+                {t.skippedQuestions}
+              </p>
+              <ul className="mt-1.5 list-inside list-disc text-xs text-muted-foreground">
+                {parseErrors.map((e) => (
+                  <li key={e}>{e}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Exam meta */}
+      {(sheet !== null || importError) && (
+        <div className="mt-4 rounded-lg border border-chart-4/30 bg-chart-4/8 p-3">
+          <p className="text-sm font-medium text-chart-4">{t.importFormatsHint}</p>
+          <p className="mt-1 text-xs text-muted-foreground">{t.importHtmlHint}</p>
+        </div>
+      )}
+
+      {/* Exam meta */}
+      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+        <div className="sm:col-span-2">
+          <Label htmlFor="exam-title">{t.examTitleLabel}</Label>
+          <Input
+            id="exam-title"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder={t.examTitlePlaceholder}
+            className="mt-1.5"
+          />
+        </div>
+        <div>
+          <Label htmlFor="exam-subject">{t.subjectOptional}</Label>
+          <Input
+            id="exam-subject"
+            value={subject}
+            onChange={(e) => setSubject(e.target.value)}
+            placeholder={t.subjectPlaceholder}
+            className="mt-1.5"
+          />
+        </div>
+        <div className="sm:col-span-3">
+          <p className="text-xs text-muted-foreground">{t.studentSetsTimeHint}</p>
+        </div>
+      </div>
+
+      {/* Question list */}
+      <div className="mt-8">
+        <div className="flex items-center justify-between">
+          <h2 className="font-semibold">
+            {t.questionCountLabel}{" "}
+            <span className="ms-1 text-sm font-normal text-muted-foreground">
+              ({questions.length})
+            </span>
+          </h2>
+          <Button variant="outline" size="sm" onClick={addBlankQuestion} className="gap-2">
+            <Plus className="size-4" />
+            {t.addBlankQuestion}
+          </Button>
         </div>
 
-        {saveError && (
-          <p className="mt-4 text-sm text-destructive">{saveError}</p>
-        )}
+        {questions.length === 0 ? (
+          <div className="mt-4 rounded-xl border border-dashed border-border bg-card/50 py-12 text-center">
+            <p className="text-sm text-muted-foreground">{t.noQuestionsYet}</p>
+          </div>
+        ) : (
+          <div className="mt-4 space-y-4">
+            {questions.map((q, qi) => {
+              const valid =
+                q.prompt.trim() && q.options.filter((o) => o.trim()).length >= 2;
+              return (
+                <Card key={qi} className="border-border/70 py-0">
+                  <CardContent className="py-5">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-center gap-2">
+                        <span className="flex size-7 items-center justify-center rounded-md bg-primary/10 text-xs font-bold text-primary">
+                          {qi + 1}
+                        </span>
+                        {valid ? (
+                          <CheckCircle2 className="size-4 text-chart-2" />
+                        ) : (
+                          <span className="text-xs text-chart-3">{t.needsPromptAndOptions}</span>
+                        )}
+                      </div>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="size-7 text-muted-foreground hover:text-destructive"
+                        onClick={() => removeQuestion(qi)}
+                        aria-label="Remove question"
+                      >
+                        <Trash2 className="size-4" />
+                      </Button>
+                    </div>
 
-        {/* Sticky save bar */}
-        <div className="sticky bottom-4 mt-8 z-30">
-          <div className="card-soft flex items-center justify-between gap-3 px-5 py-3.5">
-            <p className="text-sm text-muted-foreground">
-              <span className="font-bold text-foreground">{validQuestions.length}</span>{" "}
-              {validQuestions.length === 1 ? t.validQuestions : t.validQuestionsPlural} · {duration} {t.min}
-            </p>
+                    <Textarea
+                      value={q.prompt}
+                      onChange={(e) => updateQuestion(qi, { prompt: e.target.value })}
+                      placeholder={t.questionText}
+                      className="mt-3 min-h-16"
+                    />
+
+                    <div className="mt-3 space-y-2">
+                      {q.options.map((opt, oi) => (
+                        <div key={oi} className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => updateQuestion(qi, { correctIndex: oi })}
+                            className={
+                              q.correctIndex === oi
+                                ? "flex size-8 shrink-0 items-center justify-center rounded-md bg-chart-2 text-xs font-bold text-white"
+                                : "flex size-8 shrink-0 items-center justify-center rounded-md border border-border bg-muted text-xs font-semibold text-muted-foreground hover:border-chart-2/60"
+                            }
+                            title={q.correctIndex === oi ? t.correct : `${t.option} ${LETTERS[oi]}`}
+                          >
+                            {LETTERS[oi]}
+                          </button>
+                          <Input
+                            value={opt}
+                            onChange={(e) => {
+                              const options = [...q.options];
+                              options[oi] = e.target.value;
+                              updateQuestion(qi, { options });
+                            }}
+                            placeholder={`${t.option} ${LETTERS[oi]}`}
+                          />
+                          {q.correctIndex === oi && (
+                            <Badge variant="outline" className="shrink-0 border-chart-2/40 bg-chart-2/10 text-chart-2">
+                              {t.correct}
+                            </Badge>
+                          )}
+                        </div>
+                      ))}
+                      {q.options.length < 6 && (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() =>
+                            updateQuestion(qi, { options: [...q.options, ""] })
+                          }
+                          className="gap-1.5 text-xs text-muted-foreground"
+                        >
+                          <Plus className="size-3.5" />
+                          {t.addOption}
+                        </Button>
+                      )}
+                    </div>
+
+                    <div className="mt-3">
+                      <Label className="text-xs text-muted-foreground">
+                        {t.explanationOptional}
+                      </Label>
+                      <Input
+                        value={q.explanation ?? ""}
+                        onChange={(e) => updateQuestion(qi, { explanation: e.target.value })}
+                        placeholder={t.explanationPlaceholder}
+                        className="mt-1.5"
+                      />
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {saveError && (
+        <p className="mt-4 text-sm text-destructive">{saveError}</p>
+      )}
+
+      {/* Sticky save bar */}
+      <div className="sticky bottom-4 mt-8 z-30">
+        <div className="card-soft flex items-center justify-between gap-3 px-5 py-3.5">
+          <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+            <span className="font-bold text-foreground">{validQuestions.length}</span>{" "}
+            {validQuestions.length === 1 ? t.validQuestions : t.validQuestionsPlural}
+            {" · "}
+            {durationMinutes} {t.min}
+            {" · "}
+            <Badge variant="secondary" className="font-medium">
+              {t.gradingLabel}: {t[gradingShortLabel]}
+            </Badge>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setGradingPickerOpen(true)}
+              className="gap-1.5 text-xs"
+              title={t[gradingHelpText]}
+            >
+              {t.gradingLabel}
+            </Button>
             <Button onClick={handleSave} disabled={!canSave} className="gap-2">
               {saving ? t.saving : t.createExamBtn}
             </Button>
           </div>
         </div>
+      </div>
 
       {/* ------------------------------------------- column mapping */}
       <Dialog open={!!sheet} onOpenChange={(o) => !o && setSheet(null)}>
@@ -489,21 +536,19 @@ export default function CreateExam() {
 
           {/* Role → column pickers */}
           <div className="grid gap-3 sm:grid-cols-2">
-            {(
-              [
-                ["question", t.colQuestion],
-                ["answer", t.colAnswer],
-                ["explanation", t.colExplanation],
-              ] as const
-            ).map(([role, label]) => (
+            {[
+              ["question", t.colQuestion, "question"] as const,
+              ["answer", t.colAnswer, "answer"] as const,
+              ["explanation", t.colExplanation, "explanation"] as const,
+            ].map(([role, label, mapKey]) => (
               <label key={role} className="block text-xs font-semibold text-muted-foreground">
                 {label}
                 <Select
-                  value={colMap[role] === null ? "none" : String(colMap[role])}
+                  value={colMap[mapKey] === null ? "none" : String(colMap[mapKey])}
                   onValueChange={(v) =>
                     setColMap((m) => ({
                       ...m,
-                      [role]: v === "none" ? null : Number(v),
+                      [mapKey]: v === "none" ? null : Number(v),
                     }))
                   }
                 >
@@ -595,6 +640,39 @@ export default function CreateExam() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      {/* Correction system picker */}
+      <Dialog open={gradingPickerOpen} onOpenChange={setGradingPickerOpen}>
+        <DialogContent className="sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle>{t.gradingLabel}</DialogTitle>
+            <DialogDescription>{t[gradingHelpText]}</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-2">
+            {gradingOptions.map(([mode, label, help]) => (
+              <button
+                key={mode}
+                type="button"
+                onClick={() => {
+                  setGradingMode(mode);
+                  setGradingPickerOpen(false);
+                }}
+                className={gradingMode === mode
+                  ? "rounded-lg border-2 border-primary bg-primary/5 px-3 py-2.5 text-left"
+                  : "rounded-lg border border-border px-3 py-2.5 text-left hover:bg-accent/40"}
+              >
+                <div className="font-medium text-sm text-foreground">{label}</div>
+                <p className="mt-0.5 text-xs text-muted-foreground">{help}</p>
+              </button>
+            ))}
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setGradingPickerOpen(false)}>
+              {t.cancel}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </AppShell>
   );
-}
+                        }
