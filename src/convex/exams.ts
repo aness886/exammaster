@@ -1439,4 +1439,264 @@ export const createExamFromLectures = mutation({
         correctIndex: src.correctIndex,
         correctIndexes: src.correctIndexes,
         multi: src.multi,
-        explanation: src.explanation,
+        explanation: src.explanation,        difficulty: src.difficulty,
+        points: src.points,
+        tags: src.tags,
+        lectureId: src.lectureId ?? undefined,
+      });
+    }
+    return examId;
+  },
+});
+
+/** One module with its lectures and exams, for the module page. */
+export const getModule = query({
+  args: { moduleId: v.id("modules") },
+  handler: async (ctx, { moduleId }) => {
+    const me = await currentUserDoc(ctx);
+    if (!me) return null;
+    const mod = await ctx.db.get(moduleId);
+    if (!mod) return null;
+    const year = await ctx.db.get(mod.yearId);
+    const isAdmin = me.user.appRole === "admin";
+    const exams = await ctx.db
+      .query("exams")
+      .filter((q: any) => q.eq(q.field("moduleId"), moduleId))
+      .collect();
+    // Trashed papers are gone from the module for everyone: they stay
+    // recoverable from the admin trash tab only.
+    const live = exams.filter((e: any) => e.deletedAt === undefined);
+    // Manual `order` first (admin drag & drop), newest-first as the fallback.
+    const sorted = live.sort((a: any, b: any) => {
+      const ao = typeof a.order === "number" ? a.order : Number.MAX_SAFE_INTEGER;
+      const bo = typeof b.order === "number" ? b.order : Number.MAX_SAFE_INTEGER;
+      if (ao !== bo) return ao - bo;
+      return (b._creationTime ?? 0) - (a._creationTime ?? 0);
+    });
+    const visible = isAdmin ? sorted : sorted.filter((e: any) => e.published !== false);
+    const terms = await ctx.db
+      .query("terms")
+      .withIndex("by_module", (q: any) => q.eq("moduleId", moduleId))
+      .collect();
+    return {
+      module: mod,
+      year,
+      isAdmin,
+      terms,
+      lectures: visible.filter((e: any) => e.kind === "lecture"),
+      exams: visible.filter((e: any) => e.kind !== "lecture"),
+    };
+  },
+});
+
+/** A year with its modules (breadcrumb + year page). Locked years report it. */
+export const getYear = query({
+  args: { yearId: v.id("years") },
+  handler: async (ctx, { yearId }) => {
+    const me = await currentUserDoc(ctx);
+    if (!me) return null;
+    const year = await ctx.db.get(yearId);
+    if (!year) return null;
+    const isAdmin = me.user.appRole === "admin";
+    const unlocked = hasPassForYear(me.user, yearId);
+    const all = await ctx.db
+      .query("modules")
+      .withIndex("by_year_id", (q) => q.eq("yearId", yearId))
+      .collect();
+    const modules = all.sort((a, b) => a.order - b.order);
+    return {
+      year,
+      locked: !unlocked,
+      moduleCount: modules.length,
+      modules: unlocked || isAdmin ? modules : [],
+    };
+  },
+});
+
+// ---------------------------------------------------------------- billing
+
+/**
+ * The caller's access state, for gating the UI.
+ * `passes` lists the years they actually bought, so the pricing page can mark
+ * them as owned instead of selling the same year twice.
+ */
+export const getAccessState = query({
+  args: {},
+  handler: async (ctx) => {
+    const me = await currentUserDoc(ctx);
+    if (!me) return { signedIn: false as const };
+    const now = Date.now();
+    const isAdmin = me.user.appRole === "admin";
+    const active = activePasses(me.user, now);
+    const yearTitles = new Map<string, string>();
+    for (const p of active) {
+      const year = await ctx.db.get(p.yearId);
+      if (year) yearTitles.set(p.yearId as string, year.title);
+    }
+    return {
+      signedIn: true as const,
+      appRole: me.user.appRole ?? "student",
+      isAdmin,
+      // True when at least one year is open (admins always).
+      hasAccess: isAdmin || active.length > 0 || bestAccessUntil(me.user, now) !== null,
+      // Farthest live expiry across every pass — the "valid through" label.
+      accessUntil: bestAccessUntil(me.user, now),
+      // Per-year passes, soonest first.
+      passes: isAdmin
+        ? []
+        : active
+            .map((p) => ({
+              yearId: p.yearId,
+              yearTitle: yearTitles.get(p.yearId as string) ?? "",
+              accessUntil: p.accessUntil,
+            }))
+            .sort((a, b) => a.accessUntil - b.accessUntil),
+      // Ids of open years (empty for admins / all-years holders).
+      activeYearIds: isAdmin ? [] : activeYearIds(me.user, now),
+      // True when every year is open (admin, or an all-years grant), which is
+      // how the UI knows not to render per-year buy buttons.
+      allYears: isAdmin || hasAllYearsAccess(me.user, now),
+      name: me.user.name ?? null,
+      email: me.user.email ?? null,
+    };
+  },
+});
+
+/** Record a pending payment when a Chargily checkout is created. */
+export const recordPendingPayment = mutation({
+  args: {
+    chargilyCheckoutId: v.string(),
+    amountPaid: v.number(),
+    currency: v.string(),
+    accessUntil: v.number(),
+    seats: v.optional(v.number()),
+    // Which year this checkout unlocks.
+    yearId: v.optional(v.id("years")),
+  },
+  handler: async (ctx, { chargilyCheckoutId, amountPaid, currency, accessUntil, seats, yearId }) => {
+    const me = await currentUserDoc(ctx);
+    if (!me) throw new Error("Not signed in");
+    return await ctx.db.insert("payments", {
+      userId: me.userId,
+      chargilyCheckoutId,
+      amountPaid,
+      currency,
+      paidAt: Date.now(),
+      accessUntil,
+      seats,
+      yearId,
+      status: "pending",
+    });
+  },
+});
+
+/**
+ * Mark a payment paid and extend the buyer's access (called by the Chargily
+ * webhook handler). Idempotent: re-deliveries are no-ops.
+ */
+export const fulfillPayment = internalMutation({
+  args: {
+    chargilyCheckoutId: v.string(),
+    chargilyPaymentId: v.optional(v.string()),
+    paidAt: v.number(),
+    // Safety net: if the pending row was never recorded (e.g. the create
+    // action failed after the gateway created the checkout), insert it here.
+    ensureFor: v.optional(
+      v.object({
+        userId: v.id("users"),
+        amountPaid: v.number(),
+        currency: v.string(),
+        accessUntil: v.number(),
+        yearId: v.optional(v.id("years")),
+      }),
+    ),
+  },
+  handler: async (ctx, { chargilyCheckoutId, chargilyPaymentId, paidAt, ensureFor }) => {
+    let payment = await ctx.db
+      .query("payments")
+      .withIndex("by_session", (q) => q.eq("chargilyCheckoutId", chargilyCheckoutId))
+      .unique();
+    if (!payment && ensureFor) {
+      await ctx.db.insert("payments", {
+        userId: ensureFor.userId,
+        chargilyCheckoutId,
+        amountPaid: ensureFor.amountPaid,
+        currency: ensureFor.currency,
+        paidAt,
+        accessUntil: ensureFor.accessUntil,
+        yearId: ensureFor.yearId,
+        status: "pending",
+      });
+      payment = await ctx.db
+        .query("payments")
+        .withIndex("by_session", (q) => q.eq("chargilyCheckoutId", chargilyCheckoutId))
+        .unique();
+    }
+    if (!payment) throw new Error(`No pending payment for checkout ${chargilyCheckoutId}`);
+    if (payment.status === "paid") return payment._id; // idempotent
+
+    await ctx.db.patch(payment._id, {
+      status: "paid",
+      paidAt,
+      chargilyPaymentId,
+    });
+
+    // Grant exactly what was paid for: the year this checkout was created for.
+    // Renewing the same year stacks onto the time already left on it.
+    const user = await ctx.db.get(payment.userId);
+    if (user && payment.yearId) {
+      await ctx.db.patch(user._id, {
+        passes: withYearPass(user.passes, payment.yearId, payment.accessUntil, paidAt),
+      });
+    } else if (user) {
+      // Row without a year (pre-year-pass data): keep the old all-years grant.
+      const base = Math.max(Date.now(), user.accessUntil ?? 0);
+      await ctx.db.patch(user._id, { accessUntil: Math.max(base, payment.accessUntil) });
+    }
+    return payment._id;
+  },
+});
+
+/** The caller's pending payments, oldest first (for success-return verification). */
+export const listMyPendingPayments = query({
+  args: {},
+  handler: async (ctx) => {
+    const userId = await getAuthUserId(ctx);
+    if (userId === null) return [];
+    const rows = await ctx.db
+      .query("payments")
+      .withIndex("by_user", (q) => q.eq("userId", userId))
+      .order("asc")
+      .collect();
+    return rows
+      .filter((p) => p.status === "pending" && typeof p.chargilyCheckoutId === "string")
+      .map((p) => ({
+        chargilyCheckoutId: p.chargilyCheckoutId as string,
+        amountPaid: p.amountPaid,
+        currency: p.currency,
+        accessUntil: p.accessUntil,
+        yearId: p.yearId,
+      }));
+  },
+});
+
+/** The caller's payment history (for the billing page / support). */
+export const listMyPayments = query({
+  args: {},
+  handler: async (ctx) => {
+    const userId = await getAuthUserId(ctx);
+    if (userId === null) return [];
+    const rows = await ctx.db
+      .query("payments")
+      .withIndex("by_user", (q) => q.eq("userId", userId))
+      .order("desc")
+      .collect();
+    // Resolve the year title so receipts read "Year 3 — pass", not an id.
+    return await Promise.all(
+      rows.map(async (p) => {
+        const year = p.yearId ? await ctx.db.get(p.yearId) : null;
+        return { ...p, yearTitle: year?.title ?? null };
+      }),
+    );
+  },
+});
