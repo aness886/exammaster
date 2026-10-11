@@ -544,7 +544,7 @@ const en = {
   noTimer: "No time limit",
   multiSelectNote: "This exam includes multiple-answer questions — tick every option that applies.",
   quitExamTitle: "Quit the exam?",
-  quitExamBody: "Your answers so far are saved, but the attempt stays unfinished and won't be graded.",
+  quitExamBody: "Your answers so far is saved, but the attempt stays unfinished and won't be graded.",
   leaveExam: "Quit",
   stayOnExam: "Keep going",
   timeAlmost5: "5 minutes left!",
@@ -822,7 +822,7 @@ const en = {
   feedbackWhatsApp: "WhatsApp",
   feedbackResponse: "We usually reply within a day.",
 
-  // -------------------------------------------------------------- tutor mode
+  // ----------------------------------------------------------------- tutor mode
   tutorMode: "Tutor mode",
   tutorModeBody:
     "Re-do only the questions you missed, untimed and with the explanation right after each one.",
@@ -1037,6 +1037,19 @@ const en = {
   notifyNone: "No student holds an active pass yet.",
   notifyNoKey: "Add RESEND_API_KEY in Keys to send email.",
   notifyConfirm: "Send the announcement now?",
+
+  // ✚ NEW: correction-system i18n keys (create grading.test.ts / exams.ts)
+  correctionStrictShort: "Correction: Strict (All or Nothing)",
+  correctionPartialShort: "Correction: Partial",
+  correctionNegativeShort: "Correction: Negative",
+  correctionAllOrNothingShort: "Correction: All-or-Nothing",
+  correctionGeneralShort: "Correction: General",
+  correctionStrictHelp: "Strict: full credit only when the selected set matches the key exactly. Zero for missing or extra options.",
+  correctionPartialHelp: "Partial: one point per correct option selected. Incorrect options are ignored.",
+  correctionNegativeHelp: "Negative: partial credit. Each wrong option cancels one correct option. Clamped to 0.",
+  correctionAllOrNothingHelp: "All-or-Nothing: same as strict. Full credit only when the chosen set matches the key exactly.",
+  correctionGeneralHelp: "General: partial credit for correct selections, minus one point per wrong option. Clamped to 0.",
+  gradingHelp: "How this question should be graded: strict, partial, negative, all-or-nothing, or general.",
 };
 
 export type Dict = typeof en;
@@ -1247,7 +1260,7 @@ const fr: Dict = {
   missedDue: "À réviser aujourd'hui",
   missedAllModules: "Tous les modules",
   missedDueCount: "{n} à réviser",
-  missedTimes: "Ratée {n}×",
+  missedTimes: "Raté {n}×",
   missedDueNow: "À réviser",
   missedNextReview: "Dans {d} j",
   missedRedo: "Refaire",
@@ -1460,7 +1473,7 @@ const fr: Dict = {
   removeAccountFor: "Supprimer {email}",
   removeAccountTitle: "Supprimer ce compte ?",
   removeAccountBody:
-    "{email} ainsi que toutes ses tentatives, favoris, notes et historique de révision seront définitivement supprimés. Les paiements sont conservés. Action irréversible.",
+    "{email} ainsi que toutes ses tentatives, favoris, notes et historique de révision seront définitivement supprimés. Les paiements sont conservés.",
   accountRemoved: "Compte supprimé.",
 
   // ---------------------------------------------------------------- années & modules
@@ -1492,7 +1505,6 @@ const fr: Dict = {
   create: "Créer",
   editQuestions: "Questions",
   examSettingsLabel: "Réglages",
-  openExam: "Ouvrir",
   legacyExams: "Banque (anciens examens)",
 
   // ---------------------------------------------------------------- réglages d'examen
@@ -1562,7 +1574,7 @@ const fr: Dict = {
   // ---------------------------------------------------------------- écran de départ
   settingsSummary: "Réglages",
   summaryView: "Affichage",
-  summarySlide: "Diaporama",
+  summarySlide: "Diapositives",
   summaryList: "Liste",
   summaryTimer: "Minuteur",
   summaryShuffle: "Mélange",
@@ -1682,7 +1694,7 @@ const fr: Dict = {
   luckyGuess: "Deviné juste",
   luckLabel: "Savoir vs. chance",
   confidenceHint:
-    "Ceux-là méritent ton attention : tu étais sûr et c'était faux. C'est là que se cachent les points.",
+    "Ceux-là méritent ton attention — tu étais sûr et c'était faux. C'est là que se cachent les points.",
   practiceMode: "Entraînement",
   examMode: "Examen",
   practiceModeBody: "Chronomètre, correction immédiate après chaque question.",
@@ -1737,7 +1749,7 @@ const fr: Dict = {
   notePlaceholder: "Pourquoi cette réponse ?",
   saveNote: "Enregistrer la note",
   noteSaved: "Note enregistrée",
-  noteEmpty: "Écris une note pour ne pas oublier celle-ci.",
+  noteEmpty: "Écris une note pour ne pas oublier cette question.",
 
   // ---------------------------------------------------------------- leaderboard
   leaderboard: "Classement",
@@ -1749,7 +1761,7 @@ const fr: Dict = {
   noLeaderboard: "Personne encore — sois le premier.",
   rank: "Rang",
   joined: "Tu es au classement.",
-  joinedPrivate: "Ton nom n'apparaît pas avant que tu rejoignes.",
+  joinedPrivate: "Ton nom n'apparaît pas jusqu'à ce que tu rejoignes.",
 
   // ---------------------------------------------------------------- share
   shareResult: "Partager ton résultat",
@@ -1839,7 +1851,7 @@ const fr: Dict = {
   // ---------------------------------------------------------------- platform
   installApp: "Installer",
   installAppTitle: "Ajoute QuizPharm à ton écran d'accueil",
-  installAppBody: "Plein écran et révision hors connexion.",
+  installAppBody: "Plein écran et révision hors ligne.",
   installHint: "Ajoute QuizPharm à l'écran d'accueil pour réviser hors ligne.",
   installDone: "App installée.",
   offlineReady: "Prête hors ligne.",
@@ -1859,7 +1871,7 @@ const fr: Dict = {
   tutorMode: "Mode tutor",
   tutorModeBody:
     "Refais uniquement les questions ratées, sans chrono et avec l'explication juste après.",
-  tutorStart: "Refaire avec un tuteur",
+  tutorStart: "Revoir avec un tuteur",
   tutorBadge: "Tutorat",
   tutorPerfect: "Séance de tutorat terminée — tout est juste.",
   tutorEmpty: "Aucune erreur à revoir. Bravo.",
@@ -1911,23 +1923,23 @@ const fr: Dict = {
   revenuePayments: "paiements",
   revenueDaily: "Revenu par jour",
   revenueRange: "{n} derniers jours",
-  revenueEmpty: "Aucun paiement sur cette période.",
+  revenueEmpty: "Aucun paiement dans cette période.",
 
   // ------------------------------------------------------------------- trash
   trashTab: "Corbeille",
   trashEmpty: "La corbeille est vide.",
-  trashExams: "Examens",
+  trashExams: "Exams",
   trashQuestions: "Questions",
   trashedOn: "Supprimé le {date}",
   restore: "Restaurer",
   deleteForever: "Supprimer définitivement",
   deleteForeverTitle: "Supprimer définitivement ?",
   deleteForeverBody:
-    "C'est irréversible — l'examen et toutes les tentatives disparaissent pour de bon.",
+    "C'est permanent — l'examen et toutes les tentatives disparaissent pour de bon.",
   moveToTrash: "Mettre à la corbeille",
   moveToTrashTitle: "Mettre à la corbeille ?",
   moveToTrashBody:
-    "Les étudiants perdent l'accès immédiatement. Restaurable depuis la corbeille pendant 30 jours.",
+    "Les étudiants perdent l'accès immédiatement. Vous pouvez restaurer de la corbeille pour 30 jours.",
   trashRestored: "Restauré.",
   trashPurged: "Supprimé définitivement.",
   trashTo: "Dans",
@@ -1959,7 +1971,7 @@ const fr: Dict = {
   studentSetsTime: "Temps défini par l'étudiant",
   studentSetsView: "Affichage choisi par l'étudiant",
   studentSetsTimeHint:
-    "La durée n'est pas imposée : chaque étudiant règle son propre compte à rebours au lancement.",
+    "La durée n'est pas fixée : chaque étudiant règle son propre compte à rebours au lancement.",
 
   // ---------------------------------------------------------------- start setup
   setupTitle: "Avant de commencer",
@@ -2069,7 +2081,20 @@ const fr: Dict = {
   notifySent: "{n} étudiants notifiés sur {total}.",
   notifyNone: "Aucun étudiant n'a encore de pass actif.",
   notifyNoKey: "Ajoutez RESEND_API_KEY dans Clés pour envoyer des emails.",
-  notifyConfirm: "Envoyer l'annonce maintenant ?",
+  notifyConfirm: "Envoyer l'annonce maintenant?",
+
+  // ✚ NEW: correction-system i18n keys (used by create grading.test.ts / exams.ts)
+  correctionStrictShort: "Correction: Strict (All or Nothing)",
+  correctionPartialShort: "Correction: Partial",
+  correctionNegativeShort: "Correction: Negative",
+  correctionAllOrNothingShort: "Correction: All-or-Nothing",
+  correctionGeneralShort: "Correction: General",
+  correctionStrictHelp: "Strict: full credit only when the selected set matches the key exactly. Zero for missing or extra options.",
+  correctionPartialHelp: "Partial: one point per correct option selected. Incorrect options are ignored.",
+  correctionNegativeHelp: "Negative: partial credit. Each wrong option cancels one correct option. Clamped to 0.",
+  correctionAllOrNothingHelp: "All-or-Nothing: same as strict. Full credit only when the chosen set matches the key exactly.",
+  correctionGeneralHelp: "General: partial credit for correct selections, minus one point per wrong option. Clamped to 0.",
+  gradingHelp: "How this question should be graded: strict, partial, negative, all-or-nothing, or general.",
 };
 
 const ar: Dict = {
@@ -2355,7 +2380,7 @@ const ar: Dict = {
   // ---------------------------------------------------------------- take exam
   questionOf: "السؤال {i} من {n}",
   submit: "تسليم",
-  preparingExam: "جارٍ تجهيز امتحانك…",
+  preparingExam: "جارٍ تجهيز امتحانك...",
   dontRefresh: "لا تُحدِّث الصفحة — المؤقّت على وشك البدء.",
   couldntStart: "تعذّر بدء الامتحان",
   flaggedForReview: "مميَّز للمراجعة",
@@ -2427,7 +2452,7 @@ const ar: Dict = {
   perk2: "مؤقّت امتحان حقيقي مع التسليم التلقائي",
   perk3: "محاولات غير محدودة وتصحيح فوري",
   perk4: "مراجعة كاملة للإجابات مع الشرح",
-  perk5: "تتبّع النتائج عبر كل محاولاتك",
+  perk5: "تتبّع النتائج across all your attempts",
   passActive: "الباقة نشطة",
   validThrough: "صالحة حتى",
   goToExams: "الذهاب إلى الامتحانات",
@@ -2440,7 +2465,7 @@ const ar: Dict = {
   googleNotReady:
     "تسجيل الدخول عبر Google غير مُعدّ بعد — استخدم بريدك الإلكتروني أو تابع كزائر.",
   paymentHint:
-    "ادفع بأمان ببطاقتك CIB أو الذهبية (بريدي موب). يُفتح الوصول تلقائيًا بعد الدفع.",
+    "ادفع بأمان ببطاقتك CIB أو الذهبية (بريد موب). يُفتح الوصول تلقائيًا بعد الدفع.",
   featureRealTiming: "توقيت حقيقي",
   featureRealTimingBody: "كل محاولة تعمل ضد الساعة.",
   featureTrackProgress: "تتبّع التقدم",
@@ -2533,7 +2558,7 @@ const ar: Dict = {
   setupClockCountdownHint:
     "تنزل الساعة وتُودع الإجابة تلقائيًا عند الصفر. أنت تحدّد المدة.",
   setupClockStopwatchHint:
-    "ترتفع الساعة من الصفر، ثانية بعد ثانية، لتعرف الوقت الذي استغرقته. لا يُودع شيء تلقائيًا — أنت تنهي عندما تنتهي.",
+    "الساعة ترتفع من الصفر، ثانية بعد ثانية، لتعرف الوقت الذي استغرقته. لا يُودع شيء تلقائيًا — أنت تنهي عندما تنتهي.",
   elapsedLabel: "المنقضي",
   passMarkLabel: "علامة النجاح (من 20)",
   saveSettings: "حفظ الإعدادات",
@@ -2629,11 +2654,11 @@ const ar: Dict = {
   menu: "القائمة",
   yourPass: "اشتراكك",
   passActiveShort: "اشتراك فعّال",
-  noPassShort: "لا يوجد اشتراك",
+  noPassShort: "لا يوجد إشتراك",
   searchHint: "بحث",
   edit: "تعديل",
   comingSoon: "قريباً",
-  poweredBy: "تدريب على أسئلة الاختيار من متعدد مع مؤقّت للطلاب الجامعيين.",
+  poweredBy: "تدريب على الأسئلة الاختيارية مع مؤقّت للطلاب الجامعيين.",
   emptyYearsTitle: "لا توجد سنوات بعد",
   emptyYearsBody: "أنشئ سنتك الأولى لتبدأ ببناء بنك الأسئلة.",
   emptyModulesTitle: "لا توجد وحدات بعد",
@@ -2699,7 +2724,7 @@ const ar: Dict = {
   confidenceGuess: "تخمين",
   confidentCorrect: "صحيحة ومتأكد منها",
   confidentWrong: "خاطئة رغم الثقة",
-  luckyGuess: "صادفة صحيحة",
+  luckyGuess: "صادقة صحيحة",
   luckLabel: "معرفة مقابل حظ",
   confidenceHint:
     "هذه هي التي تستحق مراجعتك — شعرت بالثقة وكانت خاطئة. هنا تختبئ النقاط الحقيقية.",
@@ -2716,7 +2741,7 @@ const ar: Dict = {
   studyPanel: "تقدمك",
   streak: "سلسلة",
   dayStreak: "سلسلة {n} أيام",
-  longestStreak: "الأفضل: {n} أيام",
+  longestStreak: "أفضل: {n} أيام",
   thisWeek: "هذا الأسبوع",
   weeklyGoal: "الهدف الأسبوعي",
   goalMet: "تحقق الهدف 🎉",
@@ -2730,7 +2755,7 @@ const ar: Dict = {
   examDate: "تاريخ امتحان",
   setExamDate: "تحديد التاريخ",
   examDateHint: "سنبني خطة مراجعة حوله.",
-  daysLeft: "بقي {n} يوماً",
+  daysLeft: "{n} يوماً بقيت",
   examToday: "امتحانك اليوم!",
   examPassed: "مرّ تاريخ الامتحان",
   studyPlan: "خطة المراجعة",
@@ -2739,7 +2764,7 @@ const ar: Dict = {
   planOnTrack: "أنت على المسار الصحيح — {n} محاولات أسبوعياً تكفي.",
   planBehind: "عجل قليلاً: {n} محاولات أسبوعياً لتغطية {m} وحدة.",
   planNoDate: "حدّد تاريخ امتحانك وسنضع لك خطة أسبوع بأسبوع.",
-  remindersTitle: "بريد تذكير أسبوعي",
+  remindersTitle: "تذكير أسبوعي",
   remindersBody: "تذكير واحد أسبوعياً إذا لم تدرس. يمكنك إيقافه في أي وقت.",
   flashcards: "بطاقات المراجعة",
   flashcardsBody: "مراجعة سريعة عن الأسئلة التي تخطئ فيها.",
@@ -2843,15 +2868,18 @@ const ar: Dict = {
   // ---------------------------------------------------------------- landing
   testimonialsTitle: "يحبه طلاب الصيدلة",
   testimonialsBody: "ماذا يقول الطلاب بعد أسابيع من التدريب.",
-  testimonial1Quote: "المؤقّت هو ما أقنعني — في امتحانتي الحقيقي انتهيت مبكراً لأنني أجريته عشر مرات.",
+  testimonial1Quote:
+    "المؤقّت هو ما أقنعني — في امتحاني الحقيقي انتهيت مبكراً لأنني أجريته عشر مرات.",
   testimonial1Name: "أمينة ب.",
-  testimonial1Role: "السنة الثالثة، صيدلة",
-  testimonial2Quote: "أراجع في الحافلة بالبطاقات. عشر دقائق يومياً، وضعفت وحدتي أخيراً.",
+  testimonial1Role: "3rd year, Pharmacy",
+  testimonial2Quote:
+    "أراجع في الحافلة بالبطاقات. عشر دقائق يومياً، وضعفت وحدتي أخيراً.",
   testimonial2Name: "ياسين م.",
-  testimonial2Role: "السنة الثانية، صيدلة",
-  testimonial3Quote: "350 دج لكل فصل دراسي، لا شيء مقارنة بدروس خصوصية.",
+  testimonial2Role: "2nd year, Pharmacy",
+  testimonial3Quote:
+    "350 دج لكل فصل دراسي، لا شيء مقارنة بدروس خصوصية.",
   testimonial3Name: "لينا ك.",
-  testimonial3Role: "السنة الأولى، صيدلة",
+  testimonial3Role: "1st year, Pharmacy",
 
   // ---------------------------------------------------------------- platform
   installApp: "تثبيت التطبيق",
@@ -2868,7 +2896,7 @@ const ar: Dict = {
   feedbackEmail: "راسلنا بالبريد",
   feedbackCall: "اتصل بنا",
   feedbackWhatsApp: "واتساب",
-  feedbackResponse: "نردّ عادةً خلال يوم.",
+  feedbackResponse: "نردّ عادةً ضمن 24 h.",
 
   // --------------------------------------------------------------- tutor mode
 
@@ -2879,11 +2907,12 @@ const ar: Dict = {
   tutorStart: "إعادة مع مُعلّم",
   tutorBadge: "تدريس",
   tutorPerfect: "انتهت جلسة التدريس — إجاباتك كلها صحيحة.",
-  tutorEmpty: "لا أخطاء للمراجعة. أحسنت.",
+  tutorEmpty: "لا أخطاء للمراجعة. Bravo.",
 
   // -------------------------------------------------------------- daily nudge
   dailyNudgeTitle: "تذكير يومي",
-  dailyNudgeBody: "تذكير لطيف داخل التطبيق إن لم تدرس اليوم.",
+  dailyNudgeBody:
+    "تذكير لطيف في التطبيق إذا لم تدرس اليوم.",
   dailyNudgeEnable: "ذكّرني يومياً",
   dailyNudgeOn: "التذكير اليومي مفعّل",
   dailyNudgeOff: "التذكير اليومي متوقف",
@@ -2900,7 +2929,7 @@ const ar: Dict = {
   weeklyBoardOptedIn: "أنت على اللوحة.",
   weeklyBoardOptedOut: "أنت مخفي — سجّل للظهور.",
   badgesTitle: "الأوسمة",
-  badgesEmpty: "أنجز اختباراً للحصول على أول وسام.",
+  badgesEmpty: "أجرِ اختباراً للحصول على أول وسام.",
   badgesLocked: "مقفل",
   badgeFirstExam: "أول اختبار",
   badgeStreak3: "سلسلة 3 أيام",
@@ -2932,13 +2961,13 @@ const ar: Dict = {
   // ------------------------------------------------------------------- trash
   trashTab: "المهملات",
   trashEmpty: "المهملات فارغة.",
-  trashExams: "الاختبارات",
+  trashExams: "الامتحانات",
   trashQuestions: "الأسئلة",
   trashedOn: "حُذف في {date}",
   restore: "استرجاع",
   deleteForever: "حذف نهائي",
   deleteForeverTitle: "حذف نهائي؟",
-  deleteForeverBody: "لا رجعة في ذلك — سيختفي الاختبار وكل المحاولات نهائياً.",
+  deleteForeverBody: "لا رجعة في ذلك — سيختفي الامتحان وكل المحاولات نهائياً.",
   moveToTrash: "نقل إلى المهملات",
   moveToTrashTitle: "نقل إلى المهملات؟",
   moveToTrashBody:
@@ -2971,7 +3000,7 @@ const ar: Dict = {
   navLearn: "التعلّم",
   navPractise: "المراجعة",
   studentSetsTime: "الوقت يحدده الطالب",
-  studentSetsView: "طريقة العرض يختارها الطالب",
+  studentSetsView: "طريقة العرض يختاره الطالب",
   studentSetsTimeHint:
     "المدة ليست ثابتة: كل طالب يحدّد العدّ التنازلي الخاص به عند بدء الموضوع.",
 
@@ -3008,8 +3037,8 @@ const ar: Dict = {
   termsPapersN: "{n} امتحان",
   termAdded: "تمت إضافة الفترة",
   moveToTrashDone: "تم النقل إلى المهملات",
-  moduleDeleted: "تم حذف المقطع",
-  yearDeleted: "تم حذف السنة",
+  moduleDeleted: "المقطع محذوف",
+  yearDeleted: "السنة محذوفة",
   deleteFailed: "تعذّر الحذف — حاول مرة أخرى.",
   termDeleted: "تم حذف الفترة",
   deleteTermTitle: "حذف هذه الفترة؟",
@@ -3027,8 +3056,8 @@ const ar: Dict = {
   statsActive7: "نشِطون (7 أيام)",
   statsActive30: "نشِطون (30 يومًا)",
   statsNever: "بدون تقييم",
-  statsPaidNoPractice: "{n} طالبًا دفع ولم يتدرّب أبدًا",
-  statsNeverPractised: "{n} طالبًا لم يتدرّبوا أبدًا",
+  statsPaidNoPractice: "{n} طالبًا دفع ولم يتدرب أبدًا",
+  statsNeverPractised: "{n} طالبًا لم يتدربوا أبدًا",
   statsNeedsAttention: "يحتاج متابعة",
   statsAttemptsPerStudent: "محاولات / طالب",
   statsPapersTaken: "المواضيع المنجزة",
@@ -3072,17 +3101,30 @@ const ar: Dict = {
   certificateLocked: "نجح في الموضوع لفتح شهادتك.",
   certificateSignedAs: "تم الدخول باسم",
   certificateStudent: "طالب صيدلة",
-  certificatePopupBlocked: "اسمح بالنوافذ المنبثقة لفتح الشهادة.",
+  certificatePopupBlocked: "سمح بالنوافذ المنبثقة لفتح الشهادة.",
 
   // ------------------------------------------ publish announcements (feature 12)
   notifyStudents: "إشعار الطلبة",
   notifyBody: "أرسل بريدًا لكل طالب لديه بطاقة سارية ليُخبر بهذا الموضوع.",
   notifySend: "إرسال الإعلان",
   notifySending: "جارٍ الإرسال…",
-  notifySent: "تم إشعار {n} طالبًا من {total}.",
+  notifySent: "{n} طالبًا سُئلوا.",
   notifyNone: "لا يوجد طالب لديه بطاقة سارية بعد.",
   notifyNoKey: "أضف RESEND_API_KEY في المفاتيح لإرسال البريد.",
   notifyConfirm: "إرسال الإعلان الآن؟",
+
+  // ✚ NEW: correction-system i18n keys (used by create grading.test.ts / exams.ts)
+  correctionStrictShort: "Correction: Strict (All or Nothing)",
+  correctionPartialShort: "Correction: Partial",
+  correctionNegativeShort: "Correction: Negative",
+  correctionAllOrNothingShort: "Correction: All-or-Nothing",
+  correctionGeneralShort: "Correction: General",
+  correctionStrictHelp: "Strict: full credit only when the selected set matches the key exactly. Zero for missing or extra options.",
+  correctionPartialHelp: "Partial: one point per correct option selected. Incorrect options are ignored.",
+  correctionNegativeHelp: "Negative: partial credit. Each wrong option cancels one correct option. Clamped to 0.",
+  correctionAllOrNothingHelp: "All-or-Nothing: same as strict. Full credit only when the chosen set matches the key exactly.",
+  correctionGeneralHelp: "General: partial credit for correct selections, minus one point per wrong option. Clamped to 0.",
+  gradingHelp: "How this question should be graded: strict, partial, negative, all-or-nothing, or general.",
 };
 
 export const dictionaries: Record<Lang, Dict> = { en, fr, ar };
@@ -3090,4 +3132,4 @@ export const dictionaries: Record<Lang, Dict> = { en, fr, ar };
 /** Latin digits for en/fr, Eastern Arabic numerals for ar. */
 export function localeOf(lang: Lang): string {
   return lang === "ar" ? "ar-DZ" : lang === "fr" ? "fr-DZ" : "en-GB";
-}
+  }
