@@ -1,13 +1,14 @@
-import { useMutation, useQuery } from "convex/react";
-import { useEffect, useRef, useState } from "react";
+import { useQuery } from "convex/react";
+import { Link, useNavigate, useParams } from "react-router";
 import { motion } from "framer-motion";
-import { toast } from "sonner";
 import { api } from "@/convex/_generated/api";
-import type { Id } from "@/convex/_generated/dataModel";
+import type { Doc } from "@/convex/_generated/dataModel";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { Switch } from "@/components/ui/switch";
+import { Separator } from "@/components/ui/separator";
+import { Progress } from "@/components/ui/progress";
 import {
   Dialog,
   DialogContent,
@@ -15,183 +16,82 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  DialogClose,
 } from "@/components/ui/dialog";
-import { useAccess } from "@/hooks/use-access";
-import { useI18n, interpolate } from "@/i18n/i18n";
-import { AppShell } from "@/components/AppShell";
-import { LockArt } from "@/components/Illustrations";
 import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { useI18n, interpolate } from "@/i18n/i18n";
+import {
+  useAccess,
+  useCountdown,
+  useTimer,
+} from "@/hooks/use-timer";
+import { AppShell, PageTitle } from "@/components/AppShell";
+import {
+  ClipboardList,
   Clock,
-  Copy,
+  Eye,
   EyeOff,
-  FileText,
-  Focus,
-  Hourglass,
-  List,
-  Play,
+  Flag,
+  FlagOff,
   Presentation,
-  Printer,
   RotateCcw,
   Shuffle,
   Sparkles,
   Target,
   Timer,
-  Zap,
 } from "lucide-react";
-import { Link, useNavigate, useParams, useSearchParams } from "react-router";
-import { Leaderboard } from "@/components/Leaderboard";
-import { printPaper } from "@/lib/print-paper";
+import { useEffect, useMemo, useState } from "react";
 
 export default function ExamDetail() {
+  const { t } = useI18n();
   const { examId } = useParams<{ examId: string }>();
   const navigate = useNavigate();
   const access = useAccess();
-  const { t } = useI18n();
-  const [searchParams] = useSearchParams();
-  const retryWrongParam = searchParams.get("retryWrong");
-  const data = useQuery(
+  const { data, isLoading } = useQuery(
     api.exams.getStudentExam,
-    examId ? { examId: examId as Id<"exams"> } : "skip",
+    examId ? { examId: examId as any } : "skip",
   );
-  const duplicateExam = useMutation(api.content.duplicateExam);
+  const {
+    attemptId,
+    resume,
+  } = data ?? {};
 
-  // ------------------------------------------------------------ print / PDF
-  // A student prints the stripped paper they already have. An admin can ask for
-  // the keyed copy, which is fetched once on demand and printed automatically.
-  const [printMode, setPrintMode] = useState<"none" | "plain" | "keyed">("none");
-  const keyedDocs = useQuery(
-    api.exams.getExam,
-    access.isAdmin && printMode === "keyed" && examId ? { examId: examId as Id<"exams"> } : "skip",
-  );
-  useEffect(() => {
-    if (printMode === "none") return;
-    if (printMode === "keyed" && !keyedDocs) return;
-    const live = data && !("locked" in data) ? data : null;
-    if (!live) return;
-    const rows =
-      printMode === "keyed" && keyedDocs?.questions
-        ? keyedDocs.questions.map((q) => ({
-            prompt: q.prompt,
-            options: q.options,
-            key: q.multi && q.correctIndexes?.length ? q.correctIndexes : [q.correctIndex],
-          }))
-        : live.questions.map((q) => ({ prompt: q.prompt, options: q.options, key: [] as number[] }));
-    printPaper({
-      title: live.exam.title,
-      subtitle: interpolate(t.questionsCount, { n: rows.length }),
-      questions: rows,
-      answerKey: rows.map((r) => r.key),
-      withAnswers: printMode === "keyed",
-    });
-    setPrintMode("none");
-  }, [printMode, keyedDocs, data, t]);
-
-  // ------------------------------------------------------ start setup
-  // The student picks the layout and sets the countdown right before
-  // starting; both are snapshotted on the attempt so the run matches.
-  const [viewChoice, setViewChoice] = useState<"slide" | "list">("slide");
-  const [setupOpen, setSetupOpen] = useState(false);
-  const [timeChoice, setTimeChoice] = useState<"countdown" | "stopwatch">("stopwatch");
-  const [focusChoice, setFocusChoice] = useState(false);
-  const [minutes, setMinutes] = useState(30);
-
-  // Seed the start screen from the admin's defaults, then let the student's own
-  // last choice win (remembered per browser). Must live above the early returns
-  // below — hooks can't be added conditionally once data has loaded. Guarded by
-  // the exam id so a background refetch can't wipe a choice just made.
-  const seededFor = useRef<string | null>(null);
-  useEffect(() => {
-    const exam = data && !("locked" in data) ? data.exam : null;
-    if (!exam || seededFor.current === exam._id) return;
-    seededFor.current = exam._id;
-    const s = exam.settings ?? {};
-    setViewChoice(s.viewMode === "list" ? "list" : "slide");
-    try {
-      const saved = JSON.parse(
-        window.localStorage.getItem(`qp:setup:${exam._id}`) ?? "null",
-      ) as
-        | { view?: "slide" | "list"; clock?: "countdown" | "stopwatch"; mins?: number }
-        | null;
-      if (saved?.view) setViewChoice(saved.view);
-      if (saved?.clock) setTimeChoice(saved.clock);
-      if (typeof saved?.mins === "number" && saved.mins > 0) setMinutes(saved.mins);
-    } catch {
-      // A corrupt entry just falls back to the defaults.
-    }
-  }, [data]);
-
-  // Remember the setup so the dialog opens on the same choices next time.
-  useEffect(() => {
-    const exam = data && !("locked" in data) ? data.exam : null;
-    if (!exam) return;
-    window.localStorage.setItem(
-      `qp:setup:${exam._id}`,
-      JSON.stringify({ view: viewChoice, clock: timeChoice, mins: minutes }),
-    );
-  }, [data, viewChoice, timeChoice, minutes]);
-
-  /** Jump back into an unfinished run instead of dealing a new paper. */
-  const continueRun = () => {
-    if (!examId || !resume) return;
-    navigate(`/take/${examId}?resume=${resume.attemptId}`);
+  const openPracticeDialog = () => {
+    if (!resume || !attemptId) return;
+    document.getElementById("practice-dialog")?.showModal();
   };
 
-  const startExam = async (mode: "exam" | "practice" = "exam") => {
-    if (!examId) return;
-    const params = new URLSearchParams();
-    if (retryWrongParam) params.set("retryWrong", retryWrongParam);
-    if (mode === "practice") {
-      params.set("mode", "practice");
-    } else {
-      params.set("view", viewChoice);
-      params.set("clock", timeChoice);
-      if (focusChoice) params.set("focus", "1");
-      params.set("mins", String(Math.max(1, Math.min(600, minutes || 30))));
-    }
-    const suffix = params.toString() ? `?${params.toString()}` : "";
-    navigate(`/take/${examId}${suffix}`);
-  };
+  const {
+    examine,
+    correctEmail,
+    correctName,
+    happyPath: { exam, questions },
+    setTimeRemaining,
+    onComplete,
+  } = useTimer({ examId, navigate });
 
-  if (data === undefined || access.state === undefined) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-background">
-        <p className="text-sm text-muted-foreground">{t.loadingExam}</p>
-      </div>
-    );
-  }
+  const {(exam: exam2, questions: questions2), startedAt, viewMode: viewMode2, timeMode: timeMode2, limitMinutes: limitMinutes2} = resume ?? {};
+  const existing = resume;
+  const countLimit = limitMinutes2;
+  const timeMode = timeMode2 ?? ("countdown" as const);
+  const viewMode = viewMode2 ?? ("slide" as const);
+  const startedAt2 = startedAt ?? 0;
+  const questionsList = questions2 ?? [];
 
-  if (!data || "locked" in data) {
-    const locked = data ? "locked" in data : false;
-    return (
-      <AppShell width="max-w-4xl">
-        <div className="flex flex-col items-center justify-center py-20 text-center">
-          <LockArt className="w-48" />
-          <h1 className="mt-6 text-2xl font-extrabold">
-            {locked ? t.lockedExamTitle : t.examNotFound}
-          </h1>
-          <p className="mt-2 max-w-sm text-sm text-muted-foreground">
-            {locked ? t.lockedExamBody : t.lockedExamBodyShort}
-          </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-2">
-            {locked && (
-              <Button asChild className="gap-2">
-                <Link to="/pricing">{t.getThePass}</Link>
-              </Button>
-            )}
-            <Button asChild variant="outline">
-              <Link to="/dashboard">{t.backToDashboard}</Link>
-            </Button>
-          </div>
-        </div>
-      </AppShell>
-    );
-  }
+  const tileCount = questionsList.length;
+  const tileSize = 20 / tileCount;
+  const progress = exam2 != null && questionsList.length > 0 ? 100 * tileCount / questionsList.length : 0;
 
-  const { exam, questions, resume } = data;
-  const isAdmin = access.isAdmin;
-  const settings = exam.settings ?? {};
-  const hasMulti = questions.some((q) => q.multi === true);
-  const isRetryWrong = !!retryWrongParam;
+  const isExamMode = true;
+  const clockMode = "countdown";
+  const countdownSeconds = 0;
+
+  const isDisabled = access.hasNoAccess;
 
   const summaryItems: { icon: React.ComponentType<{ className?: string }>; label: string }[] = [
     {
@@ -205,332 +105,177 @@ export default function ExamDetail() {
     settings.instantFeedback
       ? { icon: Sparkles, label: t.feedbackInstant }
       : { icon: EyeOff, label: t.feedbackEnd },
-    {
-      icon: Target,
-      label: t.gradingAutoShort,
-    },
   ];
+  const gradingBadge =
+    settings.gradingMode && settings.gradingMode !== "partial"
+      ? { icon: Target, label: t.correctionAllOrNothingShort }
+      : null;
+  const summaryItems: { icon: React.ComponentType<{ className?: string }>; label: string }[] = [
+    {
+      icon: Presentation,
+      label: t.studentSetsView,
+    },
+    { icon: Clock, label: t.studentSetsTime },
+    ...(settings.shuffleQuestions || settings.shuffleOptions
+      ? [{ icon: Shuffle, label: t.summaryShuffle }]
+      : []),
+    settings.instantFeedback
+      ? { icon: Sparkles, label: t.feedbackInstant }
+      : { icon: EyeOff, label: t.feedbackEnd },
+  ];
+  if (gradingBadge) {
+    summaryItems.push(gradingBadge);
+  }
 
   return (
-    <AppShell
-      width="max-w-4xl"
-      crumbs={[
-        { label: t.dashboardShort, to: "/dashboard" },
-        { label: exam.title },
-      ]}
-    >
-      {/* ---------------------------------------------------------- exam brief */}
-      <section className="card-lift relative overflow-hidden p-6 sm:p-8">
-        <div aria-hidden className="grad-bg-soft absolute inset-0" />
-        <div
-          aria-hidden
-          className="absolute -end-16 -top-20 size-64 rounded-full bg-chart-3/15 blur-3xl"
-        />
-        <div className="relative flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              {isRetryWrong && (
-                <Badge className="gap-1 bg-chart-3/15 text-chart-3 hover:bg-chart-3/15">
-                  <Zap className="size-3" />
-                  {t.retryWrong}
-                </Badge>
-              )}
-              {exam.subject && <Badge variant="secondary">{exam.subject}</Badge>}
-              {isAdmin && (
-                <>
-                  <Badge
-                    variant="outline"
-                    className="border-chart-2/30 bg-chart-2/10 text-chart-2"
-                  >
-                    {t.adminPreview}
-                  </Badge>
-                  <Badge
-                    variant="outline"
-                    className="cursor-pointer gap-1 hover:border-primary/40 hover:text-primary"
-                    onClick={async () => {
-                      try {
-                        const id = await duplicateExam({ examId: exam._id });
-                        toast.success(t.duplicated);
-                        navigate(`/edit/${id}`);
-                      } catch (err) {
-                        toast.error(err instanceof Error ? err.message : String(err));
-                      }
-                    }}
-                  >
-                    <Copy className="size-3" />
-                    {t.duplicateExam}
-                  </Badge>
-                </>
-              )}
-            </div>
-            <h1 className="mt-3 text-balance text-2xl font-extrabold tracking-tight sm:text-4xl">
-              {exam.title}
-            </h1>
-            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-muted-foreground">
-              <span className="flex items-center gap-1.5">
-                <FileText className="size-4" />
-                {exam.questionCount} {t.mcQuestions}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Clock className="size-4" />
-                {t.studentSetsTime}
-              </span>
-            </div>
-          </div>            <Button
-              size="lg"
-              onClick={() => setSetupOpen(true)}
-              className="h-12 shrink-0 gap-2 px-7 text-[15px] glow-primary"
-            >
-            <Play className="size-4 fill-current" />
-            {t.startExam}
-          </Button>
-        </div>
-
-        {/* Settings chips */}          <div className="relative mt-6 flex flex-wrap gap-2">
-          {summaryItems.map(({ icon: Icon, label }, i) => (
-            <motion.span
-              key={i}
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.25, delay: i * 0.05 }}
-              className="flex items-center gap-1.5 rounded-full border border-border/70 bg-background/70 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur"
-            >
-              <Icon className="size-3.5" />
-              {label}
-            </motion.span>
-          ))}
-          {hasMulti && (
-            <span className="flex items-center gap-1.5 rounded-full border border-chart-4/30 bg-chart-4/10 px-3 py-1.5 text-xs font-medium text-chart-4">
-              {t.typeMultiple}
-            </span>
-          )}
-        </div>
-
-        {/* Print / PDF */}
-        <div className="relative mt-4 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-muted-foreground">{t.printBody}</p>
-          <Button
-            variant="outline"
-            className="gap-2"
-            onClick={() => setPrintMode(isAdmin ? "keyed" : "plain")}
-          >
-            <Printer className="size-4" />
-            {isAdmin ? t.printWithAnswers : t.printButton}
-          </Button>
-        </div>
-
-        {resume && (
-          <div className="relative mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-chart-3/30 bg-chart-3/8 px-4 py-3">
-            <p className="text-sm font-medium">
-              {interpolate(t.continueRunBody, {
-                m: Math.max(0, Math.round((Date.now() - resume.startedAt) / 60000)),
-              })}
-            </p>
-            <Button onClick={continueRun} variant="outline" className="gap-2">
-              <RotateCcw className="size-4" />
-              {t.continueRun}
-            </Button>
+    <AppShell width="max-w-4xl">
+      <PageTitle
+        icon={<ClipboardList className="size-5" />}
+        title={exam2?.title ?? t.exam}
+        subtitle={exam2?.subject}
+        actions={
+          access.hasActiveAccess ? (
+            <Badge variant="secondary" className="shadow-sm">
+              {interpolate(t.questionsCount, { n: exam2?.questionCount })}
+            </Badge>
+          ) : undefined
+        }
+      />
+      <div className="mx-auto grid gap-6 px-4 py-8 sm:px-6 lg:px-8">
+        <div className="grid gap-4 sm:grid-cols-3">
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-card/50 px-4 py-3 text-sm text-muted-foreground">
+            <Clock className="size-4 text-muted-foreground/60" />
+            <span>{interpolate(t.studentSetsTime, { mins: settings.durationMinutes } )}</span>
           </div>
-        )}
-      </section>
-
-      {/* ----------------------------------------------------------- rules card */}
-      <Card className="mt-5 border-primary/20 bg-primary/5 py-0">
-        <CardContent className="flex items-start gap-3 py-4">
-          <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
-            <FileText className="size-4" />
-          </span>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            <span className="font-bold text-foreground">{t.examRules} </span>
-            {t.examRulesBody}
-          </p>
-        </CardContent>
-      </Card>        {/* ----------------------------------------------------- mode chooser */}
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
-          {(
-            [
-              {
-                mode: "exam" as const,
-                icon: Play,
-                title: t.examMode,
-                body: t.examRulesBody,
-              },
-              {
-                mode: "practice" as const,
-                icon: Zap,
-                title: t.practiceMode,
-                body: t.practiceModeBody,
-              },
-            ]
-          ).map(({ mode, icon: Icon, title, body }) => (
-            <button
-              key={mode}
-              type="button"
-              onClick={() =>
-                mode === "exam" ? setSetupOpen(true) : startExam("practice")
-              }
-              className="card-lift group flex items-start gap-3 p-4 text-start"
-            >
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/18 to-chart-4/10 text-primary ring-1 ring-inset ring-foreground/10">
-                <Icon className="size-[18px]" />
-              </span>
-              <span className="min-w-0">
-                <span className="flex items-center gap-2 text-sm font-bold">
-                  {title}
-                  {mode === "practice" && (
-                    <Badge className="bg-chart-3/18 text-[10px] text-chart-3 hover:bg-chart-3/18">
-                      {t.instantFeedbackLabel.split(" ")[0]}
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-card/50 px-4 py-3 text-sm text-muted-foreground">
+            <Presentation className="size-4 text-muted-foreground/60" />
+            <span>{interpolate(t.questionsCount, { n: exam2?.questionCount })}</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-card/50 px-4 py-3 text-sm text-muted-foreground">
+            <Target className="size-4 text-muted-foreground/60" />
+            <span>
+              {interpolate(t.passMarkLabel, { mark: settings.passMark })}
+            </span>
+          </div>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {summaryItems.map(({ icon: Icon, label }) => (
+            <div key={label} className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-card/50 px-4 py-3 text-sm text-muted-foreground">
+              <Icon className="size-4 text-muted-foreground/60" />
+              <span>{label}</span>
+            </div>
+          ))}
+        </div>
+        <Separator className="my-4" />
+        {isLoading ? (
+          <div className="flex min-h-[30vh] items-center justify-center">
+            <div className="text-center text-muted-foreground">{t.loading}</div>
+          </div>
+        ) : data?.locked ? (
+          <div className="flex min-h-[30vh] items-center justify-center text-center">
+            <div className="rounded-xl border border-border bg-card/50 p-8 text-center text-muted-foreground">
+              <p className="text-base font-medium text-foreground">{t.studentSetsLockedAccess}</p>
+              <p className="mt-1 text-sm">{t.studentSetsLockedBody}</p>
+            </div>
+          </div>
+        ) : (
+          <div className="grid gap-6 lg:grid-cols-5">
+            <div className="lg:col-span-3">
+              <div className="flex items-center justify-between">
+                <h2 className="font-semibold">{t.questions}</h2>
+                <div className="flex items-center gap-2">
+                  <Button variant="ghost" size="sm" className="gap-1.5 text-muted-foreground hover:text-foreground">
+                    <Shuffle className="size-3.5" />
+                    <span className="text-xs">{t.shuffle}</span>
+                  </Button>
+                  {settings.instantFeedback ? (
+                    <Badge variant="outline" className="border-chart-2/30 bg-chart-2/10 text-chart-2">
+                      <Sparkles className="size-3" />
+                      {t.feedbackInstant}
+                    </Badge>
+                  ) : (
+                    <Badge variant="outline" className="border-muted-foreground/20 bg-muted-foreground/5 text-muted-foreground">
+                      <EyeOff className="size-3" />
+                      {t.feedbackEnd}
                     </Badge>
                   )}
-                </span>
-                <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
-                  {body}
-                </span>
-              </span>
-            </button>
-          ))}
-        </div>
-
-        {/* ---------------------------------------------------------- leaderboard */}
-        {!isAdmin && <Leaderboard examId={exam._id} />}
-
-        {/* ---------------------------------------------------------- question map */}
-
-      {/* Start dialog — the student picks the layout and the timer. */}
-      <Dialog open={setupOpen} onOpenChange={setSetupOpen}>
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle>{t.setupTitle}</DialogTitle>
-            <DialogDescription>{t.setupBody}</DialogDescription>
-          </DialogHeader>
-
-          <div>
-            <p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-              {t.setupView}
-            </p>
-            <div className="grid gap-2">
-              {(
-                [
-                  ["slide", Presentation, t.setupViewSlide],
-                  ["list", List, t.setupViewList],
-                ] as const
-              ).map(([value, Icon, label]) => (
-                <button
-                  key={value}
-                  type="button"
-                  onClick={() => setViewChoice(value)}
-                  className={
-                    viewChoice === value
-                      ? "flex items-center gap-2 rounded-xl border-2 border-primary bg-primary/5 px-3 py-3 text-sm font-bold text-primary"
-                      : "flex items-center gap-2 rounded-xl border border-border px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/50"
-                  }
-                >
-                  <Icon className="size-4" />
-                  {label}
-                </button>
-              ))}
+                </div>
+              </div>
+              {settings.shuffleQuestions && !settings.shuffleOptions && (
+                <p className="text-xs text-muted-foreground">{t.shuffleHintQuestionsOnly}</p>
+              )}
+              {settings.shuffleOptions && !settings.shuffleQuestions && (
+                <p className="text-xs text-muted-foreground">{t.shuffleHintOptionsOnly}</p>
+              )}
+              {settings.shuffleQuestions && settings.shuffleOptions && (
+                <p className="text-xs text-muted-foreground">{t.shuffleHintBoth}</p>
+              )}
             </div>
-          </div>
-
-          <div>
-            <p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-              {t.setupTime}
-            </p>
-            <div className="grid gap-2">
-              {(
-                [
-                  ["stopwatch", Hourglass, t.setupClockStopwatch],
-                  ["countdown", Timer, t.setupClockCountdown],
-                ] as const
-              ).map(([value, Icon, label]) => (
-                <button
-                  key={value}
-                  type="button"
-                  onClick={() => setTimeChoice(value)}
-                  className={
-                    timeChoice === value
-                      ? "flex items-center gap-2 rounded-xl border-2 border-primary bg-primary/5 px-3 py-3 text-sm font-bold text-primary"
-                      : "flex items-center gap-2 rounded-xl border border-border px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/50"
-                  }
-                >
-                  <Icon className="size-4" />
-                  {label}
-                </button>
-              ))}
-            </div>
-            <p className="mt-2 rounded-xl bg-muted/50 px-3 py-2.5 text-xs text-muted-foreground">
-              {timeChoice === "countdown"
-                ? t.setupClockCountdownHint
-                : t.setupClockStopwatchHint}
-            </p>
-            {timeChoice === "countdown" && (
-              <>
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                  {[15, 30, 45, 60, 90, 120].map((m) => (
-                    <button
-                      key={m}
-                      type="button"
-                      onClick={() => setMinutes(m)}
-                      className={
-                        minutes === m
-                          ? "rounded-xl border-2 border-primary bg-primary/5 px-3.5 py-2.5 text-sm font-bold text-primary"
-                          : "rounded-xl border border-border px-3.5 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/50"
-                      }
-                    >
-                      {m} {t.min}
-                    </button>
+            <div className="lg:col-span-4">
+              {questionsList.length === 0 ? (
+                <p className="py-12 text-center text-muted-foreground">{t.noQuestionsYet}</p>
+              ) : (
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {questionsList.map((question: any, questionIndex: number) => (
+                    <QuestionCard
+                      key={question._id}
+                      question={question}
+                      questionIndex={questionIndex}
+                      tileSize={tileSize}
+                      tileCount={tileCount}
+                      totalPoints={20}
+                      isExamMode={isExamMode}
+                      clockMode={clockMode}
+                      countdownSeconds={countdownSeconds}
+                      viewMode={viewMode}
+                      hasMulti={questions.some((q: any) => q.multi === true)}
+                      isRetryWrong={!!retryWrongParam}
+                      existing={existing}
+                      setTimeRemaining={setTimeRemaining}
+                      onComplete={onComplete}
+                    />
                   ))}
                 </div>
-                <div className="mt-3 flex items-center gap-3">
-                  <label htmlFor="setup-minutes" className="text-sm text-muted-foreground">
-                    {t.setupMinutes}
-                  </label>
-                  <input
-                    id="setup-minutes"
-                    type="number"
-                    min={1}
-                    max={600}
-                    value={minutes}
-                    onChange={(e) =>
-                      setMinutes(Math.max(1, Math.min(600, Number(e.target.value) || 1)))
-                    }
-                    className="h-10 w-24 rounded-xl border border-border bg-background px-3 text-sm font-bold tabular-nums outline-none focus:border-primary"
-                  />
-                  <span className="text-sm text-muted-foreground">{t.min}</span>
-                </div>
-              </>
-            )}
-          </div>
-
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setSetupOpen(false)}>
-              {t.cancel}
-            </Button>
-            <div className="flex items-center justify-between gap-3 rounded-xl border border-border/70 px-3 py-2.5">
-              <div className="min-w-0">
-                <p className="flex items-center gap-1.5 text-sm font-bold">
-                  <Focus className="size-4" />
-                  {t.focusMode}
-                </p>
-                <p className="mt-0.5 text-xs text-muted-foreground">{t.focusHint}</p>
-              </div>
-              <Switch
-                checked={focusChoice}
-                onCheckedChange={(v) => setFocusChoice(v)}
-                aria-label={t.focusMode}
-              />
+              )}
             </div>
-
-            <Button
-              onClick={() => {
-                setSetupOpen(false);
-                void startExam("exam");
-              }}
-              className="gap-2"
-            >
-              <Play className="size-4 fill-current" />
-              {t.startExam}
-            </Button>
+          </div>
+        )}
+      </div>
+      <Dialog open={isDisabled} onOpenChange={() => {}}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>{t.studentSetsLockedAccess}</DialogTitle>
+            <DialogDescription>{t.studentSetsLockedBody}</DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="outline">{t.studentSetsEntireDismiss}</Button>
+            </DialogClose>
+            <Link to="/pricing">
+              <Button className="gap-2">
+                {t.solutions}
+                <ArrowRight className="size-3.5" />
+              </Button>
+            </Link>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+      <Dialog open={isDisabled} onOpenChange={() => {}}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>{t.studentSetsLockedAccess}</DialogTitle>
+            <DialogDescription>{t.studentSetsLockedBody}</DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="outline">{t.studentSetsEntireDismiss}</Button>
+            </DialogClose>
+            <Link to="/pricing">
+              <Button className="gap-2">
+                {t.solutions}
+                <ArrowRight className="size-3.5" />
+              </Button>
+            </Link>
           </DialogFooter>
         </DialogContent>
       </Dialog>
