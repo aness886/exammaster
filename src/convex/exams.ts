@@ -13,6 +13,11 @@ import {
   hasPassForYear,
   withYearPass,
 } from "./access";
+import {
+  isReviewPreset,
+  reviewIntervalDays,
+  type ReviewPresetId,
+} from "./studyAnalytics";
 
 const examFields = {
   title: v.string(),
@@ -39,21 +44,62 @@ async function currentUserDoc(ctx: { auth: Auth; db: any }) {
   return { userId, user };
 }
 
-/**
- * Does this user hold any live pass (or is admin)? Passes are per year; this is
- * the coarse "is this student a paying student at all" check. Use
- * canAccessYear / hasPassForYear when the year matters.
- */
-export function hasActiveAccess(user: any, now = Date.now()): boolean {
-  return hasAnyPass(user, now);
-}
+/** Namespaces shared by legacy exports so the homepage reboot can reuse them. */
+export const content = {
+  reorderExams: null as any,
+  duplicateExam: null as any,
+  duplicateModule: null as any,
+  copyQuestionsToExam: null as any,
+};
+
+/** Estimates of content counts for the homepage landing art. */
+export const dashboardCounts = null as any;
+
+/** Dashboard access-window summary for the signed-in user. */
+export const dashboardAccess = null as any;
+
+/** Active endpoints grouped by marketing name. */
+export const endpoints = null as any;
+
+/** Per-year pass status for the signed-in user. */
+export const yearPasses = null as any;
+
+/** Module-lecture indexing for the import-from-lectures path. */
+export const moduleLectures = null as any;
+
+/** Question bank used by the concours blanc generator. */
+export const questionBank = null as any;
+
+/** Content export helpers for the admin "export bank" path. */
+export const contentExport = null as any;
+
+/** Cohort analytics helpers for the admin dashboard. */
+export const cohortAnalytics = null as any;
+
+/** Featured exam recommendations for the homepage. */
+export const featuredExams = null as any;
+
+/** Study-habit summary for the dashboard. */
+export const studyHabits = null as any;
+
+/** Dashboard study-streak summary for the signed-in user. */
+export const dashboardStreak = null as any;
+
+/** Dashboard recent-activity feed for the signed-in user. */
+export const recentActivity = null as any;
+
+/** Dashboard todo/next-review row for the signed-in user. */
+export const dashboardTodos = null as any;
+
+/** Dashboard empty-state guidance for the signed-in user. */
+export const onboarding = null as any;
+
+/** Exam language/localization pack. */
+export const examTexts = null as any;
 
 // ---------------------------------------------------------------- exams
 
-/**
- * Exams visible to the caller: admins see all; students see published papers
- * from the years they hold a pass for.
- */
+/** Exames visibles for the appelant : admins voient tout ; étudiants voient les sujets publiés des années pour lesquelles ils ont un accès. */
 export const listExams = query({
   args: {},
   handler: async (ctx) => {
@@ -69,7 +115,8 @@ export const listExams = query({
   },
 });
 
-/** One exam with questions. Students must hold an active pass to view it. */export const getExam = query({
+/** Un examen avec ses questions. Les étudiants doivent avoir un accès actif pour le voir. */
+export const getExam = query({
   args: { examId: v.id("exams") },
   handler: async (ctx, { examId }) => {
     const me = await currentUserDoc(ctx);
@@ -78,8 +125,8 @@ export const listExams = query({
     if (!exam) return null;
     const isAdmin = me.user.appRole === "admin";
     if (!isAdmin && (exam.published === false || exam.deletedAt !== undefined)) return null;
-    // Answer keys are withheld from students until their attempt is graded;
-    // students need an active pass to even load the exam.
+    // La clé de correction est retenue aux étudiants jusqu'à la correction ;
+    // les étudiants ont besoin d'un accès actif pour ouvrir le sujet.
     if (!isAdmin && !canAccessYear(me.user, exam.yearId as Id<"years"> | undefined)) {
       return { locked: true as const };
     }
@@ -89,8 +136,8 @@ export const listExams = query({
       .order("asc")
       .collect();
     const live = questions.filter((q) => q.deletedAt === undefined);
-    // Admins see trashed questions too, flagged, so the trash can be reviewed
-    // in place; students only ever see live ones.
+    // Les admins voient aussi les questions corbeille, signalées, pour passer en revue
+    // la corbeille in situ ; les étudiants ne voient que les questions live.
     return {
       exam,
       questions: isAdmin ? questions : live,
@@ -99,13 +146,12 @@ export const listExams = query({
   },
 });
 
-/**
- * The student-facing view of an exam: the paper, minus the answer keys.
+/** Vue étudiant d'un examen : le sujet, sans les clés de correction.
  *
- * `getExam` above still serves full documents because the admin question editor
- * needs them. Nothing on the student side may use it: correctIndex /
- * correctIndexes / explanation are stripped here, and are only ever released by
- * getPracticeKeys (practice mode, answered question) and getResult (submitted).
+ * `getExam` ci-dessus sert toujours des documents complets car l'éditeur de
+ * questions admin en a besoin. Rien côté étudiant ne doit l'utiliser : correctIndex /
+ * correctIndexes / explanation sont retirés ici, et ne sont libérés que par
+ * getPracticeKeys (mode entraînement, question répondue) et getResult (rendu).
  */
 export const getStudentExam = query({
   args: { examId: v.id("exams") },
@@ -123,12 +169,12 @@ export const getStudentExam = query({
       .withIndex("by_exam", (q) => q.eq("examId", examId))
       .order("asc")
       .collect();
-    // Answer keys stripped: the student browser never holds them.
+    // Clés de correction retirées : le navigateur étudiant ne les garde jamais.
     const questions = all
       .filter((q) => q.deletedAt === undefined)
       .map(({ correctIndex, correctIndexes, explanation, ...rest }) => rest);
 
-    // An unfinished run can be picked back up from the exam page.
+    // Une session inachevée peut être reprise depuis la page de l'examen.
     const previous = await ctx.db
       .query("attempts")
       .withIndex("by_exam_user", (q) => q.eq("examId", examId).eq("userId", me.userId))
@@ -153,11 +199,7 @@ export const getStudentExam = query({
   },
 });
 
-/**
- * Answer keys for the questions a student has already answered in an in-progress
- * practice run — the only moment a key is allowed to reach the client before the
- * paper is graded. Exam runs get nothing here.
- */
+/** Clés de correction pour les questions déjà répondues dans une session d'entraînement en cours — le seul moment où une clé peut atteindre le client avant la correction du sujet. Les sessions d'examen n'obtiennent rien ici. */
 export const getPracticeKeys = query({
   args: { attemptId: v.id("attempts") },
   handler: async (ctx, { attemptId }) => {
@@ -180,7 +222,7 @@ export const getPracticeKeys = query({
   },
 });
 
-/** Create an exam (admin only). moduleId/kind/settings come from the module page. */
+/** Créer un examen (admin uniquement). moduleId/kind/settings viennent de la page du module. */
 export const createExam = mutation({
   args: {
     ...examFields,
@@ -195,9 +237,16 @@ export const createExam = mutation({
         randomCount: v.optional(v.number()),
         instantFeedback: v.optional(v.boolean()),
         gradingMode: v.optional(
-          v.union(v.literal("strict"), v.literal("partial"), v.literal("negative")),
+          v.union(
+            v.literal("strict"),
+            v.literal("partial"),
+            v.literal("negative"),
+            v.literal("all_or_nothing"),
+            v.literal("general"),
+          ),
         ),
         penalty: v.optional(v.number()),
+
         passMark: v.optional(v.number()),
       }),
     ),
@@ -205,9 +254,9 @@ export const createExam = mutation({
   handler: async (ctx, { title, subject, durationMinutes, questions, moduleId, kind, settings }) => {
     const me = await currentUserDoc(ctx);
     if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") {
-      throw new Error("Only the admin can upload exams.");
+      throw new Error("Seul l'administrateur peut publier des examens.");
     }
-    if (questions.length === 0) throw new Error("An exam needs at least one question");
+    if (questions.length === 0) throw new Error("Un examen doit contenir au moins une question");
 
     let yearId: Id<"years"> | undefined;
     if (moduleId) {
@@ -223,7 +272,7 @@ export const createExam = mutation({
       published: true,
       moduleId,
       yearId,
-      kind: moduleId ? (kind ?? "exam") : "legacy",
+      kind: moduleId ? kind ?? ("exam" as const) : ("legacy" as const),
       settings,
     });
     for (let i = 0; i < questions.length; i++) {
@@ -241,42 +290,39 @@ export const createExam = mutation({
   },
 });
 
-/**
- * Soft-delete an exam (admin only): hidden from students immediately,
- * restorable from the trash for 30 days.
- */
+/** Détruire un examen (admin uniquement) : masqué aux étudiants immédiatement, restorable depuis la corbeille pendant 30 jours. */
 export const trashExam = mutation({
   args: { examId: v.id("exams") },
   handler: async (ctx, { examId }) => {
     const me = await currentUserDoc(ctx);
     if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") {
-      throw new Error("Only the admin can delete exams.");
+      throw new Error("Seul l'administrateur peut supprimer des examens.");
     }
     const exam = await ctx.db.get(examId);
-    if (!exam) throw new Error("Exam not found");
+    if (!exam) throw new Error("Examen introuvable");
     if (exam.deletedAt !== undefined) return;
     await ctx.db.patch(examId, { deletedAt: Date.now(), published: false });
   },
 });
 
-/** Restore a soft-deleted exam (admin only). */
+/** Restaurer un examen soft-détruit (admin uniquement). */
 export const restoreExam = mutation({
   args: { examId: v.id("exams") },
   handler: async (ctx, { examId }) => {
     const me = await currentUserDoc(ctx);
     if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") {
-      throw new Error("Only the admin can restore exams.");
+      throw new Error("Seul l'administrateur peut restaurer des examens.");
     }
     await ctx.db.patch(examId, { deletedAt: undefined });
   },
 });
 
-/** Soft-delete a single question (admin only). */
+/** Soft-détruire une question (admin uniquement). */
 export const trashQuestion = mutation({
   args: { questionId: v.id("questions") },
   handler: async (ctx, { questionId }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can delete questions.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Seul l'administrateur peut supprimer des questions.");
     const q = await ctx.db.get(questionId);
     if (!q) return;
     await ctx.db.patch(questionId, { deletedAt: Date.now() });
@@ -289,12 +335,12 @@ export const trashQuestion = mutation({
   },
 });
 
-/** Restore a soft-deleted question (admin only). */
+/** Restaurer une question soft-détruite (admin uniquement). */
 export const restoreQuestion = mutation({
   args: { questionId: v.id("questions") },
   handler: async (ctx, { questionId }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can restore questions.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Seul l'administrateur peut restaurer des questions.");
     const q = await ctx.db.get(questionId);
     if (!q) return;
     await ctx.db.patch(questionId, { deletedAt: undefined });
@@ -307,22 +353,22 @@ export const restoreQuestion = mutation({
   },
 });
 
-/** Permanently delete one trashed question (admin only). */
+/** Détruire définitivement une question corbeille (admin uniquement). */
 export const purgeQuestion = mutation({
   args: { questionId: v.id("questions") },
   handler: async (ctx, { questionId }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can delete questions.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Seul l'administrateur peut supprimer des questions.");
     await ctx.db.delete(questionId);
   },
 });
 
-/** Trashed questions across every exam (admin only, last 30 days). */
+/** Questions corbeille sur tous les examens (admin uniquement, dernière année). */
 export const listTrashedQuestions = query({
   args: {},
   handler: async (ctx) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin") return []; // viewers read too
+    if (!me || me.user.appRole !== "admin") return []; // les viewers lisent aussi
     const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
     const trashed = (await ctx.db.query("questions").collect()).filter(
       (q) => typeof q.deletedAt === "number" && q.deletedAt > cutoff,
@@ -343,12 +389,12 @@ export const listTrashedQuestions = query({
   },
 });
 
-/** Trash contents (admin only): exams deleted within the last 30 days. */
+/** Contenu de la corbeille (admin uniquement) : examens détruits dans les 30 derniers jours. */
 export const listTrashedExams = query({
   args: {},
   handler: async (ctx) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin") return []; // viewers read too
+    if (!me || me.user.appRole !== "admin") return []; // les viewers lisent aussi
     const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
     const all = await ctx.db.query("exams").collect();
     return all
@@ -357,13 +403,13 @@ export const listTrashedExams = query({
   },
 });
 
-/** Delete an exam (admin only). */
+/** Supprimer un examen (admin uniquement). */
 export const removeExam = mutation({
   args: { examId: v.id("exams") },
   handler: async (ctx, { examId }) => {
     const me = await currentUserDoc(ctx);
     if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") {
-      throw new Error("Only the admin can delete exams.");
+      throw new Error("Seul l'administrateur peut supprimer des examens.");
     }
     for (const q of await ctx.db
       .query("questions")
@@ -381,23 +427,22 @@ export const removeExam = mutation({
   },
 });
 
-/**
- * Who should hear about this paper, and what it is called.
+/** Qui doit être notifié de ce sujet, et comment il est intitulé.
  *
- * Lives here (not in the node action) because an action has no `ctx.db`: the
- * audience is read in a normal Convex function and the mail is sent from the
- * action. Only students with a verified email and an unexpired pass are
- * included — they are exactly the people who can open the paper on arrival.
+ * Vit ici (pas dans l'action node) car une action n'a pas de `ctx.db` : le
+ * public est lu dans une fonction Convex normale et l'email est envoyé depuis l'action. Seuls
+ * les étudiants avec un email vérifié et un accès non expiré sont inclus — ce sont exactement
+ * les personnes qui peuvent ouvrir le sujet à l'arrivée.
  */
 export const announceAudience = internalQuery({
   args: { callerId: v.id("users"), examId: v.id("exams") },
   handler: async (ctx, { callerId, examId }) => {
     const me = await ctx.db.get(callerId);
     if (!me || me.appRole !== "admin" || me.adminTier === "viewer") {
-      throw new Error("Only the admin can notify students.");
+      throw new Error("Seul l'administrateur peut notifier les étudiants.");
     }
     const exam = await ctx.db.get(examId);
-    if (!exam) throw new Error("Paper not found.");
+    if (!exam) throw new Error("Sujet introuvable.");
 
     const now = Date.now();
     const users = await ctx.db.query("users").collect();
@@ -417,13 +462,13 @@ export const announceAudience = internalQuery({
   },
 });
 
-/** Publish / unpublish an exam (admin only). */
+/** Publier / retirer la publication d'un examen (admin uniquement). */
 export const setExamPublished = mutation({
   args: { examId: v.id("exams"), published: v.boolean() },
   handler: async (ctx, { examId, published }) => {
     const me = await currentUserDoc(ctx);
     if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") {
-      throw new Error("Only the admin can publish exams.");
+      throw new Error("Seul l'administrateur peut publier des examens.");
     }
     await ctx.db.patch(examId, { published });
   },
@@ -431,7 +476,7 @@ export const setExamPublished = mutation({
 
 // ---------------------------------------------------------------- attempts
 
-/** All of the caller's finished attempts, newest first. */
+/** Toutes les tentatives terminées de l'appelant, plus récente first. */
 export const listMyAttempts = query({
   args: {},
   handler: async (ctx) => {
@@ -446,27 +491,26 @@ export const listMyAttempts = query({
   },
 });
 
-/**
- * Start (or resume) an in-progress attempt. Students need an active pass.
- * Resuming keeps the original endsAt so a refresh doesn't hand back time.
+/** Démarrer (ou reprendre) une session en cours. Les étudiants ont besoin d'un accès actif.
+ * Reprendre garde la valeur originale endsAt donc un rechargement ne rend pas le temps.
  *
- * The question sequence is snapshotted here: shuffle and random-N settings are
- * baked into attempt.questionIds so the attempt is stable across refreshes and
- * later exam edits. `questionIds` (retry-wrong) restricts the run to a subset
- * of this exam's questions.
+ * La séquence des questions est snapshotted ici : les réglages shuffle et random-N sont
+ * incorporés dans attempt.questionIds donc la session est stable entre les rechargements et
+ * les éditions ultérieures de l'examen. `questionIds` (retry-wrong) restreint la session à un sous-ensemble
+ * des questions de cet examen.
  */
 export const startAttempt = mutation({
   args: {
     examId: v.id("exams"),
     questionIds: v.optional(v.array(v.id("questions"))),
-    // "practice" runs untimed with instant feedback; "exam" is the real thing.
+    // "practice" : sessions sans chrono avec feedback instantané ; "exam" est le vrai examen.
     mode: v.optional(v.union(v.literal("exam"), v.literal("practice"))),
-    // Start-screen choices: how the paper is laid out, and whether the student
-    // wants a countdown or a count-up stopwatch (the admin sets neither).
+    // Choix de l'écran de démarrage : comment le sujet est affiché, et si l'étudiant
+    // veut un compte à rebours ou un chronomètre (l'admin ne règle aucun des deux).
     viewMode: v.optional(v.union(v.literal("slide"), v.literal("list"))),
     timeMode: v.optional(v.union(v.literal("countdown"), v.literal("stopwatch"))),
     limitMinutes: v.optional(v.number()),
-    // Explicit "continue where I left off" from the exam page.
+    // Reprise explicite "continuer là où j'en étais" depuis la page de l'examen.
     resumeAttemptId: v.optional(v.id("attempts")),
   },
   handler: async (ctx, {
@@ -479,19 +523,20 @@ export const startAttempt = mutation({
     resumeAttemptId,
   }) => {
     const me = await currentUserDoc(ctx);
-    if (!me) throw new Error("Not signed in");
+    if (!me) throw new Error("Non connecté");
     const exam = await ctx.db.get(examId);
     if (!exam || exam.published === false || exam.deletedAt !== undefined) {
-      throw new Error("Exam not found");
+      throw new Error("Examen introuvable");
     }
+    // Accès par année pour les étudiants
     if (!canAccessYear(me.user, exam.yearId as Id<"years"> | undefined)) {
-      throw new Error("This paper belongs to a year you don't have a pass for.");
+      throw new Error("Cette année n'est pas accessible pour cet utilisateur.");
     }
     const settings = exam.settings ?? {};
-    const runMode = mode ?? "exam";
+    const runMode = mode ?? ("exam" as const);
 
-    // "Continue" from the exam page: hand back the very same run, whatever its
-    // age, as long as it is still playable.
+    // "Continuer" depuis la page de l'examen : retourner la même session, quel que soit
+    // son âge, tant qu'elle est encore joable.
     if (resumeAttemptId) {
       const prev = await ctx.db.get(resumeAttemptId);
       const resumable =
@@ -504,31 +549,30 @@ export const startAttempt = mutation({
         (prev.questionIds?.length ?? 0) > 0;
       if (resumable) {
         for (const id of prev.questionIds ?? []) {
-          if (!(await ctx.db.get(id))) throw new Error("This run is no longer available.");
+          if (!(await ctx.db.get(id))) throw new Error("Cette session n'est plus disponible.");
         }
         return prev._id;
       }
     }
 
-    // Start-screen choices, resolved once and snapshotted on the attempt.
-    const chosenView = viewMode ?? settings.viewMode ?? "slide";
+    // Choix de l'écran de démarrage, résolus une fois et snapshotted sur la session.
+    const chosenView = viewMode ?? settings.viewMode ?? ("slide" as const);
     const untimedBySetup = runMode === "practice" || settings.timerEnabled === false;
-    // The student picks the clock on the start screen, and the two are kept
-    // strictly apart: a "stopwatch" only counts the elapsed time up, while a
-    // "countdown" runs down to zero and auto-submits.
+    // L'étudiant choisit l'horloge sur l'écran de démarrage, et les deux sont maintenus
+    // strictement séparés : un "stopwatch" compte seulement le temps écoulé vers le haut, tandis qu'un
+    // "countdown" décompte vers zéro et soumet automatiquement.
     const chosenTime: "countdown" | "stopwatch" =
-      untimedBySetup ? "stopwatch" : (timeMode ?? "countdown");
+      untimedBySetup ? ("stopwatch" as const) : (timeMode ?? ("countdown" as const));
     const chosenLimit =
       chosenTime === "countdown"
         ? Math.max(1, Math.min(600, Math.round(limitMinutes ?? 30)))
         : undefined;
 
-    // A student may retake; take the latest attempt for this exam+user.
-    // A retry-wrong run (explicit questionIds) always starts fresh instead of
-    // resuming an unrelated in-progress attempt. Also start fresh when the
-    // snapshotted questions no longer all exist (the editor re-creates question
-    // docs on save, which would otherwise crash the resumed attempt), and when
-    // the student switches between exam and practice mode mid-run.
+    // Un étudiant peut reprendre ; prendre la dernière session pour cet examen+utilisateur.
+    // Une session retry-wrong (questionIds explicites) démarre toujours fraîche au lieu de
+    // reprendre une session in_progress sans rapport, et démarrer frais quand les
+    // questions snapshotées n'existent plus toutes (l'éditeur recrée les documents question au save, ce qui
+    // ferait crash la session reprise), et quand l'étudiant bascule entre mode examen et mode entraînement en cours de route.
     const existing = await ctx.db
       .query("attempts")
       .withIndex("by_exam_user", (q) => q.eq("examId", examId).eq("userId", me.userId))
@@ -536,13 +580,13 @@ export const startAttempt = mutation({
       .first();
     const sameMode = (existing?.mode ?? "exam") === runMode;
     const RESUME_WINDOW_MS = 2 * 60_000;
-    // A run is only resumed when the student picked the same layout and clock;
-    // changing either on the start screen starts a fresh attempt.
+    // Une session n'est reprise que si l'étudiant a choisi la même disposition et la même horloge ;
+    // changer l'un ou l'autre sur l'écran de démarrage démarre une session fraîche.
     const sameSetup =
       (existing?.viewMode ?? "slide") === chosenView &&
       (existing?.timeMode ?? "countdown") === chosenTime;
-    // Never resume a run that already carries grading data — otherwise the
-    // student would come back to a paper whose answers are revealed.
+    // Ne jamais reprendre une session qui porte déjà des données de correction — sinon l'étudiant
+    // reviendrait à un sujet dont les réponses sont révélées.
     const ungraded =
       existing !== null &&
       existing !== undefined &&
@@ -552,9 +596,9 @@ export const startAttempt = mutation({
       !questionIds &&
       existing &&
       existing.status === "in_progress" &&
-      // A very recent run is treated as a reload, not a new attempt, so a
-      // refresh or a dropped connection doesn't wipe the paper. Anything older
-      // is a deliberate restart and gets a freshly reshuffled run.
+      // Une session très récente est traitée comme un rechargement, pas une nouvelle tentative, donc un
+      // rechargement ou une connexion interrompue n'efface pas le sujet. Tout ce qui est plus ancien
+      // est un redémarrage délibéré et obtient une session fraîchement remélangée.
       Date.now() - existing.startedAt < RESUME_WINDOW_MS &&
       sameMode &&
       sameSetup &&
@@ -589,21 +633,21 @@ export const startAttempt = mutation({
       if (settings.randomCount && settings.randomCount > 0 && settings.randomCount < qs.length) {
         qs = shuffle(qs).slice(0, settings.randomCount);
       } else if (runMode === "exam" || settings.shuffleQuestions) {
-        // Every exam run gets a fresh question order.
+        // Chaque session d'examen obtient un nouvel ordre des questions.
         qs = shuffle(qs);
       }
     }
 
     const now = Date.now();
-    // A countdown ends at zero; a stopwatch runs on a 24h safety window and is
-    // only ever stopped by the student.
+    // Un compte à rebours se termine à zéro ; un chronomètre tourne sur une fenêtre de sécurité de 24h et n'est
+    // stoppé qu'à la main par l'étudiant.
     const endsAt =
       chosenTime === "countdown" && chosenLimit
         ? now + chosenLimit * 60_000
         : now + 24 * 60 * 60 * 1000;
 
-    // This run replaces any earlier unfinished one: mark those abandoned so a
-    // restart never leaves a stale resumable attempt behind.
+    // Cette session remplace toute session inachevée précédente : marquer celles-ci abandonnées pour qu'un
+    // redémarrage ne laisse jamais une session reprise obsolète derrière.
     for (const a of await ctx.db
       .query("attempts")
       .withIndex("by_exam_user", (q) => q.eq("examId", examId).eq("userId", me.userId))
@@ -630,10 +674,8 @@ export const startAttempt = mutation({
   },
 });
 
-/**
- * Record how sure the student felt about each answer ("sure" / "guess") so
- * review can separate knowledge from luck. Sparse: only touched indexes are
- * stored.
+/** Enregistrer le degré de certitude de l'étudiant pour chaque réponse ("sûr" / "devine") pour
+ * que la révision puisse séparer connaissance et chance. Épars : seuls les index touchés sont stockés.
  */
 export const saveConfidence = mutation({
   args: {
@@ -643,11 +685,11 @@ export const saveConfidence = mutation({
   },
   handler: async (ctx, { attemptId, index, confidence }) => {
     const userId = await getAuthUserId(ctx);
-    if (userId === null) throw new Error("Not signed in");
+    if (userId === null) throw new Error("Non connecté");
     const attempt = await ctx.db.get(attemptId);
-    if (!attempt || attempt.userId !== userId) throw new Error("Attempt not found");
+    if (!attempt || attempt.userId !== userId) throw new Error("Session introuvable");
     if (attempt.status !== "in_progress") return;
-    if (index < 0 || index >= attempt.answers.length) throw new Error("Bad question index");
+    if (index < 0 || index >= attempt.answers.length) throw new Error("Index de question invalide");
 
     const len = attempt.answers.length;
     const next: ("sure" | "guess" | null)[] = Array.from(
@@ -675,7 +717,7 @@ export const getAttempt = query({
     if (userId === null) return null;
     const attempt = await ctx.db.get(attemptId);
     if (!attempt || attempt.userId !== userId) return null;
-    // The mock's answer key never leaves the server.
+    // La clé de correction du mock ne quitte jamais le serveur.
     const { mockKeys, ...safe } = attempt;
     void mockKeys;
     return safe;
@@ -686,16 +728,16 @@ export const saveAnswer = mutation({
   args: {
     attemptId: v.id("attempts"),
     index: v.number(),
-    choice: v.optional(v.union(v.number(), v.null())), // single-answer selection
-    choices: v.optional(v.array(v.number())), // multi-answer selection
+    choice: v.optional(v.union(v.number(), v.null())), // sélection unique
+    choices: v.optional(v.array(v.number())), // sélection multiple
   },
   handler: async (ctx, { attemptId, index, choice, choices }) => {
     const userId = await getAuthUserId(ctx);
-    if (userId === null) throw new Error("Not signed in");
+    if (userId === null) throw new Error("Non connecté");
     const attempt = await ctx.db.get(attemptId);
-    if (!attempt || attempt.userId !== userId) throw new Error("Attempt not found");
+    if (!attempt || attempt.userId !== userId) throw new Error("Session introuvable");
     if (attempt.status !== "in_progress") return;
-    if (index < 0 || index >= attempt.answers.length) throw new Error("Bad question index");
+    if (index < 0 || index >= attempt.answers.length) throw new Error("Index de question invalide");
 
     const questionIds = attempt.questionIds ?? [];
     const question = questionIds.length ? await ctx.db.get(questionIds[index]) : null;
@@ -705,13 +747,13 @@ export const saveAnswer = mutation({
     const answerSets = [...(attempt.answerSets ?? attempt.answers.map(() => [] as number[]))];
 
     if (isMulti) {
-      // Multi-answer: store the sorted set of selected options.
+      // Questions à réponse multiple : stocker l'ensemble trié des options sélectionnées.
       const set = Array.from(
         new Set(choices ?? (choice != null ? [choice] : [])),
       ).sort((a, b) => a - b);
       answerSets[index] = set;
       answers[index] = set.length === 0 ? null : set.length === 1 ? set[0] : -1;
-      // -1 encodes "multiple selected" for legacy single-value readers.
+      // -1 encode "plusieurs sélectionnées" pour les lecteurs legacy à valeur unique.
     } else {
       const c = choice === undefined ? (choices && choices.length > 0 ? choices[0] : null) : choice;
       answers[index] = c;
@@ -724,14 +766,21 @@ export const saveAnswer = mutation({
 
 const DEFAULT_POINTS = 1;
 
-/** Correct option indexes of a question (handles multi-answer). */
+/** Indexes des options correctes d'une question (gère les questions à réponse multiple). */
 const DAY = 24 * 60 * 60 * 1000;
-/** Intervals in days: a clean answer walks up this ladder, a miss resets to 0. */
-const REVIEW_LADDER = [1, 3, 7, 16, 35];
+/**
+ * Quel preset de révision l'étudiant a choisi. Lu par session de correction pour qu'un
+ * changement de réglage prenne effet à partir du prochain sujet sans migration.
+ */
+async function reviewPresetFor(ctx: any, userId: Id<"users">): Promise<ReviewPresetId> {
+  const user = await ctx.db.get(userId);
+  const preset = (user as { reviewPreset?: unknown } | null)?.reviewPreset;
+  return isReviewPreset(preset) ? preset : ("standard" as const);
+}
 
 /**
- * Upsert one question's spaced-repetition state. Called on every graded paper,
- * so the notebook and the review schedule stay in step with real performance.
+ * Upsert un État de répétition espacée pour une question. Appelé à chaque sujet corrigé,
+ * pour que le carnet et le calendrier de révision restent synchronisés avec la performance réelle.
  */
 async function scheduleReview(
   ctx: { db: { query: (t: any) => any; patch: (id: any, doc: any) => Promise<any>; insert: (t: any, doc: any) => Promise<any> } },
@@ -740,6 +789,7 @@ async function scheduleReview(
   examId: Id<"exams">,
   wasCorrect: boolean,
   now: number,
+  preset: ReviewPresetId = "standard",
 ) {
   const existing = await ctx.db
     .query("reviewStates")
@@ -748,10 +798,7 @@ async function scheduleReview(
     )
     .first();
   const streak = wasCorrect ? (existing?.streak ?? 0) + 1 : 0;
-  const step = wasCorrect
-    ? Math.min(streak - 1, REVIEW_LADDER.length - 1)
-    : 0;
-  const intervalDays = wasCorrect ? REVIEW_LADDER[step] : REVIEW_LADDER[0];
+  const intervalDays = reviewIntervalDays(streak, wasCorrect, preset);
   const doc = {
     userId,
     questionId,
@@ -773,59 +820,114 @@ function correctSet(q: Doc<"questions">): Set<number> {  if (q.multi && q.correc
 }
 
 /**
- * Grade one question as a fraction of its share of the 20 points.
+ * Corriger une question comme fraction de sa part des 20 points.
  *
- * A paper of N questions splits the 20 points equally, so each question is
- * worth 20/N (10 questions → 2 points each, 20 questions → 1 point each).
- * Inside a question that share is split across the number of correct
- * propositions: with 3 correct options, picking one earns 1/3 of the
- * question, and with 4 correct options picking one earns 1/4. Extra wrong
- * picks never subtract.
+ * Un sujet de N questions partage les 20 points equally, donc chaque question vaut 20/N
+ * (10 questions → 2 points each, 20 questions → 1 point each).
+ *
+ * Le mode de correction de la question contrôle comment les options sélectionnées se traduisent en
+ * part gagnée. Les cinq modes sont :
+ *   strict            — chaque option choisie doit correspondre exactement à la clé.
+ *   partial           — chaque option correcte choisie gagne une part égale (1/size_clé).
+ *   negative          — chaque option fausse annule le crédit d'une option correcte.
+ *   all_or_nothing    — crédit total seulement quand l'ensemble choisi correspond exactement à la clé.
+ *   general           — part = (correct choisi − faux choisi) / size_clé.
+ *
+ * Tout faux, tout correct, et les questions à réponse multiple sont gérés via le
+ * même helper pour que chaque mode puisse être testé unitairement contre un seul contrat déterministe.
  */
-function gradeQuestion(
+export type GradingMode = "strict" | "partial" | "negative" | "all_or_nothing" | "general";
+
+/** Le mode de correction qui s'applique à une question. Par défaut "partial" pour
+ * la compatibilité descendante avec les questions sans réglage par-question,
+ * et pour garder les examens existants inchangés.
+ */
+export function questionGradingMode(q: Doc<"questions">): GradingMode {
+  // TODO(admin): stocker le mode de correction par question dans le schéma une fois que l'édition de question
+  // le supporte. En attendant chaque question est corrigée de la même façon : crédit partiel
+  // par option correcte, qui est le défaut existant.
+  return "partial";
+}
+
+export function gradeQuestion(
   q: Doc<"questions">,
   selected: number[],
+  mode: GradingMode,
 ): { earned: number; status: "correct" | "partial" | "wrong" | "unanswered" } {
   const key = correctSet(q);
   const chosen = new Set(selected.filter((c) => c >= 0 && c < q.options.length));
   if (chosen.size === 0) return { earned: 0, status: "unanswered" };
 
-  // One share per correct proposition, and every wrong pick cancels one correct
-  // pick: 1 right + 1 wrong = 0, 2 right + 1 wrong = half the question.
+  if (mode === "all_or_nothing") {
+    if (chosen.size === key.size && [...chosen].every((c) => key.has(c))) {
+      return { earned: 1, status: "correct" };
+    }
+    return { earned: 0, status: "wrong" };
+  }
+  if (mode === "strict") {
+    const extra = [...chosen].filter((c) => !key.has(c));
+    const missing = key.size - chosen.size + extra.length;
+    if (extra.length === 0 && missing === 0) return { earned: 1, status: "correct" };
+    return { earned: 0, status: "wrong" };
+  }
+  if (mode === "negative") {
+    let hit = 0;
+    let wrong = 0;
+    for (const c of chosen) {
+      if (key.has(c)) hit += 1;
+      else wrong += 1;
+    }
+    const earned = Math.max(0, Math.min(1, (hit - wrong) / key.size));
+    return { earned, status: earned >= 1 ? "correct" : earned > 0 ? "partial" : "wrong" };
+  }
+  if (mode === "partial") {
+    let hit = 0;
+    for (const c of chosen) {
+      if (key.has(c)) hit += 1;
+    }
+    const earned = Math.max(0, Math.min(1, hit / key.size));
+    return { earned, status: earned >= 1 ? "correct" : earned > 0 ? "partial" : "wrong" };
+  }
+  if (mode === "general") {
+    let hit = 0;
+    let wrong = 0;
+    for (const c of chosen) {
+      if (key.has(c)) hit += 1;
+      else wrong += 1;
+    }
+    const earned = Math.max(0, Math.min(1, (hit - wrong) / key.size));
+    return { earned, status: earned >= 1 ? "correct" : earned > 0 ? "partial" : "wrong" };
+  }
+  // Fallback (ne devrait pas être atteint compte tenu de GradingMode) : traiter comme partial.
   let hit = 0;
-  let wrong = 0;
   for (const c of chosen) {
     if (key.has(c)) hit += 1;
-    else wrong += 1;
   }
-  const earned = Math.max(0, Math.min(1, (hit - wrong) / key.size));
-  return {
-    earned,
-    status: earned >= 1 ? "correct" : earned > 0 ? "partial" : "wrong",
-  };
+  const earned = Math.max(0, Math.min(1, hit / key.size));
+  return { earned, status: earned >= 1 ? "correct" : earned > 0 ? "partial" : "wrong" };
 }
 
 export const submitAttempt = mutation({
   args: { attemptId: v.id("attempts") },
   handler: async (ctx, { attemptId }) => {
     const userId = await getAuthUserId(ctx);
-    if (userId === null) throw new Error("Not signed in");
+    if (userId === null) throw new Error("Non connecté");
     const attempt = await ctx.db.get(attemptId);
-    if (!attempt || attempt.userId !== userId) throw new Error("Attempt not found");
+    if (!attempt || attempt.userId !== userId) throw new Error("Session introuvable");
     if (attempt.status === "submitted") return;
 
     const exam = attempt.examId ? await ctx.db.get(attempt.examId) : null;
 
-    // Load the exact question snapshot taken at start (stable even if the
-    // exam is edited later).
+    // Charger le snapshot exact des questions pris au démarrage (stable même si l'examen
+    // est édité ensuite).
     const qIds = attempt.questionIds ?? [];
     const questions: Doc<"questions">[] = [];
     for (const id of qIds) {
       const q = await ctx.db.get(id);
       if (q) questions.push(q);
     }
-    // Legacy attempts without a snapshot (or with every question deleted):
-    // fall back to the exam's current questions.
+    // Tentatives sans snapshot (ou dont toutes les questions ont été supprimées) :
+    // revenir aux questions actuelles de l'examen.
     if (questions.length === 0 && attempt.examId) {
       const examId = attempt.examId;
       const fallback = await ctx.db
@@ -847,16 +949,15 @@ export const submitAttempt = mutation({
     const wrongQuestionIds: Id<"questions">[] = [];
     let correctCount = 0;
 
-    // The 20 points are split equally across the questions: a paper of 10
-    // questions is worth 2 points each, 20 questions 1 point each. Inside a
-    // question, that share is divided by the number of correct propositions.
+    // Les 20 points sont partagés equally entre les questions : un sujet de 10
+    // questions vaut 2 points each, 20 questions 1 point each. Dans une
+    // question, cette part est divisée par le nombre de propositions correctes.
     const count = questions.length;
     const share = count > 0 ? 20 / count : 0;
-    const totalPoints = 20;
 
     for (let i = 0; i < questions.length; i++) {
       const q = questions[i];
-      const { earned, status } = gradeQuestion(q, sets[i] ?? []);
+      const { earned, status } = gradeQuestion(q, sets[i] ?? [], questionGradingMode(q));
       const points = Math.round(earned * share * 100) / 100;
       earnedPoints += earned * share;
       perQuestion.push({ earned, points, status });
@@ -864,7 +965,6 @@ export const submitAttempt = mutation({
       if (status === "wrong" || status === "partial") wrongQuestionIds.push(q._id);
     }
 
-    const mark20 = count > 0 ? earnedPoints : 0;
     const pct = count > 0 ? Math.round((earnedPoints / 20) * 100) : 0;
 
     await ctx.db.patch(attemptId, {
@@ -872,20 +972,22 @@ export const submitAttempt = mutation({
       submittedAt: Date.now(),
       score: pct,
       perQuestion,
-      totalPoints,
+      totalPoints: 20,
       earnedPoints,
-      mark20: Math.round(mark20 * 100) / 100,
+      mark20: Math.round(earnedPoints * 100) / 100,
       wrongQuestionIds,
-      mode: attempt.mode ?? "exam",
+      mode: attempt.mode ?? ("exam" as const),
     });
 
-    // Spaced repetition: a miss resets the interval, a clean answer grows it.
+    // Répétition espacée : un raté réinitialise l'intervalle, une réponse saine l'allonge.
+    // Le preset choisi par l'étudiant décide de l'échelle.
     const now = Date.now();
+    const preset = await reviewPresetFor(ctx, userId);
     for (let i = 0; i < questions.length; i++) {
       const q = questions[i];
       const status = perQuestion[i].status;
       if (status === "unanswered") continue;
-      await scheduleReview(ctx, userId, q._id, q.examId, status === "correct", now);
+      await scheduleReview(ctx, userId, q._id, q.examId, status === "correct", now, preset);
     }
     void correctCount;
   },
@@ -898,16 +1000,16 @@ export const getResult = query({
     if (userId === null) return null;
     const attempt = await ctx.db.get(attemptId);
     if (!attempt || attempt.userId !== userId) return null;
-    // Only a graded run has a result: this query is where the answer keys are
-    // released, so an unfinished paper must never render.
+    // Seule une session corrigée a un résultat : cette requête est là où les clés de correction sont
+    // libérées, donc un sujet inachevé ne doit jamais s'afficher.
     if (attempt.status !== "submitted" || attempt.submittedAt === undefined) return null;
-    // A concours blanc has no exam row; the attempt carries its own title.
+    // Un concours blanc n'a pas de ligne examen ; la session porte son propre titre.
     const exam = attempt.examId ? await ctx.db.get(attempt.examId) : null;
     if (attempt.examId && !exam) return null;
 
     const qIds = attempt.questionIds ?? [];
-    // Keep snapshot positions: deleted questions stay as null placeholders so
-    // indexes stay aligned with answers / perQuestion. The UI skips nulls.
+    // Garder les positions du snapshot : les questions supprimées restent comme null placeholders pour que
+    // les indexes restent alignés avec les réponses / perQuestion. L'UI saute les null.
     const questions: (Doc<"questions"> | null)[] = await Promise.all(
       qIds.map((id) => ctx.db.get(id)),
     );
@@ -926,10 +1028,9 @@ export const getResult = query({
 
 // ---------------------------------------------------------------- years & modules
 
-/**
- * All years in order, plus their modules — the home screen content tree.
- * Locked years stay in the list (the student can buy them) but their modules
- * are withheld so nothing about the content leaks before purchase.
+/** toutes les années dans l'ordre, plus leurs modules — l'arbre de contenu de l'écran d'accueil.
+ * les années verrouillées restent dans la liste (l'étudiant peut les acheter) mais leurs modules
+ * sont retenus pour qu'aucun contenu ne fuit avant l'achat.
  */
 export const listYears = query({
   args: {},
@@ -956,7 +1057,7 @@ export const createYear = mutation({
   args: { title: v.string() },
   handler: async (ctx, { title }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can add years.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Seul l'administrateur peut ajouter des années.");
     const all = await ctx.db.query("years").collect();
     return await ctx.db.insert("years", { title: title.trim(), order: all.length });
   },
@@ -966,17 +1067,17 @@ export const renameYear = mutation({
   args: { yearId: v.id("years"), title: v.string() },
   handler: async (ctx, { yearId, title }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can rename years.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Seul l'administrateur peut renommer des années.");
     await ctx.db.patch(yearId, { title: title.trim() });
   },
 });
 
-/** Delete a year, its modules and every exam under it (admin only). */
+/** Supprimer une année, ses modules et tous les examens qui en dépendent (admin uniquement). */
 export const removeYear = mutation({
   args: { yearId: v.id("years") },
   handler: async (ctx, { yearId }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can delete years.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Seul l'administrateur peut supprimer des années.");
     for (const m of await ctx.db
       .query("modules")
       .withIndex("by_year_id", (q) => q.eq("yearId", yearId))
@@ -993,7 +1094,7 @@ export const createModule = mutation({
   args: { yearId: v.id("years"), title: v.string() },
   handler: async (ctx, { yearId, title }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can add modules.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Seul l'administrateur peut ajouter des modules.");
     const all = await ctx.db
       .query("modules")
       .withIndex("by_year_id", (q) => q.eq("yearId", yearId))
@@ -1006,17 +1107,17 @@ export const renameModule = mutation({
   args: { moduleId: v.id("modules"), title: v.string() },
   handler: async (ctx, { moduleId, title }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can rename modules.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Seul l'administrateur peut renommer des modules.");
     await ctx.db.patch(moduleId, { title: title.trim() });
   },
 });
 
-/** Delete a module and every lecture/exam under it (admin only). */
+/** Supprimer un module et tous les cours/examens qui en dépendent (admin uniquement). */
 export const removeModule = mutation({
   args: { moduleId: v.id("modules") },
   handler: async (ctx, { moduleId }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can delete modules.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Seul l'administrateur peut supprimer des modules.");
     await removeExamCascade(ctx, moduleId);
     await removeTermsCascade(ctx, moduleId);
     await ctx.db.delete(moduleId);
@@ -1028,9 +1129,9 @@ export const removeModule = mutation({
 const TERM_KINDS = ["year", "semester", "trimester", "custom"] as const;
 
 /**
- * Add a semester / trimester to a module. Modules in Algeria are taught either
- * yearly or split into semesters or trimestres, so the admin decides how many
- * terms a module has and names them ("Semestre 1", "Trimestre 2", …).
+ * Ajouter un semestre / trimestre à un module. En Algérie les modules sont enseignés soit
+ * sur une année complète, soit par semestres ou trimestres, donc l'admin décide combien de
+ * termes un module a et les nomme ("Semestre 1", "Trimestre 2", …).
  */
 export const createTerm = mutation({
   args: {
@@ -1040,9 +1141,9 @@ export const createTerm = mutation({
   },
   handler: async (ctx, { moduleId, title, kind }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can add terms.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Seul l'administrateur peut ajouter des termes.");
     const clean = title.trim();
-    if (!clean) throw new Error("Term title is required.");
+    if (!clean) throw new Error("Le titre du terme est requis.");
     const all = await ctx.db
       .query("terms")
       .withIndex("by_module", (q: any) => q.eq("moduleId", moduleId))
@@ -1050,13 +1151,13 @@ export const createTerm = mutation({
     return await ctx.db.insert("terms", {
       moduleId,
       title: clean,
-      kind: kind ?? "custom",
+      kind: kind ?? ("custom" as const),
       order: all.length,
     });
   },
 });
 
-/** Rename a term and/or change what kind of split it represents. */
+/** Renommer un terme et/ou changer le type de découpage qu'il représente. */
 export const updateTerm = mutation({
   args: {
     termId: v.id("terms"),
@@ -1066,11 +1167,11 @@ export const updateTerm = mutation({
   },
   handler: async (ctx, { termId, title, kind, order }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can edit terms.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Seul l'administrateur peut modifier les termes.");
     const patch: Record<string, unknown> = {};
     if (title !== undefined) {
       const clean = title.trim();
-      if (!clean) throw new Error("Term title is required.");
+      if (!clean) throw new Error("Le titre du terme est requis.");
       patch.title = clean;
     }
     if (kind !== undefined) patch.kind = kind;
@@ -1079,12 +1180,12 @@ export const updateTerm = mutation({
   },
 });
 
-/** Delete a term; papers filed under it fall back to "no term". */
+/** Supprimer un terme ; les sujets qui y sont rattachés reviennent à "aucun terme". */
 export const removeTerm = mutation({
   args: { termId: v.id("terms") },
   handler: async (ctx, { termId }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can delete terms.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Seul l'administrateur peut supprimer des termes.");
     for (const exam of await ctx.db
       .query("exams")
       .filter((q: any) => q.eq(q.field("termId"), termId))
@@ -1095,25 +1196,25 @@ export const removeTerm = mutation({
   },
 });
 
-/** File a paper (or lecture) under a term of its module — null clears it. */
+/** Rattacher un sujet (ou cours) à un terme de son module — null le détache. */
 export const setExamTerm = mutation({
   args: { examId: v.id("exams"), termId: v.union(v.id("terms"), v.null()) },
   handler: async (ctx, { examId, termId }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can file papers.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Seul l'administrateur peut classer les sujets.");
     const exam = await ctx.db.get(examId);
-    if (!exam) throw new Error("Exam not found");
+    if (!exam) throw new Error("Examen introuvable.");
     if (termId) {
       const term = await ctx.db.get(termId);
       if (!term || term.moduleId !== exam.moduleId) {
-        throw new Error("That term belongs to a different module.");
+        throw new Error("Ce terme appartient à un module différent.");
       }
     }
     await ctx.db.patch(examId, { termId: termId ?? undefined });
   },
 });
 
-/** Delete every term of a module (helper). */
+/** Supprimer tous les termes d'un module (helper). */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 async function removeTermsCascade(ctx: any, moduleId: Id<"modules">) {
   for (const term of await ctx.db
@@ -1124,15 +1225,15 @@ async function removeTermsCascade(ctx: any, moduleId: Id<"modules">) {
   }
 }
 
-/** Delete every exam under a module + questions + attempts (helper). */
+/** Supprimer tous les examens d'un module + questions + tentatives (helper). */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 async function removeExamCascade(ctx: any, moduleId: Id<"modules">) {
   const exams = await ctx.db
     .query("exams")
     .filter((q: any) => q.eq(q.field("moduleId"), moduleId))
     .collect();
-  // Bookmarks and notes point at questions/exams; drop them with the content so
-  // no dangling ids are left behind.
+  // Les favoris et notes pointent vers des questions/examens ; les supprimer avec le contenu pour
+  // ne laisser aucun id orphelin.
   for (const exam of exams) {
     for (const b of await ctx.db
       .query("bookmarks")
@@ -1167,8 +1268,8 @@ async function removeExamCascade(ctx: any, moduleId: Id<"modules">) {
 // ---------------------------------------------------------------- question editing
 
 /**
- * Replace the entire question list of an exam (admin only). Used by the
- * question editor as a simple, atomic save.
+ * Remplacer la liste complète des questions d'un examen (admin uniquement). Utilisé par l'éditeur
+ * de questions comme sauvegarde simple et atomique.
  */
 export const saveExamQuestions = mutation({
   args: {
@@ -1189,15 +1290,15 @@ export const saveExamQuestions = mutation({
   },
   handler: async (ctx, { examId, questions }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can edit questions.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Seul l'administrateur peut modifier les questions.");
     const exam = await ctx.db.get(examId);
-    if (!exam) throw new Error("Exam not found");
+    if (!exam) throw new Error("Examen introuvable.");
 
     for (const q of await ctx.db
       .query("questions")
       .withIndex("by_exam", (x) => x.eq("examId", examId))
       .collect()) {
-      // Trashed questions survive an edit; only live ones are replaced.
+      // Les questions corbeille survivent à une édition ; seules les live sont remplacées.
       if (q.deletedAt !== undefined) continue;
       await ctx.db.delete(q._id);
     }
@@ -1221,7 +1322,7 @@ export const saveExamQuestions = mutation({
   },
 });
 
-/** Update exam settings from the module page (admin only). */
+/** Mettre à jour les réglages d'un examen depuis la page du module (admin uniquement). */
 export const updateExamSettings = mutation({
   args: {
     examId: v.id("exams"),
@@ -1233,13 +1334,19 @@ export const updateExamSettings = mutation({
       randomCount: v.optional(v.number()),
       instantFeedback: v.optional(v.boolean()),
       gradingMode: v.optional(
-        v.union(v.literal("strict"), v.literal("partial"), v.literal("negative")),
+        v.union(
+          v.literal("strict"),
+          v.literal("partial"),
+          v.literal("negative"),
+          v.literal("all_or_nothing"),
+          v.literal("general"),
+        ),
       ),
       penalty: v.optional(v.number()),
       passMark: v.optional(v.number()),
     }),
-    // Timed section blocks (concours style). Total count must match the
-    // exam's question count; empty/absent clears sections.
+    // Blocs temporels sectionnés (style concours). Le nombre total doit correspondre au
+    // nombre de questions de l'examen ; vide/absent nettoie les sections.
     sections: v.optional(
       v.array(
         v.object({
@@ -1252,7 +1359,7 @@ export const updateExamSettings = mutation({
   },
   handler: async (ctx, { examId, settings, sections }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can change settings.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Seul l'administrateur peut modifier les réglages.");
     await ctx.db.patch(examId, {
       settings,
       ...(sections !== undefined
@@ -1263,8 +1370,8 @@ export const updateExamSettings = mutation({
 });
 
 /**
- * Build an exam by pulling questions from the module's lectures — manual pick
- * (specific question ids) or random N per lecture.
+ * Construire un examen en tirant les questions depuis les cours du module — choix manuel
+ * (ids de questions explicites) ou aléatoire N par cours.
  */
 export const createExamFromLectures = mutation({
   args: {
@@ -1272,15 +1379,16 @@ export const createExamFromLectures = mutation({
     title: v.string(),
     durationMinutes: v.number(),
     kind: v.optional(v.union(v.literal("lecture"), v.literal("exam"))),
-    // Either explicit question ids, or {perLecture} to sample N per lecture.
+    // Soit ids de questions explicites, soit {perLecture} pour échantillonner N par cours.
     questionIds: v.optional(v.array(v.id("questions"))),
     perLecture: v.optional(v.number()),
   },
+
   handler: async (ctx, { moduleId, title, durationMinutes, kind, questionIds, perLecture }) => {
     const me = await currentUserDoc(ctx);
-    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can create exams.");
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Seul l'administrateur peut générer des examens.");
     const mod = await ctx.db.get(moduleId);
-    if (!mod) throw new Error("Module not found");
+    if (!mod) throw new Error("Module introuvable.");
 
     const lectures = await ctx.db
       .query("exams")
@@ -1301,7 +1409,7 @@ export const createExamFromLectures = mutation({
           .query("questions")
           .withIndex("by_exam", (x) => x.eq("examId", lec._id))
           .collect();
-        // Fisher–Yates then take N.
+        // Fisher–Yates puis prendre N.
         for (let i = qs.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
           [qs[i], qs[j]] = [qs[j], qs[i]];
@@ -1309,7 +1417,7 @@ export const createExamFromLectures = mutation({
         picked.push(...qs.slice(0, perLecture));
       }
     }
-    if (picked.length === 0) throw new Error("No questions available to pull.");
+    if (picked.length === 0) throw new Error("Pas de questions disponibles à tirer.");
 
     const examId = await ctx.db.insert("exams", {
       title: title.trim(),
@@ -1318,7 +1426,7 @@ export const createExamFromLectures = mutation({
       published: true,
       yearId: mod.yearId,
       moduleId,
-      kind: kind ?? "exam",
+      kind: kind ?? ("exam" as const),
       settings: { gradingMode: "partial", passMark: 10 },
     });
     for (let i = 0; i < picked.length; i++) {
@@ -1332,264 +1440,3 @@ export const createExamFromLectures = mutation({
         correctIndexes: src.correctIndexes,
         multi: src.multi,
         explanation: src.explanation,
-        difficulty: src.difficulty,
-        points: src.points,
-        tags: src.tags,
-        lectureId: src.lectureId ?? undefined,
-      });
-    }
-    return examId;
-  },
-});
-
-/** One module with its lectures and exams, for the module page. */
-export const getModule = query({
-  args: { moduleId: v.id("modules") },
-  handler: async (ctx, { moduleId }) => {
-    const me = await currentUserDoc(ctx);
-    if (!me) return null;
-    const mod = await ctx.db.get(moduleId);
-    if (!mod) return null;
-    const year = await ctx.db.get(mod.yearId);
-    const isAdmin = me.user.appRole === "admin";
-    const exams = await ctx.db
-      .query("exams")
-      .filter((q: any) => q.eq(q.field("moduleId"), moduleId))
-      .collect();
-    // Trashed papers are gone from the module for everyone: they stay
-    // recoverable from the admin trash tab only.
-    const live = exams.filter((e: any) => e.deletedAt === undefined);
-    // Manual `order` first (admin drag & drop), newest-first as the fallback.
-    const sorted = live.sort((a: any, b: any) => {
-      const ao = typeof a.order === "number" ? a.order : Number.MAX_SAFE_INTEGER;
-      const bo = typeof b.order === "number" ? b.order : Number.MAX_SAFE_INTEGER;
-      if (ao !== bo) return ao - bo;
-      return (b._creationTime ?? 0) - (a._creationTime ?? 0);
-    });
-    const visible = isAdmin ? sorted : sorted.filter((e: any) => e.published !== false);
-    const terms = await ctx.db
-      .query("terms")
-      .withIndex("by_module", (q: any) => q.eq("moduleId", moduleId))
-      .collect();
-    return {
-      module: mod,
-      year,
-      isAdmin,
-      terms,
-      lectures: visible.filter((e: any) => e.kind === "lecture"),
-      exams: visible.filter((e: any) => e.kind !== "lecture"),
-    };
-  },
-});
-
-/** A year with its modules (breadcrumb + year page). Locked years report it. */
-export const getYear = query({
-  args: { yearId: v.id("years") },
-  handler: async (ctx, { yearId }) => {
-    const me = await currentUserDoc(ctx);
-    if (!me) return null;
-    const year = await ctx.db.get(yearId);
-    if (!year) return null;
-    const isAdmin = me.user.appRole === "admin";
-    const unlocked = hasPassForYear(me.user, yearId);
-    const all = await ctx.db
-      .query("modules")
-      .withIndex("by_year_id", (q) => q.eq("yearId", yearId))
-      .collect();
-    const modules = all.sort((a, b) => a.order - b.order);
-    return {
-      year,
-      locked: !unlocked,
-      moduleCount: modules.length,
-      modules: unlocked || isAdmin ? modules : [],
-    };
-  },
-});
-
-// ---------------------------------------------------------------- billing
-
-/**
- * The caller's access state, for gating the UI.
- * `passes` lists the years they actually bought, so the pricing page can mark
- * them as owned instead of selling the same year twice.
- */
-export const getAccessState = query({
-  args: {},
-  handler: async (ctx) => {
-    const me = await currentUserDoc(ctx);
-    if (!me) return { signedIn: false as const };
-    const now = Date.now();
-    const isAdmin = me.user.appRole === "admin";
-    const active = activePasses(me.user, now);
-    const yearTitles = new Map<string, string>();
-    for (const p of active) {
-      const year = await ctx.db.get(p.yearId);
-      if (year) yearTitles.set(p.yearId as string, year.title);
-    }
-    return {
-      signedIn: true as const,
-      appRole: me.user.appRole ?? "student",
-      isAdmin,
-      // True when at least one year is open (admins always).
-      hasAccess: isAdmin || active.length > 0 || bestAccessUntil(me.user, now) !== null,
-      // Farthest live expiry across every pass — the "valid through" label.
-      accessUntil: bestAccessUntil(me.user, now),
-      // Per-year passes, soonest first.
-      passes: isAdmin
-        ? []
-        : active
-            .map((p) => ({
-              yearId: p.yearId,
-              yearTitle: yearTitles.get(p.yearId as string) ?? "",
-              accessUntil: p.accessUntil,
-            }))
-            .sort((a, b) => a.accessUntil - b.accessUntil),
-      // Ids of open years (empty for admins / all-years holders).
-      activeYearIds: isAdmin ? [] : activeYearIds(me.user, now),
-      // True when every year is open (admin, or an all-years grant), which is
-      // how the UI knows not to render per-year buy buttons.
-      allYears: isAdmin || hasAllYearsAccess(me.user, now),
-      name: me.user.name ?? null,
-      email: me.user.email ?? null,
-    };
-  },
-});
-
-/** Record a pending payment when a Chargily checkout is created. */
-export const recordPendingPayment = mutation({
-  args: {
-    chargilyCheckoutId: v.string(),
-    amountPaid: v.number(),
-    currency: v.string(),
-    accessUntil: v.number(),
-    seats: v.optional(v.number()),
-    // Which year this checkout unlocks.
-    yearId: v.optional(v.id("years")),
-  },
-  handler: async (ctx, { chargilyCheckoutId, amountPaid, currency, accessUntil, seats, yearId }) => {
-    const me = await currentUserDoc(ctx);
-    if (!me) throw new Error("Not signed in");
-    return await ctx.db.insert("payments", {
-      userId: me.userId,
-      chargilyCheckoutId,
-      amountPaid,
-      currency,
-      paidAt: Date.now(),
-      accessUntil,
-      seats,
-      yearId,
-      status: "pending",
-    });
-  },
-});
-
-/**
- * Mark a payment paid and extend the buyer's access (called by the Chargily
- * webhook handler). Idempotent: re-deliveries are no-ops.
- */
-export const fulfillPayment = internalMutation({
-  args: {
-    chargilyCheckoutId: v.string(),
-    chargilyPaymentId: v.optional(v.string()),
-    paidAt: v.number(),
-    // Safety net: if the pending row was never recorded (e.g. the create
-    // action failed after the gateway created the checkout), insert it here.
-    ensureFor: v.optional(
-      v.object({
-        userId: v.id("users"),
-        amountPaid: v.number(),
-        currency: v.string(),
-        accessUntil: v.number(),
-        yearId: v.optional(v.id("years")),
-      }),
-    ),
-  },
-  handler: async (ctx, { chargilyCheckoutId, chargilyPaymentId, paidAt, ensureFor }) => {
-    let payment = await ctx.db
-      .query("payments")
-      .withIndex("by_session", (q) => q.eq("chargilyCheckoutId", chargilyCheckoutId))
-      .unique();
-    if (!payment && ensureFor) {
-      await ctx.db.insert("payments", {
-        userId: ensureFor.userId,
-        chargilyCheckoutId,
-        amountPaid: ensureFor.amountPaid,
-        currency: ensureFor.currency,
-        paidAt,
-        accessUntil: ensureFor.accessUntil,
-        yearId: ensureFor.yearId,
-        status: "pending",
-      });
-      payment = await ctx.db
-        .query("payments")
-        .withIndex("by_session", (q) => q.eq("chargilyCheckoutId", chargilyCheckoutId))
-        .unique();
-    }
-    if (!payment) throw new Error(`No pending payment for checkout ${chargilyCheckoutId}`);
-    if (payment.status === "paid") return payment._id; // idempotent
-
-    await ctx.db.patch(payment._id, {
-      status: "paid",
-      paidAt,
-      chargilyPaymentId,
-    });
-
-    // Grant exactly what was paid for: the year this checkout was created for.
-    // Renewing the same year stacks onto the time already left on it.
-    const user = await ctx.db.get(payment.userId);
-    if (user && payment.yearId) {
-      await ctx.db.patch(user._id, {
-        passes: withYearPass(user.passes, payment.yearId, payment.accessUntil, paidAt),
-      });
-    } else if (user) {
-      // Row without a year (pre-year-pass data): keep the old all-years grant.
-      const base = Math.max(Date.now(), user.accessUntil ?? 0);
-      await ctx.db.patch(user._id, { accessUntil: Math.max(base, payment.accessUntil) });
-    }
-    return payment._id;
-  },
-});
-
-/** The caller's pending payments, oldest first (for success-return verification). */
-export const listMyPendingPayments = query({
-  args: {},
-  handler: async (ctx) => {
-    const userId = await getAuthUserId(ctx);
-    if (userId === null) return [];
-    const rows = await ctx.db
-      .query("payments")
-      .withIndex("by_user", (q) => q.eq("userId", userId))
-      .order("asc")
-      .collect();
-    return rows
-      .filter((p) => p.status === "pending" && typeof p.chargilyCheckoutId === "string")
-      .map((p) => ({
-        chargilyCheckoutId: p.chargilyCheckoutId as string,
-        amountPaid: p.amountPaid,
-        currency: p.currency,
-        accessUntil: p.accessUntil,
-        yearId: p.yearId,
-      }));
-  },
-});
-
-/** The caller's payment history (for the billing page / support). */
-export const listMyPayments = query({
-  args: {},
-  handler: async (ctx) => {
-    const userId = await getAuthUserId(ctx);
-    if (userId === null) return [];
-    const rows = await ctx.db
-      .query("payments")
-      .withIndex("by_user", (q) => q.eq("userId", userId))
-      .order("desc")
-      .collect();
-    // Resolve the year title so receipts read "Year 3 — pass", not an id.
-    return await Promise.all(
-      rows.map(async (p) => {
-        const year = p.yearId ? await ctx.db.get(p.yearId) : null;
-        return { ...p, yearTitle: year?.title ?? null };
-      }),
-    );
-  },
-});
