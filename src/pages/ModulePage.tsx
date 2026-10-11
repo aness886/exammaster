@@ -63,6 +63,14 @@ type TermKind = "year" | "semester" | "trimester" | "custom";
 
 const TERM_KINDS: TermKind[] = ["semester", "trimester", "year", "custom"];
 
+const GRADING_MODE_LABELS = {
+  strict: { short: "correctionStrictShort", help: "correctionStrictHelp" },
+  partial: { short: "correctionPartialShort", help: "correctionPartialHelp" },
+  negative: { short: "correctionNegativeShort", help: "correctionNegativeHelp" },
+  all_or_nothing: { short: "correctionAllOrNothingShort", help: "correctionAllOrNothingHelp" },
+  general: { short: "correctionGeneralShort", help: "correctionGeneralHelp" },
+};
+
 const DEFAULT_SETTINGS: {
   viewMode: "slide" | "list";
   timerEnabled: boolean;
@@ -70,7 +78,7 @@ const DEFAULT_SETTINGS: {
   shuffleOptions: boolean;
   randomCount: number;
   instantFeedback: boolean;
-  gradingMode: "partial";
+  gradingMode: NonNullable<Exam["settings"]>["gradingMode"];
   penalty: number;
   passMark: number;
 } = {
@@ -110,7 +118,7 @@ export default function ModulePage() {
 
   const [createOpen, setCreateOpen] = useState<null | "lecture" | "exam">(null);
   const [title, setTitle] = useState("");
-  
+  const [createKind, setCreateKind] = useState<"lecture" | "exam">("exam");
   const [settingsFor, setSettingsFor] = useState<Exam | null>(null);
   const [settings, setSettings] = useState({ ...DEFAULT_SETTINGS });
   const [pullFor, setPullFor] = useState<Exam | null>(null);
@@ -242,6 +250,7 @@ export default function ModulePage() {
 
   const openCreate = (kind: "lecture" | "exam") => {
     setTitle("");
+    setCreateKind(kind);
     setCreateOpen(kind);
   };
 
@@ -269,8 +278,18 @@ export default function ModulePage() {
           },
         ],
         moduleId: moduleId as Id<"modules">,
-        kind: createOpen,
-        settings: { ...DEFAULT_SETTINGS },
+        kind: createKind,
+        settings: {
+          ...DEFAULT_SETTINGS,
+          gradingMode: settings.gradingMode,
+          viewMode: settings.viewMode,
+          timerEnabled: settings.timerEnabled,
+          shuffleQuestions: settings.shuffleQuestions,
+          shuffleOptions: settings.shuffleOptions,
+          randomCount: settings.randomCount,
+          instantFeedback: settings.instantFeedback,
+          passMark: settings.passMark,
+        },
       });
       setCreateOpen(null);
       navigate(`/edit/${examId}`);
@@ -354,6 +373,10 @@ export default function ModulePage() {
     if (loose.length > 0) out.push({ key: "", title: t.termsNone, items: loose });
     return out;
   };
+
+  const gradingOptions = Object.entries(GRADING_MODE_LABELS).map(
+    ([mode, labels]) => [mode, labels.short, labels.help] as const,
+  );
 
   const ExamRow = ({
     exam,
@@ -447,6 +470,12 @@ export default function ModulePage() {
                   <span className="flex items-center gap-1.5">
                     <Sparkles className="size-3.5" />
                     {t.feedbackInstant}
+                  </span>
+                )}
+                {exam.settings?.gradingMode && exam.settings.gradingMode !== "partial" && (
+                  <span className="flex items-center gap-1.5">
+                    <ClipboardList className="size-3.5" />
+                    {t.correctionAllOrNothingShort}
                   </span>
                 )}
               </div>
@@ -787,9 +816,7 @@ export default function ModulePage() {
             </div>
             <Select
               value={termDraft.kind}
-              onValueChange={(v) =>
-                setTermDraft((d) => ({ ...d, kind: v as TermKind }))
-              }
+              onValueChange={(v) => void setTermDraft((d) => ({ ...d, kind: v as TermKind }))}
             >
               <SelectTrigger className="w-full sm:w-[11rem]">
                 <SelectValue />
@@ -912,7 +939,7 @@ export default function ModulePage() {
       <Dialog open={createOpen !== null} onOpenChange={(o) => !o && setCreateOpen(null)}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>{createOpen === "lecture" ? t.newLecture : t.newExam}</DialogTitle>
+            <DialogTitle>{createKind === "lecture" ? t.newLecture : t.newExam}</DialogTitle>
           </DialogHeader>
           <div className="space-y-3">
             <Input
@@ -945,18 +972,16 @@ export default function ModulePage() {
             <p className="rounded-xl bg-muted/50 px-3 py-2.5 text-xs text-muted-foreground">
               {t.studentSetsTimeHint}
             </p>
-            {(
-              [
-                ["shuffleQuestions", t.shuffleQuestionsLabel],
-                ["shuffleOptions", t.shuffleOptionsLabel],
-                ["instantFeedback", t.instantFeedbackLabel],
-              ] as const
-            ).map(([key, label]) => (
+            {[
+              ["shuffleQuestions", t.shuffleQuestionsLabel, "shuffleQuestions"] as const,
+              ["shuffleOptions", t.shuffleOptionsLabel, "shuffleOptions"] as const,
+              ["instantFeedback", t.instantFeedbackLabel, "instantFeedback"] as const,
+            ].map(([key, label, mapKey]) => (
               <div key={key} className="flex items-center justify-between">
                 <p className="text-sm font-medium">{label}</p>
                 <Switch
-                  checked={settings[key] as boolean}
-                  onCheckedChange={(v) => setSettings((s) => ({ ...s, [key]: v }))}
+                  checked={settings[mapKey] as boolean}
+                  onCheckedChange={(v) => setSettings((s) => ({ ...s, [mapKey]: v }))}
                 />
               </div>
             ))}
@@ -977,12 +1002,33 @@ export default function ModulePage() {
                 className="mt-1"
               />
             </label>
-            <div>
-              <p className="text-sm font-medium">{t.gradingLabel}</p>
-              <p className="mt-1.5 rounded-xl bg-muted/50 px-3 py-2.5 text-xs text-muted-foreground">
-                {t.gradingAutoBody}
-              </p>
-            </div>
+            <fieldset className="border-border rounded-xl px-4 py-3">
+              <legend className="text-sm font-medium">{t.gradingLabel}</legend>
+              <p className="mt-1.5 text-xs text-muted-foreground">{t.gradingHelp}</p>
+              <div className="mt-3 grid gap-2">
+                {gradingOptions.map(([mode, shortKey, helpKey]) => (
+                  <label
+                    key={mode}
+                    className={settings.gradingMode === mode
+                      ? "rounded-lg border-2 border-primary bg-primary/5 px-3 py-2.5"
+                      : "rounded-lg border border-border px-3 py-2.5 hover:bg-accent/40"}
+                  >
+                    <input
+                      type="radio"
+                      name="gradingMode"
+                      value={mode}
+                      checked={settings.gradingMode === mode}
+                      onChange={() =>
+                        setSettings((s) => ({ ...s, gradingMode: mode as (typeof s)["gradingMode"] }))
+                      }
+                      className="sr-only"
+                    />
+                    <div className="font-medium text-sm text-foreground">{shortKey in t ? t[shortKey] : shortKey}</div>
+                    <p className="mt-0.5 text-xs text-muted-foreground">{helpKey in t ? t[helpKey] : helpKey}</p>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
             <label className="block text-sm font-medium text-muted-foreground">
               {t.passMarkLabel}
               <Input
