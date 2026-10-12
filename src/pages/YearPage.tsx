@@ -1,11 +1,29 @@
 import { useMutation, useQuery } from "convex/react";
 import { motion } from "framer-motion";
-import { toast } from "sonner";
 import { api } from "@/convex/_generated/api";
-import type { Id } from "@/convex/_generated/dataModel";
+import type { Doc, Id } from "@/convex/_generated/dataModel";
+import { toast } from "sonner";
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
+import { Switch } from "@/components/ui/switch";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -16,48 +34,164 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { useI18n, interpolate } from "@/i18n/i18n";
 import { useAccess } from "@/hooks/use-access";
 import { AppShell, PageTitle } from "@/components/AppShell";
-import { EmptyShelfArt, EmptyState, LockArt } from "@/components/Illustrations";
+import { AnswerSheetArt, EmptyShelfArt, EmptyState } from "@/components/Illustrations";
 import {
   BookOpen,
-  ChevronRight,
+  CalendarRange,
+  ClipboardList,
+  Copy,
+  CopyPlus,
   GripVertical,
-  Layers,
-  Lock,
-  Pencil,
+  List,
   Plus,
+  Settings2,
+  Shuffle,
+  Sparkles,
+  Timer,
   Trash2,
+  X,
 } from "lucide-react";
 import { useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
 
-export default function YearPage() {
-  const { yearId } = useParams<{ yearId: string }>();
+type Exam = Doc<"exams">;
+type Term = Doc<"terms">;
+/** How a module is split: over a year, by semester, by trimester or custom. */
+type TermKind = "year" | "semester" | "trimester" | "custom";
+
+const TERM_KINDS: TermKind[] = ["semester", "trimester", "year", "custom"];
+
+const GRADING_MODE_LABELS = {
+  strict: { short: "correctionStrictShort", help: "correctionStrictHelp" },
+  partial: { short: "correctionPartialShort", help: "correctionPartialHelp" },
+  negative: { short: "correctionNegativeShort", help: "correctionNegativeHelp" },
+  all_or_nothing: { short: "correctionAllOrNothingShort", help: "correctionAllOrNothingHelp" },
+  general: { short: "correctionGeneralShort", help: "correctionGeneralHelp" },
+};
+
+const DEFAULT_SETTINGS: {
+  viewMode: "slide" | "list";
+  timerEnabled: boolean;
+  shuffleQuestions: boolean;
+  shuffleOptions: boolean;
+  randomCount: number;
+  instantFeedback: boolean;
+  gradingMode: NonNullable<Exam["settings"]>["gradingMode"];
+  penalty: number;
+  passMark: number;
+} = {
+  viewMode: "slide",
+  timerEnabled: true,
+  shuffleQuestions: false,
+  shuffleOptions: false,
+  randomCount: 0,
+  instantFeedback: false,
+  gradingMode: "partial",
+  penalty: 0,
+  passMark: 10,
+};
+
+export default function ModulePage() {
+  const { moduleId } = useParams<{ moduleId: string }>();
+  const navigate = useNavigate();
   const { t } = useI18n();
   const { isAdmin } = useAccess();
   const data = useQuery(
-    api.exams.getYear,
-    yearId ? { yearId: yearId as Id<"years"> } : "skip",
+    api.exams.getModule,
+    moduleId ? { moduleId: moduleId as Id<"modules"> } : "skip",
   );
-  const createModule = useMutation(api.exams.createModule);
-  const renameModule = useMutation(api.exams.renameModule);
-  const removeModule = useMutation(api.exams.removeModule);
-  const reorderModules = useMutation(api.content.reorderModules);
+  const createExam = useMutation(api.exams.createExam);
+  const updateSettings = useMutation(api.exams.updateExamSettings);
+  const createFromLectures = useMutation(api.exams.createExamFromLectures);
+  const trashExam = useMutation(api.exams.trashExam);
+  const reorderExams = useMutation(api.content.reorderExams);
+  const duplicateExam = useMutation(api.content.duplicateExam);
+  const duplicateModule = useMutation(api.content.duplicateModule);
+  const copyTo = useMutation(api.content.copyQuestionsToExam);
+  const createTerm = useMutation(api.exams.createTerm);
+  const updateTerm = useMutation(api.exams.updateTerm);
+  const removeTerm = useMutation(api.exams.removeTerm);
+  const setExamTerm = useMutation(api.exams.setExamTerm);
+  const allExams = useQuery(api.exams.listExams, isAdmin ? undefined : "skip");
 
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [editingId, setEditingId] = useState<Id<"modules"> | null>(null);
-  const [name, setName] = useState("");
-  const [deleteId, setDeleteId] = useState<Id<"modules"> | null>(null);
+  const [createOpen, setCreateOpen] = useState<null | "lecture" | "exam">(null);
+  const [title, setTitle] = useState("");
+  const [createKind, setCreateKind] = useState<"lecture" | "exam">("exam");
+  const [settingsFor, setSettingsFor] = useState<Exam | null>(null);
+  const [settings, setSettings] = useState({ ...DEFAULT_SETTINGS });
+  const [pullFor, setPullFor] = useState<Exam | null>(null);
+  const [pullMode, setPullMode] = useState<"manual" | "random">("random");
+  const [perLecture, setPerLecture] = useState(2);
+  const [deleteId, setDeleteId] = useState<string | null>(null);
   const [dragId, setDragId] = useState<string | null>(null);
+  const [copyFor, setCopyFor] = useState<Exam | null>(null);
+  const [copyTarget, setCopyTarget] = useState<string>("");
+  const [termsOpen, setTermsOpen] = useState(false);
+  const [termDraft, setTermDraft] = useState<{ title: string; kind: TermKind }>({
+    title: "",
+    kind: "semester",
+  });
+  const [termEdit, setTermEdit] = useState<Record<string, string>>({});
+  const [deleteTermId, setDeleteTermId] = useState<string | null>(null);
+
+  const moveRow = async (list: Doc<"exams">[], fromId: string, toId: string) => {
+    if (fromId === toId) return;
+    const ids = list.map((e) => e._id as string);
+    const from = ids.indexOf(fromId);
+    const to = ids.indexOf(toId);
+    if (from < 0 || to < 0) return;
+    const next = [...ids];
+    next.splice(to, 0, ...next.splice(from, 1));
+    try {
+      await reorderExams({
+        moduleId: moduleId as Id<"modules">,
+        orderedIds: next as Id<"exams">[],
+      });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const runDuplicateExam = async (exam: Exam) => {
+    try {
+      const id = await duplicateExam({ examId: exam._id, title: `${exam.title} (copy)` });
+      toast.success(t.duplicated);
+      navigate(`/edit/${id}`);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const runDuplicateModule = async () => {
+    if (!moduleId) return;
+    try {
+      const id = await duplicateModule({ moduleId: moduleId as Id<"modules"> });
+      toast.success(t.duplicated);
+      navigate(`/module/${id}`);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const runCopyTo = async () => {
+    if (!copyFor || !copyTarget) return;
+    try {
+      const added = await copyTo({
+        sourceExamId: copyFor._id,
+        targetExamId: copyTarget as Id<"exams">,
+        questionIds: [],
+        all: true,
+      });
+      toast.success(interpolate(t.copiedN, { n: added }));
+      setCopyFor(null);
+      setCopyTarget("");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+    }
+  };
 
   if (data === undefined) {
     return (
@@ -77,215 +211,237 @@ export default function YearPage() {
     );
   }
 
-  const openNew = () => {
-    setEditingId(null);
-    setName("");
-    setDialogOpen(true);
-  };
-  const openEdit = (m: { _id: Id<"modules">; title: string }) => {
-    setEditingId(m._id);
-    setName(m.title);
-    setDialogOpen(true);
-  };
-  const submit = async () => {
-    if (!name.trim() || !yearId) return;
+  const runCreateTerm = async (title: string, kind: TermKind) => {
+    if (!moduleId || !title.trim()) return;
     try {
-      if (editingId) {
-        await renameModule({ moduleId: editingId, title: name });
-      } else {
-        await createModule({ yearId: yearId as Id<"years">, title: name });
-      }
-      setDialogOpen(false);
+      await createTerm({ moduleId: moduleId as Id<"modules">, title: title.trim() });
+      toast.success(t.termAdded);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : String(err));
     }
   };
 
+  const runUpdateTerm = async (termId: string, patch: { title?: string; kind?: TermKind }) => {
+    try {
+      await updateTerm({ termId: termId as Id<"terms">, ...patch });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const runSetExamTerm = async (examId: string, termId: string | null) => {
+    try {
+      await setExamTerm({
+        examId: examId as Id<"exams">,
+        termId: termId as Id<"terms">,
+      });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const runRemoveTerm = async (termId: string) => {
+    try {
+      await removeTerm({ termId: termId as Id<"terms"> });
+      toast.success(t.termDeleted);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const openCreate = (kind: "lecture" | "exam") => {
+    setTitle("");
+    setCreateKind(kind);
+    setCreateOpen(kind);
+  };
+
+  const submitCreate = async () => {
+    if (!title.trim() || !moduleId || !createOpen) return;
+    try {
+      const examId = await createExam({
+        title: title.trim(),
+        durationMinutes: 60,
+        questionCount: 1,
+        settings: {
+          ...DEFAULT_SETTINGS,
+          gradingMode: settings.gradingMode,
+          viewMode: settings.viewMode,
+          timerEnabled: settings.timerEnabled,
+          shuffleQuestions: settings.shuffleQuestions,
+          shuffleOptions: settings.shuffleOptions,
+          randomCount: settings.randomCount,
+          instantFeedback: settings.instantFeedback,
+          passMark: settings.passMark,
+        },
+      });
+      setCreateOpen(null);
+      navigate(`/edit/${examId}`);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const openSettings = (exam: Exam) => {
+    const merged = { ...DEFAULT_SETTINGS };
+    if (exam.settings) {
+      for (const [k, v] of Object.entries(exam.settings)) {
+        if (v !== undefined) (merged as Record<string, unknown>)[k] = v;
+      }
+    }
+    setSettings(merged);
+    setSettingsFor(exam);
+  };
+
+  const submitSettings = async () => {
+    if (!settingsFor) return;
+    try {
+      await updateSettings({
+        examId: settingsFor._id,
+        settings,
+        sections: [],
+      });
+      toast.success(t.settingsSaved);
+      setSettingsFor(null);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const submitPull = async () => {
+    if (!pullFor || !moduleId) return;
+    if (!createFromLectures) return;
+    try {
+      const examId = await createFromLectures({
+        moduleId: moduleId as Id<"modules">,
+        title: pullFor.title || t.newExam,
+        durationMinutes: 60,
+        kind: "exam",
+        perLecture: pullMode === "random" ? perLecture : undefined,
+      });
+      setPullFor(null);
+      navigate(`/edit/${examId}`);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const examList = data.exams;
+  const lectureList = data.lectures;
+  const terms: Term[] = data.terms ?? [];
+  const termById = new Map(terms.map((term) => [term._id as string, term]));
+
   return (
-    <AppShell crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: data.year.title }]}>
+    <AppShell
+      width="max-w-5xl"
+      crumbs={[
+        { label: t.dashboardShort, to: "/dashboard" },
+        ...(data.year ? [{ label: data.year.title, to: `/year/${data.module.yearId}` }] : []),
+        { label: data.module.title },
+      ]}
+    >
       <PageTitle
-        icon={<Layers className="size-5" />}
-        title={data.year.title}
-        subtitle={interpolate(t.modulesCount, { n: data.moduleCount })}
+        icon={<BookOpen className="size-5" />}
+        title={data.module.title}
+        subtitle={`${interpolate(t.lecturesCount, { n: lectureList.length })} · ${interpolate(
+          t.examsCount,
+          { n: examList.length },
+        )}`}
         actions={
           isAdmin ? (
-            <Button onClick={openNew} className="gap-2">
-              <Plus className="size-4" />
-              {t.addModule}
-            </Button>
-          ) : undefined
+            <div className="flex flex-wrap gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => openCreate("lecture")}
+                className="gap-2"
+              >
+                <Plus className="size-4" />
+                {t.addLecture}
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => openCreate("exam")}
+                className="gap-2"
+              >
+                <Plus className="size-4" />
+                {t.addExam}
+              </Button>
+            </div>
+          ) : null
         }
       />
 
-      {data.locked && !isAdmin ? (
-        // Nothing of the year is revealed until it is bought: just the offer.
-        <div className="mt-8">
-          <EmptyState
-            art={<LockArt className="w-full" />}
-            title={t.yearLockedTitle}
-            body={t.yearLockedBody}
-            action={
-              <Button asChild className="h-11 gap-2 px-6">
-                <Link to="/pricing">
-                  <Lock className="size-4" />
-                  {t.buyYearPass}
-                </Link>
+      <div className="mt-6 space-y-8">
+        <section aria-labelledby="terms-heading">
+          <div className="flex items-center justify-between">
+            <h2 id="terms-heading" className="text-lg font-semibold">
+              {t.terms}
+            </h2>
+            {isAdmin && (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  setTermDraft({ title: "", kind: "semester" });
+                  setTermsOpen(true);
+                }}
+                className="gap-2"
+              >
+                <Plus className="size-4" />
+                {t.addTerm}
               </Button>
-            }
-          />
-        </div>
-      ) : data.modules.length === 0 ? (
-        <div className="mt-8">
-          <EmptyState
-            art={<EmptyShelfArt className="w-full" />}
-            title={t.emptyModulesTitle}
-            body={isAdmin ? t.emptyModulesBodyAdmin : t.noModulesBody}
-            action={
-              isAdmin ? (
-                <Button onClick={openNew} className="gap-2">
-                  <Plus className="size-4" />
-                  {t.addModule}
-                </Button>
-              ) : undefined
-            }
-          />
-        </div>
-      ) : (
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {data.modules.map((m, i) => (
-            <motion.div
-              key={m._id}
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: Math.min(i, 8) * 0.05 }}
-              draggable={isAdmin}
-              onDragStart={() => setDragId(m._id as string)}
-              onDragOver={(e) => e.preventDefault()}
-              onDrop={async () => {
-                if (dragId && dragId !== (m._id as string) && yearId) {
-                  const ids = data.modules.map((x) => x._id as string);
-                  const from = ids.indexOf(dragId);
-                  const next = [...ids];
-                  next.splice(i, 0, ...next.splice(from, 1));
-                  try {
-                    await reorderModules({
-                      yearId: yearId as Id<"years">,
-                      orderedIds: next as Id<"modules">[],
-                    });
-                  } catch (err) {
-                    toast.error(err instanceof Error ? err.message : String(err));
-                  }
-                }
-                setDragId(null);
-              }}
-              onDragEnd={() => setDragId(null)}
-              className={dragId === m._id ? "opacity-60" : undefined}
-            >
-              <Card className="card-lift group relative overflow-hidden py-0">
+            )}
+          </div>
+
+          {terms.length === 0 ? (
+            <p className="text-sm text-muted-foreground">{t.noTerms}</p>
+          ) : (
+            <div className="mt-4 space-y-3">
+              {terms.map((term) => (
                 <div
-                  aria-hidden
-                  className="pointer-events-none absolute -end-12 -top-12 size-40 rounded-full bg-chart-4/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
-                />
-                <CardContent className="relative py-5">                    <Link to={`/module/${m._id}`} className="flex items-start gap-3.5">
-                      {isAdmin && (
-                        <GripVertical
-                          className="mt-3 size-4 shrink-0 cursor-grab text-muted-foreground/50"
-                          aria-label={t.dragToReorder}
-                        />
-                      )}
-                      <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/18 to-chart-4/10 text-primary ring-1 ring-inset ring-foreground/10">
-                      <BookOpen className="size-5" />
+                  key={term._id}
+                  className="flex items-center justify-between gap-3 rounded-xl border border-border/70 px-4 py-3"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="text-sm font-medium">{term.title}</span>
+                    <span className="text-xs text-muted-foreground">
+                      {t.kindSingular(term.kind)}
                     </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="font-bold leading-snug transition-colors group-hover:text-primary">
-                        {m.title}
-                      </p>
-                      <p className="mt-1 text-sm text-muted-foreground">{t.modules}</p>
-                    </div>
-                    <ChevronRight className="mt-3 size-4 shrink-0 text-muted-foreground/50 transition-transform duration-300 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
-                  </Link>
-                  {isAdmin && (
-                    <div className="mt-4 flex gap-1 border-t border-border/60 pt-3">
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="h-7 gap-1 px-2 text-xs text-muted-foreground"
-                        onClick={() => openEdit(m)}
-                      >
-                        <Pencil className="size-3" />
-                        {t.rename}
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-destructive"
-                        onClick={() => setDeleteId(m._id)}
-                      >
-                        <Trash2 className="size-3" />
-                        {t.delete}
-                      </Button>
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
-        </div>
-      )}
-
-      {/* Create / rename module dialog */}
-      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle>{editingId ? t.renameYear : t.addModule}</DialogTitle>
-          </DialogHeader>
-          <Input
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder={t.moduleNamePlaceholder}
-            autoFocus
-            onKeyDown={(e) => {
-              if (e.key === "Enter") void submit();
-            }}
-          />
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setDialogOpen(false)}>
-              {t.cancel}
-            </Button>
-            <Button onClick={() => void submit()} disabled={!name.trim()}>
-              {editingId ? t.rename : t.create}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-
-      {/* Delete module confirm */}
-      <AlertDialog open={!!deleteId} onOpenChange={(open) => !open && setDeleteId(null)}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t.deleteModuleQ}</AlertDialogTitle>
-            <AlertDialogDescription>{t.deleteModuleBody}</AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>{t.cancel}</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={async () => {
-                if (!deleteId) return;
-                try {
-                  await removeModule({ moduleId: deleteId });
-                  toast.success(t.moduleDeleted);
-                } catch (err) {
-                  toast.error(err instanceof Error ? err.message : String(err));
-                }
-                setDeleteId(null);
-              }}
-              className="bg-destructive text-white hover:bg-destructive/90"
-            >
-              {t.delete}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+                  </div>
+                  <div className="flex shrink-0 gap-1.5">
+                    {isAdmin && (
+                      <>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="h-7 gap-1 px-2 text-xs"
+                          onClick={() => {
+                            setTermEdit((prev) => ({ ...prev, [term._id]: term.title }));
+                            setTermsOpen(true);
+                          }}
+                        >
+                          <Pencil className="size-3" />
+                          {t.rename}
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="h-7 gap-1 px-2 text-xs text-destructive"
+                          onClick={() => runRemoveTerm(term._id)}
+                        >
+                          <Trash2 className="size-3" />
+                          {t.delete}
+                        </Button>
+                      </>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      </div>
     </AppShell>
   );
 }
