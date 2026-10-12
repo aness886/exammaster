@@ -1,8 +1,14 @@
 import { getAuthUserId } from "@convex-dev/auth/server";
 import type { Auth } from "convex/server";
-import { query, mutation, internalMutation, internalQuery } from "._/generated/server";
+import {
+  query,
+  mutation,
+  internalMutation,
+  internalQuery,
+  action,
+} from "./_generated/server";
 import { v } from "convex/values";
-import type { Doc, Id } from "._/generated/dataModel";
+import type { Doc, Id } from "./_generated/dataModel";
 import {
   activePasses,
   activeYearIds,
@@ -503,7 +509,7 @@ export const startAttempt = mutation({
     const RESUME_WINDOW_MS = 2 * 60_000;
     const sameSetup =
       (existing?.viewMode ?? "slide") === chosenView &&
-      (existing?.timeMode ?? "countdown") === chosenTime;
+      (existing?.timeMode ?? "stopwatch") === chosenTime;
     const ungraded =
       existing !== null &&
       existing !== undefined &&
