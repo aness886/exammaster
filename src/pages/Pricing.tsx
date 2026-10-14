@@ -33,7 +33,7 @@ export default function Pricing() {
   const { t, locale } = useI18n();
   const createCheckout = useAction(api.payments.createCheckoutSession);
   const tiers = useQuery(api.payments.getPricingTiers);
-  const years = useQuery(api.exams.listYears);
+  const years = useQuery(api.quality.listYears);
 
   const [groupOpen, setGroupOpen] = useState(false);
   const [seats, setSeats] = useState(10);

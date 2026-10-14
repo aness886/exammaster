@@ -17,7 +17,7 @@ import { Link, useSearchParams } from "react-router";
 export default function Billing() {
   const access = useAccess();
   const { t, locale } = useI18n();
-  const payments = useQuery(api.exams.listMyPayments);
+  const payments = useQuery(api.quality.listMyPayments);
   const fulfill = useAction(api.payments.verifyLatestPendingCheckout);
   const [searchParams, setSearchParams] = useSearchParams();
   const paid = searchParams.get("paid") === "1";

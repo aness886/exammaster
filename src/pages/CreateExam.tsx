@@ -63,7 +63,7 @@ type GradingMode = keyof typeof GRADING_MODE_LABELS;
 export default function CreateExam() {
   const { t } = useI18n();
   const navigate = useNavigate();
-  const createExam = useMutation(api.exams.createExam);
+  const createExam = useMutation(api.quality.createExam);
 
   const [title, setTitle] = useState("");
   const [subject, setSubject] = useState("");
@@ -89,10 +89,12 @@ export default function CreateExam() {
   const [sheetHasHeader, setSheetHasHeader] = useState(true);
 
   const [gradingMode, setGradingMode] = useState<GradingMode>("partial");
+  const [penalty, setPenalty] = useState("1");
+  const [passMark, setPassMark] = useState("10");
   const gradingHelpText = GRADING_MODE_LABELS[gradingMode]?.help;
   const gradingShortLabel = GRADING_MODE_LABELS[gradingMode]?.short;
-  const gradingOptions = Object.entries(GRADING_MODE_LABELS).map(
-    ([mode, labels]) => [mode, labels.short, labels.help] as const,
+  const gradingOptions = (Object.keys(GRADING_MODE_LABELS) as GradingMode[]).map(
+    (mode) => [mode, GRADING_MODE_LABELS[mode].short, GRADING_MODE_LABELS[mode].help] as const,
   );
 
   const applyParsed = (text: string) => {
@@ -200,7 +202,14 @@ export default function CreateExam() {
           shuffleOptions: false,
           randomCount: 0,
           instantFeedback: false,
-          passMark: 10,
+          penalty:
+            Number.isFinite(Number(penalty)) && Number(penalty) >= 0
+              ? Number(penalty)
+              : 1,
+          passMark:
+            Number.isFinite(Number(passMark)) && Number(passMark) >= 0
+              ? Number(passMark)
+              : 10,
         },
       });
       navigate(`/exam/${examId}`);
@@ -665,6 +674,34 @@ export default function CreateExam() {
                 <p className="mt-0.5 text-xs text-muted-foreground">{help}</p>
               </button>
             ))}
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <Label htmlFor="create-penalty">{t.correctionPenaltyLabel}</Label>
+              <Input
+                id="create-penalty"
+                type="number"
+                min={0}
+                step={0.25}
+                value={penalty}
+                onChange={(e) => setPenalty(e.target.value)}
+                className="mt-1"
+              />
+              <p className="mt-1 text-xs text-muted-foreground">{t.correctionPenaltyHelp}</p>
+            </div>
+            <div>
+              <Label htmlFor="create-passmark">{t.passMarkLabel}</Label>
+              <Input
+                id="create-passmark"
+                type="number"
+                min={0}
+                max={20}
+                step={1}
+                value={passMark}
+                onChange={(e) => setPassMark(e.target.value)}
+                className="mt-1"
+              />
+            </div>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setGradingPickerOpen(false)}>

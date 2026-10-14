@@ -1,22 +1,12 @@
 import { useMutation, useQuery } from "convex/react";
-import { motion } from "framer-motion";
-import { api } from "@/convex/_generated/api";
-import type { Doc, Id } from "@/convex/_generated/dataModel";
+import { useState } from "react";
+import { Link } from "react-router";
 import { toast } from "sonner";
-
-type GradingMode = "strict" | "partial" | "negative" | "all_or_nothing" | "general";
+import { api } from "@/convex/_generated/api";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { Switch } from "@/components/ui/switch";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import {
   Dialog,
   DialogContent,
@@ -25,424 +15,127 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
+import { AppShell, PageTitle } from "@/components/AppShell";
+import { EmptyShelfArt, EmptyState } from "@/components/Illustrations";
 import { useI18n, interpolate } from "@/i18n/i18n";
 import { useAccess } from "@/hooks/use-access";
-import { AppShell, PageTitle } from "@/components/AppShell";
-import { AnswerSheetArt, EmptyShelfArt, EmptyState } from "@/components/Illustrations";
-import {
-  BookOpen,
-  CalendarRange,
-  ClipboardList,
-  Copy,
-  CopyPlus,
-  GripVertical,
-  List,
-  Plus,
-  Settings2,
-  Shuffle,
-  Sparkles,
-  Timer,
-  Trash2,
-  X,
-} from "lucide-react";
-import { useState } from "react";
-import { Link, useNavigate, useParams } from "react-router";
+import { ChevronRight, GraduationCap, Lock, Plus } from "lucide-react";
 
-type Exam = Doc<"exams">;
-type Term = Doc<"terms">;
-/** How a module is split: over a year, by semester, by trimester or custom. */
-type TermKind = "year" | "semester" | "trimester" | "custom";
-
-const TERM_KINDS: TermKind[] = ["semester", "trimester", "year", "custom"];
-
-const GRADING_MODE_LABELS = {
-  strict: { short: "correctionStrictShort", help: "correctionStrictHelp" },
-  partial: { short: "correctionPartialShort", help: "correctionPartialHelp" },
-  negative: { short: "correctionNegativeShort", help: "correctionNegativeHelp" },
-  all_or_nothing: { short: "correctionAllOrNothingShort", help: "correctionAllOrNothingHelp" },
-  general: { short: "correctionGeneralShort", help: "correctionGeneralHelp" },
-};
-
-const DEFAULT_SETTINGS: {
-  viewMode: "slide" | "list";
-  timerEnabled: boolean;
-  shuffleQuestions: boolean;
-  shuffleOptions: boolean;
-  randomCount: number;
-  instantFeedback: boolean;
-  gradingMode: NonNullable<Exam["settings"]>["gradingMode"];
-  penalty: number;
-  passMark: number;
-} = {
-  viewMode: "slide",
-  timerEnabled: true,
-  shuffleQuestions: false,
-  shuffleOptions: false,
-  randomCount: 0,
-  instantFeedback: false,
-  gradingMode: "partial",
-  penalty: 0,
-  passMark: 10,
-};
-
-export default function ModulePage() {
-  const { moduleId } = useParams<{ moduleId: string }>();
-  const navigate = useNavigate();
+/**
+ * The signed-in home screen: every university year with its lock state, each
+ * leading into /year/:yearId and from there into /module/:moduleId.
+ */
+export default function Dashboard() {
   const { t } = useI18n();
   const { isAdmin } = useAccess();
-  const data = useQuery(
-    api.exams.getModule,
-    moduleId ? { moduleId: moduleId as Id<"modules"> } : "skip",
-  );
-  const createExam = useMutation(api.exams.createExam);
-  const updateSettings = useMutation(api.exams.updateExamSettings);
-  const createFromLectures = useMutation(api.exams.createExamFromLectures);
-  const trashExam = useMutation(api.exams.trashExam);
-  const reorderExams = useMutation(api.content.reorderExams);
-  const duplicateExam = useMutation(api.content.duplicateExam);
-  const duplicateModule = useMutation(api.content.duplicateModule);
-  const copyTo = useMutation(api.content.copyQuestionsToExam);
-  const createTerm = useMutation(api.exams.createTerm);
-  const updateTerm = useMutation(api.exams.updateTerm);
-  const removeTerm = useMutation(api.exams.removeTerm);
-  const setExamTerm = useMutation(api.exams.setExamTerm);
-  const allExams = useQuery(api.exams.listExams, isAdmin ? undefined : "skip");
+  const years = useQuery(api.quality.listYears);
+  const createYear = useMutation(api.quality.createYear);
 
-  const [createOpen, setCreateOpen] = useState<null | "lecture" | "exam">(null);
+  const [addOpen, setAddOpen] = useState(false);
   const [title, setTitle] = useState("");
-  const [createKind, setCreateKind] = useState<"lecture" | "exam">("exam");
-  const [settingsFor, setSettingsFor] = useState<Exam | null>(null);
-  const [settings, setSettings] = useState({ ...DEFAULT_SETTINGS });
-  const [pullFor, setPullFor] = useState<Exam | null>(null);
-  const [pullMode, setPullMode] = useState<"manual" | "random">("random");
-  const [perLecture, setPerLecture] = useState(2);
-  const [deleteId, setDeleteId] = useState<string | null>(null);
-  const [dragId, setDragId] = useState<string | null>(null);
-  const [copyFor, setCopyFor] = useState<Exam | null>(null);
-  const [copyTarget, setCopyTarget] = useState<string>("");
-  const [termsOpen, setTermsOpen] = useState(false);
-  const [termDraft, setTermDraft] = useState<{ title: string; kind: TermKind }>({
-    title: "",
-    kind: "semester",
-  });
-  const [termEdit, setTermEdit] = useState<Record<string, string>>({});
-  const [deleteTermId, setDeleteTermId] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
 
-  const moveRow = async (list: Doc<"exams">[], fromId: string, toId: string) => {
-    if (fromId === toId) return;
-    const ids = list.map((e) => e._id as string);
-    const from = ids.indexOf(fromId);
-    const to = ids.indexOf(toId);
-    if (from < 0 || to < 0) return;
-    const next = [...ids];
-    next.splice(to, 0, ...next.splice(from, 1));
+  const submitAdd = async () => {
+    if (!title.trim()) return;
+    setSaving(true);
     try {
-      await reorderExams({
-        moduleId: moduleId as Id<"modules">,
-        orderedIds: next as Id<"exams">[],
-      });
+      await createYear({ title: title.trim() });
+      toast.success(t.yearAdded);
+      setTitle("");
+      setAddOpen(false);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : String(err));
+    } finally {
+      setSaving(false);
     }
   };
 
-  const runDuplicateExam = async (exam: Exam) => {
-    try {
-      const id = await duplicateExam({ examId: exam._id, title: `${exam.title} (copy)` });
-      toast.success(t.duplicated);
-      navigate(`/edit/${id}`);
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : String(err));
-    }
-  };
-
-  const runDuplicateModule = async () => {
-    if (!moduleId) return;
-    try {
-      const id = await duplicateModule({ moduleId: moduleId as Id<"modules"> });
-      toast.success(t.duplicated);
-      navigate(`/module/${id}`);
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : String(err));
-    }
-  };
-
-  const runCopyTo = async () => {
-    if (!copyFor || !copyTarget) return;
-    try {
-      const added = await copyTo({
-        sourceExamId: copyFor._id,
-        targetExamId: copyTarget as Id<"exams">,
-        questionIds: [],
-        all: true,
-      });
-      toast.success(interpolate(t.copiedN, { n: added }));
-      setCopyFor(null);
-      setCopyTarget("");
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : String(err));
-    }
-  };
-
-  if (data === undefined) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-background">
-        <p className="text-sm text-muted-foreground">{t.loading}</p>
-      </div>
-    );
-  }
-  if (!data) {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-6 text-center">
-        <h1 className="text-2xl font-bold">{t.examNotFound}</h1>
-        <Button asChild variant="outline">
-          <Link to="/dashboard">{t.backToDashboard}</Link>
-        </Button>
-      </div>
-    );
-  }
-
-  const runCreateTerm = async (title: string, kind: TermKind) => {
-    if (!moduleId || !title.trim()) return;
-    try {
-      await createTerm({ moduleId: moduleId as Id<"modules">, title: title.trim() });
-      toast.success(t.termAdded);
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : String(err));
-    }
-  };
-
-  const runUpdateTerm = async (termId: string, patch: { title?: string; kind?: TermKind }) => {
-    try {
-      await updateTerm({ termId: termId as Id<"terms">, ...patch });
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : String(err));
-    }
-  };
-
-  const runSetExamTerm = async (examId: string, termId: string | null) => {
-    try {
-      await setExamTerm({
-        examId: examId as Id<"exams">,
-        termId: termId as Id<"terms">,
-      });
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : String(err));
-    }
-  };
-
-  const runRemoveTerm = async (termId: string) => {
-    try {
-      await removeTerm({ termId: termId as Id<"terms"> });
-      toast.success(t.termDeleted);
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : String(err));
-    }
-  };
-
-  const openCreate = (kind: "lecture" | "exam") => {
-    setTitle("");
-    setCreateKind(kind);
-    setCreateOpen(kind);
-  };
-
-  const submitCreate = async () => {
-    if (!title.trim() || !moduleId || !createOpen) return;
-    try {
-      const examId = await createExam({
-        title: title.trim(),
-        durationMinutes: 60,
-        questionCount: 1,
-        settings: {
-          ...DEFAULT_SETTINGS,
-          gradingMode: settings.gradingMode,
-          viewMode: settings.viewMode,
-          timerEnabled: settings.timerEnabled,
-          shuffleQuestions: settings.shuffleQuestions,
-          shuffleOptions: settings.shuffleOptions,
-          randomCount: settings.randomCount,
-          instantFeedback: settings.instantFeedback,
-          passMark: settings.passMark,
-        },
-      });
-      setCreateOpen(null);
-      navigate(`/edit/${examId}`);
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : String(err));
-    }
-  };
-
-  const openSettings = (exam: Exam) => {
-    const merged = { ...DEFAULT_SETTINGS };
-    if (exam.settings) {
-      for (const [k, v] of Object.entries(exam.settings)) {
-        if (v !== undefined) (merged as Record<string, unknown>)[k] = v;
-      }
-    }
-    setSettings(merged);
-    setSettingsFor(exam);
-  };
-
-  const submitSettings = async () => {
-    if (!settingsFor) return;
-    try {
-      await updateSettings({
-        examId: settingsFor._id,
-        settings,
-        sections: [],
-      });
-      toast.success(t.settingsSaved);
-      setSettingsFor(null);
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : String(err));
-    }
-  };
-
-  const submitPull = async () => {
-    if (!pullFor || !moduleId) return;
-    if (!createFromLectures) return;
-    try {
-      const examId = await createFromLectures({
-        moduleId: moduleId as Id<"modules">,
-        title: pullFor.title || t.newExam,
-        durationMinutes: 60,
-        kind: "exam",
-        perLecture: pullMode === "random" ? perLecture : undefined,
-      });
-      setPullFor(null);
-      navigate(`/edit/${examId}`);
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : String(err));
-    }
-  };
-
-  const examList = data.exams;
-  const lectureList = data.lectures;
-  const terms: Term[] = data.terms ?? [];
-  const termById = new Map(terms.map((term) => [term._id as string, term]));
+  const addYearButton = (
+    <Button size="sm" className="gap-2" onClick={() => setAddOpen(true)}>
+      <Plus className="size-4" />
+      {t.addYear}
+    </Button>
+  );
 
   return (
-    <AppShell
-      width="max-w-5xl"
-      crumbs={[
-        { label: t.dashboardShort, to: "/dashboard" },
-        ...(data.year ? [{ label: data.year.title, to: `/year/${data.module.yearId}` }] : []),
-        { label: data.module.title },
-      ]}
-    >
+    <AppShell width="max-w-5xl" crumbs={[{ label: t.dashboardShort }]}>
       <PageTitle
-        icon={<BookOpen className="size-5" />}
-        title={data.module.title}
-        subtitle={`${interpolate(t.lecturesCount, { n: lectureList.length })} · ${interpolate(
-          t.examsCount,
-          { n: examList.length },
-        )}`}
-        actions={
-          isAdmin ? (
-            <div className="flex flex-wrap gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => openCreate("lecture")}
-                className="gap-2"
-              >
-                <Plus className="size-4" />
-                {t.addLecture}
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => openCreate("exam")}
-                className="gap-2"
-              >
-                <Plus className="size-4" />
-                {t.addExam}
-              </Button>
-            </div>
-          ) : null
-        }
+        icon={<GraduationCap className="size-5" />}
+        title={t.yearsTitle}
+        subtitle={t.pickYear}
+        actions={isAdmin ? addYearButton : null}
       />
 
-      <div className="mt-6 space-y-8">
-        <section aria-labelledby="terms-heading">
-          <div className="flex items-center justify-between">
-            <h2 id="terms-heading" className="text-lg font-semibold">
-              {t.terms}
-            </h2>
-            {isAdmin && (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => {
-                  setTermDraft({ title: "", kind: "semester" });
-                  setTermsOpen(true);
-                }}
-                className="gap-2"
-              >
-                <Plus className="size-4" />
-                {t.addTerm}
-              </Button>
-            )}
-          </div>
-
-          {terms.length === 0 ? (
-            <p className="text-sm text-muted-foreground">{t.noTerms}</p>
-          ) : (
-            <div className="mt-4 space-y-3">
-              {terms.map((term) => (
-                <div
-                  key={term._id}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-border/70 px-4 py-3"
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="text-sm font-medium">{term.title}</span>
-                    <span className="text-xs text-muted-foreground">
-                      {t.kindSingular(term.kind)}
-                    </span>
-                  </div>
-                  <div className="flex shrink-0 gap-1.5">
-                    {isAdmin && (
-                      <>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="h-7 gap-1 px-2 text-xs"
-                          onClick={() => {
-                            setTermEdit((prev) => ({ ...prev, [term._id]: term.title }));
-                            setTermsOpen(true);
-                          }}
-                        >
-                          <Pencil className="size-3" />
-                          {t.rename}
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="h-7 gap-1 px-2 text-xs text-destructive"
-                          onClick={() => runRemoveTerm(term._id)}
-                        >
-                          <Trash2 className="size-3" />
-                          {t.delete}
-                        </Button>
-                      </>
+      {years === undefined ? (
+        <p className="mt-6 text-sm text-muted-foreground">{t.loading}</p>
+      ) : !years || years.length === 0 ? (
+        <div className="mt-6">
+          <EmptyState
+            art={<EmptyShelfArt className="w-full" />}
+            title={t.emptyYearsTitle}
+            body={t.noYearsYet}
+            action={isAdmin ? addYearButton : undefined}
+          />
+        </div>
+      ) : (
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {years.map((y) => {
+            const locked = y.locked && !isAdmin;
+            return (
+              <Link key={y._id} to={`/year/${y._id}`} className="group block h-full">
+                <Card className="card-lift h-full">
+                  <CardContent className="flex h-full flex-col gap-3 p-5">
+                    <div className="flex items-start justify-between gap-3">
+                      <h2 className="text-base font-semibold leading-snug transition-colors group-hover:text-primary">
+                        {y.title}
+                      </h2>
+                      {locked ? (
+                        <Lock className="size-4 shrink-0 text-muted-foreground" />
+                      ) : (
+                        <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
+                      )}
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      {interpolate(t.modulesCount, { n: y.moduleCount })}
+                    </p>
+                    {locked && (
+                      <Badge variant="outline" className="w-fit text-xs">
+                        {t.yearLocked}
+                      </Badge>
                     )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </section>
-      </div>
+                  </CardContent>
+                </Card>
+              </Link>
+            );
+          })}
+        </div>
+      )}
+
+      <Dialog open={addOpen} onOpenChange={setAddOpen}>
+        <DialogContent className="sm:max-w-sm">
+          <DialogHeader>
+            <DialogTitle>{t.addYear}</DialogTitle>
+            <DialogDescription>{t.addYearBody}</DialogDescription>
+          </DialogHeader>
+          <Input
+            autoFocus
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder={t.itemNamePlaceholder}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") void submitAdd();
+            }}
+          />
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setAddOpen(false)}>
+              {t.cancel}
+            </Button>
+            <Button disabled={!title.trim() || saving} onClick={() => void submitAdd()}>
+              {t.create}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </AppShell>
   );
 }

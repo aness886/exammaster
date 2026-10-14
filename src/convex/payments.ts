@@ -127,7 +127,7 @@ export const createCheckoutSession = action({
     if (!checkoutId || !checkoutUrl) throw new Error("Chargily returned an invalid checkout.");
 
     // Record the pending payment so the webhook can find and fulfill it.
-    await ctx.runMutation(api.exams.recordPendingPayment, {
+    await ctx.runMutation(api.quality.recordPendingPayment, {
       chargilyCheckoutId: checkoutId,
       amountPaid: total,
       currency: CURRENCY,
@@ -171,7 +171,7 @@ export const verifyLatestPendingCheckout = action({
     const userId = await getAuthUserId(ctx);
     if (!userId) throw new Error("Not signed in");
 
-    const pending = await ctx.runQuery(api.exams.listMyPendingPayments);
+    const pending = await ctx.runQuery(api.quality.listMyPendingPayments);
     if (pending.length === 0) {
       throw new Error("No pending payment found for your account.");
     }
@@ -180,6 +180,8 @@ export const verifyLatestPendingCheckout = action({
     const headers = { Authorization: `Bearer ${chargilySecret()}` };
 
     for (const { chargilyCheckoutId, amountPaid, currency, accessUntil, yearId } of pending) {
+      // Legacy rows can predate the checkout id; nothing to reconcile there.
+      if (!chargilyCheckoutId) continue;
       const res = await fetch(`${chargilyBase()}/checkouts/${chargilyCheckoutId}`, { headers });
       const checkout = await res.json();
       if (!res.ok) continue; // missing/unknown checkout — try the next one
@@ -188,7 +190,7 @@ export const verifyLatestPendingCheckout = action({
       // The grant rules live in paymentMatch.ts so they can be unit tested.
       const match = matchCheckout({ amountPaid, currency, yearId }, checkout, site);
       if (match.ok) {
-        await ctx.runMutation(internal.exams.fulfillPayment, {
+        await ctx.runMutation(internal.quality.fulfillPayment, {
           chargilyCheckoutId,
           chargilyPaymentId: match.invoiceId,
           paidAt: Date.now(),
@@ -232,7 +234,7 @@ const handleChargilyWebhook = httpAction(async (ctx, request) => {
   }
 
   if (event.type === "checkout.paid" && event.data?.id) {
-    await ctx.runMutation(internal.exams.fulfillPayment, {
+    await ctx.runMutation(internal.quality.fulfillPayment, {
       chargilyCheckoutId: event.data.id,
       chargilyPaymentId:
         typeof event.data.invoice_id === "string" ? event.data.invoice_id : undefined,

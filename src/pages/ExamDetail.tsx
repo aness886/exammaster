@@ -42,6 +42,15 @@ import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { Leaderboard } from "@/components/Leaderboard";
 import { printPaper } from "@/lib/print-paper";
 
+/** i18n key for each correction system's short label. */
+const CORRECTION_LABEL_KEYS = {
+  strict: "correctionStrictShort",
+  partial: "correctionPartialShort",
+  negative: "correctionNegativeShort",
+  all_or_nothing: "correctionAllOrNothingShort",
+  general: "correctionGeneralShort",
+} as const;
+
 export default function ExamDetail() {
   const { examId } = useParams<{ examId: string }>();
   const navigate = useNavigate();
@@ -50,7 +59,7 @@ export default function ExamDetail() {
   const [searchParams] = useSearchParams();
   const retryWrongParam = searchParams.get("retryWrong");
   const data = useQuery(
-    api.exams.getStudentExam,
+    api.quality.getStudentExam,
     examId ? { examId: examId as Id<"exams"> } : "skip",
   );
   const duplicateExam = useMutation(api.content.duplicateExam);
@@ -60,7 +69,7 @@ export default function ExamDetail() {
   // the keyed copy, which is fetched once on demand and printed automatically.
   const [printMode, setPrintMode] = useState<"none" | "plain" | "keyed">("none");
   const keyedDocs = useQuery(
-    api.exams.getExam,
+    api.quality.getExam,
     access.isAdmin && printMode === "keyed" && examId ? { examId: examId as Id<"exams"> } : "skip",
   );
   useEffect(() => {
@@ -195,7 +204,7 @@ export default function ExamDetail() {
 
   const gradingBadge =
     settings.gradingMode && settings.gradingMode !== "partial"
-      ? { icon: Target, label: t.correctionAllOrNothingShort }
+      ? { icon: Target, label: t[CORRECTION_LABEL_KEYS[settings.gradingMode]] }
       : null;
   const summaryItems: { icon: React.ComponentType<{ className?: string }>; label: string }[] = [
     {

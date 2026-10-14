@@ -1,6 +1,20 @@
 import { query, mutation } from "./_generated/server";
 import { v } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
+import {
+  GRADING_MODES,
+  gradeQuestion,
+  isGradingMode,
+  questionGradingMode,
+} from "../lib/grading";
+
+/**
+ * The correction systems, re-exported from one canonical place so the UI,
+ * the grader in quality.ts and tests/convex/grading.test.ts share a single
+ * implementation.
+ */
+export { GRADING_MODES, gradeQuestion, isGradingMode, questionGradingMode };
+export type { GradingMode } from "../lib/grading";
 
 export const getQuestionStats = query({
   args: { examId: v.id("exams") },

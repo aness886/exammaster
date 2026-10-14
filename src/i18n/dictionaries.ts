@@ -1050,6 +1050,23 @@ const en = {
   correctionAllOrNothingHelp: "All-or-Nothing: same as strict. Full credit only when the chosen set matches the key exactly.",
   correctionGeneralHelp: "General: partial credit for correct selections, minus one point per wrong option. Clamped to 0.",
   gradingHelp: "How this question should be graded: strict, partial, negative, all-or-nothing, or general.",
+  correctionPaperDefault: "Paper default",
+  correctionPenaltyLabel: "Penalty per wrong option",
+  correctionPenaltyHelp: "Negative mode: how many correct options one wrong pick cancels. 1 = one correct option.",
+
+  // ------------------------------------------------- study insight panels
+  predictionTitle: "Predicted mark",
+  predictionRange: "Expected between {low} and {high} out of 20",
+  predictionUnreliable: "Not enough graded runs yet to be sure.",
+  weakTopicsTitle: "Weakest modules",
+  weakTopicsEmpty: "No weak modules yet.",
+  weakTopicsRuns: "{n} attempts",
+
+  // ------------------------------------------------- year / module dialogs
+  addYearBody: "Give the new university year a name.",
+  addModuleBody: "Give the new module a name (e.g. Pharmacology).",
+  yearAdded: "Year added",
+  moduleAdded: "Module added",
 };
 
 export type Dict = typeof en;
@@ -1504,6 +1521,7 @@ const fr: Dict = {
   itemNamePlaceholder: "ex. Cours 3 — Membranes",
   create: "Créer",
   editQuestions: "Questions",
+  openExam: "Ouvrir",
   examSettingsLabel: "Réglages",
   legacyExams: "Banque (anciens examens)",
 
@@ -2095,6 +2113,23 @@ const fr: Dict = {
   correctionAllOrNothingHelp: "All-or-Nothing: same as strict. Full credit only when the chosen set matches the key exactly.",
   correctionGeneralHelp: "General: partial credit for correct selections, minus one point per wrong option. Clamped to 0.",
   gradingHelp: "How this question should be graded: strict, partial, negative, all-or-nothing, or general.",
+  correctionPaperDefault: "Paper default",
+  correctionPenaltyLabel: "Penalty per wrong option",
+  correctionPenaltyHelp: "Negative mode: how many correct options one wrong pick cancels. 1 = one correct option.",
+
+  // ------------------------------------------------- study insight panels
+  predictionTitle: "Note prédite",
+  predictionRange: "Attendue entre {low} et {high} sur 20",
+  predictionUnreliable: "Pas encore assez de copies corrigées pour en être sûr.",
+  weakTopicsTitle: "Modules les plus faibles",
+  weakTopicsEmpty: "Aucun module faible pour le moment.",
+  weakTopicsRuns: "{n} tentatives",
+
+  // ------------------------------------------------- year / module dialogs
+  addYearBody: "Donnez un nom à la nouvelle année universitaire.",
+  addModuleBody: "Donnez un nom au nouveau module (ex. Pharmacologie).",
+  yearAdded: "Année ajoutée",
+  moduleAdded: "Module ajouté",
 };
 
 const ar: Dict = {
@@ -3125,6 +3160,23 @@ const ar: Dict = {
   correctionAllOrNothingHelp: "All-or-Nothing: same as strict. Full credit only when the chosen set matches the key exactly.",
   correctionGeneralHelp: "General: partial credit for correct selections, minus one point per wrong option. Clamped to 0.",
   gradingHelp: "How this question should be graded: strict, partial, negative, all-or-nothing, or general.",
+  correctionPaperDefault: "الوضع الافتراضي للاختبار",
+  correctionPenaltyLabel: "خصم لكل خيار خاطئ",
+  correctionPenaltyHelp: "الوضع السالب: عدد الخيارات الصحيحة التي يلغيها اختيار خاطئ واحد. 1 = خيار صحيح واحد.",
+
+  // ------------------------------------------------- study insight panels
+  predictionTitle: "العلامة المتوقعة",
+  predictionRange: "متوقعة بين {low} و {high} من 20",
+  predictionUnreliable: "لا توجد نتائج كافية بعد لتأكيد ذلك.",
+  weakTopicsTitle: "أضعف المواد",
+  weakTopicsEmpty: "لا توجد مواد ضعيفة بعد.",
+  weakTopicsRuns: "{n} محاولة",
+
+  // ------------------------------------------------- year / module dialogs
+  addYearBody: "أدخل اسمًا للسنة الجامعية الجديدة.",
+  addModuleBody: "أدخل اسمًا للمادة الجديدة (مثال: الصيدلة).",
+  yearAdded: "تمت إضافة السنة",
+  moduleAdded: "تمت إضافة المادة",
 };
 
 export const dictionaries: Record<Lang, Dict> = { en, fr, ar };

@@ -173,6 +173,17 @@ const schema = defineSchema(
       options: v.array(v.string()),
       correctIndex: v.number(),
       correctIndexes: v.optional(v.array(v.number())), // multi-answer; falls back to [correctIndex]
+      // Correction system for this question alone. Absent = the paper's
+      // `settings.gradingMode`, which itself defaults to "partial".
+      gradingMode: v.optional(
+        v.union(
+          v.literal("strict"),
+          v.literal("partial"),
+          v.literal("negative"),
+          v.literal("all_or_nothing"),
+          v.literal("general"),
+        ),
+      ),
       multi: v.optional(v.boolean()), // true = multiple answers allowed
       explanation: v.optional(v.string()),
       difficulty: v.optional(v.union(v.literal("easy"), v.literal("medium"), v.literal("hard"))),

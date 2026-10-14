@@ -9,7 +9,7 @@ import { api } from "@/convex/_generated/api";
  * state. `hasPassFor` is the single place that answers "can I open this year?".
  */
 export function useAccess() {
-  const state = useQuery(api.exams.getAccessState);
+  const state = useQuery(api.quality.getAccessState);
   const passes = state?.passes ?? [];
   const owned = new Set((state?.activeYearIds ?? []).map(String));
   const expiry = new Map(passes.map((p) => [String(p.yearId), p.accessUntil]));

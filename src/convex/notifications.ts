@@ -130,7 +130,7 @@ export const announceExam = action({
     if (!identity) throw new Error("Not signed in");
 
     const audience: { title: string; recipients: string[] } =
-      await ctx.runQuery(internal.exams.announceAudience, {
+      await ctx.runQuery(internal.quality.announceAudience, {
       callerId: identity.subject as Id<"users">,
       examId,
     });

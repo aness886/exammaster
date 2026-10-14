@@ -97,7 +97,7 @@ export default function Admin() {
     isAdmin ? {} : "skip",
   );
   const trashedQuestions = useQuery(
-    api.exams.listTrashedQuestions,
+    api.quality.listTrashedQuestions,
     isAdmin ? {} : "skip",
   );
   const restoreExam = useMutation(api.exams.restoreExam);

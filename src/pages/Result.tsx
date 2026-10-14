@@ -83,7 +83,7 @@ export default function Result() {
     }
   };
   const data = useQuery(
-    api.exams.getResult,
+    api.quality.getResult,
     attemptId ? { attemptId: attemptId as Id<"attempts"> } : "skip",
   );
 

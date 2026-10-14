@@ -47,6 +47,7 @@ import {
   CopyPlus,
   GripVertical,
   List,
+  Pencil,
   Plus,
   Settings2,
   Shuffle,
@@ -101,22 +102,21 @@ export default function ModulePage() {
   const { t } = useI18n();
   const { isAdmin } = useAccess();
   const data = useQuery(
-    api.exams.getModule,
+    api.quality.getModule,
     moduleId ? { moduleId: moduleId as Id<"modules"> } : "skip",
   );
-  const createExam = useMutation(api.exams.createExam);
-  const updateSettings = useMutation(api.exams.updateExamSettings);
-  const createFromLectures = useMutation(api.exams.createExamFromLectures);
-  const trashExam = useMutation(api.exams.trashExam);
+  const createExam = useMutation(api.quality.createExam);
+  const updateSettings = useMutation(api.quality.updateExamSettings);
+  const createFromLectures = useMutation(api.quality.createExamFromLectures);
+  const trashExam = useMutation(api.quality.trashExam);
   const reorderExams = useMutation(api.content.reorderExams);
   const duplicateExam = useMutation(api.content.duplicateExam);
   const duplicateModule = useMutation(api.content.duplicateModule);
   const copyTo = useMutation(api.content.copyQuestionsToExam);
-  const createTerm = useMutation(api.exams.createTerm);
-  const updateTerm = useMutation(api.exams.updateTerm);
-  const removeTerm = useMutation(api.exams.removeTerm);
-  const setExamTerm = useMutation(api.exams.setExamTerm);
-  const allExams = useQuery(api.exams.listExams, isAdmin ? undefined : "skip");
+  const createTerm = useMutation(api.quality.createTerm);
+  const updateTerm = useMutation(api.quality.updateTerm);
+  const removeTerm = useMutation(api.quality.removeTerm);
+  const setExamTerm = useMutation(api.quality.setExamTerm);
 
   const [createOpen, setCreateOpen] = useState<null | "lecture" | "exam">(null);
   const [title, setTitle] = useState("");
@@ -262,7 +262,9 @@ export default function ModulePage() {
       const examId = await createExam({
         title: title.trim(),
         durationMinutes: 60,
-        questionCount: 1,
+        moduleId: moduleId as Id<"modules">,
+        kind: createKind,
+        questions: [],
         settings: {
           ...DEFAULT_SETTINGS,
           gradingMode: settings.gradingMode,
@@ -331,6 +333,16 @@ export default function ModulePage() {
   const terms: Term[] = data.terms ?? [];
   const termById = new Map(terms.map((term) => [term._id as string, term]));
 
+  /** Display name for a term kind, from the shared semester/trimester labels. */
+  const termKindLabel = (kind: TermKind | undefined) =>
+    kind === "year"
+      ? t.termsYear
+      : kind === "trimester"
+        ? t.termsTrimester
+        : kind === "custom"
+          ? t.termsCustom
+          : t.termsSemester;
+
   return (
     <AppShell
       width="max-w-5xl"
@@ -357,7 +369,7 @@ export default function ModulePage() {
                 className="gap-2"
               >
                 <Plus className="size-4" />
-                {t.addLecture}
+                {t.newLecture}
               </Button>
               <Button
                 variant="outline"
@@ -366,7 +378,7 @@ export default function ModulePage() {
                 className="gap-2"
               >
                 <Plus className="size-4" />
-                {t.addExam}
+                {t.newExam}
               </Button>
             </div>
           ) : null
@@ -379,7 +391,7 @@ export default function ModulePage() {
         <section aria-labelledby="terms-heading">
           <div className="flex items-center justify-between">
             <h2 id="terms-heading" className="text-lg font-semibold">
-              {t.terms}
+              {t.termsTitle}
             </h2>
             {isAdmin && (
               <Button
@@ -392,13 +404,13 @@ export default function ModulePage() {
                 className="gap-2"
               >
                 <Plus className="size-4" />
-                {t.addTerm}
+                {t.termsAdd}
               </Button>
             )}
           </div>
 
           {terms.length === 0 ? (
-            <p className="text-sm text-muted-foreground">{t.noTerms}</p>
+            <p className="text-sm text-muted-foreground">{t.termsNoTerms}</p>
           ) : (
             <div className="mt-4 space-y-3">
               {terms.map((term) => (
@@ -409,7 +421,7 @@ export default function ModulePage() {
                   <div className="flex items-center gap-3">
                     <span className="text-sm font-medium">{term.title}</span>
                     <span className="text-xs text-muted-foreground">
-                      {t.kindSingular(term.kind)}
+                      {termKindLabel(term.kind)}
                     </span>
                   </div>
                   <div className="flex shrink-0 gap-1.5">

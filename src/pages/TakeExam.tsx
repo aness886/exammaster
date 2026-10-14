@@ -50,6 +50,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
+import { gradeQuestion } from "@/lib/grading";
 
 const LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"] as const;
 
@@ -103,17 +104,17 @@ export default function TakeExam() {
   // A concours run is addressed by its attempt id instead of an exam id, and is
   // already started, so nothing to create here.
   const mockAttemptId = mock ?? null;
-  const startAttempt = useMutation(api.exams.startAttempt);
-  const saveConfidence = useMutation(api.exams.saveConfidence);
+  const startAttempt = useMutation(api.quality.startAttempt);
+  const saveConfidence = useMutation(api.quality.saveConfidence);
   const [attemptId, setAttemptId] = useState<Id<"attempts"> | null>(
     (mockAttemptId as Id<"attempts"> | null) ?? null,
   );
   const [startError, setStartError] = useState<string | null>(null);
 
-  const attempt = useQuery(api.exams.getAttempt, attemptId ? { attemptId } : "skip");
+  const attempt = useQuery(api.quality.getAttempt, attemptId ? { attemptId } : "skip");
   // Student view: the paper without the answer keys.
   const examData = useQuery(
-    api.exams.getStudentExam,
+    api.quality.getStudentExam,
     examId && !mockAttemptId ? { examId: examId as Id<"exams"> } : "skip",
   );
   const mockPaper = useQuery(
@@ -122,7 +123,7 @@ export default function TakeExam() {
   );
   // Keys are only ever released for questions already answered in practice mode.
   const practiceKeys = useQuery(
-    api.exams.getPracticeKeys,
+    api.quality.getPracticeKeys,
     attemptId ? { attemptId } : "skip",
   );
 
@@ -173,8 +174,8 @@ export default function TakeExam() {
   const [paletteFilter, setPaletteFilter] = useState<"all" | "unanswered" | "flagged">("all");
   // Undo stack: [questionIndex, previousSelection] entries, newest last.
   const [undoStack, setUndoStack] = useState<{ index: number; prev: number[] }[]>([]);
-  const submitAttempt = useMutation(api.exams.submitAttempt);
-  const saveAnswer = useMutation(api.exams.saveAnswer);
+  const submitAttempt = useMutation(api.quality.submitAttempt);
+  const saveAnswer = useMutation(api.quality.saveAnswer);
   const submittedRef = useRef(false);
   const warned5 = useRef(false);
   const warned1 = useRef(false);
@@ -518,17 +519,23 @@ export default function TakeExam() {
     | { earned: number; status: "correct" | "partial" | "wrong"; explanation?: string }
     | undefined;
   if (practiceKey && selected.length > 0) {
-    const key = new Set(practiceKey.key);
-    let hits = 0;
-    let misses = 0;
-    for (const c of selected) {
-      if (key.has(c)) hits += 1;
-      else misses += 1;
-    }
-    const earned = key.size ? Math.max(0, Math.min(1, (hits - misses) / key.size)) : 0;
+    // Grade with the same code the server grades with (and the same correction
+    // system), so the instant preview matches the mark saved on submit.
+    const mode = practiceKey.gradingMode ?? settings.gradingMode ?? "partial";
+    const graded = gradeQuestion(
+      {
+        options: q.options,
+        multi: q.multi === true,
+        correctIndex: practiceKey.key[0] ?? 0,
+        correctIndexes: practiceKey.key,
+      },
+      selected,
+      mode,
+      settings.penalty ?? 1,
+    );
     instantResult = {
-      earned,
-      status: earned >= 1 ? "correct" : earned > 0 ? "partial" : "wrong",
+      earned: graded.earned,
+      status: graded.status === "unanswered" ? "wrong" : graded.status,
       explanation: practiceKey.explanation,
     };
   }

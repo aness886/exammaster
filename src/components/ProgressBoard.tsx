@@ -36,7 +36,7 @@ export function ProgressBoard({ practisedToday }: { practisedToday: boolean }) {
   const nudge = useQuery(api.gamification.getDailyReminder);
   const setNudge = useMutation(api.gamification.setDailyReminder);
   const setOptIn = useMutation(api.study.setLeaderboardOptIn);
-  const attempts = useQuery(api.exams.listMyAttempts);
+  const attempts = useQuery(api.quality.listMyAttempts);
 
   const [dismissedToday, setDismissedToday] = useState<string | null>(null);
   const [nameDraft, setNameDraft] = useState<string | null>(null);

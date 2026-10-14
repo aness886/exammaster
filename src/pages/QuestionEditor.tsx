@@ -7,9 +7,18 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Switch } from "@/components/ui/switch";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import {
   Select,
   SelectContent,
@@ -42,6 +51,7 @@ import {
   Save,
   Search,
   Tag,
+  Target,
   Trash2,
   X,
   Upload,
@@ -50,6 +60,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import { parseQuestionText } from "@/lib/parse-questions";
 import { findDuplicates, withoutDuplicates } from "@/lib/dedupe";
+import { GRADING_MODES, type GradingMode } from "@/lib/grading";
 import { guessColumnMap, readStructuredFile, rowsToQuestions } from "@/lib/import-structured";
 import {
   extractTextFromFile,
@@ -68,11 +79,25 @@ type Q = {
   difficulty: "easy" | "medium" | "hard" | "";
   points: number;
   tags: string[];
+  // Per-question correction system; "" = inherit the paper's mode.
+  gradingMode?: GradingMode | "";
 };
 
 type QDoc = Doc<"questions">;
 
 const LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"] as const;
+
+/** i18n keys for each correction system (mirrors the CreateExam picker). */
+const GRADING_MODE_LABELS = {
+  strict: { short: "correctionStrictShort", help: "correctionStrictHelp" },
+  partial: { short: "correctionPartialShort", help: "correctionPartialHelp" },
+  negative: { short: "correctionNegativeShort", help: "correctionNegativeHelp" },
+  all_or_nothing: {
+    short: "correctionAllOrNothingShort",
+    help: "correctionAllOrNothingHelp",
+  },
+  general: { short: "correctionGeneralShort", help: "correctionGeneralHelp" },
+} as const satisfies Record<GradingMode, { short: string; help: string }>;
 
 function blankQuestion(): Q {
   return {
@@ -85,6 +110,7 @@ function blankQuestion(): Q {
     difficulty: "",
     points: 1,
     tags: [],
+    gradingMode: "",
   };
 }
 
@@ -104,6 +130,7 @@ function fromDoc(q: QDoc): Q {
     difficulty: (q.difficulty as Q["difficulty"]) ?? "",
     points: typeof q.points === "number" ? q.points : 1,
     tags: [...(q.tags ?? [])],
+    gradingMode: q.gradingMode ?? "",
   };
 }
 
@@ -152,11 +179,12 @@ export default function QuestionEditor() {
   const { examId } = useParams<{ examId: string }>();
   const { t } = useI18n();
   const examData = useQuery(
-    api.exams.getExam,
+    api.quality.getExam,
     examId ? { examId: examId as Id<"exams"> } : "skip",
   );
-  const saveQuestions = useMutation(api.exams.saveExamQuestions);
+  const saveQuestions = useMutation(api.quality.saveExamQuestions);
   const setPublished = useMutation(api.exams.setExamPublished);
+  const updateExamSettings = useMutation(api.quality.updateExamSettings);
   const announce = useAction(api.notifications.announceExam);
   const trashQuestion = useMutation(api.exams.trashQuestion);
 
@@ -174,6 +202,12 @@ export default function QuestionEditor() {
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const [importing, setImporting] = useState(false);
   const [notifying, setNotifying] = useState(false);
+  // Paper-level correction system (the default every question inherits).
+  const [gradingOpen, setGradingOpen] = useState(false);
+  const [paperMode, setPaperMode] = useState<GradingMode>("partial");
+  const [penalty, setPenalty] = useState("1");
+  const [passMark, setPassMark] = useState("10");
+  const [settingsSeeded, setSettingsSeeded] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const exam = examData?.exam;
@@ -245,6 +279,17 @@ export default function QuestionEditor() {
     setQuestions(seeded);
     setBaseline(signature(seeded));
   }, [examData, examId, liveDocs, initFor]);
+
+  // Seed the correction-system dialog from the paper's stored settings, once
+  // per exam, so reopening it doesn't discard what the admin typed.
+  useEffect(() => {
+    if (!exam || settingsSeeded === exam._id) return;
+    const s = exam.settings ?? {};
+    setPaperMode(s.gradingMode ?? "partial");
+    setPenalty(String(s.penalty ?? 1));
+    setPassMark(String(s.passMark ?? 10));
+    setSettingsSeeded(exam._id);
+  }, [exam, settingsSeeded]);
 
   // Compared against the snapshot taken on load / after a successful save, so
   // the save button is live for new exams and for the first added question.
@@ -421,7 +466,9 @@ export default function QuestionEditor() {
           multi: q.multi,
           explanation: q.explanation || undefined,
           difficulty: q.difficulty || undefined,
+          points: q.points,
           tags: q.tags.length ? q.tags : undefined,
+          gradingMode: q.gradingMode || undefined,
         })),
       });
       // Snapshot what we just sent so the button switches back to "saved" even
@@ -432,6 +479,30 @@ export default function QuestionEditor() {
       toast.error(t.saveFailed);
     } finally {
       setSaving(false);
+    }
+  };
+
+  /** Persist the paper's correction system + score controls (admin only). */
+  const saveGrading = async () => {
+    if (!exam) return;
+    const parsedPenalty = Number(penalty);
+    const parsedPass = Number(passMark);
+    try {
+      await updateExamSettings({
+        examId: exam._id,
+        settings: {
+          ...(exam.settings ?? {}),
+          gradingMode: paperMode,
+          penalty:
+            Number.isFinite(parsedPenalty) && parsedPenalty >= 0 ? parsedPenalty : 1,
+          passMark:
+            Number.isFinite(parsedPass) && parsedPass >= 0 ? parsedPass : 10,
+        },
+      });
+      toast.success(t.settingsSaved);
+      setGradingOpen(false);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
     }
   };
 
@@ -502,6 +573,16 @@ export default function QuestionEditor() {
         subtitle={t.editorBody}
         actions={
           <div className="flex flex-wrap items-center gap-2.5">
+            <Button
+              variant="outline"
+              size="sm"
+              className="gap-1.5"
+              title={t.gradingHelp}
+              onClick={() => setGradingOpen(true)}
+            >
+              <Target className="size-3.5" />
+              {t.gradingLabel}
+            </Button>
             <Button
               variant="outline"
               size="sm"
@@ -844,6 +925,27 @@ export default function QuestionEditor() {
                       {isKeyCount(q)} {t.correct}
                     </Badge>
                   </div>
+                  <div>
+                    <p className="text-xs font-medium text-muted-foreground">{t.gradingLabel}</p>
+                    <Select
+                      value={q.gradingMode || "default"}
+                      onValueChange={(v) =>
+                        patch(i, { gradingMode: v === "default" ? "" : (v as GradingMode) })
+                      }
+                    >
+                      <SelectTrigger className="mt-1 h-9" title={t.gradingHelp}>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="default">{t.correctionPaperDefault}</SelectItem>
+                        {GRADING_MODES.map((m) => (
+                          <SelectItem key={m} value={m}>
+                            {t[GRADING_MODE_LABELS[m].short]}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
                 </div>
 
                 <Textarea
@@ -978,6 +1080,71 @@ export default function QuestionEditor() {
         </AlertDialogContent>
       </AlertDialog>
 
+      {/* Correction-system picker: the paper's default + score controls */}
+      <Dialog open={gradingOpen} onOpenChange={setGradingOpen}>
+        <DialogContent className="sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle>{t.gradingLabel}</DialogTitle>
+            <DialogDescription>{t.gradingHelp}</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-2">
+            {GRADING_MODES.map((m) => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => setPaperMode(m)}
+                className={
+                  paperMode === m
+                    ? "rounded-lg border-2 border-primary bg-primary/5 px-3 py-2.5 text-left"
+                    : "rounded-lg border border-border px-3 py-2.5 text-left hover:bg-accent/40"
+                }
+              >
+                <div className="text-sm font-medium text-foreground">
+                  {t[GRADING_MODE_LABELS[m].short]}
+                </div>
+                <p className="mt-0.5 text-xs text-muted-foreground">
+                  {t[GRADING_MODE_LABELS[m].help]}
+                </p>
+              </button>
+            ))}
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <Label htmlFor="correction-penalty">{t.correctionPenaltyLabel}</Label>
+              <Input
+                id="correction-penalty"
+                type="number"
+                min={0}
+                step={0.25}
+                value={penalty}
+                onChange={(e) => setPenalty(e.target.value)}
+                className="mt-1"
+              />
+              <p className="mt-1 text-xs text-muted-foreground">{t.correctionPenaltyHelp}</p>
+            </div>
+            <div>
+              <Label htmlFor="correction-passmark">{t.passMarkLabel}</Label>
+              <Input
+                id="correction-passmark"
+                type="number"
+                min={0}
+                max={20}
+                step={1}
+                value={passMark}
+                onChange={(e) => setPassMark(e.target.value)}
+                className="mt-1"
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setGradingOpen(false)}>
+              {t.cancel}
+            </Button>
+            <Button onClick={() => void saveGrading()}>{t.saveSettings}</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
       {/* Bulk import dialog */}
       <AlertDialog open={importOpen} onOpenChange={setImportOpen}>
         <AlertDialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-xl">
@@ -1038,6 +1205,7 @@ function signature(list: Q[]): string {
       q.difficulty,
       q.points,
       q.tags,
+      q.gradingMode ?? "",
     ]),
   );
 }

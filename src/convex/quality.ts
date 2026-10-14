@@ -1,6 +1,6 @@
 import { getAuthUserId } from "@convex-dev/auth/server";
 import type { Auth } from "convex/server";
-import { query, mutation, internalMutation, internalQuery } from "./_generated/server";
+import { query, mutation, internalMutation, internalQuery, type QueryCtx } from "./_generated/server";
 import { v } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
 import { buildCohortBreakdown, findMislabelled } from "./cohortAnalytics";
@@ -19,6 +19,23 @@ import {
   reviewIntervalDays,
   type ReviewPresetId,
 } from "./studyAnalytics";
+import {
+  correctSet,
+  gradeQuestion,
+  questionGradingMode,
+  type GradingMode,
+} from "../lib/grading";
+
+// Question-level validators -------------------------------------------------
+
+/** The correction system an exam or a single question is graded with. */
+const gradingModeValidator = v.union(
+  v.literal("strict"),
+  v.literal("partial"),
+  v.literal("negative"),
+  v.literal("all_or_nothing"),
+  v.literal("general"),
+);
 
 const examFields = {
   title: v.string(),
@@ -176,12 +193,23 @@ export const getPracticeKeys = query({
 
     const ids = attempt.questionIds ?? [];
     const sets = attempt.answerSets ?? [];
-    const out: Record<number, { key: number[]; explanation?: string }> = {};
+    // The paper's correction system, so practice feedback previews the real
+    // mark the question will earn on submit.
+    const exam = attempt.examId ? await ctx.db.get(attempt.examId) : null;
+    const paperMode = exam?.settings?.gradingMode ?? "partial";
+    const out: Record<
+      number,
+      { key: number[]; explanation?: string; gradingMode: GradingMode }
+    > = {};
     for (let i = 0; i < ids.length; i++) {
       if ((sets[i] ?? []).length === 0) continue;
       const q = await ctx.db.get(ids[i]);
       if (!q) continue;
-      out[i] = { key: Array.from(correctSet(q)), explanation: q.explanation };
+      out[i] = {
+        key: Array.from(correctSet(q)),
+        explanation: q.explanation,
+        gradingMode: questionGradingMode(q, paperMode),
+      };
     }
     return out;
   },
@@ -201,9 +229,7 @@ export const createExam = mutation({
         shuffleOptions: v.optional(v.boolean()),
         randomCount: v.optional(v.number()),
         instantFeedback: v.optional(v.boolean()),
-        gradingMode: v.optional(
-          v.union(v.literal("strict"), v.literal("partial"), v.literal("negative")),
-        ),
+        gradingMode: v.optional(gradingModeValidator),
         penalty: v.optional(v.number()),
         passMark: v.optional(v.number()),
       }),
@@ -214,7 +240,8 @@ export const createExam = mutation({
     if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") {
       throw new Error("Only the admin can upload exams.");
     }
-    if (questions.length === 0) throw new Error("An exam needs at least one question");
+    // An empty paper is allowed: the module page creates it and the admin
+    // fills it in straight after, from the question editor.
 
     let yearId: Id<"years"> | undefined;
     if (moduleId) {
@@ -778,44 +805,8 @@ async function scheduleReview(
   else await ctx.db.insert("reviewStates", doc);
 }
 
-function correctSet(q: Doc<"questions">): Set<number> {  if (q.multi && q.correctIndexes && q.correctIndexes.length > 0) {
-    return new Set(q.correctIndexes);
-  }
-  return new Set([q.correctIndex]);
-}
-
-/**
- * Grade one question as a fraction of its share of the 20 points.
- *
- * A paper of N questions splits the 20 points equally, so each question is
- * worth 20/N (10 questions → 2 points each, 20 questions → 1 point each).
- * Inside a question that share is split across the number of correct
- * propositions: with 3 correct options, picking one earns 1/3 of the
- * question, and with 4 correct options picking one earns 1/4. Extra wrong
- * picks never subtract.
- */
-function gradeQuestion(
-  q: Doc<"questions">,
-  selected: number[],
-): { earned: number; status: "correct" | "partial" | "wrong" | "unanswered" } {
-  const key = correctSet(q);
-  const chosen = new Set(selected.filter((c) => c >= 0 && c < q.options.length));
-  if (chosen.size === 0) return { earned: 0, status: "unanswered" };
-
-  // One share per correct proposition, and every wrong pick cancels one correct
-  // pick: 1 right + 1 wrong = 0, 2 right + 1 wrong = half the question.
-  let hit = 0;
-  let wrong = 0;
-  for (const c of chosen) {
-    if (key.has(c)) hit += 1;
-    else wrong += 1;
-  }
-  const earned = Math.max(0, Math.min(1, (hit - wrong) / key.size));
-  return {
-    earned,
-    status: earned >= 1 ? "correct" : earned > 0 ? "partial" : "wrong",
-  };
-}
+// Correction systems live in ../lib/grading.ts (shared with the client and
+// tests): gradeQuestion(q, selected, mode, penalty) + questionGradingMode().
 
 export const submitAttempt = mutation({
   args: { attemptId: v.id("attempts") },
@@ -861,14 +852,22 @@ export const submitAttempt = mutation({
 
     // The 20 points are split equally across the questions: a paper of 10
     // questions is worth 2 points each, 20 questions 1 point each. Inside a
-    // question, that share is divided by the number of correct propositions.
+    // question, the correction system (exam setting, or the question's own
+    // override) decides how of that share the student keeps.
     const count = questions.length;
     const share = count > 0 ? 20 / count : 0;
     const totalPoints = 20;
+    const paperMode = exam?.settings?.gradingMode ?? "partial";
+    const penalty = exam?.settings?.penalty ?? 1;
 
     for (let i = 0; i < questions.length; i++) {
       const q = questions[i];
-      const { earned, status } = gradeQuestion(q, sets[i] ?? []);
+      const { earned, status } = gradeQuestion(
+        q,
+        sets[i] ?? [],
+        questionGradingMode(q, paperMode),
+        penalty,
+      );
       const points = Math.round(earned * share * 100) / 100;
       earnedPoints += earned * share;
       perQuestion.push({ earned, points, status });
@@ -1198,6 +1197,8 @@ export const saveExamQuestions = mutation({
         difficulty: v.optional(v.union(v.literal("easy"), v.literal("medium"), v.literal("hard"))),
         points: v.optional(v.number()),
         tags: v.optional(v.array(v.string())),
+        // Correction system for this question only; absent = the paper's mode.
+        gradingMode: v.optional(gradingModeValidator),
       }),
     ),
   },
@@ -1229,6 +1230,7 @@ export const saveExamQuestions = mutation({
         difficulty: q.difficulty,
         points: q.points,
         tags: q.tags && q.tags.length ? q.tags : undefined,
+        gradingMode: q.gradingMode,
       });
     }
     await ctx.db.patch(examId, { questionCount: questions.length });
@@ -1246,9 +1248,7 @@ export const updateExamSettings = mutation({
       shuffleOptions: v.optional(v.boolean()),
       randomCount: v.optional(v.number()),
       instantFeedback: v.optional(v.boolean()),
-      gradingMode: v.optional(
-        v.union(v.literal("strict"), v.literal("partial"), v.literal("negative")),
-      ),
+      gradingMode: v.optional(gradingModeValidator),
       penalty: v.optional(v.number()),
       passMark: v.optional(v.number()),
     }),
@@ -1748,4 +1748,157 @@ export const getCohortAnalytics = query({
       mislabelled
     };
   }
+});
+
+// ---------------------------------------------------------------- question health (admin panel)
+
+/**
+ * Per-question health across the whole bank, for AdminQualityPanels.tsx: how
+ * often students land the right answer, flagged tooHard / tooEasy / ok / unseen.
+ */
+export type HealthFlag = "tooHard" | "tooEasy" | "ok" | "unseen";
+
+/** Partial credit counts half towards "the student had it". */
+function flagFor(attempts: number, successRate: number): HealthFlag {
+  if (attempts === 0) return "unseen";
+  if (successRate < 0.4) return "tooHard";
+  if (successRate > 0.85) return "tooEasy";
+  return "ok";
+}
+
+type HealthRow = {
+  questionId: string;
+  examTitle: string;
+  prompt: string;
+  attempts: number;
+  /** 0..1 share of attempts that were fully (or half-) correct. */
+  successRate: number;
+  flag: HealthFlag;
+};
+
+/**
+ * One pass over the bank and every graded attempt, shared by
+ * getQuestionHealth and getHealthSummary so the tiles and the list can never
+ * disagree about a number.
+ */
+async function questionHealthRows(ctx: QueryCtx): Promise<HealthRow[]> {
+  const me = await currentUserDoc(ctx);
+  if (!me || me.user.appRole !== "admin") return [];
+
+  const questions = (await ctx.db.query("questions").collect()).filter(
+    (q) => q.deletedAt === undefined,
+  );
+  const examIds = [...new Set(questions.map((q) => q.examId))];
+  const exams = await Promise.all(examIds.map((id) => ctx.db.get(id)));
+  const examTitle = new Map<string, string>(
+    examIds.map((id, i) => [id as string, exams[i]?.title ?? ""]),
+  );
+
+  // Graded runs carry the exact question sequence plus the per-question result,
+  // so a shuffled paper still credits each question it was answered on.
+  const stats = new Map<string, { runs: number; earned: number }>();
+  for (const attempt of await ctx.db.query("attempts").collect()) {
+    if (attempt.status !== "submitted") continue;
+    const ids = attempt.questionIds;
+    const results = attempt.perQuestion;
+    if (!ids || !results || ids.length !== results.length) continue;
+    for (let i = 0; i < ids.length; i++) {
+      const status = results[i].status;
+      // Skipped questions say nothing about the question's difficulty.
+      if (status === "unanswered") continue;
+      const key = ids[i] as string;
+      const cur = stats.get(key) ?? { runs: 0, earned: 0 };
+      cur.runs += 1;
+      cur.earned += status === "correct" ? 1 : status === "partial" ? 0.5 : 0;
+      stats.set(key, cur);
+    }
+  }
+
+  const rows: HealthRow[] = questions.map((q) => {
+    const stat = stats.get(q._id as string);
+    const runs = stat?.runs ?? 0;
+    const successRate = runs > 0 ? stat!.earned / runs : 0;
+    return {
+      questionId: q._id,
+      examTitle: examTitle.get(q.examId as string) ?? "",
+      prompt: q.prompt,
+      attempts: runs,
+      successRate,
+      flag: flagFor(runs, successRate),
+    };
+  });
+
+  // Worst first; questions nobody has sat yet trail at the end.
+  return rows.sort((a, b) => {
+    if (a.attempts === 0 || b.attempts === 0) {
+      return a.attempts === b.attempts ? 0 : a.attempts === 0 ? 1 : -1;
+    }
+    return a.successRate - b.successRate;
+  });
+}
+
+/** Per-question success rates + flags for the admin quality panel. */
+export const getQuestionHealth = query({
+  args: {},
+  handler: async (ctx) => await questionHealthRows(ctx),
+});
+
+/** How many questions sit in each health bucket (the panel's four tiles). */
+export const getHealthSummary = query({
+  args: {},
+  handler: async (ctx) => {
+    const counts = { tooHard: 0, tooEasy: 0, ok: 0, unseen: 0 };
+    for (const row of await questionHealthRows(ctx)) counts[row.flag] += 1;
+    return counts;
+  },
+});
+
+/**
+ * Open student reports, newest first, joined with the exam, the reporter and
+ * the question key so the admin can judge a dispute without leaving the panel.
+ */
+export const listOpenReports = query({
+  args: {},
+  handler: async (ctx) => {
+    const me = await currentUserDoc(ctx);
+    if (!me || me.user.appRole !== "admin") return [];
+    const open = await ctx.db
+      .query("questionReports")
+      .withIndex("by_status", (q) => q.eq("status", "open"))
+      .collect();
+    const rows = await Promise.all(
+      open.map(async (r) => {
+        const [q, exam, user] = await Promise.all([
+          ctx.db.get(r.questionId),
+          ctx.db.get(r.examId),
+          ctx.db.get(r.userId),
+        ]);
+        return {
+          _id: r._id,
+          examTitle: exam?.title ?? "",
+          student: user?.name || user?.email || "",
+          prompt: q?.prompt ?? "",
+          key: q
+            ? q.multi && q.correctIndexes && q.correctIndexes.length > 0
+              ? q.correctIndexes
+              : [q.correctIndex]
+            : [],
+          chosen: r.chosen ?? [],
+          reason: r.reason,
+          createdAt: r.createdAt,
+        };
+      }),
+    );
+    return rows.sort((a, b) => b.createdAt - a.createdAt);
+  },
+});
+
+/** Close a student report once it has been reviewed (admin only). */
+export const resolveReport = mutation({
+  args: { reportId: v.id("questionReports") },
+  handler: async (ctx, { reportId }) => {
+    const me = await currentUserDoc(ctx);
+    if (!me || me.user.appRole !== "admin") throw new Error("Only the admin can resolve reports.");
+    await ctx.db.patch(reportId, { status: "resolved", resolvedAt: Date.now() });
+  },
 });
