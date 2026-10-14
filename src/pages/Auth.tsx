@@ -66,6 +66,14 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  /** Transport failures get a plain-language message instead of convex internals. */
+  const friendlyAuthError = (error: unknown, fallback: string) => {
+    const msg = error instanceof Error ? error.message : "";
+    return /connection lost|failed to fetch|network|timeout|timed out|econn/i.test(msg)
+      ? t.authConnectionLost
+      : msg || fallback;
+  };
+
   useEffect(() => {
     if (!authLoading && isAuthenticated) {
       navigate(redirect);
@@ -82,9 +90,7 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
       setIsLoading(false);
     } catch (error) {
       console.error("Email sign-in error:", error);
-      setError(
-        error instanceof Error ? error.message : t.authFailedCode,
-      );
+      setError(friendlyAuthError(error, t.authFailedCode));
       setIsLoading(false);
     }
   };
@@ -101,7 +107,7 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
     } catch (error) {
       console.error("OTP verification error:", error);
 
-      setError(t.authWrongCode);
+      setError(friendlyAuthError(error, t.authWrongCode));
       setIsLoading(false);
 
       setOtp("");
@@ -134,9 +140,7 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
       setError(
         msg.includes("not configured") || msg.includes("Unrecognized provider")
           ? t.googleNotReady
-          : error instanceof Error
-            ? error.message
-            : t.authFailedGoogle,
+          : friendlyAuthError(error, t.authFailedGoogle),
       );
       setIsGoogleLoading(false);
     }

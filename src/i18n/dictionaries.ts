@@ -124,6 +124,8 @@ const en = {
   claimAdmin: "Claim admin",
   claimAdminHint:
     "If an admin account already exists, ask them to open Admin → Students and tap Make admin on your account.",
+  authConnectionLost:
+    "Couldn't reach the server. Check your connection and try again.",
   adminConsole: "Admin console",
   adminConsoleBody:
     "Upload MCQ exams. Students with an active semester pass see every published exam.",
@@ -1179,6 +1181,8 @@ const fr: Dict = {
   claimAdmin: "Devenir admin",
   claimAdminHint:
     "Si un compte admin existe déjà, demandez à son propriétaire d'ouvrir Admin → Élèves puis de vous nommer admin.",
+  authConnectionLost:
+    "Impossible de joindre le serveur. Vérifiez votre connexion puis réessayez.",
   adminConsole: "Console admin",
   adminConsoleBody:
     "Publiez des examens QCM. Les étudiants avec un pass semestre actif voient tous les examens publiés.",
@@ -2241,6 +2245,8 @@ const ar: Dict = {
   claimAdmin: "طالب بصفة المسؤول",
   claimAdminHint:
     "إذا كان حساب المشرف موجودًا بالفعل، اطلب منه فتح صفحة المشرف ← الطلاب ثم ترقيتك إلى مشرف.",
+  authConnectionLost:
+    "تعذّر الوصول إلى الخادم. تحقق من اتصالك ثم حاول مجددًا.",
   adminConsole: "لوحة المسؤول",
   adminConsoleBody:
     "ارفع امتحانات اختيارية. الطلبة أصحاب الباقة النشطة يرون كل الامتحانات المنشورة.",

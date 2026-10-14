@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/card";
 import { useAuth } from "@/hooks/use-auth";
 import { Loader2, Lock } from "lucide-react";
+import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router";
 
@@ -38,11 +39,53 @@ export function RequireAuth({
   const { isLoading, isAuthenticated } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const [stuck, setStuck] = useState(false);
+
+  useEffect(() => {
+    if (!isLoading) {
+      setStuck(false);
+      return;
+    }
+    // The auth handshake needs the backend: when the deployment is down or
+    // the network drops, the queries below never resolve and a bare spinner
+    // would hang forever. After a grace period, say so and offer a retry.
+    const id = window.setTimeout(() => setStuck(true), 12000);
+    return () => window.clearTimeout(id);
+  }, [isLoading]);
 
   if (isLoading) {
+    if (!stuck) {
+      return (
+        <main className="flex min-h-screen items-center justify-center bg-background">
+          <Loader2 className="size-6 animate-spin text-muted-foreground" />
+        </main>
+      );
+    }
     return (
-      <main className="flex min-h-screen items-center justify-center bg-background">
-        <Loader2 className="size-6 animate-spin text-muted-foreground" />
+      <main className="flex min-h-screen items-center justify-center bg-background p-6">
+        <Card className="w-full max-w-md">
+          <CardHeader className="text-center">
+            <div className="flex justify-center">
+              <div className="mb-4 flex size-12 items-center justify-center rounded-full bg-muted">
+                <Loader2 className="size-5 animate-spin text-muted-foreground" />
+              </div>
+            </div>
+            <CardTitle className="text-xl">Still trying to connect…</CardTitle>
+            <CardDescription>
+              The app can&apos;t reach its server. Check your internet connection,
+              then retry. If this keeps happening, the service may be temporarily
+              down.
+            </CardDescription>
+          </CardHeader>
+          <CardFooter className="flex flex-col gap-2">
+            <Button className="w-full" onClick={() => window.location.reload()}>
+              Retry
+            </Button>
+            <Button variant="ghost" className="w-full" onClick={() => navigate("/")}>
+              Back to home
+            </Button>
+          </CardFooter>
+        </Card>
       </main>
     );
   }

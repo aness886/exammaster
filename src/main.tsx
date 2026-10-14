@@ -105,7 +105,24 @@ class RootErrorBoundary extends React.Component<
   }
 }
 
-const convex = new ConvexReactClient(import.meta.env.VITE_CONVEX_URL as string);
+const convexUrl = import.meta.env.VITE_CONVEX_URL as string | undefined;
+if (!convexUrl) {
+  // A build without the backend URL can never resolve a single query — every
+  // page would hang on its loader. Say so outright instead of a blank screen.
+  createRoot(document.getElementById("root")!).render(
+    <div className="flex min-h-screen items-center justify-center bg-background p-6 text-center">
+      <div className="max-w-md">
+        <p className="text-base font-semibold">Server URL is not configured</p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          VITE_CONVEX_URL is missing from this deployment. Set it to the Convex
+          deployment URL and redeploy.
+        </p>
+      </div>
+    </div>,
+  );
+  throw new Error("VITE_CONVEX_URL is not set");
+}
+const convex = new ConvexReactClient(convexUrl);
 
 
 
