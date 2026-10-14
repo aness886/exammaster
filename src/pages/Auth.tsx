@@ -122,7 +122,7 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
       navigate(redirect);
     } catch (error) {
       console.error("Guest login error:", error);
-      setError(`${t.authFailedGoogle.replace("Google", "guest")}: ${error instanceof Error ? error.message : "Unknown error"}`);
+      setError(friendlyAuthError(error, t.authFailedGoogle.replace("Google", "guest")));
       setIsLoading(false);
     }
   };
