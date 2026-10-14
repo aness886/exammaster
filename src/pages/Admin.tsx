@@ -78,6 +78,7 @@ export default function Admin() {
   const years = useQuery(api.exams.listYears);
   const setAdminRole = useMutation(api.admin.setAdminRole);
   const setAdminTier = useMutation(api.admin.setAdminTier);
+  const claimAdmin = useMutation(api.admin.claimAdmin);
   const [tab, setTab] = useState<"students" | "revenue" | "stats" | "quality" | "trash">(
     "students",
   );
@@ -113,17 +114,36 @@ export default function Admin() {
   const [grantYearId, setGrantYearId] = useState<string>(ALL_YEARS);
   const [removeFor, setRemoveFor] = useState<{ _id: Id<"users">; email: string } | null>(null);
   const [purgeId, setPurgeId] = useState<Id<"exams"> | null>(null);
+  const [claiming, setClaiming] = useState(false);
 
   if (!isAdmin) {
     return (
       <AppShell width="max-w-4xl">
         <EmptyState
-          title={t.admin}
-          body={t.adminConsoleBody}
+          title={t.noAdminYet}
+          body={t.noAdminBody}
           action={
-            <Button asChild>
-              <Link to="/dashboard">{t.dashboardShort}</Link>
-            </Button>
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <Button
+                disabled={claiming}
+                onClick={async () => {
+                  setClaiming(true);
+                  try {
+                    await claimAdmin({});
+                  } catch (e) {
+                    toast.error(e instanceof Error ? e.message : String(e));
+                  } finally {
+                    setClaiming(false);
+                  }
+                }}
+              >
+                <Crown className="size-4" />
+                {claiming ? t.loading : t.claimAdmin}
+              </Button>
+              <Button asChild variant="outline">
+                <Link to="/dashboard">{t.dashboardShort}</Link>
+              </Button>
+            </div>
           }
         />
       </AppShell>
