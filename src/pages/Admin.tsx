@@ -123,26 +123,29 @@ export default function Admin() {
           title={t.noAdminYet}
           body={t.noAdminBody}
           action={
-            <div className="flex flex-wrap items-center justify-center gap-2">
-              <Button
-                disabled={claiming}
-                onClick={async () => {
-                  setClaiming(true);
-                  try {
-                    await claimAdmin({});
-                  } catch (e) {
-                    toast.error(e instanceof Error ? e.message : String(e));
-                  } finally {
-                    setClaiming(false);
-                  }
-                }}
-              >
-                <Crown className="size-4" />
-                {claiming ? t.loading : t.claimAdmin}
-              </Button>
-              <Button asChild variant="outline">
-                <Link to="/dashboard">{t.dashboardShort}</Link>
-              </Button>
+            <div className="flex flex-col items-center gap-3">
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <Button
+                  disabled={claiming}
+                  onClick={async () => {
+                    setClaiming(true);
+                    try {
+                      await claimAdmin({});
+                    } catch (e) {
+                      toast.error(e instanceof Error ? e.message : String(e));
+                    } finally {
+                      setClaiming(false);
+                    }
+                  }}
+                >
+                  <Crown className="size-4" />
+                  {claiming ? t.loading : t.claimAdmin}
+                </Button>
+                <Button asChild variant="outline">
+                  <Link to="/dashboard">{t.dashboardShort}</Link>
+                </Button>
+              </div>
+              <p className="max-w-sm text-xs text-muted-foreground">{t.claimAdminHint}</p>
             </div>
           }
         />
