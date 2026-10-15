@@ -44,69 +44,67 @@
 
 /* CHANGE VALUES FOR THEME */
 :root {
-  --radius: 1rem;
+  --radius: 0.75rem;
 
-  /* Brand: pharmacy navy → teal → clinical green (matches the logo). */
-  --brand-navy: oklch(0.36 0.09 255);
-  --brand-teal: oklch(0.62 0.13 197);
-  --brand-cyan: oklch(0.66 0.16 215);
-  --brand-green: oklch(0.72 0.16 160);
-  --brand-amber: oklch(0.78 0.16 68);
-  --brand-violet: oklch(0.6 0.2 292);
+  /* Professional palette: deep navy → vibrant teal → clean white */
+  --brand-navy: oklch(0.22 0.12 260);
+  --brand-teal: oklch(0.65 0.22 165);
+  --brand-slate: oklch(0.48 0.04 255);
+  --brand-ink: oklch(0.2 0.03 250);
 
-  --background: oklch(0.99 0.004 200);
-  --foreground: oklch(0.24 0.035 235);
+  --background: oklch(0.98 0.003 250);
+  --foreground: var(--brand-ink);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.24 0.035 235);
+  --card-foreground: var(--brand-ink);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.24 0.035 235);
+  --popover-foreground: var(--brand-ink);
   --primary: var(--brand-teal);
-  --primary-foreground: oklch(0.99 0.01 200);
-  --secondary: oklch(0.96 0.014 200);
-  --secondary-foreground: oklch(0.32 0.05 225);
-  --muted: oklch(0.965 0.012 205);
-  --muted-foreground: oklch(0.52 0.035 230);
-  --accent: oklch(0.94 0.03 190);
-  --accent-foreground: oklch(0.3 0.06 215);
-  --destructive: oklch(0.6 0.22 22);
-  --border: oklch(0.91 0.014 205);
-  --input: oklch(0.91 0.014 205);
-  --ring: var(--brand-cyan);
+  --primary-foreground: oklch(0.98 0.01 250);
+  --secondary: oklch(0.96 0.02 250);
+  --secondary-foreground: oklch(0.35 0.05 245);
+  --muted: oklch(0.96 0.02 255);
+  --muted-foreground: oklch(0.55 0.03 248);
+  --accent: oklch(0.92 0.04 50);
+  --accent-foreground: oklch(0.3 0.06 220);
+  --destructive: oklch(0.55 0.25 25);
+  --border: oklch(0.88 0.03 255);
+  --input: oklch(0.88 0.03 255);
+  --ring: var(--brand-teal);
 
   --chart-1: var(--brand-teal);
-  --chart-2: oklch(0.68 0.16 155);
-  --chart-3: var(--brand-amber);
-  --chart-4: var(--brand-violet);
-  --chart-5: oklch(0.65 0.21 12);
+  --chart-2: oklch(0.7 0.18 150);
+  --chart-3: oklch(0.68 0.18 50);
+  --chart-4: oklch(0.58 0.2 260);
+  --chart-5: oklch(0.62 0.2 80);
 
-  --sidebar: oklch(0.99 0.004 200);
-  --sidebar-foreground: oklch(0.24 0.035 235);
+  --sidebar: oklch(0.98 0.003 250);
+  --sidebar-foreground: var(--brand-ink);
   --sidebar-primary: var(--brand-teal);
-  --sidebar-primary-foreground: oklch(0.99 0.01 200);
-  --sidebar-accent: oklch(0.94 0.03 190);
-  --sidebar-accent-foreground: oklch(0.3 0.06 215);
-  --sidebar-border: oklch(0.91 0.014 205);
-  --sidebar-ring: var(--brand-cyan);
+  --sidebar-primary-foreground: oklch(0.98 0.01 250);
+  --sidebar-accent: oklch(0.92 0.04 50);
+  --sidebar-accent-foreground: oklch(0.3 0.06 220);
+  --sidebar-border: oklch(0.88 0.03 255);
+  --sidebar-ring: var(--brand-teal);
 
-  /* Text-safe gradient (navy on light, bright teal on dark). */
+  /* Professional gradient: navy → teal → subtle accent */
   --brand-gradient: linear-gradient(
     110deg,
-    oklch(0.42 0.12 255) 0%,
-    var(--brand-teal) 55%,
-    var(--brand-green) 100%
+    var(--brand-navy) 0%,
+    var(--brand-teal) 50%,
+    oklch(0.85 0.08 170) 100%
   );
-  /* Background gradient — always deep enough to carry white text. */
+  /* Subtle background gradient for depth */
   --brand-gradient-bg: linear-gradient(
     120deg,
-    oklch(0.32 0.1 255) 0%,
-    oklch(0.55 0.13 205) 50%,
-    oklch(0.62 0.14 168) 100%
+    oklch(0.95 0.02 252) 0%,
+    oklch(0.9 0.05 248) 50%,
+    oklch(0.85 0.08 170) 100%
   );
   --brand-gradient-soft: linear-gradient(
     120deg,
-    color-mix(in oklab, var(--brand-teal) 14%, transparent) 0%,
-    color-mix(in oklab, var(--brand-cyan) 12%, transparent) 50%,
-    color-mix(in oklab, var(--brand-green) 12%, transparent) 100%
+    color-mix(in oklab, var(--brand-teal) 12%, transparent) 0%,
+    color-mix(in oklab, var(--brand-slate) 10%, transparent) 50%,
+    color-mix(in oklab, var(--brand-navy) 12%, transparent) 100%
   );
 }
 
@@ -205,161 +203,69 @@
   }
 }
 
-@layer components {
-  /* Frosted surface used for headers, dialogs and the exam chrome. */
-  .glass {
-    background: color-mix(in oklab, var(--card) 72%, transparent);
-    backdrop-filter: blur(18px) saturate(180%);
-    -webkit-backdrop-filter: blur(18px) saturate(180%);
-  }
-  .dark .glass {
-    background: color-mix(in oklab, var(--background) 72%, transparent);
-  }
+/* ------------------------------------------------------------ typography */
+@layer typography {
+  h1 { @apply text-4xl font-extrabold tracking-tight leading-none; }
+  h2 { @apply text-3xl font-bold tracking-tight leading-none; }
+  h3 { @apply text-2xl font-medium tracking-tight leading-snug; }
+  h4 { @apply text-xl font-semibold tracking-tight leading-snug; }
+  p { @apply leading-relaxed text-base; }
+  small { @apply text-sm opacity-70; }
+  a { @apply transition-colors hover:underline; }
 }
 
-@layer utilities {
-  .card-soft {
-    @apply rounded-2xl border border-border/70 bg-card shadow-[0_1px_2px_rgba(16,24,40,0.04),0_10px_30px_-18px_rgba(16,24,40,0.25)];
-  }
-  /* Card that lifts and tints on hover — the main interactive surface. */
-  .card-lift {
-    @apply rounded-2xl border border-border/70 bg-card shadow-[0_1px_2px_rgba(16,24,40,0.04),0_10px_30px_-18px_rgba(16,24,40,0.25)] transition-[transform,box-shadow,border-color] duration-300 ease-out;
-  }
-  .card-lift:hover {
-    @apply -translate-y-0.5 border-primary/40 shadow-[0_2px_6px_rgba(16,24,40,0.05),0_24px_48px_-24px_rgba(16,24,40,0.35)];
-  }
-  .grad-text {
-    background: var(--brand-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .grad-bg {
-    background-image: var(--brand-gradient-bg);
-  }
-  .grad-bg-soft {
-    background-image: var(--brand-gradient-soft);
-  }
-  .glow-primary {
-    box-shadow: 0 0 0 1px color-mix(in oklab, var(--primary) 30%, transparent),
-      0 18px 40px -22px color-mix(in oklab, var(--primary) 85%, transparent);
-  }
-  .grid-bg {
-    background-image:
-      linear-gradient(to right, oklch(0.24 0.035 235 / 5%) 1px, transparent 1px),
-      linear-gradient(to bottom, oklch(0.24 0.035 235 / 5%) 1px, transparent 1px);
-    background-size: 44px 44px;
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
-  }
-  .dark .grid-bg {
-    background-image:
-      linear-gradient(to right, oklch(1 0 0 / 6%) 1px, transparent 1px),
-      linear-gradient(to bottom, oklch(1 0 0 / 6%) 1px, transparent 1px);
-  }
-  /* Soft blurred colour blobs behind hero / empty states. */
-  .blob {
-    position: absolute;
-    border-radius: 999px;
-    filter: blur(70px);
-    opacity: 0.55;
-    pointer-events: none;
-  }
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
-  /* ------------------------------------------------------------ motion */
-  .animate-float {
-    animation: qh-float 7s ease-in-out infinite;
-  }
-  .animate-float-slow {
-    animation: qh-float 11s ease-in-out infinite;
-  }
-  .animate-drift {
-    animation: qh-drift 18s ease-in-out infinite alternate;
-  }
-  .animate-pulse-ring {
-    animation: qh-pulse-ring 2.4s ease-out infinite;
-  }
-  .animate-shimmer {
-    background-size: 200% 100%;
-    animation: qh-shimmer 3.5s linear infinite;
-  }
-  .animate-rise {
-    animation: qh-rise 0.5s cubic-bezier(0.21, 0.47, 0.32, 0.98) both;
-  }
-  .hover-zoom-icon {
-    @apply transition-transform duration-300 ease-out;
-  }
-  .group:hover .hover-zoom-icon {
-    transform: scale(1.12) rotate(-4deg);
-  }
+/* Buttons must feel responsive - scale on press */
+button:active,
+[role="button"]:active {
+  transform: scale(0.97);
+  transition: transform 150ms ease-out;
 }
 
-@keyframes qh-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
+/* ------------------------------------------------------------ motion */
+.animate-float {
+  animation: qh-float 7s ease-in-out infinite;
+}
+.animate-float-slow {
+  animation: qh-float 11s ease-in-out infinite;
+}
+.animate-drift {
+  animation: qh-drift 18s ease-in-out infinite alternate;
+}
+.animate-pulse-ring {
+  animation: qh-pulse-ring 2.4s ease-out infinite;
+}
+.animate-shimmer {
+  background-size: 200% 100%;
+  animation: qh-shimmer 3.5s linear infinite;
+}
+.animate-rise {
+  animation: qh-rise 0.5s cubic-bezier(0.21, 0.47, 0.32, 0.98) both;
+}
+.hover-zoom-icon {
+  @apply transition-transform duration-300 ease-out;
+}
+.group:hover .hover-zoom-icon {
+  transform: scale(1.12) rotate(-4deg);
 }
 
-@keyframes qh-drift {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(3%, -4%, 0) scale(1.12);
-  }
-  100% {
-    transform: translate3d(-3%, 3%, 0) scale(0.95);
-  }
-}
-
-@keyframes qh-pulse-ring {
-  0% {
-    box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 45%, transparent);
-  }
-  70% {
-    box-shadow: 0 0 0 14px transparent;
-  }
-  100% {
-    box-shadow: 0 0 0 0 transparent;
-  }
-}
-
-@keyframes qh-shimmer {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
-}
-
-@keyframes qh-rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
+/* Reduced motion - gentler animations only */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .no-reduce-motion {
+    animation-duration: 0.2s !important;
+    transition-duration: 0.2s !important;
+  }
 }
+
+/* Buttons must feel responsive - scale on press */
+button:active,
+[role="button"]:active {
+  transform: scale(0.97);
+  transition: transform 150ms ease-out;
+}
+
+/* ------------------------------------------------------------ motion */
