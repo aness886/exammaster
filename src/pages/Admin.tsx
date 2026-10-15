@@ -35,6 +35,13 @@ import {
 } from "@/components/ui/select";
 import { QuestionHealthPanel, ReportsPanel } from "@/components/AdminQualityPanels";
 import { EmptyState } from "@/components/Illustrations";
+
+import { PHARMACY_CURRICULUM } from '@/lib/pharmacyCurriculum';
+
+/** Stable-title matching so repeated curriculum imports only add what is missing. */
+function normalizeCurriculumTitle(value: string): string {
+  return value.normalize('NFC').trim().toLowerCase();
+}
 import { useAccess } from "@/hooks/use-access";
 import { useI18n, interpolate } from "@/i18n/i18n";
 import {
@@ -115,6 +122,11 @@ export default function Admin() {
   const [removeFor, setRemoveFor] = useState<{ _id: Id<"users">; email: string } | null>(null);
   const [purgeId, setPurgeId] = useState<Id<"exams"> | null>(null);
   const [claiming, setClaiming] = useState(false);
+  const contentYears = useQuery(api.quality.listYears, isAdmin ? {} : 'skip');
+  const createContentYear = useMutation(api.quality.createYear);
+  const createContentModule = useMutation(api.quality.createModule);
+  const [importingCurriculum, setImportingCurriculum] = useState(false);
+  const [curriculumResult, setCurriculumResult] = useState<string | null>(null);
 
   if (!isAdmin) {
     return (
@@ -152,6 +164,43 @@ export default function Admin() {
       </AppShell>
     );
   }
+
+  const importCurriculum = async () => {
+    if (importingCurriculum) return;
+    setImportingCurriculum(true);
+    setCurriculumResult(null);
+    try {
+      const existingYears = contentYears ?? [];
+      let createdYears = 0;
+      let createdModules = 0;
+      for (const entry of PHARMACY_CURRICULUM) {
+        const key = normalizeCurriculumTitle(entry.year);
+        const existingYear = existingYears.find((candidate) => normalizeCurriculumTitle(candidate.title) === key);
+        let yearId: Id<'years'> | undefined = existingYear?._id;
+        let modules = existingYear?.modules ?? [];
+        if (yearId === undefined) {
+          yearId = await createContentYear({ title: entry.year });
+          createdYears += 1;
+          modules = [];
+        }
+        for (const title of entry.modules) {
+          const moduleKey = normalizeCurriculumTitle(title);
+          const exists = modules.some((module) => normalizeCurriculumTitle(module.title) === moduleKey);
+          if (!exists) {
+            await createContentModule({ yearId, title });
+            createdModules += 1;
+          }
+        }
+      }
+      const message = interpolate(t.curriculumImported, { years: createdYears, modules: createdModules });
+      setCurriculumResult(message);
+      toast.success(message);
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : String(e));
+    } finally {
+      setImportingCurriculum(false);
+    }
+  };
 
   const rows = (progress ?? []).filter((s) =>
     s.email.toLowerCase().includes(search.trim().toLowerCase()),
@@ -354,6 +403,26 @@ export default function Admin() {
 
       {tab === "quality" && (
         <section className="mt-8 space-y-8">
+          <div>
+            <PageTitle
+              icon={<Sparkles className='size-5' />}
+              title={t.importCurriculum}
+              subtitle={t.importCurriculumBody}
+              actions={
+                <Button
+                  disabled={importingCurriculum ? true : contentYears === undefined}
+                  onClick={() => {
+                    void importCurriculum();
+                  }}
+                >
+                  {importingCurriculum ? t.loading : t.importCurriculum}
+                </Button>
+              }
+            />
+            {curriculumResult ? (
+              <p className='mt-2 text-sm text-muted-foreground'>{curriculumResult}</p>
+            ) : null}
+          </div>
           <div>
             <PageTitle icon={<TriangleAlert className="size-5" />} title={t.healthTitle} />
             <div className="mt-4">
