@@ -1,4 +1,4 @@
-import { motion, MotionConfig } from "framer-motion";
+import { animate, AnimatePresence, motion, MotionConfig, useInView, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import {
   ArrowRight,
   Check,
@@ -14,7 +14,7 @@ import {
   Timer,
   UserPlus,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
@@ -23,7 +23,7 @@ import { useI18n } from "@/i18n/i18n";
 import { Brand } from "@/components/Brand";
 import { FeedbackTab } from "@/components/FeedbackTab";
 import { NavDrawer } from "@/components/NavDrawer";
-import { fadeUp, stagger, viewport } from "@/lib/motion";
+import { EASE, fadeUp, stagger, viewport } from "@/lib/motion";
 import { Reveal } from "@/components/Reveal";
 
 /* Small IntersectionObserver fallback for @starting-style (Safari < 17.5) */
@@ -63,20 +63,85 @@ const OPTION_LETTERS = ["A", "B", "C", "D"];
 
 /**
  * A live OMR bubble sheet. The product is a timed MCQ paper, so the hero shows
- * the real artefact and lets you mark it. Keyboard-operable buttons.
+ * the real artefact: it marks itself on arrival, runs a live countdown, tilts
+ * toward the pointer, and slams a completion stamp. The first click or keypress
+ * hands control to the visitor. Keyboard-operable buttons.
  */
+const AUTO_PICKS: [number, number][] = [
+  [0, 1],
+  [1, 0],
+  [2, 3],
+  [3, 1],
+];
+const DEMO_SECONDS = 5 * 60;
+
 function OmrDemo() {
   const [picks, setPicks] = useState<Record<number, number>>({});
+  const [auto, setAuto] = useState(true);
+  const [secs, setSecs] = useState(DEMO_SECONDS);
+  const started = useRef(false);
+  const reduce = useReducedMotion();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(rootRef, { once: true, amount: 0.4 });
+  const [finePointer] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(pointer: fine)").matches
+  );
   const struck = Object.keys(picks).length;
 
+  // Self-marking demo: runs once, until the visitor takes over.
+  useEffect(() => {
+    if (!inView || reduce || !auto || started.current) return;
+    started.current = true;
+    const timers = AUTO_PICKS.map(([q, o], i) =>
+      window.setTimeout(() => setPicks((p) => ({ ...p, [q]: o })), 700 + i * 550)
+    );
+    return () => timers.forEach((id) => window.clearTimeout(id));
+  }, [inView, reduce, auto]);
+
+  // Live exam countdown, starts when the sheet scrolls into view.
+  useEffect(() => {
+    if (!inView) return;
+    const id = window.setInterval(() => setSecs((s) => (s > 0 ? s - 1 : 0)), 1000);
+    return () => window.clearInterval(id);
+  }, [inView]);
+
+  // Pointer tilt, fine pointers only.
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [5, -5]), { stiffness: 200, damping: 20 });
+  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-6, 6]), { stiffness: 200, damping: 20 });
+
+  const mm = String(Math.floor(secs / 60)).padStart(2, "0");
+  const ss = String(secs % 60).padStart(2, "0");
+
   return (
-    <div className="relative">
+    <motion.div
+      ref={rootRef}
+      className="relative"
+      style={
+        reduce || !finePointer ? undefined : { rotateX, rotateY, transformPerspective: 900 }
+      }
+      onMouseMove={(e) => {
+        if (reduce || !finePointer) return;
+        const r = rootRef.current?.getBoundingClientRect();
+        if (!r) return;
+        mx.set((e.clientX - r.left) / r.width - 0.5);
+        my.set((e.clientY - r.top) / r.height - 0.5);
+      }}
+      onMouseLeave={() => {
+        mx.set(0);
+        my.set(0);
+      }}
+    >
       {/* hard offset accent block — the shared poster device */}
       <span aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 bg-primary" />
       <div className="relative border-2 border-foreground/25 bg-card">
         <div className="flex items-baseline justify-between border-b-2 border-foreground/25 bg-foreground px-4 py-2.5 text-background">
           <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em]">
             {String(struck).padStart(2, "0")} / 04
+          </span>
+          <span className="font-mono text-[11px] font-bold tabular-nums tracking-[0.14em]">
+            {mm}:{ss}
           </span>
           <span className="flex gap-1" aria-hidden>
             {[0, 1, 2, 3].map((i) => (
@@ -100,7 +165,10 @@ function OmrDemo() {
                       type="button"
                       aria-pressed={active}
                       aria-label={`${q + 1}${letter}`}
-                      onClick={() => setPicks((p) => (p[q] === o ? { ...p, [q]: -1 } : { ...p, [q]: o }))}
+                      onClick={() => {
+                        setAuto(false);
+                        setPicks((p) => (p[q] === o ? { ...p, [q]: -1 } : { ...p, [q]: o }));
+                      }}
                       className={`grid size-8 cursor-pointer place-items-center rounded-[2px] border-2 font-mono text-[11px] font-bold transition-[background-color,border-color,box-shadow,transform] duration-150 ease-out motion-safe:active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
                         active
                           ? "border-foreground bg-primary text-primary-foreground shadow-[2px_2px_0_0_var(--color-foreground)]"
@@ -116,7 +184,23 @@ function OmrDemo() {
           ))}
         </ul>
       </div>
-    </div>
+
+      <AnimatePresence>
+        {struck >= 4 && (
+          <motion.div
+            aria-hidden
+            initial={{ opacity: 0, scale: 2.2, rotate: -30 }}
+            animate={{ opacity: 1, scale: 1, rotate: -12 }}
+            exit={{ opacity: 0, scale: 0.8 }}
+            transition={{ type: "spring", stiffness: 380, damping: 17 }}
+            className="pointer-events-none absolute -bottom-5 end-6 flex items-center gap-2 border-[3px] border-primary bg-card px-4 py-2 shadow-[4px_4px_0_0_var(--color-primary)]"
+          >
+            <Check className="size-5 text-primary" strokeWidth={3} />
+            <span className="font-mono text-sm font-bold tabular-nums">04 / 04</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
   );
 }
 
@@ -237,6 +321,14 @@ export default function Landing() {
                   {t.landingHeroTitle1}{" "}
                   <span className="text-primary">{t.landingHeroTitle2}</span>
                 </h1>
+                <motion.span
+                  aria-hidden
+                  initial={{ scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={viewport}
+                  transition={{ duration: 0.7, ease: EASE, delay: 0.5 }}
+                  className="mt-6 block h-1.5 w-40 origin-left bg-primary rtl:origin-right"
+                />
 
                 <p className="fade-up-start fade-up-delay-2 mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
                   {t.landingHeroBody}
@@ -465,6 +557,32 @@ export default function Landing() {
   );
 }
 
+/** Numeric stat values count up when scrolled into view; non-numeric ones render as-is. */
+function CountUp({ value }: { value: string }) {
+  const m = /^(\d+)(.*)$/.exec(value);
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const reduce = useReducedMotion();
+  const to = m ? parseInt(m[1], 10) : 0;
+  const [n, setN] = useState(reduce ? to : 0);
+  useEffect(() => {
+    if (!inView || reduce || !/^(\d+)/.test(value)) return;
+    const controls = animate(0, to, {
+      duration: 1.5,
+      ease: EASE,
+      onUpdate: (v) => setN(Math.round(v)),
+    });
+    return () => controls.stop();
+  }, [inView, reduce, value, to]);
+  if (!m) return <span className="tabular-nums">{value}</span>;
+  return (
+    <span ref={ref} className="tabular-nums">
+      {n}
+      {m[2]}
+    </span>
+  );
+}
+
 /** Ruled stat row, kept as its own component so the map stays readable. */
 function RevealGroupRow({ stats }: { stats: { label: string; value: string }[] }) {
   return (
@@ -480,7 +598,9 @@ function RevealGroupRow({ stats }: { stats: { label: string; value: string }[] }
           <dt className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
             {s.label}
           </dt>
-          <dd className="mt-2 font-display text-4xl font-bold leading-none tabular-nums">{s.value}</dd>
+          <dd className="mt-2 font-display text-4xl font-bold leading-none tabular-nums">
+            <CountUp value={s.value} />
+          </dd>
         </motion.div>
       ))}
     </motion.dl>
