@@ -9,11 +9,11 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        /* Solid accent block with a hard offset shadow that the pointer presses flat. */
+        /* Tactile face: shaped surface, firm inset edge, depth that compresses flat on press. */
         default:
-          "bg-primary text-primary-foreground shadow-[3px_3px_0_0_var(--color-foreground)] hover:-translate-x-px hover:-translate-y-px hover:shadow-[5px_5px_0_0_var(--color-foreground)] motion-safe:active:translate-x-[3px] motion-safe:active:translate-y-[3px] motion-safe:active:shadow-none active:brightness-[0.96]",
+          "bg-primary text-primary-foreground shadow-[3px_3px_0_0_var(--color-foreground),inset_0_-3px_0_0_rgba(0,0,0,0.25)] hover:-translate-x-px hover:-translate-y-px hover:shadow-[5px_5px_0_0_var(--color-foreground),inset_0_-3px_0_0_rgba(0,0,0,0.25)] motion-safe:active:translate-x-[3px] motion-safe:active:translate-y-[3px] motion-safe:active:shadow-[inset_0_-3px_0_0_rgba(0,0,0,0.25)] active:brightness-[0.96]",
         destructive:
-          "bg-destructive text-white hover:bg-destructive/90 shadow-[3px_3px_0_0_var(--color-foreground)] motion-safe:active:translate-x-[3px] motion-safe:active:translate-y-[3px] motion-safe:active:shadow-none active:brightness-[0.96] focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
+          "bg-destructive text-white hover:bg-destructive/90 shadow-[3px_3px_0_0_var(--color-foreground),inset_0_-3px_0_0_rgba(0,0,0,0.25)] motion-safe:active:translate-x-[3px] motion-safe:active:translate-y-[3px] motion-safe:active:shadow-[inset_0_-3px_0_0_rgba(0,0,0,0.25)] active:brightness-[0.96] focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
         outline:
           "border-2 border-foreground/25 bg-background hover:border-primary hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
         secondary:

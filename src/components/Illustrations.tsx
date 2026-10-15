@@ -289,7 +289,7 @@ export function EmptyState({
       <span aria-hidden className="absolute left-0 top-0 h-1.5 w-full bg-primary" />
       {art ? (
         <motion.div
-          className="mx-auto max-w-[15rem]"
+          className="coupon-cut mx-auto max-w-[15rem] bg-background p-4"
           initial={reduce ? false : { opacity: 0, y: 14 }}
           animate={reduce ? undefined : { opacity: 1, y: 0 }}
           transition={reduce ? undefined : { duration: 0.5, ease: EASE }}

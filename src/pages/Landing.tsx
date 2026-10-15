@@ -396,7 +396,7 @@ export default function Landing() {
                   <span className="font-mono text-sm font-bold tabular-nums text-muted-foreground">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <f.icon className="hidden size-6 text-primary transition-transform duration-300 ease-out group-hover:-rotate-6 group-hover:scale-110 sm:block" />
+                  <f.icon className="hidden size-6 text-primary transition-transform duration-300 ease-out group-hover:-rotate-6 group-hover:scale-110 sm:block icon-bold" />
                   <div>
                     <h3 className="text-heading font-semibold tracking-tight">{f.title}</h3>
                     <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted-foreground">{f.body}</p>
@@ -450,7 +450,7 @@ export default function Landing() {
                     >
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <s.icon className="mt-4 size-6 text-primary transition-transform duration-300 ease-out group-hover:-translate-y-0.5" />
+                    <s.icon className="mt-4 size-6 text-primary transition-transform duration-300 ease-out group-hover:-translate-y-0.5 icon-bold" />
                     <h3 className="mt-3 text-lg font-semibold tracking-tight">{s.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
                   </motion.li>

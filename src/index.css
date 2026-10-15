@@ -266,6 +266,17 @@
   .poster-shadow-accent {
     box-shadow: 6px 6px 0 0 var(--color-primary);
   }
+  /* Chunkier icon strokes, the Kitchen's heavy-glyph look. Lucide sets
+     stroke-width as a presentation attribute, so this CSS wins. Put the class
+     on the chip/row wrapping the icon, or directly on the icon itself. */
+  .icon-bold svg,
+  svg.icon-bold {
+    stroke-width: 2.5;
+  }
+  /* Coupon cut-line: dashed stamp frame for illustration panels. */
+  .coupon-cut {
+    border: 2px dashed color-mix(in oklab, var(--foreground) 30%, transparent);
+  }
   /* Diagonal hatch, for accent blocks that need texture rather than flat fill. */
   .hatch {
     background-image: repeating-linear-gradient(

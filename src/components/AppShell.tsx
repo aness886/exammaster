@@ -213,7 +213,7 @@ export function PageTitle({
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="flex items-start gap-3.5">
         {icon && (
-          <span className="mt-0.5 flex size-11 shrink-0 items-center justify-center border-2 border-foreground/20 bg-secondary text-primary">
+          <span className="mt-0.5 flex size-11 shrink-0 items-center justify-center border-2 border-foreground/20 bg-secondary text-primary icon-bold">
             {icon}
           </span>
         )}
@@ -249,7 +249,7 @@ export function StatTile({
   return (
     <div className="card-lift group flex items-center gap-3.5 p-4">
       <span
-        className={`flex size-11 shrink-0 items-center justify-center border-2 border-foreground/10 bg-secondary transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3 ${tones[tone]}`}
+        className={`flex size-11 shrink-0 items-center justify-center border-2 border-foreground/10 bg-secondary transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3 icon-bold ${tones[tone]}`}
       >
         {icon}
       </span>
