@@ -101,10 +101,10 @@ function OmrDemo() {
                       aria-pressed={active}
                       aria-label={`${q + 1}${letter}`}
                       onClick={() => setPicks((p) => (p[q] === o ? { ...p, [q]: -1 } : { ...p, [q]: o }))}
-                      className={`grid size-8 place-items-center rounded-[2px] border-2 font-mono text-[11px] font-bold transition-[background-color,border-color,transform] duration-150 ease-out motion-safe:active:scale-90 ${
+                      className={`grid size-8 cursor-pointer place-items-center rounded-[2px] border-2 font-mono text-[11px] font-bold transition-[background-color,border-color,box-shadow,transform] duration-150 ease-out motion-safe:active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
                         active
-                          ? "border-foreground bg-primary text-primary-foreground"
-                          : "border-foreground/25 text-muted-foreground hover:border-primary hover:text-primary"
+                          ? "border-foreground bg-primary text-primary-foreground shadow-[2px_2px_0_0_var(--color-foreground)]"
+                          : "border-foreground/25 text-muted-foreground hover:-translate-y-px hover:border-primary hover:text-primary"
                       }`}
                     >
                       {letter}

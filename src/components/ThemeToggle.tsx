@@ -25,12 +25,12 @@ export function ThemeToggle() {
         <Button
           variant="ghost"
           size="icon"
-          className="size-8 text-muted-foreground"
+          className="group size-8 text-muted-foreground hover:text-primary"
           aria-label={t.theme}
         >
           {/* CSS-driven icon so the trigger is correct even pre-hydration. */}
-          <Sun className="size-4 dark:hidden" />
-          <Moon className="hidden size-4 dark:block" />
+          <Sun className="size-4 transition-transform duration-300 ease-out group-hover:rotate-[25deg] dark:hidden" />
+          <Moon className="hidden size-4 transition-transform duration-300 ease-out group-hover:rotate-[25deg] dark:block" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-36">
@@ -45,7 +45,7 @@ export function ThemeToggle() {
               <option.icon className="size-4" />
               {option.label}
             </span>
-            {theme === option.value && <Check className="size-4 text-primary" />}
+            {theme === option.value && <Check className="size-4 text-primary" strokeWidth={3} />}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>
