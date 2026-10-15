@@ -1,15 +1,11 @@
 import { useMutation, useQuery } from "convex/react";
-import { motion } from "framer-motion";
 import { api } from "@/convex/_generated/api";
 import type { Doc, Id } from "@/convex/_generated/dataModel";
 import { toast } from "sonner";
 
-type GradingMode = "strict" | "partial" | "negative" | "all_or_nothing" | "general";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { Switch } from "@/components/ui/switch";
 import {
   Select,
   SelectContent,
@@ -20,41 +16,29 @@ import {
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
 import { useI18n, interpolate } from "@/i18n/i18n";
 import { useAccess } from "@/hooks/use-access";
 import { AppShell, PageTitle } from "@/components/AppShell";
-import { AnswerSheetArt, EmptyShelfArt, EmptyState } from "@/components/Illustrations";
 import {
   BookOpen,
-  CalendarRange,
-  ClipboardList,
+
+
   Copy,
-  CopyPlus,
-  GripVertical,
-  List,
+
+
+
   Pencil,
   Plus,
-  Settings2,
-  Shuffle,
-  Sparkles,
-  Timer,
+
+
+
+
   Trash2,
-  X,
+
 } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
@@ -66,13 +50,6 @@ type TermKind = "year" | "semester" | "trimester" | "custom";
 
 const TERM_KINDS: TermKind[] = ["semester", "trimester", "year", "custom"];
 
-const GRADING_MODE_LABELS = {
-  strict: { short: "correctionStrictShort", help: "correctionStrictHelp" },
-  partial: { short: "correctionPartialShort", help: "correctionPartialHelp" },
-  negative: { short: "correctionNegativeShort", help: "correctionNegativeHelp" },
-  all_or_nothing: { short: "correctionAllOrNothingShort", help: "correctionAllOrNothingHelp" },
-  general: { short: "correctionGeneralShort", help: "correctionGeneralHelp" },
-};
 
 const DEFAULT_SETTINGS: {
   viewMode: "slide" | "list";
@@ -106,13 +83,8 @@ export default function ModulePage() {
     moduleId ? { moduleId: moduleId as Id<"modules"> } : "skip",
   );
   const createExam = useMutation(api.quality.createExam);
-  const updateSettings = useMutation(api.quality.updateExamSettings);
-  const createFromLectures = useMutation(api.quality.createExamFromLectures);
   const trashExam = useMutation(api.quality.trashExam);
-  const reorderExams = useMutation(api.content.reorderExams);
   const duplicateExam = useMutation(api.content.duplicateExam);
-  const duplicateModule = useMutation(api.content.duplicateModule);
-  const copyTo = useMutation(api.content.copyQuestionsToExam);
   const createTerm = useMutation(api.quality.createTerm);
   const updateTerm = useMutation(api.quality.updateTerm);
   const removeTerm = useMutation(api.quality.removeTerm);
@@ -121,41 +93,13 @@ export default function ModulePage() {
   const [createOpen, setCreateOpen] = useState<null | "lecture" | "exam">(null);
   const [title, setTitle] = useState("");
   const [createKind, setCreateKind] = useState<"lecture" | "exam">("exam");
-  const [settingsFor, setSettingsFor] = useState<Exam | null>(null);
-  const [settings, setSettings] = useState({ ...DEFAULT_SETTINGS });
-  const [pullFor, setPullFor] = useState<Exam | null>(null);
-  const [pullMode, setPullMode] = useState<"manual" | "random">("random");
-  const [perLecture, setPerLecture] = useState(2);
-  const [deleteId, setDeleteId] = useState<string | null>(null);
-  const [dragId, setDragId] = useState<string | null>(null);
-  const [copyFor, setCopyFor] = useState<Exam | null>(null);
-  const [copyTarget, setCopyTarget] = useState<string>("");
   const [termsOpen, setTermsOpen] = useState(false);
   const [termDraft, setTermDraft] = useState<{ title: string; kind: TermKind }>({
     title: "",
     kind: "semester",
   });
-  const [termEdit, setTermEdit] = useState<Record<string, string>>({});
-  const [deleteTermId, setDeleteTermId] = useState<string | null>(null);
   const [renameTermId, setRenameTermId] = useState<string | null>(null);
 
-  const moveRow = async (list: Doc<"exams">[], fromId: string, toId: string) => {
-    if (fromId === toId) return;
-    const ids = list.map((e) => e._id as string);
-    const from = ids.indexOf(fromId);
-    const to = ids.indexOf(toId);
-    if (from < 0 || to < 0) return;
-    const next = [...ids];
-    next.splice(to, 0, ...next.splice(from, 1));
-    try {
-      await reorderExams({
-        moduleId: moduleId as Id<"modules">,
-        orderedIds: next as Id<"exams">[],
-      });
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : String(err));
-    }
-  };
 
   const runDuplicateExam = async (exam: Exam) => {
     try {
@@ -167,33 +111,7 @@ export default function ModulePage() {
     }
   };
 
-  const runDuplicateModule = async () => {
-    if (!moduleId) return;
-    try {
-      const id = await duplicateModule({ moduleId: moduleId as Id<"modules"> });
-      toast.success(t.duplicated);
-      navigate(`/module/${id}`);
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : String(err));
-    }
-  };
 
-  const runCopyTo = async () => {
-    if (!copyFor || !copyTarget) return;
-    try {
-      const added = await copyTo({
-        sourceExamId: copyFor._id,
-        targetExamId: copyTarget as Id<"exams">,
-        questionIds: [],
-        all: true,
-      });
-      toast.success(interpolate(t.copiedN, { n: added }));
-      setCopyFor(null);
-      setCopyTarget("");
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : String(err));
-    }
-  };
 
   if (data === undefined) {
     return (
@@ -213,15 +131,6 @@ export default function ModulePage() {
     );
   }
 
-  const runCreateTerm = async (title: string, kind: TermKind) => {
-    if (!moduleId || !title.trim()) return;
-    try {
-      await createTerm({ moduleId: moduleId as Id<"modules">, title: title.trim() });
-      toast.success(t.termAdded);
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : String(err));
-    }
-  };
 
   const submitTerm = async () => {
     if (!termDraft.title.trim() || !moduleId) return;
@@ -239,13 +148,6 @@ export default function ModulePage() {
     }
   };
 
-  const runUpdateTerm = async (termId: string, patch: { title?: string; kind?: TermKind }) => {
-    try {
-      await updateTerm({ termId: termId as Id<"terms">, ...patch });
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : String(err));
-    }
-  };
 
   const runSetExamTerm = async (examId: string, termId: string | null) => {
     try {
@@ -284,14 +186,6 @@ export default function ModulePage() {
         questions: [],
         settings: {
           ...DEFAULT_SETTINGS,
-          gradingMode: settings.gradingMode,
-          viewMode: settings.viewMode,
-          timerEnabled: settings.timerEnabled,
-          shuffleQuestions: settings.shuffleQuestions,
-          shuffleOptions: settings.shuffleOptions,
-          randomCount: settings.randomCount,
-          instantFeedback: settings.instantFeedback,
-          passMark: settings.passMark,
         },
       });
       setCreateOpen(null);
@@ -301,49 +195,8 @@ export default function ModulePage() {
     }
   };
 
-  const openSettings = (exam: Exam) => {
-    const merged = { ...DEFAULT_SETTINGS };
-    if (exam.settings) {
-      for (const [k, v] of Object.entries(exam.settings)) {
-        if (v !== undefined) (merged as Record<string, unknown>)[k] = v;
-      }
-    }
-    setSettings(merged);
-    setSettingsFor(exam);
-  };
 
-  const submitSettings = async () => {
-    if (!settingsFor) return;
-    try {
-      await updateSettings({
-        examId: settingsFor._id,
-        settings,
-        sections: [],
-      });
-      toast.success(t.settingsSaved);
-      setSettingsFor(null);
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : String(err));
-    }
-  };
 
-  const submitPull = async () => {
-    if (!pullFor || !moduleId) return;
-    if (!createFromLectures) return;
-    try {
-      const examId = await createFromLectures({
-        moduleId: moduleId as Id<"modules">,
-        title: pullFor.title || t.newExam,
-        durationMinutes: 60,
-        kind: "exam",
-        perLecture: pullMode === "random" ? perLecture : undefined,
-      });
-      setPullFor(null);
-      navigate(`/edit/${examId}`);
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : String(err));
-    }
-  };
 
   const examList = data.exams;
   const lectureList = data.lectures;
@@ -521,7 +374,7 @@ export default function ModulePage() {
                         <Button variant="ghost" size="sm" onClick={() => navigate(`/edit/${exam._id}`)}>
                           <Pencil className="size-3.5" />
                         </Button>
-                        <Button variant="ghost" size="sm" onClick={() => void runDuplicateExam(exam as any)}>
+                        <Button variant="ghost" size="sm" onClick={() => void runDuplicateExam(exam)}>
                           <Copy className="size-3.5" />
                         </Button>
                         <Button variant="ghost" size="sm" className="text-destructive" onClick={() => { if (window.confirm("Delete this page?")) void trashExam({ examId: exam._id }).catch((e) => toast.error(e instanceof Error ? e.message : String(e))); }}>
@@ -559,7 +412,7 @@ export default function ModulePage() {
                         <Button variant="ghost" size="sm" onClick={() => navigate(`/edit/${lec._id}`)}>
                           <Pencil className="size-3.5" />
                         </Button>
-                        <Button variant="ghost" size="sm" onClick={() => void runDuplicateExam(lec as any)}>
+                        <Button variant="ghost" size="sm" onClick={() => void runDuplicateExam(lec)}>
                           <Copy className="size-3.5" />
                         </Button>
                         <Button variant="ghost" size="sm" className="text-destructive" onClick={() => { if (window.confirm("Delete this page?")) void trashExam({ examId: lec._id }).catch((e) => toast.error(e instanceof Error ? e.message : String(e))); }}>
@@ -610,3 +463,4 @@ export default function ModulePage() {
     </AppShell>
   );
 }
+
