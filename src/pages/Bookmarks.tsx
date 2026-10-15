@@ -50,7 +50,10 @@ export default function Bookmarks() {
                 <Card key={b._id} className="card-lift py-0">
                   <CardContent className="py-5">
                     <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0 flex-1">
+                      <div
+                        className="min-w-0 flex-1 cursor-pointer"
+                        onClick={() => setOpen(expanded ? null : b._id)}
+                      >
                         <p className="font-medium leading-relaxed">{q.prompt}</p>
                         <p className="mt-1 text-xs text-muted-foreground">
                           {b.examTitle}
@@ -109,12 +112,16 @@ export default function Bookmarks() {
                             variant="outline"
                             className="mt-2 gap-1.5"
                             onClick={async () => {
-                              await setNote({
-                                questionId: q._id,
-                                examId: b.examId,
-                                text: drafts[b._id] ?? noteFor(q._id),
-                              });
-                              toast.success(t.noteSaved);
+                              try {
+                                await setNote({
+                                  questionId: q._id,
+                                  examId: b.examId,
+                                  text: drafts[b._id] ?? noteFor(q._id),
+                                });
+                                toast.success(t.noteSaved);
+                              } catch (err) {
+                                toast.error(err instanceof Error ? err.message : "Failed to save note.");
+                              }
                             }}
                           >
                             {t.saveNote}

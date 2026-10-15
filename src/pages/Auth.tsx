@@ -300,7 +300,8 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
                   <p className="mt-4 text-center text-sm text-muted-foreground">
                     {t.authNoCode}{" "}
                     <Button
-                      variant="link"
+                      type="button"
+variant="link"
                       className="h-auto p-0"
                       onClick={() => setStep("signIn")}
                     >

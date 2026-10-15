@@ -145,7 +145,7 @@ export default function Missed() {
                       >
                         {r.due
                           ? t.missedDueNow
-                          : interpolate(t.missedNextReview, { d: r.nextReviewAt - Date.now() })}
+                          : interpolate(t.missedNextReview, { d: Math.max(0, Math.round((r.nextReviewAt - Date.now()) / 86400000)) })}
                       </Badge>
                     </div>
                     <p className="mt-2.5 font-medium leading-relaxed">{r.question.prompt}</p>

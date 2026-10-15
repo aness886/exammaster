@@ -10,7 +10,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { AppShell, PageTitle } from "@/components/AppShell";
 import { useI18n, interpolate } from "@/i18n/i18n";
-import { Hourglass, List, Play, Presentation, Swords, Timer } from "lucide-react";
+import { List, Play, Presentation, Swords, Timer } from "lucide-react";
 
 /**
  * Concours blanc: a generated mock that mixes modules, so a student can rehearse

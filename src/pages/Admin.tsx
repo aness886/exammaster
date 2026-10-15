@@ -77,19 +77,19 @@ import { Link } from "react-router";
 export default function Admin() {
   const { t, locale } = useI18n();
   const { isAdmin } = useAccess();
-  const overview = useQuery(api.admin.getOverview);
-  const progress = useQuery(api.admin.listStudentProgress);
-  const admins = useQuery(api.admin.listAdmins);
+  const overview = useQuery(api.admin.getOverview, isAdmin ? {} : "skip");
+  const progress = useQuery(api.admin.listStudentProgress, isAdmin ? {} : "skip");
+  const admins = useQuery(api.admin.listAdmins, isAdmin ? {} : "skip");
   const grantPass = useMutation(api.admin.grantPass);
   const removeUser = useMutation(api.admin.removeUser);
-  const years = useQuery(api.exams.listYears);
+  const years = useQuery(api.exams.listYears, isAdmin ? {} : "skip");
   const setAdminRole = useMutation(api.admin.setAdminRole);
   const setAdminTier = useMutation(api.admin.setAdminTier);
   const claimAdmin = useMutation(api.admin.claimAdmin);
   const [tab, setTab] = useState<"students" | "revenue" | "stats" | "quality" | "trash">(
     "students",
   );
-  const openReports = useQuery(api.quality.listOpenReports, "skip");
+  const openReports = useQuery(api.quality.listOpenReports, isAdmin ? {} : "skip");
   const cohort = useQuery(api.stats.getPlatformStats, isAdmin ? {} : "skip");
   const [drillUser, setDrillUser] = useState<Id<"users"> | null>(null);
   const drill = useQuery(
@@ -812,7 +812,7 @@ export default function Admin() {
                 setGrantFor(null);
               }}
             >
-              {interpolate(t.passMarkWas, { n: days })}
+              {interpolate(t.daysOfAccess, { n: days })}
             </Button>
           </DialogFooter>
         </DialogContent>

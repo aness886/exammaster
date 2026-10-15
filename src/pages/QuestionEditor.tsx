@@ -632,6 +632,10 @@ export default function QuestionEditor() {
           <Upload className="size-4" />
           {t.bulkImportLabel}
         </Button>
+        <Button variant="outline" className="gap-1.5" onClick={() => setBankOpen(true)}>
+          <Search className="size-4" />
+          {t.searchBank}
+        </Button>
         <Button
           variant="outline"
           className="gap-1.5"

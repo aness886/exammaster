@@ -187,7 +187,7 @@ export default function CreateExam() {
       const examId = await createExam({
         title: title.trim(),
         subject: subject.trim() || undefined,
-        durationMinutes: 60,
+        durationMinutes: Number(duration) || 30,
         questions: validQuestions.map((q) => ({
           prompt: q.prompt.trim(),
           options: q.options.map((o) => o.trim()).filter((o) => o),
@@ -356,6 +356,10 @@ export default function CreateExam() {
             className="mt-1.5"
           />
         </div>
+         <div>
+           <Label htmlFor="exam-duration">{t.duration}</Label>
+           <Input id="exam-duration" type="number" min="1" value={duration} onChange={(e) => setDuration(e.target.value)} className="mt-1.5" />
+         </div>
         <div className="sm:col-span-3">
           <p className="text-xs text-muted-foreground">{t.studentSetsTimeHint}</p>
         </div>

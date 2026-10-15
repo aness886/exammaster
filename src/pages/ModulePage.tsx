@@ -474,6 +474,106 @@ export default function ModulePage() {
             </div>
           )}
         </section>
+
+        {/* Exams */}
+        <section aria-labelledby="exams-heading" className="mt-6">
+          <div className="flex items-center justify-between">
+            <h2 id="exams-heading" className="text-lg font-semibold">
+              {t.exams} <span className="text-sm font-normal text-muted-foreground">({examList.length})</span>
+            </h2>
+          </div>
+          {examList.length === 0 ? (
+            <p className="mt-4 text-sm text-muted-foreground">{t.termsNoTerms}</p>
+          ) : (
+            <div className="mt-4 space-y-2">
+              {examList.map((exam) => (
+                <div key={exam._id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border/70 px-4 py-3">
+                  <div className="flex min-w-0 flex-1 flex-col gap-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="truncate font-medium">{exam.title}</span>
+                      {termById.get(String(exam.termId ?? "")) ? (
+                        <Badge variant="outline" className="text-[10px]">
+                          {termById.get(String(exam.termId ?? ""))!.title}
+                        </Badge>
+                      ) : null}
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {isAdmin && terms.length > 0 && (
+                      <select
+                        className="h-8 rounded-lg border border-border bg-background px-2 text-xs"
+                        value={exam.termId ? String(exam.termId) : ""}
+                        onChange={(e) => {
+                          if (e.target.value) void runSetExamTerm(String(exam._id), e.target.value);
+                        }}
+                      >
+                        <option value="">{t.termsAdd}</option>
+                        {terms.map((term) => (
+                          <option key={term._id} value={String(term._id)}>{term.title}</option>
+                        ))}
+                      </select>
+                    )}
+                    <Button variant="outline" size="sm" onClick={() => navigate(`/exam/${exam._id}`)}>
+                      {t.openExam}
+                    </Button>
+                    {isAdmin && (
+                      <>
+                        <Button variant="ghost" size="sm" onClick={() => navigate(`/edit/${exam._id}`)}>
+                          <Pencil className="size-3.5" />
+                        </Button>
+                        <Button variant="ghost" size="sm" onClick={() => void runDuplicateExam(exam as any)}>
+                          <Copy className="size-3.5" />
+                        </Button>
+                        <Button variant="ghost" size="sm" className="text-destructive" onClick={() => { if (window.confirm("Delete this page?")) void trashExam({ examId: exam._id }).catch((e) => toast.error(e instanceof Error ? e.message : String(e))); }}>
+                          <Trash2 className="size-3.5" />
+                        </Button>
+                      </>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
+        {/* Lectures */}
+        <section aria-labelledby="lectures-heading" className="mt-6">
+          <div className="flex items-center justify-between">
+            <h2 id="lectures-heading" className="text-lg font-semibold">
+              {t.lectures} <span className="text-sm font-normal text-muted-foreground">({lectureList.length})</span>
+            </h2>
+          </div>
+          {lectureList.length === 0 ? (
+            <p className="mt-4 text-sm text-muted-foreground">{t.termsNoTerms}</p>
+          ) : (
+            <div className="mt-4 space-y-2">
+              {lectureList.map((lec) => (
+                <div key={lec._id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border/70 px-4 py-3">
+                  <span className="min-w-0 flex-1 font-medium">{lec.title}</span>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <Button variant="outline" size="sm" onClick={() => navigate(`/exam/${lec._id}`)}>
+                      {t.openExam}
+                    </Button>
+                    {isAdmin && (
+                      <>
+                        <Button variant="ghost" size="sm" onClick={() => navigate(`/edit/${lec._id}`)}>
+                          <Pencil className="size-3.5" />
+                        </Button>
+                        <Button variant="ghost" size="sm" onClick={() => void runDuplicateExam(lec as any)}>
+                          <Copy className="size-3.5" />
+                        </Button>
+                        <Button variant="ghost" size="sm" className="text-destructive" onClick={() => { if (window.confirm("Delete this page?")) void trashExam({ examId: lec._id }).catch((e) => toast.error(e instanceof Error ? e.message : String(e))); }}>
+                          <Trash2 className="size-3.5" />
+                        </Button>
+                      </>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
       </div>
       <Dialog open={createOpen !== null} onOpenChange={(open) => { if (!open) setCreateOpen(null); }}>
         <DialogContent className='sm:max-w-sm'>

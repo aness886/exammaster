@@ -34,7 +34,6 @@ import {
   LogOut,
   Send,
   Sparkles,
-  Star,
   Undo2,
   XCircle,
 } from "lucide-react";
@@ -355,7 +354,6 @@ export default function TakeExam() {
   /** Writes an answer and flips the "Saving… / Saved" indicator. */
   const persist = (index: number, payload: { choice?: number | null; choices?: number[] }) => {
     if (!attemptId) return;
-    if (!attemptId) return;
     setSaving(true);
     void saveAnswer({ attemptId, index, ...payload })
       .then(() => setSavedAt(Date.now()))
@@ -395,7 +393,13 @@ export default function TakeExam() {
       toast.info(t.nothingToUndo);
       return;
     }
-    const restore = last.prev.length === 0 ? { choice: null } : { choices: last.prev };
+    const isMulti = questions?.[last.index]?.multi === true;
+    const restore =
+      last.prev.length === 0
+        ? { choice: null as null }
+        : isMulti
+          ? { choices: last.prev }
+          : { choice: last.prev[0] ?? null };
     persist(last.index, restore);
     setUndoStack((s) => s.slice(0, -1));
     setCurrent(last.index);
@@ -412,7 +416,7 @@ export default function TakeExam() {
 
   // Keyboard shortcuts: 1-6 answer, arrows move, F flags, Z undoes.
   const questionsRef = useRef<Doc<"questions">[]>([]);
-  questionsRef.current = (examData?.questions as Doc<"questions">[] | undefined) ?? [];
+  questionsRef.current = questions ?? [];
   const currentRef = useRef(0);
   currentRef.current = current;
 
@@ -482,8 +486,13 @@ export default function TakeExam() {
     );
   }
 
-  if (!examData || !attempt || !questions || !answers) {
-    return (
+  const spinner = (
+    <>
+      {!questions && offlineCopy && (
+        <div className="fixed left-4 right-4 top-4 z-50 rounded-xl border border-chart-3/40 bg-chart-3/10 px-4 py-2.5 text-sm font-medium text-chart-3">
+          {t.offlineBanner}
+        </div>
+      )}
       <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-background">
         <motion.div
           animate={{ rotate: 360 }}
@@ -495,10 +504,15 @@ export default function TakeExam() {
           <p className="mt-1 text-xs text-muted-foreground/70">{t.dontRefresh}</p>
         </div>
       </div>
-    );
+    </>
+  );
+
+  if (mockAttemptId) {
+    if (!mockPaper || !attempt || !questions) return spinner;
+  } else {
+    if (!examData || !attempt || !questions || !answers) return spinner;
   }
 
-  // Only a countdown warns or reddens; a stopwatch is always neutral.
   const timeLow = !stopwatch && remaining !== null && remaining < 60_000;
   const timeWarn = !stopwatch && remaining !== null && remaining < 5 * 60_000;
   const seed = attempt.startedAt;
@@ -792,12 +806,6 @@ export default function TakeExam() {
       </header>
 
       <main className="relative z-10 mx-auto grid w-full max-w-5xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[1fr_250px]">
-        {/* Offline fallback: the paper is served from this device. */}
-        {!questions && offlineCopy && (
-          <div className="col-span-full rounded-xl border border-chart-3/40 bg-chart-3/10 px-4 py-2.5 text-sm font-medium text-chart-3">
-            {t.offlineBanner}
-          </div>
-        )}
         <div>
           {viewMode === "slide" ? (
             /* ------------------------------ slide view */
@@ -980,7 +988,7 @@ export default function TakeExam() {
                     </div>
                     <BookmarkButton
                       questionId={q._id}
-                      examId={examData.exam?._id ?? (q.examId as Id<"exams"> | undefined)}
+                      examId={mockAttemptId ? undefined : (examData?.exam?._id ?? (q.examId as Id<"exams"> | undefined))}
                     />
                   </div>
                 )}
