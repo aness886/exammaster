@@ -47,7 +47,7 @@ function htmlToText(html: string): string {
   );
   if (blocks.length > 0) {
     const lines = Array.from(blocks)
-      .map((b) => (b.textContent ?? "").replace(/[ \t ]+/g, " ").trim())
+      .map((b) => (b.textContent ?? "").replace(/[ \t ]+/g, " ").trim())
       .filter(Boolean);
     if (lines.length > 0) return lines.join("\n");
   }
@@ -92,7 +92,7 @@ function extractRtf(raw: string): string {
     .replace(/\\(?:line|tab)\b/g, "\n")
     .replace(/\\[a-z]+-?\d* ?/gi, " ") // remaining control words
     .replace(/[{}]/g, "")
-    .replace(/[ \t ]+/g, " ")
+    .replace(/[ \t ]+/g, " ")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
 }
@@ -108,7 +108,7 @@ async function extractPdf(file: File): Promise<string> {
   // Load pdf.js and its worker (Vite emits the worker asset for the ?url import).
   const [{ default: workerUrl }, pdfjs] = await Promise.all([
     import("pdfjs-dist/build/pdf.worker.min.mjs?url"),
-    import("pdfjs-dist"),
+    import("pdfjs-dist/build/pdf.min.mjs"),
   ]);
   pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 
@@ -139,7 +139,7 @@ async function extractPdf(file: File): Promise<string> {
 
     const lines = text
       .split("\n")
-      .map((l) => l.replace(/[ \t ]+/g, " ").trim())
+      .map((l) => l.replace(/[ \t ]+/g, " ").trim())
       .filter(Boolean);
     if (lines.length > 0) pages.push(lines.join("\n"));
   }
