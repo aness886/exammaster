@@ -197,6 +197,7 @@ const en = {
     "Couldn't read the file. Supported formats: Word (.docx/.doc), PDF, HTML and plain text.",
   importUnsupported:
     "Legacy Word .doc files can't be read in the browser — re-save it as .docx or PDF and try again.",
+  skipToContent: "Skip to content",
   skippedQuestions: "Some questions were skipped:",
 
   // ---------------------------------------------------------------- exam detail
@@ -1260,8 +1261,8 @@ const fr: Dict = {
     "Impossible de lire le fichier. Formats pris en charge : Word (.docx/.doc), PDF, HTML et texte brut.",
   importUnsupported:
     "Les anciens fichiers Word .doc ne peuvent pas être lus dans le navigateur — ré-enregistrez-les en .docx ou PDF.",
+  skipToContent: "Aller au contenu",
   skippedQuestions: "Certaines questions ont été ignorées :",
-
 
   // ---------------------------------------------------------------- exam detail
   loadingExam: "Chargement de l'examen…",
@@ -2326,6 +2327,7 @@ const ar: Dict = {
     "تعذّرت قراءة الملف. الصيغ المدعومة: Word (.docx/.doc) و PDF و HTML والنص العادي.",
   importUnsupported:
     "لا يمكن قراءة ملفات Word القديمة (.doc) في المتصفح — أعد حفظها بصيغة .docx أو PDF.",
+  skipToContent: "تخطَّ إلى المحتوى",
   skippedQuestions: "تم تخطي بعض الأسئلة:",
 
 
