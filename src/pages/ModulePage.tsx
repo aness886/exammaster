@@ -137,6 +137,7 @@ export default function ModulePage() {
   });
   const [termEdit, setTermEdit] = useState<Record<string, string>>({});
   const [deleteTermId, setDeleteTermId] = useState<string | null>(null);
+  const [renameTermId, setRenameTermId] = useState<string | null>(null);
 
   const moveRow = async (list: Doc<"exams">[], fromId: string, toId: string) => {
     if (fromId === toId) return;
@@ -217,6 +218,22 @@ export default function ModulePage() {
     try {
       await createTerm({ moduleId: moduleId as Id<"modules">, title: title.trim() });
       toast.success(t.termAdded);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const submitTerm = async () => {
+    if (!termDraft.title.trim() || !moduleId) return;
+    try {
+      if (renameTermId) {
+        await updateTerm({ termId: renameTermId as Id<'terms'>, title: termDraft.title.trim(), kind: termDraft.kind });
+      } else {
+        await createTerm({ moduleId: moduleId as Id<'modules'>, title: termDraft.title.trim(), kind: termDraft.kind });
+        toast.success(t.termAdded);
+      }
+      setRenameTermId(null);
+      setTermsOpen(false);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : String(err));
     }
@@ -432,7 +449,8 @@ export default function ModulePage() {
                           size="sm"
                           className="h-7 gap-1 px-2 text-xs"
                           onClick={() => {
-                            setTermEdit((prev) => ({ ...prev, [term._id]: term.title }));
+                            setTermDraft({ title: term.title, kind: term.kind ?? 'semester' });
+                            setRenameTermId(term._id);
                             setTermsOpen(true);
                           }}
                         >
@@ -457,6 +475,38 @@ export default function ModulePage() {
           )}
         </section>
       </div>
+      <Dialog open={createOpen !== null} onOpenChange={(open) => { if (!open) setCreateOpen(null); }}>
+        <DialogContent className='sm:max-w-sm'>
+          <DialogHeader>
+            <DialogTitle>{createOpen === 'lecture' ? t.newLecture : t.newExam}</DialogTitle>
+          </DialogHeader>
+          <Input autoFocus value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t.itemNamePlaceholder} onKeyDown={(e) => { if (e.key === 'Enter') void submitCreate(); }} />
+          <DialogFooter>
+            <Button variant='outline' onClick={() => setCreateOpen(null)}>{t.cancel}</Button>
+            <Button disabled={!title.trim()} onClick={() => void submitCreate()}>{t.create}</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+      <Dialog open={termsOpen} onOpenChange={(open) => { setTermsOpen(open); if (!open) setRenameTermId(null); }}>
+        <DialogContent className='sm:max-w-sm'>
+          <DialogHeader>
+            <DialogTitle>{renameTermId ? t.rename : t.termsAdd}</DialogTitle>
+          </DialogHeader>
+          <Input autoFocus value={termDraft.title} onChange={(e) => setTermDraft((prev) => ({ ...prev, title: e.target.value }))} placeholder={t.termsPlaceholder} onKeyDown={(e) => { if (e.key === 'Enter') void submitTerm(); }} />
+          <Select value={termDraft.kind} onValueChange={(v) => setTermDraft((prev) => ({ ...prev, kind: v as TermKind }))}>
+            <SelectTrigger><SelectValue /></SelectTrigger>
+            <SelectContent>
+              {TERM_KINDS.map((kind) => (
+                <SelectItem key={kind} value={kind}>{termKindLabel(kind)}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <DialogFooter>
+            <Button variant='outline' onClick={() => setTermsOpen(false)}>{t.cancel}</Button>
+            <Button disabled={!termDraft.title.trim()} onClick={() => void submitTerm()}>{renameTermId ? t.rename : t.create}</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </AppShell>
   );
 }
