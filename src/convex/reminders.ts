@@ -84,7 +84,7 @@ export function renderReminder(row: ReminderRow): { subject: string; html: strin
     row.lastMark !== null && row.lastExamTitle
       ? `<p style="margin:0 0 18px;color:#4a5b75;font-size:15px;line-height:1.6">
            Last time (<strong>${escapeHtml(row.lastExamTitle)}</strong>) you scored
-           <strong style="color:#0E4633">${row.lastMark.toFixed(1)}/20</strong>.
+           <strong style="color:#1E2A5A">${row.lastMark.toFixed(1)}/20</strong>.
          </p>`
       : `<p style="margin:0 0 18px;color:#4a5b75;font-size:15px;line-height:1.6">
            Ten minutes on one timed mock is enough to start.
@@ -96,13 +96,13 @@ export function renderReminder(row: ReminderRow): { subject: string; html: strin
     <tr><td align="center">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
         style="max-width:520px;background:#ffffff;border-radius:20px;overflow:hidden;border:1px solid #e3e9f2">
-        <tr><td style="height:6px;background:#0E4633"></td></tr>
+        <tr><td style="height:6px;background:#1E2A5A"></td></tr>
         <tr><td style="padding:30px 30px 8px">
-          <p style="margin:0 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#0f9d8f;font-weight:700">QuizPharm</p>
-          <h1 style="margin:0 0 14px;font-size:22px;line-height:1.3;color:#0E4633">Hi ${who}, let's get you back on track.</h1>
+          <p style="margin:0 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#4D7CFE;font-weight:700">QuizPharm</p>
+          <h1 style="margin:0 0 14px;font-size:22px;line-height:1.3;color:#1E2A5A">Hi ${who}, let's get you back on track.</h1>
           ${detail}
           <a href="${APP_URL}/dashboard"
-            style="display:inline-block;background:#0E4633;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:13px 24px;border-radius:12px">Open my dashboard</a>
+            style="display:inline-block;background:#1E2A5A;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:13px 24px;border-radius:12px">Open my dashboard</a>
           <p style="margin:22px 0 0;color:#7a8aa3;font-size:13px;line-height:1.6">
             Your semester pass covers every exam, flashcard deck and mock — for the rest of the semester.
           </p>

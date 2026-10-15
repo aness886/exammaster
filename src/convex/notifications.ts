@@ -49,13 +49,13 @@ function html(lang: Lang, examTitle: string, link: string) {
   const rtl = lang === "ar";
   return `<!doctype html><html><body style="margin:0;background:#f4f7fb;font-family:ui-sans-serif,system-ui,'Segoe UI',sans-serif;color:#10233d">
   <div style="max-width:560px;margin:24px auto;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e6edf5">
-    <div style="background:linear-gradient(135deg,#0E4633,#37c48f);padding:28px 32px">
+    <div style="background:linear-gradient(135deg,#1E2A5A,#2B4EFF);padding:28px 32px">
       <p style="margin:0;color:#fff;font-weight:700;font-size:15px">QuizPharm</p>
     </div>
     <div style="padding:32px" dir="${rtl ? "rtl" : "ltr"}">
       <h1 style="margin:0 0 12px;font-size:20px">${c.heading}</h1>
       <p style="margin:0 0 20px;font-size:15px;line-height:1.6;color:#40556e">${c.body}</p>
-      <a href="${link}" style="display:inline-block;background:#37c48f;color:#06281c;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:12px">${c.cta}</a>
+      <a href="${link}" style="display:inline-block;background:#2B4EFF;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:12px">${c.cta}</a>
       <p style="margin:24px 0 0;font-size:12px;color:#7a8798">${examTitle}</p>
     </div>
   </div></body></html>`;

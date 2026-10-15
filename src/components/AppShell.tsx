@@ -15,6 +15,7 @@ import { Brand } from "@/components/Brand";
 import { FeedbackTab } from "@/components/FeedbackTab";
 import { InstallPrompt } from "@/components/InstallPrompt";
 import { NavDrawer } from "@/components/NavDrawer";
+import { QuickSwitcher } from "@/components/QuickSwitcher";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useAuth } from "@/hooks/use-auth";
@@ -88,6 +89,7 @@ export function AppShell({
               </span>
             )}
             {headerRight}
+            <QuickSwitcher />
             <LanguageSwitcher compact />
             <ThemeToggle />
             {isAuthenticated ? (

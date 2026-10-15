@@ -466,26 +466,33 @@ export default function Landing() {
               <p className="mt-4 max-w-2xl text-pretty text-muted-foreground">{t.testimonialsBody}</p>
             </Reveal>
 
-            <motion.div
-              className="mt-12 grid gap-8 sm:grid-cols-3"
-              initial="hidden"
-              whileInView="show"
-              viewport={viewport}
-              variants={stagger}
-            >
-              {quotes.map((q) => (
-                <motion.figure
-                  key={q.name}
-                  variants={fadeUp}
-                  className="border-t-4 border-foreground pt-5 transition-colors duration-300 hover:border-primary"
-                >
-                  <blockquote className="font-display text-lg leading-snug">“{q.quote}”</blockquote>
-                  <figcaption className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-                    {q.name} — {q.role}
-                  </figcaption>
-                </motion.figure>
-              ))}
-            </motion.div>
+            <div className="marquee mt-12 overflow-hidden">
+              <div className="marquee-track flex w-max">
+                {quotes.map((q) => (
+                  <figure
+                    key={q.name}
+                    className="w-[18rem] shrink-0 border-2 border-foreground/20 bg-card p-5 me-8 sm:w-[22rem]"
+                  >
+                    <blockquote className="font-display text-base leading-snug">“{q.quote}”</blockquote>
+                    <figcaption className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                      {q.name} — {q.role}
+                    </figcaption>
+                  </figure>
+                ))}
+                {quotes.map((q) => (
+                  <figure
+                    key={`dup-${q.name}`}
+                    aria-hidden
+                    className="w-[18rem] shrink-0 border-2 border-foreground/20 bg-card p-5 me-8 sm:w-[22rem]"
+                  >
+                    <blockquote className="font-display text-base leading-snug">“{q.quote}”</blockquote>
+                    <figcaption className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                      {q.name} — {q.role}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
           </section>
 
           {/* ---- cta ---- */}
@@ -497,8 +504,12 @@ export default function Landing() {
                   <p className="mt-4 max-w-xl text-pretty text-background/70">{t.landingCtaBody}</p>
                 </div>
                 <div className="flex flex-wrap gap-3 lg:justify-end">
-                  <Button asChild size="lg" className="bg-background text-foreground">
+                  <Button asChild size="lg" className="group relative overflow-hidden bg-background text-foreground">
                     <a href="/auth">
+                      <span
+                        aria-hidden
+                        className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 -skew-x-12 bg-foreground/10 transition-transform duration-700 ease-out group-hover:translate-x-[420%] motion-reduce:hidden"
+                      />
                       {t.landingCta}
                       <ArrowRight className="rtl:-scale-x-100" />
                     </a>

@@ -42,9 +42,9 @@ export function ShareResultCard({
     if (!ctx) return null;
 
     // Poster palette: paper, ink, one accent. Matches the site language.
-    const PAPER = "#F7FBF7";
-    const INK = "#123A2E";
-    const ACCENT = "#1E9C78";
+    const PAPER = "#F7F8FC";
+    const INK = "#1A2450";
+    const ACCENT = "#2B4EFF";
     const M = 80;
     const cardW = W - M * 2;
     const cardH = H - M * 2;
@@ -96,7 +96,7 @@ export function ShareResultCard({
     const cy = ringCy;
     const r = ringR;
     ctx.lineWidth = 34;
-    ctx.strokeStyle = "rgba(18,58,46,0.15)";
+    ctx.strokeStyle = "rgba(26,36,80,0.15)";
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
     ctx.stroke();
@@ -120,7 +120,7 @@ export function ShareResultCard({
     ctx.fillStyle = INK;
     ctx.fillText(`${correct}/${total}`, cx, cy + r + 88);
     ctx.font = "400 26px Inter, system-ui, sans-serif";
-    ctx.fillStyle = "rgba(18,58,46,0.6)";
+    ctx.fillStyle = "rgba(26,36,80,0.6)";
     ctx.fillText(t.correctStat, cx, cy + r + 128);
 
     if (typeof rank === "number") {
@@ -138,7 +138,7 @@ export function ShareResultCard({
 
     // Caption under the sheet.
     ctx.font = "500 26px Inter, system-ui, sans-serif";
-    ctx.fillStyle = "rgba(18,58,46,0.6)";
+    ctx.fillStyle = "rgba(26,36,80,0.6)";
     ctx.fillText(t.landingFooterTag, cx, M + cardH + 46);
 
     return canvas;
