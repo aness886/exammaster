@@ -58,7 +58,7 @@ export function InstallPrompt() {
         className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-md sm:inset-x-auto sm:start-6 sm:bottom-6"
       >
         <div className="card-lift flex items-center gap-3 p-3.5">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-chart-4 text-white">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
             <Download className="size-[18px]" />
           </span>
           <div className="min-w-0 flex-1">

@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
-import { ArrowLeft, BarChart3, ShieldCheck, Sparkles, LogOut, Home } from "lucide-react";
+import { ArrowLeft, BarChart3, ShieldCheck, LayoutDashboard, LogOut, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -21,38 +21,14 @@ import { useAuth } from "@/hooks/use-auth";
 import { useAccess } from "@/hooks/use-access";
 import { useI18n } from "@/i18n/i18n";
 
-/** Soft colour blobs + grid that sit behind every page. */
-export function AmbientBackdrop({ className = "" }: { className?: string }) {
-  return (
-    <div
-      aria-hidden
-      className={`pointer-events-none absolute inset-0 z-0 overflow-hidden ${className}`}
-    >
-      <div className="grid-bg absolute inset-0" />
-      <div
-        className="blob animate-drift -top-40 start-[-10rem] size-[34rem] bg-primary/25"
-        style={{ animationDelay: "0s" }}
-      />
-      <div
-        className="blob animate-drift top-1/3 end-[-14rem] size-[30rem] bg-chart-4/20"
-        style={{ animationDelay: "-6s" }}
-      />
-      <div
-        className="blob animate-drift bottom-[-16rem] start-1/3 size-[28rem] bg-chart-3/20"
-        style={{ animationDelay: "-11s" }}
-      />
-    </div>
-  );
-}
-
 export interface Crumb {
   label: string;
   to?: string;
 }
 
 /**
- * Shared page chrome: sticky glass header (brand, admin badge, language,
- * theme, account menu) plus an animated page body.
+ * Shared page chrome: sticky header (brand, admin badge, language, theme,
+ * account menu) plus an animated page body.
  */
 export function AppShell({
   children,
@@ -85,9 +61,7 @@ export function AppShell({
 
   return (
     <div className="relative min-h-screen">
-      <AmbientBackdrop />
-
-      <header className="sticky top-0 z-40 border-b border-border/60 glass">
+      <header className="sticky top-0 z-40 border-b border-foreground/15 bg-background">
         <div className={`mx-auto flex h-16 w-full ${width} items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6`}>
           <div className="flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2">
             <NavDrawer />
@@ -98,7 +72,7 @@ export function AppShell({
                 onClick={goBack}
                 aria-label={t.goBack}
                 title={t.goBack}
-                className="size-9 shrink-0 rounded-full text-muted-foreground hover:text-foreground"
+                className="size-9 shrink-0 text-muted-foreground hover:text-foreground"
               >
                 <ArrowLeft className="size-4 rtl:-scale-x-100" />
               </Button>
@@ -107,7 +81,7 @@ export function AppShell({
           </div>
           <div className="flex min-w-0 shrink items-center gap-1 sm:gap-1.5">
             {isAdmin && (
-              <span className="hidden items-center gap-1 rounded-full bg-chart-2/15 px-2.5 py-1 text-xs font-semibold text-chart-2 sm:inline-flex">
+              <span className="hidden items-center gap-1 border border-chart-2/40 px-2 py-0.5 text-xs font-semibold text-chart-2 sm:inline-flex">
                 <ShieldCheck className="size-3.5" />
                 {t.admin}
               </span>
@@ -121,10 +95,10 @@ export function AppShell({
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="size-9 rounded-full text-muted-foreground"
+                    className="size-9 text-muted-foreground"
                     aria-label={t.account}
                   >
-                    <span className="flex size-7 items-center justify-center rounded-full bg-gradient-to-br from-primary to-chart-4 text-[11px] font-bold text-white">
+                    <span className="flex size-7 items-center justify-center rounded-[3px] bg-primary text-[11px] font-bold text-primary-foreground">
                       {(user?.name ?? user?.email ?? "?").slice(0, 1).toUpperCase()}
                     </span>
                   </Button>
@@ -136,7 +110,7 @@ export function AppShell({
                   <DropdownMenuSeparator />
                   <DropdownMenuItem asChild className="gap-2">
                     <Link to="/dashboard">
-                      <Sparkles className="size-4" />
+                      <LayoutDashboard className="size-4" />
                       {t.dashboard}
                     </Link>
                   </DropdownMenuItem>
@@ -235,12 +209,12 @@ export function PageTitle({
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="flex items-start gap-3.5">
         {icon && (
-          <span className="mt-0.5 flex size-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/15 to-chart-4/15 text-primary ring-1 ring-primary/20">
+          <span className="mt-0.5 flex size-11 shrink-0 items-center justify-center rounded-md border border-foreground/15 bg-secondary text-primary">
             {icon}
           </span>
         )}
         <div className="min-w-0">
-          <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{title}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
           {subtitle && <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>}
         </div>
       </div>
@@ -262,21 +236,21 @@ export function StatTile({
   tone?: "primary" | "green" | "amber" | "rose" | "violet";
 }) {
   const tones: Record<string, string> = {
-    primary: "from-primary/18 to-primary/5 text-primary",
-    green: "from-chart-2/20 to-chart-2/5 text-chart-2",
-    amber: "from-chart-3/22 to-chart-3/5 text-chart-3",
-    rose: "from-destructive/20 to-destructive/5 text-destructive",
-    violet: "from-chart-4/20 to-chart-4/5 text-chart-4",
+    primary: "text-primary",
+    green: "text-chart-2",
+    amber: "text-chart-3",
+    rose: "text-destructive",
+    violet: "text-chart-4",
   };
   return (
-    <div className="card-soft flex items-center gap-3.5 p-4">
+    <div className="flex items-center gap-3.5 border border-foreground/15 bg-card p-4">
       <span
-        className={`flex size-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${tones[tone]} ring-1 ring-inset ring-foreground/10`}
+        className={`flex size-11 shrink-0 items-center justify-center rounded-md border border-foreground/10 bg-secondary ${tones[tone]}`}
       >
         {icon}
       </span>
       <div className="min-w-0">
-        <p className="text-xl font-extrabold leading-tight tabular-nums sm:text-2xl">{value}</p>
+        <p className="font-display text-2xl font-semibold leading-tight tabular-nums">{value}</p>
         <p className="truncate text-xs text-muted-foreground sm:text-sm">{label}</p>
       </div>
     </div>

@@ -85,15 +85,11 @@ export function FeedbackTab() {
               className="card-soft absolute bottom-full end-0 mb-3 w-[min(19.5rem,calc(100vw-2rem))] overflow-hidden p-0"
             >
               <div className="relative overflow-hidden pb-1 pt-4">
-                <div
-                  aria-hidden
-                  className="blob -top-16 start-1/2 size-44 -translate-x-1/2 bg-primary/20 rtl:translate-x-1/2"
-                />
                 <SupportArt className="relative mx-auto h-24 w-auto" />
               </div>
 
               <div className="px-5 pb-4 pt-1">
-                <h3 className="text-base font-extrabold">{t.feedbackTitle}</h3>
+                <h3 className="text-base font-semibold">{t.feedbackTitle}</h3>
                 <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
                   {t.feedbackBody}
                 </p>
@@ -107,7 +103,7 @@ export function FeedbackTab() {
                       rel={href.startsWith("http") ? "noreferrer" : undefined}
                       className="group flex items-center gap-3 rounded-xl border border-border/70 bg-background/60 px-3 py-2.5 transition-colors hover:border-primary/40 hover:bg-primary/5"
                     >
-                      <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary/15 to-chart-4/15 text-primary ring-1 ring-inset ring-primary/20">
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-md border border-foreground/10 bg-secondary text-primary">
                         <Icon className="size-4" />
                       </span>
                       <span className="min-w-0">
@@ -132,7 +128,7 @@ export function FeedbackTab() {
           type="button"
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
-          className="flex items-center gap-2 rounded-full bg-primary py-3 pe-4 ps-3.5 text-sm font-bold text-white shadow-[0_14px_34px_-12px_rgba(16,24,40,0.65)] ring-1 ring-primary/60 transition-all hover:-translate-y-0.5 hover:bg-primary/90 active:translate-y-0"
+          className="flex items-center gap-2 bg-primary py-3 pe-4 ps-3.5 text-sm font-bold text-primary-foreground ring-1 ring-primary/60 transition-all hover:-translate-y-0.5 hover:bg-primary/90 active:translate-y-0"
         >
           {open ? <X className="size-5" /> : <MessageSquareText className="size-5" />}
           <span>{t.feedback}</span>

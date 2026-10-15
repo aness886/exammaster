@@ -75,7 +75,7 @@ export function ProgressBoard({ practisedToday }: { practisedToday: boolean }) {
         <motion.div
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex flex-wrap items-center gap-3 rounded-2xl border border-primary/25 bg-gradient-to-r from-primary/12 via-chart-4/8 to-transparent p-4"
+          className="flex flex-wrap items-center gap-3 rounded-lg border border-primary/25 bg-primary/5 p-4"
         >
           <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
             <BellRing className="size-5" />
@@ -247,7 +247,7 @@ export function ProgressBoard({ practisedToday }: { practisedToday: boolean }) {
       </div>
 
       {/* Streak strip — small, always visible, sits under both cards. */}
-      <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-border/60 bg-card/60 px-4 py-3 text-xs text-muted-foreground">
+      <div className="flex flex-wrap items-center gap-4 rounded-lg border border-border/60 bg-card/60 px-4 py-3 text-xs text-muted-foreground">
         <span className="flex items-center gap-1.5">
           <Flame className="size-4 text-chart-3" />
           {interpolate(t.questionsCount, { n: attempts?.length ?? 0 })}

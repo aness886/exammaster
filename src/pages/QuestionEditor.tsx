@@ -521,7 +521,7 @@ export default function QuestionEditor() {
       <AppShell width="max-w-4xl">
         <div className="flex flex-col items-center justify-center py-20 text-center">
           <NotFoundArt className="w-64" />
-          <h1 className="mt-6 text-heading font-extrabold">{t.examNotFound}</h1>
+          <h1 className="mt-6 text-heading font-semibold">{t.examNotFound}</h1>
           <Button asChild variant="outline" className="mt-6">
             <Link to="/dashboard">{t.backToDashboard}</Link>
           </Button>
@@ -762,7 +762,7 @@ export default function QuestionEditor() {
                         )}
                       </svg>
                     </span>
-                    <span className="flex size-8 items-center justify-center rounded-xl grad-bg text-xs font-extrabold text-white">
+                    <span className="flex size-8 items-center justify-center rounded-xl bg-primary text-xs font-extrabold text-primary-foreground">
                       {i + 1}
                     </span>
                   </div>
@@ -969,13 +969,13 @@ export default function QuestionEditor() {
                     {q.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="flex items-center gap-1 rounded-full bg-primary/12 px-2 py-0.5 text-[11px] font-medium text-primary"
+                        className="flex items-center gap-1 bg-primary/12 px-2 py-0.5 text-[11px] font-medium text-primary"
                       >
                         {tag}
                         <button
                           type="button"
                           onClick={() => patch(i, { tags: q.tags.filter((x) => x !== tag) })}
-                          className="rounded-full p-0.5 transition-colors hover:bg-primary/20"
+                          className="p-0.5 transition-colors hover:bg-primary/20"
                           aria-label={t.delete}
                         >
                           <X className="size-2.5" />
@@ -1007,7 +1007,7 @@ export default function QuestionEditor() {
                             key={x.tag}
                             type="button"
                             onClick={() => patch(i, { tags: [...q.tags, x.tag] })}
-                            className="rounded-full border border-border px-2 py-0.5 text-[11px] text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                            className="border border-border px-2 py-0.5 text-[11px] text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
                           >
                             {x.tag}
                           </button>

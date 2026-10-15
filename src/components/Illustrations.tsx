@@ -179,7 +179,7 @@ export function AnswerSheetArt({ className = "" }: { className?: string }) {
           <stop offset="100%" stopColor="var(--chart-4)" stopOpacity="0.8" />
         </linearGradient>
       </defs>
-      <g className="animate-float-slow" style={{ transformOrigin: "150px 150px" }}>
+      <g style={{ transformOrigin: "150px 150px" }}>
         <rect x="50" y="30" width="200" height="240" rx="22" fill="url(#as-a)" />
         <rect x="70" y="62" width="80" height="12" rx="6" fill="white" opacity="0.9" />
         <rect x="70" y="88" width="150" height="8" rx="4" fill="white" opacity="0.4" />
@@ -594,10 +594,6 @@ export function EmptyState({
         compact ? "p-8" : "px-6 py-14"
       }`}
     >
-      <div
-        aria-hidden
-        className="blob -top-24 start-1/2 size-72 -translate-x-1/2 bg-primary/20 rtl:translate-x-1/2"
-      />
       {art && (
         <motion.div
           initial={{ opacity: 0, scale: 0.94 }}

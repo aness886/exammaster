@@ -115,8 +115,8 @@ export function NavDrawer() {
         </div>
 
         {!isAuthenticated && (
-          <div className="mx-4 mb-2 flex items-center gap-2.5 rounded-2xl bg-gradient-to-br from-primary/10 to-chart-4/10 p-3.5 ring-1 ring-primary/20">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-chart-4 text-white">
+          <div className="mx-4 mb-2 flex items-center gap-2.5 rounded-lg border border-foreground/10 bg-secondary p-3.5">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
               <GraduationCap className="size-5" />
             </span>
             <div className="min-w-0">
@@ -221,7 +221,7 @@ export function NavDrawer() {
                   </span>
                   {t.theme}
                 </span>
-                <div className="flex items-center gap-0.5 rounded-full bg-muted/70 p-0.5">
+                <div className="flex items-center gap-0.5 rounded-lg bg-muted/70 p-0.5">
                   {([
                     { value: "light", icon: Sun },
                     { value: "system", icon: Monitor },

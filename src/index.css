@@ -121,26 +121,6 @@
   --sidebar-border: oklch(0.9 0.02 160);
   --sidebar-ring: var(--brand-teal);
 
-  /* Text-safe gradient (deep green on light, bright mint on dark). */
-  --brand-gradient: linear-gradient(
-    100deg,
-    oklch(0.4 0.1 172) 0%,
-    var(--brand-teal) 45%,
-    var(--brand-green) 100%
-  );
-  /* Background gradient — always deep enough to carry white text. */
-  --brand-gradient-bg: linear-gradient(
-    135deg,
-    oklch(0.24 0.06 172) 0%,
-    oklch(0.4 0.11 165) 55%,
-    oklch(0.58 0.13 158) 100%
-  );
-  --brand-gradient-soft: linear-gradient(
-    120deg,
-    color-mix(in oklab, var(--brand-teal) 14%, transparent) 0%,
-    color-mix(in oklab, var(--brand-cyan) 14%, transparent) 55%,
-    color-mix(in oklab, var(--brand-green) 12%, transparent) 100%
-  );
 }
 
 .dark {
@@ -178,13 +158,6 @@
   --sidebar-border: oklch(1 0 0 / 11%);
   --sidebar-ring: oklch(0.8 0.13 165);
 
-  /* Keep gradient text readable on dark surfaces. */
-  --brand-gradient: linear-gradient(
-    110deg,
-    oklch(0.86 0.11 175) 0%,
-    oklch(0.82 0.13 165) 50%,
-    oklch(0.88 0.13 150) 100%
-  );
 }
 
 @layer base {
@@ -251,18 +224,6 @@
   }
 }
 
-@layer components {
-  /* Frosted surface used for headers, dialogs and the exam chrome. */
-  .glass {
-    background: color-mix(in oklab, var(--card) 72%, transparent);
-    backdrop-filter: blur(18px) saturate(180%);
-    -webkit-backdrop-filter: blur(18px) saturate(180%);
-  }
-  .dark .glass {
-    background: color-mix(in oklab, var(--background) 72%, transparent);
-  }
-}
-
 @layer utilities {
   .card-soft {
     @apply rounded-xl border border-border bg-card shadow-[0_1px_2px_rgba(12,40,30,0.05),0_14px_30px_-22px_rgba(12,40,30,0.35)];
@@ -279,42 +240,6 @@
       @apply scale-[0.97] shadow-[0_1px_2px_rgba(12,40,30,0.05),0_10px_26px_-20px_rgba(12,40,30,0.35)];
     }
   }
-  .grad-text {
-    background: var(--brand-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .grad-bg {
-    background-image: var(--brand-gradient-bg);
-  }
-  .grad-bg-soft {
-    background-image: var(--brand-gradient-soft);
-  }
-  .glow-primary {
-    box-shadow: 0 0 0 1px color-mix(in oklab, var(--primary) 30%, transparent),
-      0 18px 40px -22px color-mix(in oklab, var(--primary) 85%, transparent);
-  }
-  .grid-bg {
-    background-image:
-      linear-gradient(to right, oklch(0.24 0.045 168 / 6%) 1px, transparent 1px),
-      linear-gradient(to bottom, oklch(0.24 0.045 168 / 6%) 1px, transparent 1px);
-    background-size: 44px 44px;
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
-  }
-  .dark .grid-bg {
-    background-image:
-      linear-gradient(to right, oklch(1 0 0 / 6%) 1px, transparent 1px),
-      linear-gradient(to bottom, oklch(1 0 0 / 6%) 1px, transparent 1px);
-  }
-  /* Soft blurred colour blobs behind hero / empty states. */
-  .blob {
-    position: absolute;
-    border-radius: 999px;
-    filter: blur(70px);
-    opacity: 0.55;
-    pointer-events: none;
-  }
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
@@ -324,22 +249,6 @@
   }
 
   /* ------------------------------------------------------------ motion */
-  .animate-float {
-    animation: qh-float 7s ease-in-out infinite;
-  }
-  .animate-float-slow {
-    animation: qh-float 11s ease-in-out infinite;
-  }
-  .animate-drift {
-    animation: qh-drift 18s ease-in-out infinite alternate;
-  }
-  .animate-pulse-ring {
-    animation: qh-pulse-ring 2.4s ease-out infinite;
-  }
-  .animate-shimmer {
-    background-size: 200% 100%;
-    animation: qh-shimmer 3.5s linear infinite;
-  }
   .animate-rise {
     animation: qh-rise 0.5s cubic-bezier(0.21, 0.47, 0.32, 0.98) both;
   }
@@ -348,49 +257,6 @@
   }
   .group:hover .hover-zoom-icon {
     transform: scale(1.12) rotate(-4deg);
-  }
-}
-
-@keyframes qh-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
-}
-
-@keyframes qh-drift {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(3%, -4%, 0) scale(1.12);
-  }
-  100% {
-    transform: translate3d(-3%, 3%, 0) scale(0.95);
-  }
-}
-
-@keyframes qh-pulse-ring {
-  0% {
-    box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 45%, transparent);
-  }
-  70% {
-    box-shadow: 0 0 0 14px transparent;
-  }
-  100% {
-    box-shadow: 0 0 0 0 transparent;
-  }
-}
-
-@keyframes qh-shimmer {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
   }
 }
 

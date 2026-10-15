@@ -156,7 +156,6 @@ export function StudyPanel({
 
         {/* ------------------------------------------------------- exam date */}
         <div className="card-lift relative overflow-hidden p-5">
-          <div aria-hidden className="grad-bg-soft absolute inset-0" />
           <div className="relative flex items-start justify-between gap-3">
             <div>
               <p className="flex items-center gap-1.5 text-sm font-bold">

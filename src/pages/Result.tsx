@@ -99,7 +99,7 @@ export default function Result() {
     return (
       <AppShell width="max-w-4xl">
         <div className="flex flex-col items-center justify-center py-20 text-center">
-          <h1 className="text-2xl font-extrabold">{t.resultNotReady}</h1>
+          <h1 className="text-2xl font-semibold">{t.resultNotReady}</h1>
           <p className="mt-2 max-w-sm text-sm text-muted-foreground">{t.resultNotReadyBody}</p>
           <Button asChild variant="outline" className="mt-6">
             <Link to="/dashboard">{t.backToDashboard}</Link>
@@ -232,11 +232,6 @@ export default function Result() {
     >
       {/* --------------------------------------------------------- score hero */}
       <section className="card-lift relative overflow-hidden p-6 sm:p-10">
-        <div aria-hidden className="grad-bg-soft absolute inset-0" />
-        <div
-          aria-hidden
-          className="absolute -end-20 -top-24 size-72 rounded-full bg-primary/15 blur-3xl"
-        />
         <div className="relative flex flex-col items-center gap-8 text-center md:flex-row md:gap-10 md:text-start">
           <motion.div
             initial={{ opacity: 0, scale: 0.85 }}
@@ -256,23 +251,23 @@ export default function Result() {
           </motion.div>
 
           <div className="min-w-0 flex-1">
-            <h1 className="text-balance text-title font-extrabold tracking-tight">
+            <h1 className="text-balance text-title font-semibold tracking-tight">
               {grade.headline}
             </h1>
             <p className="mt-2 truncate text-sm text-muted-foreground">{paperTitle}</p>
             <div className="mt-5 flex flex-wrap justify-center gap-2.5 md:justify-start">
-              <span className="flex items-center gap-1.5 rounded-full border border-border/70 bg-background/70 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur">
+              <span className="flex items-center gap-1.5 border border-border/70 bg-background/70 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur">
                 <Target className="size-3.5" />
                 {interpolate(t.passMarkWas, { n: passMark })}
               </span>
-              <span className="flex items-center gap-1.5 rounded-full border border-border/70 bg-background/70 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur">
+              <span className="flex items-center gap-1.5 border border-border/70 bg-background/70 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur">
                 <ListChecks className="size-3.5" />
                 {interpolate(t.rawScore, {
                   earned: Math.round(earned * 100) / 100,
                   total: Math.round(total * 100) / 100,
                 })}
               </span>
-              <span className="flex items-center gap-1.5 rounded-full border border-border/70 bg-background/70 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur">
+              <span className="flex items-center gap-1.5 border border-border/70 bg-background/70 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur">
                 <Clock className="size-3.5" />
                 {interpolate(t.timeUsed, {
                   m: Math.floor(timeTakenSec / 60),
@@ -321,7 +316,7 @@ export default function Result() {
 
             {/* Tutor mode explainer */}
             {wrongTotal > 0 && (
-              <section className="mt-6 rounded-2xl border border-chart-4/25 bg-chart-4/8 p-4">
+              <section className="mt-6 rounded-lg border border-chart-4/25 bg-chart-4/8 p-4">
                 <p className="flex items-center gap-1.5 text-sm font-bold">
                   <GraduationCap className="size-4 text-chart-4" />
                   {t.tutorMode}
@@ -409,11 +404,11 @@ export default function Result() {
       {/* --------------------------------------------------------------- review */}
       <section className="mt-11">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="flex items-center gap-2 text-xl font-extrabold tracking-tight">
+          <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
             <TrendingUp className="size-5 text-primary" />
             {t.answerReview}
           </h2>
-          <div className="flex rounded-full border border-border/70 bg-card p-1">
+          <div className="flex rounded-lg border border-border/70 bg-card p-1">
             {(["all", "wrong"] as const).map((f) => (
               <button
                 key={f}
@@ -421,8 +416,8 @@ export default function Result() {
                 onClick={() => setFilter(f)}
                 className={
                   filter === f
-                    ? "rounded-full bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground transition-colors"
-                    : "rounded-full px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+                    ? "bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground transition-colors"
+                    : "px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
                 }
               >
                 {f === "all" ? t.filterAll : interpolate(t.filterWrongN, { n: wrongTotal })}
@@ -523,10 +518,10 @@ export default function Result() {
                           <span
                             className={
                               status === "correct"
-                                ? "rounded-full bg-chart-2/12 px-2.5 py-1 font-semibold text-chart-2"
+                                ? "bg-chart-2/12 px-2.5 py-1 font-semibold text-chart-2"
                                 : status === "partial"
-                                  ? "rounded-full bg-chart-3/15 px-2.5 py-1 font-semibold text-chart-3"
-                                  : "rounded-full bg-muted px-2.5 py-1 font-semibold text-muted-foreground"
+                                  ? "bg-chart-3/15 px-2.5 py-1 font-semibold text-chart-3"
+                                  : "bg-muted px-2.5 py-1 font-semibold text-muted-foreground"
                             }
                           >
                             {interpolate(t.pointsEarned, {

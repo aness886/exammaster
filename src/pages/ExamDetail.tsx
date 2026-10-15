@@ -175,7 +175,7 @@ export default function ExamDetail() {
       <AppShell width="max-w-4xl">
         <div className="flex flex-col items-center justify-center py-20 text-center">
           <LockArt className="w-48" />
-          <h1 className="mt-6 text-heading font-extrabold">
+          <h1 className="mt-6 text-heading font-semibold">
             {locked ? t.lockedExamTitle : t.examNotFound}
           </h1>
           <p className="mt-2 max-w-sm text-sm text-muted-foreground">
@@ -233,11 +233,6 @@ export default function ExamDetail() {
     >
       {/* ---------------------------------------------------------- exam brief */}
       <section className="card-lift relative overflow-hidden p-6 sm:p-8">
-        <div aria-hidden className="grad-bg-soft absolute inset-0" />
-        <div
-          aria-hidden
-          className="absolute -end-16 -top-20 size-64 rounded-full bg-chart-3/15 blur-3xl"
-        />
         <div className="relative flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
@@ -275,7 +270,7 @@ export default function ExamDetail() {
                 </>
               )}
             </div>
-            <h1 className="mt-3 text-balance text-display font-extrabold tracking-tight">
+            <h1 className="mt-3 text-balance text-display font-semibold tracking-tight">
               {exam.title}
             </h1>
             <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-muted-foreground">
@@ -292,7 +287,7 @@ export default function ExamDetail() {
           <Button
             size="lg"
             onClick={() => setSetupOpen(true)}
-            className="h-12 shrink-0 gap-2 px-7 text-[15px] glow-primary"
+            className="h-12 shrink-0 gap-2 px-7 text-[15px]"
           >
             <Play className="size-4 fill-current" />
             {t.startExam}
@@ -307,14 +302,14 @@ export default function ExamDetail() {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.25, delay: i * 0.05 }}
-              className="flex items-center gap-1.5 rounded-full border border-border/70 bg-background/70 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur"
+              className="flex items-center gap-1.5 border border-border/70 bg-background/70 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur"
             >
               <Icon className="size-3.5" />
               {label}
             </motion.span>
           ))}
           {hasMulti && (
-            <span className="flex items-center gap-1.5 rounded-full border border-chart-4/30 bg-chart-4/10 px-3 py-1.5 text-xs font-medium text-chart-4">
+            <span className="flex items-center gap-1.5 border border-chart-4/30 bg-chart-4/10 px-3 py-1.5 text-xs font-medium text-chart-4">
               {t.typeMultiple}
             </span>
           )}
@@ -334,7 +329,7 @@ export default function ExamDetail() {
         </div>
 
         {resume && (
-          <div className="relative mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-chart-3/30 bg-chart-3/8 px-4 py-3">
+          <div className="relative mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-chart-3/30 bg-chart-3/8 px-4 py-3">
             <p className="text-sm font-medium">
               {interpolate(t.continueRunBody, {
                 m: Math.max(0, Math.round((Date.now() - resume.startedAt) / 60000)),
@@ -387,7 +382,7 @@ export default function ExamDetail() {
             }
             className="card-lift group flex items-start gap-3 p-4 text-start"
           >
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/18 to-chart-4/10 text-primary ring-1 ring-inset ring-foreground/10">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-md border border-foreground/10 bg-secondary text-primary">
               <Icon className="size-[18px]" />
             </span>
             <span className="min-w-0">

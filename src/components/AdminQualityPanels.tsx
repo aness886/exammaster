@@ -50,8 +50,8 @@ export function QuestionHealthPanel() {
             onClick={() => setFlag(flag === key ? ALL : key)}
             className={
               flag === key
-                ? "rounded-2xl border-2 border-primary bg-primary/5 p-4 text-start"
-                : "rounded-2xl border border-border/70 bg-card p-4 text-start transition-colors hover:bg-muted/40"
+                ? "rounded-lg border-2 border-primary bg-primary/5 p-4 text-start"
+                : "rounded-lg border border-border/70 bg-card p-4 text-start transition-colors hover:bg-muted/40"
             }
           >
             <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">

@@ -41,7 +41,7 @@ function RouteLoading() {
     <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background">
       <div className="relative size-12">
         <div className="absolute inset-0 animate-spin rounded-full border-[3px] border-primary/20 border-t-primary" />
-        <div className="absolute inset-2 rounded-full bg-gradient-to-br from-primary/30 to-chart-4/20" />
+        <div className="absolute inset-2 rounded-md bg-primary/20" />
       </div>
       <p className="text-sm font-medium text-muted-foreground">Loading…</p>
     </div>

@@ -470,7 +470,7 @@ export default function TakeExam() {
     const needsPass = startError.toLowerCase().includes("pass");
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-6 text-center">
-        <h1 className="text-heading font-extrabold">{t.couldntStart}</h1>
+        <h1 className="text-heading font-semibold">{t.couldntStart}</h1>
         <p className="max-w-sm text-sm text-muted-foreground">{startError}</p>
         <div className="mt-2 flex gap-2">
           {needsPass && (
@@ -562,14 +562,14 @@ export default function TakeExam() {
             <Grid3x3 className="size-4 text-primary" />
             {t.navigator}
           </p>
-          <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
+          <span className="bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
             {interpolate(t.answeredOfTotal, { answered: answeredCount, total: questions.length })}
           </span>
         </div>
 
         <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-muted">
           <motion.div
-            className="h-full rounded-full grad-bg"
+            className="h-full rounded-full bg-primary"
             initial={false}
             animate={{ width: `${questions.length ? (answeredCount / questions.length) * 100 : 0}%` }}
             transition={{ duration: 0.4, ease: "easeOut" }}
@@ -585,8 +585,8 @@ export default function TakeExam() {
               onClick={() => setPaletteFilter(f)}
               className={
                 paletteFilter === f
-                  ? "shrink-0 rounded-full bg-primary/12 px-2.5 py-1 text-[11px] font-semibold text-primary"
-                  : "shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-accent/60"
+                  ? "shrink-0 bg-primary/12 px-2.5 py-1 text-[11px] font-semibold text-primary"
+                  : "shrink-0 px-2.5 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-accent/60"
               }
             >
               {f === "all" ? t.filterAll : f === "unanswered" ? t.filterUnanswered : t.filterFlagged}
@@ -611,7 +611,7 @@ export default function TakeExam() {
                 onClick={() => goTo(i)}
                 className={
                   isCurrent
-                    ? "flex size-8 items-center justify-center rounded-lg text-xs font-extrabold text-white grad-bg shadow-[0_6px_16px_-8px_var(--primary)] transition-transform hover:scale-105"
+                    ? "flex size-8 items-center justify-center rounded-lg text-xs font-extrabold text-primary-foreground bg-primary transition-transform hover:scale-105"
                     : "flex size-8 items-center justify-center rounded-lg text-xs font-semibold transition-all duration-200 hover:scale-105 " +
                       (answered
                         ? "bg-primary/12 text-primary"
@@ -694,19 +694,8 @@ export default function TakeExam() {
 
   return (
     <div className="relative min-h-screen bg-background">
-      <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-        <div
-          className={
-            timeLow
-              ? "blob -top-32 end-[-12rem] size-[32rem] bg-destructive/25"
-              : timeWarn
-                ? "blob -top-32 end-[-12rem] size-[32rem] bg-chart-3/25"
-                : "blob -top-32 end-[-12rem] size-[32rem] bg-primary/20"
-          }
-        />
-      </div>
       {/* Exam chrome */}
-      <header className="sticky top-0 z-40 border-b border-border/60 glass">
+      <header className="sticky top-0 z-40 border-b border-border/60 bg-background">
         {tutorMode && (
           <div className="flex items-center justify-center gap-2 border-b border-chart-4/25 bg-chart-4/10 px-4 py-1.5 text-center text-xs font-semibold text-chart-4">
             <GraduationCap className="size-3.5" />
@@ -736,13 +725,13 @@ export default function TakeExam() {
                   title={t.focusTabSwitches}
                   className={
                     tabSwitches > 0
-                      ? "rounded-full bg-destructive/12 px-2.5 py-1 text-[11px] font-semibold text-destructive ring-1 ring-destructive/25"
-                      : "rounded-full bg-chart-2/12 px-2.5 py-1 text-[11px] font-semibold text-chart-2 ring-1 ring-chart-2/25"
+                      ? "bg-destructive/12 px-2.5 py-1 text-[11px] font-semibold text-destructive ring-1 ring-destructive/25"
+                      : "bg-chart-2/12 px-2.5 py-1 text-[11px] font-semibold text-chart-2 ring-1 ring-chart-2/25"
                   }
                 >
                   {interpolate(t.focusSwitches, { n: tabSwitches })}
                 </span>
-                <span className="rounded-full bg-muted px-2.5 py-1 font-mono text-[11px] font-semibold tabular-nums text-muted-foreground">
+                <span className="bg-muted px-2.5 py-1 font-mono text-[11px] font-semibold tabular-nums text-muted-foreground">
                   {formatTime(questionMs)}
                 </span>
                 <Button variant="ghost" size="sm" onClick={exitFocus} className="h-7 px-2 text-xs">
@@ -795,7 +784,7 @@ export default function TakeExam() {
         </div>
         <div className="h-1 w-full bg-muted">
           <motion.div
-            className="h-full grad-bg"
+            className="h-full bg-primary"
             initial={false}
             animate={{
               width: `${questions.length ? ((current + 1) / questions.length) * 100 : 0}%`,
@@ -818,7 +807,7 @@ export default function TakeExam() {
                 transition={{ duration: 0.25, ease: [0.21, 0.47, 0.32, 0.98] }}
               >
             <Card className="card-soft overflow-hidden py-0">
-              <div className="flex items-center justify-between gap-3 border-b border-border/60 bg-gradient-to-r from-primary/8 to-chart-4/8 px-5 py-3">
+              <div className="flex items-center justify-between gap-3 border-b border-border/60 bg-muted/40 px-5 py-3">
                 <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                   <Gauge className="size-3.5" />
                   {interpolate(t.questionOf, { i: current + 1, n: questions.length })}
@@ -835,8 +824,8 @@ export default function TakeExam() {
                   }
                   className={
                     flagged.has(current)
-                      ? "flex items-center gap-1.5 rounded-full bg-chart-3/15 px-2.5 py-1 text-xs font-semibold text-chart-3 transition-colors"
-                      : "flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/60"
+                      ? "flex items-center gap-1.5 bg-chart-3/15 px-2.5 py-1 text-xs font-semibold text-chart-3 transition-colors"
+                      : "flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/60"
                   }
                 >
                   {flagged.has(current) ? (
@@ -849,7 +838,7 @@ export default function TakeExam() {
               </div>
               <CardContent className="py-6">
                 <div className="flex items-start gap-3">
-                  <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-chart-4 text-sm font-extrabold text-white shadow-[0_8px_20px_-10px_rgba(16,24,40,0.8)]">
+                  <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-sm font-extrabold text-primary-foreground">
                     {current + 1}
                   </span>
                   <div className="flex-1">
@@ -877,7 +866,7 @@ export default function TakeExam() {
                             : isWrongPick
                               ? "flex w-full cursor-pointer items-center gap-3 rounded-xl border-2 border-destructive bg-destructive/10 px-4 py-3 transition-all"
                               : isSel
-                                ? "flex w-full cursor-pointer items-center gap-3 rounded-xl border-2 border-primary bg-gradient-to-r from-primary/12 to-primary/5 px-4 py-3 shadow-[0_10px_30px_-20px_var(--primary)] transition-all"
+                                ? "flex w-full cursor-pointer items-center gap-3 rounded-xl border-2 border-primary bg-primary/10 px-4 py-3 transition-all"
                                 : "flex w-full cursor-pointer items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 transition-all hover:-translate-y-px hover:border-primary/40 hover:bg-accent/40 hover:shadow-md"
                         }
                         onClick={(e) => {
@@ -976,9 +965,9 @@ export default function TakeExam() {
                             className={
                               active
                                 ? c === "sure"
-                                  ? "rounded-full bg-chart-2/15 px-2.5 py-1 text-xs font-semibold text-chart-2 ring-1 ring-chart-2/30"
-                                  : "rounded-full bg-chart-3/18 px-2.5 py-1 text-xs font-semibold text-chart-3 ring-1 ring-chart-3/30"
-                                : "rounded-full border border-border px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/60"
+                                  ? "bg-chart-2/15 px-2.5 py-1 text-xs font-semibold text-chart-2 ring-1 ring-chart-2/30"
+                                  : "bg-chart-3/18 px-2.5 py-1 text-xs font-semibold text-chart-3 ring-1 ring-chart-3/30"
+                                : "border border-border px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/60"
                             }
                           >
                             {c === "sure" ? t.confidenceSure : t.confidenceGuess}
@@ -1012,8 +1001,8 @@ export default function TakeExam() {
                     <CardContent className="py-5">
                       <div className="flex items-start gap-3">
                         <span
-                          className={`mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl text-sm font-bold text-white ${
-                            sel.length > 0 ? "grad-bg" : "bg-muted text-muted-foreground"
+                          className={`mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl text-sm font-bold text-primary-foreground ${
+                            sel.length > 0 ? "bg-primary" : "bg-muted text-muted-foreground"
                           }`}
                         >
                           {i + 1}
@@ -1038,7 +1027,7 @@ export default function TakeExam() {
                               key={oi}
                               className={
                                 isSel
-                                  ? "flex w-full cursor-pointer items-center gap-3 rounded-xl border-2 border-primary bg-gradient-to-r from-primary/12 to-primary/5 px-4 py-3 transition-all"
+                                  ? "flex w-full cursor-pointer items-center gap-3 rounded-xl border-2 border-primary bg-primary/10 px-4 py-3 transition-all"
                                   : "flex w-full cursor-pointer items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 transition-all hover:-translate-y-px hover:border-primary/40 hover:bg-accent/40 hover:shadow-md"
                               }
                               onClick={(e) => {
@@ -1098,7 +1087,7 @@ export default function TakeExam() {
                     onClick={() => goTo(i)}
                     className={
                       i === current
-                        ? "h-2.5 w-6 rounded-full grad-bg transition-all"
+                        ? "h-2.5 w-6 rounded-full bg-primary transition-all"
                         : selectionFor(i).length > 0
                           ? "size-2.5 shrink-0 rounded-full bg-primary/45 transition-all hover:bg-primary/70"
                           : "size-2.5 shrink-0 rounded-full bg-muted-foreground/30 transition-all hover:bg-muted-foreground/60"
@@ -1158,8 +1147,8 @@ export default function TakeExam() {
                 onClick={() => setPaletteFilter(f)}
                 className={
                   paletteFilter === f
-                    ? "rounded-full bg-primary/12 px-3 py-1.5 text-xs font-semibold text-primary"
-                    : "rounded-full border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/60"
+                    ? "bg-primary/12 px-3 py-1.5 text-xs font-semibold text-primary"
+                    : "border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/60"
                 }
               >
                 {f === "all" ? t.filterAll : f === "unanswered" ? t.filterUnanswered : t.filterFlagged}

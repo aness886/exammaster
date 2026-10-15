@@ -124,10 +124,9 @@ export default function Billing() {
       {/* Pass status */}
       <div className={paid ? "mt-6" : ""}>
         <Card className="card-lift relative overflow-hidden py-0">
-          <div aria-hidden className="grad-bg-soft absolute inset-0" />
           <CardContent className="relative flex flex-wrap items-center justify-between gap-4 py-6">
             <div className="flex items-center gap-3.5">
-              <span className="flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-chart-4 text-white shadow-[0_10px_26px_-14px_rgba(16,24,40,0.8)]">
+              <span className="flex size-12 items-center justify-center rounded-md bg-primary text-primary-foreground">
                 <CreditCard className="size-5" />
               </span>
               <div>

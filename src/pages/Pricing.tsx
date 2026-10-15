@@ -97,7 +97,7 @@ export default function Pricing() {
           <Sparkles className="size-3.5" />
           {t.onePaymentSemester}
         </Badge>
-        <h1 className="mt-5 text-balance text-hero font-extrabold tracking-tight">
+        <h1 className="mt-5 text-balance text-hero font-semibold tracking-tight">
           {t.semesterPass}
         </h1>
         <p className="mx-auto mt-3 max-w-lg text-pretty text-muted-foreground">
@@ -184,8 +184,8 @@ export default function Pricing() {
         transition={{ duration: 0.5, delay: 0.1, ease: [0.21, 0.47, 0.32, 0.98] }}
         className="mx-auto mt-6 max-w-md"
       >
-        <Card className="card-lift relative overflow-hidden py-0 glow-primary">
-          <div aria-hidden className="grad-bg h-1.5" />
+        <Card className="card-lift relative overflow-hidden py-0">
+          <div aria-hidden className="bg-primary h-1.5" />
           <CardContent className="px-6 py-8 text-center">
             <TrophyArt className="mx-auto w-24" />
             <p className="mt-1 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
@@ -258,7 +258,7 @@ export default function Pricing() {
                   transition={{ duration: 0.3, delay: 0.2 + i * 0.06 }}
                   className="flex items-start gap-2.5 text-sm"
                 >
-                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-chart-2/15 text-chart-2">
+                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center bg-chart-2/15 text-chart-2">
                     <Check className="size-3" />
                   </span>
                   <span>{t[perk]}</span>
@@ -418,7 +418,7 @@ export default function Pricing() {
             transition={{ duration: 0.4, delay: i * 0.07 }}
             className="card-lift p-4 text-center"
           >
-            <div className="mx-auto flex size-10 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/18 to-chart-4/10 text-primary ring-1 ring-inset ring-foreground/10">
+            <div className="mx-auto flex size-10 items-center justify-center rounded-md border border-foreground/10 bg-secondary text-primary">
               <f.icon className="size-[18px]" />
             </div>
             <p className="mt-3 text-sm font-bold">{f.title}</p>

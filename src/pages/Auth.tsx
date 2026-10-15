@@ -19,10 +19,9 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useI18n } from "@/i18n/i18n";
 import { Brand } from "@/components/Brand";
-import { AmbientBackdrop } from "@/components/AppShell";
 import { AnswerSheetArt } from "@/components/Illustrations";
 import { motion } from "framer-motion";
-import { ArrowRight, Loader2, Mail, ShieldCheck, Sparkles, UserX } from "lucide-react";
+import { ArrowRight, Loader2, Mail, ShieldCheck, UserX } from "lucide-react";
 import { Suspense, useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 
@@ -147,10 +146,8 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col">
-      <AmbientBackdrop />
-
-      <div className="relative z-10 flex items-center justify-between p-4 sm:p-6">
+    <div className="flex min-h-screen flex-col">
+      <div className="flex items-center justify-between border-b border-foreground/15 p-4 sm:p-6">
         <Brand />
         <div className="flex items-center gap-1.5">
           <LanguageSwitcher compact />
@@ -167,11 +164,7 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
             transition={{ duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
             className="relative hidden md:block"
           >
-            <div
-              aria-hidden
-              className="blob animate-pulse-ring -inset-8 start-1/2 size-64 -translate-x-1/2 bg-primary/30 rtl:translate-x-1/2"
-            />
-            <AnswerSheetArt className="relative w-full drop-shadow-2xl" />
+            <AnswerSheetArt className="relative w-full" />
             <p className="relative mt-6 text-balance text-center text-sm text-muted-foreground">
               {t.landingHeroBody}
             </p>
@@ -185,12 +178,9 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
         <Card className="card-soft overflow-hidden pb-0">
           {step === "signIn" ? (
             <>
-              <div aria-hidden className="grad-bg h-1.5" />
+              <div aria-hidden className="h-1 bg-primary" />
               <CardHeader className="text-center">
-                <div className="mx-auto mb-2 flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/15 to-chart-4/15 ring-1 ring-primary/20">
-                  <Sparkles className="size-5 text-primary" />
-                </div>
-                <CardTitle className="text-xl font-extrabold">{t.authGetStarted}</CardTitle>
+                <CardTitle className="text-xl font-semibold">{t.authGetStarted}</CardTitle>
                 <CardDescription>{t.authEmailHint}</CardDescription>
               </CardHeader>
               <form onSubmit={handleEmailSubmit}>
@@ -258,12 +248,9 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
             </>
           ) : (
             <>
-              <div aria-hidden className="grad-bg h-1.5" />
+              <div aria-hidden className="h-1 bg-primary" />
               <CardHeader className="mt-4 text-center">
-                <div className="mx-auto mb-2 flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-chart-3/25 to-primary/15">
-                  <Mail className="size-5 text-chart-3" />
-                </div>
-                <CardTitle className="text-xl font-extrabold">{t.authCheckEmail}</CardTitle>
+                <CardTitle className="text-xl font-semibold">{t.authCheckEmail}</CardTitle>
                 <CardDescription>
                   {t.authCodeSent} <span className="font-semibold text-foreground">{step.email}</span>
                 </CardDescription>

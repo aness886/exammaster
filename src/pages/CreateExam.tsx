@@ -601,8 +601,8 @@ export default function CreateExam() {
                     }
                     className={
                       on
-                        ? "rounded-full grad-bg px-2.5 py-1 text-xs font-semibold text-white"
-                        : "rounded-full border border-border px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/60"
+                        ? "bg-primary px-2.5 py-1 text-xs font-semibold text-primary-foreground"
+                        : "border border-border px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/60"
                     }
                   >
                     {sheetHeaders[c] || `#${c + 1}`}
