@@ -77,7 +77,7 @@
 
 /* CHANGE VALUES FOR THEME */
 :root {
-  --radius: 0.625rem;
+  --radius: 0.25rem;
 
   /* Apothecary palette: pharmacist green anchored, mint signal, amber accent. */
   --brand-navy: oklch(0.26 0.06 168);

@@ -33,7 +33,7 @@ export function Brand({
         />
       </motion.span>
       <span className={`${text} truncate font-display font-extrabold tracking-tight`}>
-        Quiz<span className="grad-text animate-shimmer">Pharm</span>
+        Quiz<span className="text-primary">Pharm</span>
       </span>
     </Link>
   );
