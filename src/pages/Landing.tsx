@@ -117,8 +117,11 @@ export default function Landing() {
             </a>
           </nav>
           <div className="flex min-w-0 shrink items-center gap-1 sm:gap-1.5">
-            <LanguageSwitcher compact />
-            <ThemeToggle />
+            {/* Duplicated in NavDrawer's Preferences on small screens (the header is too narrow there). */}
+            <div className="hidden items-center gap-1 sm:flex sm:gap-1.5">
+              <LanguageSwitcher compact />
+              <ThemeToggle />
+            </div>
             {!isLoading && isAuthenticated ? (
               <Button asChild size="sm" className="ms-1 gap-1.5">
                 <a href="/dashboard" aria-label={t.goToDashboard}>
