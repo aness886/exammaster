@@ -127,6 +127,8 @@ export default function Admin() {
   const createContentModule = useMutation(api.quality.createModule);
   const [importingCurriculum, setImportingCurriculum] = useState(false);
   const [curriculumResult, setCurriculumResult] = useState<string | null>(null);
+  const removeContentYear = useMutation(api.quality.removeYear);
+  const [deleteYearFor, setDeleteYearFor] = useState<string | null>(null);
 
   if (!isAdmin) {
     return (
@@ -421,6 +423,25 @@ export default function Admin() {
             />
             {curriculumResult ? (
               <p className='mt-2 text-sm text-muted-foreground'>{curriculumResult}</p>
+            ) : null}
+            {(contentYears ?? []).length > 0 ? (
+              <div className='mt-3 space-y-2'>
+                <p className='text-xs font-semibold uppercase tracking-wide text-muted-foreground'>{t.manageYearsTitle}</p>
+                {(contentYears ?? []).map((y) => (
+                  <div key={y._id} className='flex items-center justify-between gap-3 rounded-xl border border-border/60 px-3 py-2'>
+                    <p className='min-w-0 flex-1 truncate text-sm font-medium'>{y.title}</p>
+                    <Button
+                      variant='ghost'
+                      size='sm'
+                      className='shrink-0 gap-1.5 px-2 text-xs text-destructive hover:bg-destructive/10 hover:text-destructive'
+                      onClick={() => setDeleteYearFor(y._id)}
+                    >
+                      <Trash2 className='size-3.5' />
+                      {t.delete}
+                    </Button>
+                  </div>
+                ))}
+              </div>
             ) : null}
           </div>
           <div>
@@ -861,6 +882,33 @@ export default function Admin() {
               className="bg-destructive text-white hover:bg-destructive/90"
             >
               {t.deleteForever}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+      <AlertDialog open={deleteYearFor !== null} onOpenChange={(o) => { if (!o) setDeleteYearFor(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t.deleteYearQ}</AlertDialogTitle>
+            <AlertDialogDescription>{t.deleteYearBody}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t.cancel}</AlertDialogCancel>
+            <AlertDialogAction
+              className='bg-destructive text-white hover:bg-destructive/90'
+              onClick={async () => {
+                if (deleteYearFor === null) return;
+                try {
+                  await removeContentYear({ yearId: deleteYearFor as Id<'years'> });
+                  toast.success(t.yearDeleted);
+                } catch (e) {
+                  toast.error(e instanceof Error ? e.message : String(e));
+                } finally {
+                  setDeleteYearFor(null);
+                }
+              }}
+            >
+              {t.delete}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

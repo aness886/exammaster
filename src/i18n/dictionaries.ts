@@ -285,6 +285,7 @@ const en = {
   importCurriculum: "Import pharmacy curriculum",
   importCurriculumBody: "Adds the five pharmacy years and their modules. Existing years and modules are left untouched.",
   curriculumImported: "Curriculum import complete: {years} new years, {modules} new modules.",
+  manageYearsTitle: 'Years',
   healthBody: "Item difficulty across every graded paper. The first two buckets are the ones worth fixing.",
   healthAll: "All",
   health_tooHard: "Too hard",
@@ -1348,6 +1349,7 @@ const fr: Dict = {
   importCurriculum: "Importer le cursus de pharmacie",
   importCurriculumBody: "Ajoute les cinq années de pharmacie et leurs modules. Les années et modules existants sont conservés.",
   curriculumImported: "Import terminé : {years} nouvelles années, {modules} nouveaux modules.",
+  manageYearsTitle: 'Années',
   healthBody:
     "Difficulté de chaque item sur tous les sujets corrigés. Les deux premiers groupes méritent un correctif.",
   healthAll: "Toutes",
@@ -2410,6 +2412,7 @@ const ar: Dict = {
   importCurriculum: "استيراد منهج الصيدلة",
   importCurriculumBody: "يضيف سنوات الصيدلة الخمس وموادها. تبقى السنوات والمواد الموجودة دون تغيير.",
   curriculumImported: "اكتمل الاستيراد: {years} سنوات جديدة و{modules} مواد جديدة.",
+  manageYearsTitle: 'السنوات',
   healthBody: "صعوبة كل عنصر عبر جميع المواضيع المصحَّحة. الفئتان الأوليتان تستحقان التصحيح.",
   healthAll: "الكل",
   health_tooHard: "صعبة جدًا",
