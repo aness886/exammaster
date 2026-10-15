@@ -2,25 +2,25 @@ import type { ComponentType } from "react";
 import { Link, useLocation } from "react-router";
 import { useTheme } from "next-themes";
 import {
-  BarChart3,
   Bookmark,
   FilePlus2,
   FlaskConical,
+  Gauge,
   GraduationCap,
+  History,
   Home,
   Languages,
-  LayoutDashboard,
+  Layers,
   Menu,
   Monitor,
   Moon,
-  NotebookPen,
-  Receipt,
   Search,
   ShieldCheck,
-  Sparkles,
-  Swords,
   Sun,
-  Zap,
+  Target,
+  Ticket,
+  TrendingUp,
+  Trophy,
 } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Brand } from "@/components/Brand";
@@ -49,25 +49,25 @@ const SECTIONS: {
     titleKey: "navMain",
     items: [
       { to: "/", icon: Home, labelKey: "home", always: true },
-      { to: "/dashboard", icon: LayoutDashboard, labelKey: "dashboard" },
+      { to: "/dashboard", icon: Gauge, labelKey: "dashboard" },
     ],
   },
   {
     titleKey: "navLearn",
     items: [
-      { to: "/missed", icon: NotebookPen, labelKey: "missedNav" },
-      { to: "/flashcards", icon: Sparkles, labelKey: "flashcards" },
+      { to: "/missed", icon: Target, labelKey: "missedNav" },
+      { to: "/flashcards", icon: Layers, labelKey: "flashcards" },
       { to: "/search", icon: Search, labelKey: "searchNav" },
       { to: "/bookmarks", icon: Bookmark, labelKey: "bookmarks" },
-      { to: "/stats", icon: BarChart3, labelKey: "myStats" },
+      { to: "/stats", icon: TrendingUp, labelKey: "myStats" },
     ],
   },
   {
     titleKey: "navPractise",
     items: [
-      { to: "/concours", icon: Swords, labelKey: "concoursNav" },
-      { to: "/pricing", icon: Zap, labelKey: "buySemesterPass", always: true },
-      { to: "/billing", icon: Receipt, labelKey: "paymentHistory" },
+      { to: "/concours", icon: Trophy, labelKey: "concoursNav" },
+      { to: "/pricing", icon: Ticket, labelKey: "buySemesterPass", always: true },
+      { to: "/billing", icon: History, labelKey: "paymentHistory" },
     ],
   },
   {
@@ -158,7 +158,7 @@ export function NavDrawer() {
                       >
                         <span
                           className={cn(
-                            "flex size-8 shrink-0 items-center justify-center rounded-lg ring-1 ring-inset transition-colors",
+                            "flex size-8 shrink-0 items-center justify-center rounded-lg ring-1 ring-inset transition-colors icon-bold",
                             active
                               ? "bg-primary/15 text-primary ring-primary/25"
                               : "bg-muted/60 text-muted-foreground ring-foreground/10 group-hover:text-foreground",
@@ -185,7 +185,7 @@ export function NavDrawer() {
                 to="/create"
                 className="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-foreground/80 transition-colors hover:bg-accent/60 hover:text-foreground"
               >
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground ring-1 ring-inset ring-foreground/10 transition-colors group-hover:text-foreground">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground ring-1 ring-inset ring-foreground/10 transition-colors group-hover:text-foreground icon-bold">
                   <FilePlus2 className="size-4" />
                 </span>
                 <span className="truncate">{t.newExam}</span>
@@ -201,7 +201,7 @@ export function NavDrawer() {
             <div className="flex flex-col gap-0.5">
               <div className="flex items-center justify-between gap-3 rounded-xl px-3 py-2">
                 <span className="flex items-center gap-3 text-sm font-semibold text-foreground/80">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground ring-1 ring-inset ring-foreground/10">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground ring-1 ring-inset ring-foreground/10 icon-bold">
                     <Languages className="size-4" />
                   </span>
                   {t.language}
@@ -210,7 +210,7 @@ export function NavDrawer() {
               </div>
               <div className="flex items-center justify-between gap-3 rounded-xl px-3 py-2">
                 <span className="flex items-center gap-3 text-sm font-semibold text-foreground/80">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground ring-1 ring-inset ring-foreground/10">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground ring-1 ring-inset ring-foreground/10 icon-bold">
                     {theme === "dark" ? (
                       <Moon className="size-4" />
                     ) : theme === "light" ? (

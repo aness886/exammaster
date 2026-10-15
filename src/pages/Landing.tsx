@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { TactileButton } from "@/components/TactileButton";
 import { useAuth } from "@/hooks/use-auth";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -335,12 +336,12 @@ export default function Landing() {
                 </p>
 
                 <div className="fade-up-start fade-up-delay-3 mt-8 flex flex-wrap items-center gap-4">
-                  <Button asChild size="lg">
+                  <TactileButton asChild size="lg">
                     <a href="/auth">
                       {t.landingCta}
                       <ArrowRight className="rtl:-scale-x-100" />
                     </a>
-                  </Button>
+                  </TactileButton>
                   <a
                     className="border-b-2 border-foreground/30 text-sm font-semibold transition-colors hover:border-primary hover:text-primary"
                     href="#how"
@@ -504,7 +505,12 @@ export default function Landing() {
                   <p className="mt-4 max-w-xl text-pretty text-background/70">{t.landingCtaBody}</p>
                 </div>
                 <div className="flex flex-wrap gap-3 lg:justify-end">
-                  <Button asChild size="lg" className="group relative overflow-hidden bg-background text-foreground">
+                  <TactileButton
+                    asChild
+                    size="lg"
+                    variant="paper"
+                    className="group relative overflow-hidden"
+                  >
                     <a href="/auth">
                       <span
                         aria-hidden
@@ -513,7 +519,7 @@ export default function Landing() {
                       {t.landingCta}
                       <ArrowRight className="rtl:-scale-x-100" />
                     </a>
-                  </Button>
+                  </TactileButton>
                   <Button
                     asChild
                     size="lg"
