@@ -29,10 +29,10 @@ export function Brand({
           alt={t.appName}
           width={512}
           height={512}
-          className={`${box} rounded-[22%] shadow-[0_4px_14px_-6px_rgba(18,50,96,0.55)] transition-shadow duration-300 group-hover:shadow-[0_8px_22px_-8px_rgba(18,50,96,0.6)]`}
+          className={`${box} rounded-[22%] shadow-[0_4px_14px_-6px_rgba(14,70,51,0.55)] transition-shadow duration-300 group-hover:shadow-[0_8px_22px_-8px_rgba(14,70,51,0.6)]`}
         />
       </motion.span>
-      <span className={`${text} truncate font-extrabold tracking-tight`}>
+      <span className={`${text} truncate font-display font-extrabold tracking-tight`}>
         Quiz<span className="grad-text animate-shimmer">Pharm</span>
       </span>
     </Link>

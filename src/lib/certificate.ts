@@ -53,20 +53,20 @@ export function printCertificate(data: CertificateData): boolean {
   body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
          color: #10233d; background: #ffffff; }
   .sheet { width: 297mm; height: 210mm; padding: 12mm; position: relative; overflow: hidden; }
-  .frame { position: absolute; inset: 9mm; border: 2px solid #123260; border-radius: 6mm; }
+  .frame { position: absolute; inset: 9mm; border: 2px solid #0E4633; border-radius: 6mm; }
   .frame::after { content: ""; position: absolute; inset: 3mm; border: 1px solid #37c48f; border-radius: 4mm; }
   .inner { position: relative; height: 100%; display: flex; flex-direction: column;
            align-items: center; justify-content: center; text-align: center; padding: 6mm; }
   .kicker { margin: 0 0 5mm; font-size: 11px; font-weight: 800; letter-spacing: .28em;
             text-transform: uppercase; color: #0f9d8f; }
-  h1 { margin: 0 0 7mm; font-size: 30px; line-height: 1.15; font-weight: 800; color: #123260; }
+  h1 { margin: 0 0 7mm; font-size: 30px; line-height: 1.15; font-weight: 800; color: #0E4633; }
   .awarded { margin: 0 0 2mm; font-size: 12px; color: #6b7d94; }
   .name { margin: 0 0 5mm; font-size: 32px; font-weight: 800; }
   .name-line { width: 70mm; height: 1px; background: #c9d6e6; margin: 0 0 6mm; }
-  .paper { margin: 0 0 7mm; font-size: 17px; font-weight: 650; color: #123260; }
+  .paper { margin: 0 0 7mm; font-size: 17px; font-weight: 650; color: #0E4633; }
   .stats { display: flex; gap: 12mm; align-items: center; }
   .stat { display: flex; flex-direction: column; gap: 1mm; }
-  .stat b { font-size: 24px; font-weight: 800; color: #123260; }
+  .stat b { font-size: 24px; font-weight: 800; color: #0E4633; }
   .stat span { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #8b9bb0; }
   .seal { width: 24mm; height: 24mm; border-radius: 50%; border: 2px solid #37c48f;
           display: flex; align-items: center; justify-content: center; padding: 3mm;

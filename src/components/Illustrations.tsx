@@ -620,7 +620,7 @@ export function SearchArt({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 240 160" className={className} role="img" aria-label="Search">
       <circle cx="104" cy="72" r="38" fill="none" stroke="#37C48F" strokeWidth="7" />
-      <line x1="132" y1="100" x2="162" y2="130" stroke="#123260" strokeWidth="10" strokeLinecap="round" />
+      <line x1="132" y1="100" x2="162" y2="130" stroke="#0E4633" strokeWidth="10" strokeLinecap="round" />
       <rect x="78" y="62" width="52" height="7" rx="3.5" fill="#9FD9C4" />
       <rect x="78" y="78" width="34" height="7" rx="3.5" fill="#C9E9DC" />
     </svg>

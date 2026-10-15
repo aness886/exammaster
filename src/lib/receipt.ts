@@ -53,8 +53,8 @@ export function printReceipt(data: ReceiptData): void {
   * { box-sizing: border-box; }
   body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #16233d; margin: 0; padding: 24px; }
   .wrap { max-width: 620px; margin: 0 auto; }
-  header { display: flex; align-items: center; gap: 14px; padding-bottom: 18px; border-bottom: 2px solid #123260; }
-  .mark { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #123260, #0f9d8f); }
+  header { display: flex; align-items: center; gap: 14px; padding-bottom: 18px; border-bottom: 2px solid #0E4633; }
+  .mark { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #0E4633, #0f9d8f); }
   h1 { margin: 0; font-size: 20px; letter-spacing: -0.02em; }
   .sub { margin: 2px 0 0; font-size: 12px; color: #5a6b86; }
   table { width: 100%; border-collapse: collapse; margin-top: 22px; }

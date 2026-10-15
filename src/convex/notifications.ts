@@ -49,7 +49,7 @@ function html(lang: Lang, examTitle: string, link: string) {
   const rtl = lang === "ar";
   return `<!doctype html><html><body style="margin:0;background:#f4f7fb;font-family:ui-sans-serif,system-ui,'Segoe UI',sans-serif;color:#10233d">
   <div style="max-width:560px;margin:24px auto;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e6edf5">
-    <div style="background:linear-gradient(135deg,#123260,#37c48f);padding:28px 32px">
+    <div style="background:linear-gradient(135deg,#0E4633,#37c48f);padding:28px 32px">
       <p style="margin:0;color:#fff;font-weight:700;font-size:15px">QuizPharm</p>
     </div>
     <div style="padding:32px" dir="${rtl ? "rtl" : "ltr"}">
