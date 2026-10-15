@@ -470,7 +470,7 @@ export default function TakeExam() {
     const needsPass = startError.toLowerCase().includes("pass");
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-6 text-center">
-        <h1 className="text-2xl font-extrabold">{t.couldntStart}</h1>
+        <h1 className="text-heading font-extrabold">{t.couldntStart}</h1>
         <p className="max-w-sm text-sm text-muted-foreground">{startError}</p>
         <div className="mt-2 flex gap-2">
           {needsPass && (

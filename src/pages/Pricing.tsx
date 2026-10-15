@@ -97,7 +97,7 @@ export default function Pricing() {
           <Sparkles className="size-3.5" />
           {t.onePaymentSemester}
         </Badge>
-        <h1 className="mt-5 text-balance text-4xl font-extrabold tracking-tight sm:text-5xl">
+        <h1 className="mt-5 text-balance text-hero font-extrabold tracking-tight">
           {t.semesterPass}
         </h1>
         <p className="mx-auto mt-3 max-w-lg text-pretty text-muted-foreground">

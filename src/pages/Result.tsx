@@ -256,7 +256,7 @@ export default function Result() {
           </motion.div>
 
           <div className="min-w-0 flex-1">
-            <h1 className="text-balance text-2xl font-extrabold tracking-tight sm:text-3xl">
+            <h1 className="text-balance text-title font-extrabold tracking-tight">
               {grade.headline}
             </h1>
             <p className="mt-2 truncate text-sm text-muted-foreground">{paperTitle}</p>

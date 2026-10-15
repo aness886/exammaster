@@ -521,7 +521,7 @@ export default function QuestionEditor() {
       <AppShell width="max-w-4xl">
         <div className="flex flex-col items-center justify-center py-20 text-center">
           <NotFoundArt className="w-64" />
-          <h1 className="mt-6 text-2xl font-extrabold">{t.examNotFound}</h1>
+          <h1 className="mt-6 text-heading font-extrabold">{t.examNotFound}</h1>
           <Button asChild variant="outline" className="mt-6">
             <Link to="/dashboard">{t.backToDashboard}</Link>
           </Button>

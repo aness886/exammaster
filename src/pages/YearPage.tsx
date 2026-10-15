@@ -64,7 +64,7 @@ export default function YearPage() {
   if (!data) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-6 text-center">
-        <h1 className="text-2xl font-bold">{t.examNotFound}</h1>
+        <h1 className="text-heading font-bold">{t.examNotFound}</h1>
         <Button asChild variant="outline">
           <Link to="/dashboard">{t.backToDashboard}</Link>
         </Button>

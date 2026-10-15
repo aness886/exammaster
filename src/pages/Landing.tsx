@@ -160,7 +160,7 @@ export default function Landing() {
             </div>
 
             <h1
-              className="mt-6 text-balance text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl fade-up-start fade-up-delay-2"
+              className="mt-6 text-balance text-hero font-extrabold tracking-tight fade-up-start fade-up-delay-2"
             >
               {t.landingHeroTitle1}{" "}
               <span className="grad-text animate-shimmer">{t.landingHeroTitle2}</span>
@@ -267,7 +267,7 @@ export default function Landing() {
             <Badge variant="outline" className="border-primary/25 bg-primary/5 text-primary">
               {t.landingFeatures}
             </Badge>
-            <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">
+            <h2 className="mt-4 text-balance text-display font-extrabold tracking-tight">
               {t.landingFeaturesTitle}
             </h2>
             <p className="mt-3 text-pretty text-muted-foreground">{t.landingFeaturesBody}</p>
@@ -332,7 +332,7 @@ export default function Landing() {
             <Badge variant="outline" className="border-chart-4/30 bg-chart-4/10 text-chart-4">
               {t.howTitle}
             </Badge>
-            <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">
+            <h2 className="mt-4 text-balance text-display font-extrabold tracking-tight">
               {t.howBody}
             </h2>
           </div>
@@ -373,7 +373,7 @@ export default function Landing() {
               <Star className="size-3.5" />
               {t.testimonialsTitle}
             </Badge>
-            <h2 className="mt-4 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">
+            <h2 className="mt-4 text-balance text-display font-extrabold tracking-tight">
               {t.testimonialsBody}
             </h2>
           </div>
@@ -419,7 +419,7 @@ export default function Landing() {
           />
           <div aria-hidden className="blob -top-20 start-1/2 size-72 -translate-x-1/2 bg-white/25 rtl:translate-x-1/2" />
           <div className="relative">
-            <h2 className="text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">
+            <h2 className="text-balance text-display font-extrabold tracking-tight">
               {t.landingCtaTitle}
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-pretty text-white/85">{t.landingCtaBody}</p>

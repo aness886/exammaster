@@ -175,7 +175,7 @@ export default function ExamDetail() {
       <AppShell width="max-w-4xl">
         <div className="flex flex-col items-center justify-center py-20 text-center">
           <LockArt className="w-48" />
-          <h1 className="mt-6 text-2xl font-extrabold">
+          <h1 className="mt-6 text-heading font-extrabold">
             {locked ? t.lockedExamTitle : t.examNotFound}
           </h1>
           <p className="mt-2 max-w-sm text-sm text-muted-foreground">
@@ -275,7 +275,7 @@ export default function ExamDetail() {
                 </>
               )}
             </div>
-            <h1 className="mt-3 text-balance text-2xl font-extrabold tracking-tight sm:text-4xl">
+            <h1 className="mt-3 text-balance text-display font-extrabold tracking-tight">
               {exam.title}
             </h1>
             <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-muted-foreground">
