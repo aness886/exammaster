@@ -9,7 +9,7 @@ import { AppShell, PageTitle } from "@/components/AppShell";
 import { BookmarkArt, EmptyState } from "@/components/Illustrations";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { useI18n } from "@/i18n/i18n";
-import { Lightbulb, NotebookPen, Sparkles } from "lucide-react";
+import { BookMarked, Lightbulb, NotebookPen } from "lucide-react";
 
 const LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H"] as const;
 
@@ -30,7 +30,7 @@ export default function Bookmarks() {
   return (
     <AppShell width="max-w-4xl" crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: t.bookmarks }]}>
       <PageTitle
-        icon={<Sparkles className="size-5" />}
+        icon={<BookMarked className="size-5" />}
         title={t.bookmarks}
         subtitle={t.bookmarksBody}
       />

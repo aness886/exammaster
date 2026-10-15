@@ -224,11 +224,32 @@ export function MissedArt({ className = "" }: { className?: string }) {
 }
 
 export function BookmarkArt({ className = "" }: { className?: string }) {
+  const reduce = useReducedMotion();
   return (
     <Art className={className}>
       <Sheet band={false}>
-        <path d="M114 70h72v152l-36-32-36 32z" fill="var(--primary)" stroke="currentColor" strokeWidth={3} strokeLinejoin="round" />
-        <circle cx="150" cy="102" r="10" fill="var(--card)" />
+        {/* open book */}
+        <rect x="64" y="92" width="172" height="140" fill="var(--card)" stroke="currentColor" strokeWidth={3} />
+        <line x1="150" y1="92" x2="150" y2="232" stroke="currentColor" strokeWidth={3} />
+        <Bars y={118} widths={[52, 40, 48]} h={7} x={80} gap={17} />
+        <Bars y={118} widths={[56, 44]} h={7} x={162} gap={17} />
+        {/* bookmark ribbon drops in, then sways */}
+        <motion.g
+          initial={reduce ? false : { y: -64, opacity: 0 }}
+          animate={reduce ? undefined : { y: 0, opacity: 1 }}
+          transition={reduce ? undefined : { type: "spring", stiffness: 260, damping: 17 }}
+        >
+          <motion.path
+            d="M176 92h30v64l-15-12-15 12z"
+            fill="var(--primary)"
+            stroke="currentColor"
+            strokeWidth={3}
+            strokeLinejoin="round"
+            style={{ transformOrigin: "191px 92px" }}
+            animate={reduce ? undefined : { rotate: [0, 2.5, -2.5, 0] }}
+            transition={reduce ? undefined : { duration: 4, repeat: Infinity, ease: "easeInOut" }}
+          />
+        </motion.g>
       </Sheet>
     </Art>
   );

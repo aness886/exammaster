@@ -2,7 +2,7 @@ import type { ComponentType } from "react";
 import { Link, useLocation } from "react-router";
 import { useTheme } from "next-themes";
 import {
-  Bookmark,
+  BookMarked,
   FilePlus2,
   FlaskConical,
   Gauge,
@@ -58,7 +58,7 @@ const SECTIONS: {
       { to: "/missed", icon: Target, labelKey: "missedNav" },
       { to: "/flashcards", icon: Layers, labelKey: "flashcards" },
       { to: "/search", icon: Search, labelKey: "searchNav" },
-      { to: "/bookmarks", icon: Bookmark, labelKey: "bookmarks" },
+      { to: "/bookmarks", icon: BookMarked, labelKey: "bookmarks" },
       { to: "/stats", icon: TrendingUp, labelKey: "myStats" },
     ],
   },
