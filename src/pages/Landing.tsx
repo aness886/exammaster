@@ -1,14 +1,30 @@
-import { ArrowRight, Check, Mail, MessageCircle, Phone } from "lucide-react";
-import { useEffect } from "react";
+import { motion, MotionConfig } from "framer-motion";
+import {
+  ArrowRight,
+  Check,
+  CheckCheck,
+  ClipboardCheck,
+  Compass,
+  CreditCard,
+  History,
+  Library,
+  Mail,
+  MessageCircle,
+  Phone,
+  Timer,
+  UserPlus,
+} from "lucide-react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useI18n } from "@/i18n/i18n";
 import { Brand } from "@/components/Brand";
-import { AnswerSheetArt } from "@/components/Illustrations";
 import { FeedbackTab } from "@/components/FeedbackTab";
 import { NavDrawer } from "@/components/NavDrawer";
+import { fadeUp, stagger, viewport } from "@/lib/motion";
+import { Reveal } from "@/components/Reveal";
 
 /* Small IntersectionObserver fallback for @starting-style (Safari < 17.5) */
 function EntranceObserver() {
@@ -43,21 +59,103 @@ function EntranceObserver() {
   return null;
 }
 
+const OPTION_LETTERS = ["A", "B", "C", "D"];
+
 /**
- * Landing, set as an exam paper: ruled masthead, numbered index, ghost
- * numerals, an ink CTA block. No pill badges, gradient text, blob backdrops,
- * floating soft-shadow cards or rounded icon tiles — the SaaS-page furniture.
+ * A live OMR bubble sheet. The product is a timed MCQ paper, so the hero shows
+ * the real artefact and lets you mark it. Keyboard-operable buttons.
+ */
+function OmrDemo() {
+  const [picks, setPicks] = useState<Record<number, number>>({});
+  const struck = Object.keys(picks).length;
+
+  return (
+    <div className="relative">
+      {/* hard offset accent block — the shared poster device */}
+      <span aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 bg-primary" />
+      <div className="relative border-2 border-foreground/25 bg-card">
+        <div className="flex items-baseline justify-between border-b-2 border-foreground/25 bg-foreground px-4 py-2.5 text-background">
+          <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em]">
+            {String(struck).padStart(2, "0")} / 04
+          </span>
+          <span className="flex gap-1" aria-hidden>
+            {[0, 1, 2, 3].map((i) => (
+              <span key={i} className={`size-1.5 ${i < struck ? "bg-background" : "bg-background/30"}`} />
+            ))}
+          </span>
+        </div>
+
+        <ul className="divide-y divide-foreground/12">
+          {[0, 1, 2, 3].map((q) => (
+            <li key={q} className="flex items-center gap-3 px-4 py-3">
+              <span className="w-6 font-mono text-[11px] font-bold tabular-nums text-muted-foreground">
+                {String(q + 1).padStart(2, "0")}
+              </span>
+              <span className="flex flex-1 gap-2">
+                {OPTION_LETTERS.map((letter, o) => {
+                  const active = picks[q] === o;
+                  return (
+                    <button
+                      key={letter}
+                      type="button"
+                      aria-pressed={active}
+                      aria-label={`${q + 1}${letter}`}
+                      onClick={() => setPicks((p) => (p[q] === o ? { ...p, [q]: -1 } : { ...p, [q]: o }))}
+                      className={`grid size-8 place-items-center rounded-[2px] border-2 font-mono text-[11px] font-bold transition-[background-color,border-color,transform] duration-150 ease-out motion-safe:active:scale-90 ${
+                        active
+                          ? "border-foreground bg-primary text-primary-foreground"
+                          : "border-foreground/25 text-muted-foreground hover:border-primary hover:text-primary"
+                      }`}
+                    >
+                      {letter}
+                    </button>
+                  );
+                })}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+/** Infinite ruled ticker of exam meta. Pauses on hover/focus. */
+function Ticker({ items }: { items: { label: string; value: string }[] }) {
+  const repeated = [0, 1].map((copy) => (
+    <span key={copy} className="flex shrink-0 items-center" aria-hidden={copy === 1}>
+      {items.map((item, i) => (
+        <span key={i} className="flex shrink-0 items-center gap-3 px-5">
+          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">{item.label}</span>
+          <span className="font-display text-sm font-bold tabular-nums">{item.value}</span>
+          <span aria-hidden className="size-1 bg-primary" />
+        </span>
+      ))}
+    </span>
+  ));
+
+  return (
+    <div className="marquee overflow-hidden border-y-2 border-foreground/20 py-3">
+      <div className="marquee-track flex w-max">{repeated}</div>
+    </div>
+  );
+}
+
+/**
+ * Landing, set as a printed exam poster: oversized Fraunces headline, hard
+ * offset blocks, ruled index, ghost numerals, an ink CTA panel. No pill
+ * badges, gradient text, blob backdrops or floating soft-shadow cards.
  */
 export default function Landing() {
-  const { isAuthenticated, isLoading } = useAuth();
+  const { isAuthenticated } = useAuth();
   const { t } = useI18n();
 
   const features = [
-    { title: t.featureBankTitle, body: t.featureBankBody },
-    { title: t.featureTimerTitle, body: t.featureTimerBody },
-    { title: t.featureNavTitle, body: t.featureNavBody },
-    { title: t.featureGradeTitle, body: t.featureGradeBody },
-    { title: t.featureHistoryTitle, body: t.featureHistoryBody },
+    { icon: Library, title: t.featureBankTitle, body: t.featureBankBody },
+    { icon: Timer, title: t.featureTimerTitle, body: t.featureTimerBody },
+    { icon: Compass, title: t.featureNavTitle, body: t.featureNavBody },
+    { icon: CheckCheck, title: t.featureGradeTitle, body: t.featureGradeBody },
+    { icon: History, title: t.featureHistoryTitle, body: t.featureHistoryBody },
   ];
 
   const stats = [
@@ -67,9 +165,9 @@ export default function Landing() {
   ];
 
   const steps = [
-    { title: t.howStep1Title, body: t.howStep1Body },
-    { title: t.howStep2Title, body: t.howStep2Body },
-    { title: t.howStep3Title, body: t.howStep3Body },
+    { icon: UserPlus, title: t.howStep1Title, body: t.howStep1Body },
+    { icon: CreditCard, title: t.howStep2Title, body: t.howStep2Body },
+    { icon: ClipboardCheck, title: t.howStep3Title, body: t.howStep3Body },
   ];
 
   const quotes = [
@@ -79,95 +177,89 @@ export default function Landing() {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <EntranceObserver />
-      <a href="#main" className="skip-link">
-        {t.skipToContent}
-      </a>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-background text-foreground">
+        <EntranceObserver />
+        <a className="skip-link" href="#main">
+          {t.skipToContent}
+        </a>
 
-      {/* ---------------------------------------------------------------- nav */}
-      <header className="sticky top-0 z-40 border-b border-foreground/15 bg-background">
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6">
-          <div className="flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2">
-            <NavDrawer />
-            <Brand className="min-w-0" />
-          </div>
-          <nav className="hidden min-w-0 shrink items-center gap-7 text-sm font-medium text-muted-foreground md:flex">
-            <a href="#features" className="transition-colors hover:text-foreground">
-              {t.landingFeatures}
-            </a>
-            <a href="#how" className="transition-colors hover:text-foreground">
-              {t.landingHowNav}
-            </a>
-          </nav>
-          <div className="flex min-w-0 shrink items-center gap-1 sm:gap-1.5">
-            {/* Duplicated in NavDrawer's Preferences on small screens (the header is too narrow there). */}
-            <div className="hidden items-center gap-1 sm:flex sm:gap-1.5">
-              <LanguageSwitcher compact />
-              <ThemeToggle />
+        <header className="sticky top-0 z-40 border-b-2 border-foreground/20 bg-background">
+          <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+            <div className="flex min-w-0 items-center gap-1">
+              <NavDrawer />
+              <Brand />
             </div>
-            {!isLoading && isAuthenticated ? (
-              <Button asChild size="sm" className="ms-1 gap-1.5">
-                <a href="/dashboard" aria-label={t.goToDashboard}>
-                  {/* Label only fits from sm up; below that the arrow carries it. */}
-                  <span className="hidden sm:inline">{t.goToDashboard}</span>
-                  <ArrowRight className="size-4 shrink-0 rtl:-scale-x-100" />
-                </a>
-              </Button>
-            ) : (
-              <>
-                <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
-                  <a href="/auth">{t.signIn}</a>
+            <nav className="hidden items-center gap-7 text-sm font-semibold md:flex">
+              <a className="transition-colors hover:text-primary" href="#features">
+                {t.landingFeatures}
+              </a>
+              <a className="transition-colors hover:text-primary" href="#how">
+                {t.landingHowNav}
+              </a>
+            </nav>
+            <div className="flex items-center gap-2">
+              <span className="hidden sm:flex sm:items-center sm:gap-1">
+                <LanguageSwitcher compact />
+                <ThemeToggle />
+              </span>
+              {isAuthenticated ? (
+                <Button asChild size="sm" variant="ghost">
+                  <a href="/dashboard">{t.goToDashboard}</a>
                 </Button>
-                <Button asChild size="sm" className="ms-1 gap-1.5">
-                  <a href="/auth" aria-label={t.getStarted}>
-                    <span className="hidden sm:inline">{t.getStarted}</span>
-                    <ArrowRight className="size-4 shrink-0 rtl:-scale-x-100" />
-                  </a>
-                </Button>
-              </>
-            )}
-          </div>
-        </div>
-      </header>
-
-      <main id="main">
-        {/* ------------------------------------------------------------- hero */}
-        <section className="border-b border-foreground/15">
-          <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-foreground/15 py-3 text-xs text-muted-foreground">
-              <span>{t.landingBadge}</span>
-              <span className="font-mono tabular-nums">350 DZD</span>
+              ) : (
+                <>
+                  <Button asChild size="sm" variant="ghost" className="hidden sm:inline-flex">
+                    <a href="/auth">{t.signIn}</a>
+                  </Button>
+                  <Button asChild size="sm">
+                    <a href="/auth">
+                      {t.getStarted}
+                      <ArrowRight className="rtl:-scale-x-100" />
+                    </a>
+                  </Button>
+                </>
+              )}
             </div>
+          </div>
+        </header>
 
-            <div className="grid items-start gap-10 pb-16 pt-10 sm:pt-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+        <main id="main">
+          {/* ---- hero ---- */}
+          <section className="mx-auto w-full max-w-6xl px-4 pb-14 pt-14 sm:px-6 sm:pt-20">
+            <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
               <div>
-                <h1 className="fade-up-start text-balance text-hero font-semibold leading-[0.98] tracking-tight">
-                  {t.landingHeroTitle1} {t.landingHeroTitle2}
+                <span className="fade-up-start inline-flex items-center gap-2 border-2 border-foreground/20 bg-secondary px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.18em]">
+                  {t.landingBadge}
+                </span>
+
+                <h1 className="fade-up-start fade-up-delay-1 mt-6 text-balance font-semibold text-mega tracking-[-0.035em]">
+                  {t.landingHeroTitle1}{" "}
+                  <span className="text-primary">{t.landingHeroTitle2}</span>
                 </h1>
 
-                <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
+                <p className="fade-up-start fade-up-delay-2 mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
                   {t.landingHeroBody}
                 </p>
 
-                <div className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
-                  <Button size="lg" asChild className="h-12 gap-2 px-7 text-[15px]">
+                <div className="fade-up-start fade-up-delay-3 mt-8 flex flex-wrap items-center gap-4">
+                  <Button asChild size="lg">
                     <a href="/auth">
                       {t.landingCta}
-                      <ArrowRight className="size-4 rtl:-scale-x-100" />
+                      <ArrowRight className="rtl:-scale-x-100" />
                     </a>
                   </Button>
                   <a
+                    className="border-b-2 border-foreground/30 text-sm font-semibold transition-colors hover:border-primary hover:text-primary"
                     href="#how"
-                    className="inline-flex h-12 items-center px-1 text-[15px] font-medium underline decoration-foreground/30 underline-offset-[6px] transition-colors hover:decoration-foreground"
                   >
                     {t.landingHow}
                   </a>
                 </div>
 
-                <ul className="mt-10 grid gap-x-8 gap-y-3 border-t border-foreground/15 pt-6 text-sm sm:grid-cols-3">
+                <ul className="fade-up-start fade-up-delay-4 mt-9 grid gap-3 border-t-2 border-foreground/20 pt-6 sm:grid-cols-3">
                   {[t.featureOneTime, t.featureTrackProgress, t.featureRealTiming].map((label) => (
-                    <li key={label} className="flex items-start gap-2 text-muted-foreground">
+                    <li key={label} className="flex items-start gap-2 text-sm font-semibold">
                       <Check className="mt-0.5 size-4 shrink-0 text-primary" />
                       <span>{label}</span>
                     </li>
@@ -175,191 +267,222 @@ export default function Landing() {
                 </ul>
               </div>
 
-              <div className="fade-up-start mx-auto w-full max-w-sm lg:max-w-none">
-                <AnswerSheetArt className="w-full" />
+              <div className="fade-up-start fade-up-delay-2">
+                <OmrDemo />
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* ------------------------------------------------------------ stats */}
-        <section className="border-b border-foreground/15">
-          <dl className="mx-auto flex w-full max-w-6xl flex-wrap gap-x-14 gap-y-6 px-4 py-9 sm:px-6">
-            {stats.map((s) => (
-              <div key={s.label}>
-                <dt className="font-mono text-[11px] text-muted-foreground">{s.label}</dt>
-                <dd className="mt-1.5 font-display text-3xl font-semibold tabular-nums">{s.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
+          {/* ---- ticker ---- */}
+          <Ticker items={stats} />
 
-        {/* --------------------------------------------------------- features */}
-        <section id="features" className="border-b border-foreground/15 py-16 sm:py-20">
-          <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-            <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-              <h2 className="text-balance text-display font-semibold tracking-tight">
-                {t.landingFeaturesTitle}
-              </h2>
-              <p className="text-pretty text-base leading-relaxed text-muted-foreground lg:pt-2">
-                {t.landingFeaturesBody}
-              </p>
-            </div>
+          {/* ---- stats ---- */}
+          <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
+            <RevealGroupRow stats={stats} />
+          </section>
 
-            <ol className="mt-12 divide-y divide-foreground/15 border-t border-foreground/15">
+          {/* ---- features ---- */}
+          <section id="features" className="mx-auto w-full max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6">
+            <Reveal>
+              <h2 className="text-poster font-semibold tracking-[-0.03em]">{t.landingFeaturesTitle}</h2>
+              <p className="mt-4 max-w-2xl text-pretty text-muted-foreground">{t.landingFeaturesBody}</p>
+            </Reveal>
+
+            <motion.ol
+              className="mt-12 border-t-2 border-foreground/20"
+              initial="hidden"
+              whileInView="show"
+              viewport={viewport}
+              variants={stagger}
+            >
               {features.map((f, i) => (
-                <li key={f.title} className="grid gap-x-8 gap-y-2 py-6 sm:grid-cols-[4rem_1fr]">
-                  <span className="font-mono text-sm tabular-nums text-muted-foreground">
+                <motion.li
+                  key={f.title}
+                  variants={fadeUp}
+                  className="group grid gap-4 border-b-2 border-foreground/15 py-6 transition-colors hover:bg-secondary/50 sm:grid-cols-[4.5rem_2.5rem_1fr] sm:items-baseline sm:gap-6"
+                >
+                  <span className="font-mono text-sm font-bold tabular-nums text-muted-foreground">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <div className="max-w-2xl">
-                    <h3 className="text-lg font-semibold tracking-tight">{f.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{f.body}</p>
+                  <f.icon className="hidden size-6 text-primary transition-transform duration-300 ease-out group-hover:-rotate-6 group-hover:scale-110 sm:block" />
+                  <div>
+                    <h3 className="text-heading font-semibold tracking-tight">{f.title}</h3>
+                    <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted-foreground">{f.body}</p>
                   </div>
-                </li>
+                </motion.li>
               ))}
-            </ol>
+            </motion.ol>
 
-            {/* Pass block, set as a printed callout rather than a gradient card */}
-            <div className="mt-10 grid gap-6 border-s-4 border-primary bg-secondary/60 p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
-              <div>
-                <p className="font-mono text-[11px] text-primary">350 DZD</p>
-                <h3 className="mt-2 text-xl font-semibold tracking-tight">{t.landingPassCardTitle}</h3>
-                <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted-foreground">
-                  {t.landingPassCardBody}
-                </p>
+            <Reveal className="mt-10">
+              <div className="relative">
+                <span aria-hidden className="absolute inset-0 translate-x-2.5 translate-y-2.5 bg-foreground" />
+                <div className="relative grid gap-6 border-2 border-foreground bg-foreground p-7 text-background lg:grid-cols-[1fr_auto] lg:items-center">
+                  <div>
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-background/60">
+                      350 DZD
+                    </span>
+                    <h3 className="mt-2 text-title font-semibold tracking-tight">{t.landingPassCardTitle}</h3>
+                    <p className="mt-2 max-w-xl text-sm text-background/70">{t.landingPassCardBody}</p>
+                  </div>
+                  <Button asChild size="lg" className="bg-background text-foreground">
+                    <a href="/auth">
+                      {t.landingGetPass}
+                      <ArrowRight className="rtl:-scale-x-100" />
+                    </a>
+                  </Button>
+                </div>
               </div>
-              <Button asChild className="w-fit gap-2">
-                <a href="/auth">
-                  {t.landingGetPass}
-                  <ArrowRight className="size-4 rtl:-scale-x-100" />
-                </a>
-              </Button>
+            </Reveal>
+          </section>
+
+          {/* ---- how ---- */}
+          <section id="how" className="border-y-2 border-foreground/20 bg-secondary/40">
+            <div className="mx-auto w-full max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6">
+              <Reveal>
+                <h2 className="text-poster font-semibold tracking-[-0.03em]">{t.howTitle}</h2>
+                <p className="mt-4 max-w-2xl text-pretty text-muted-foreground">{t.howBody}</p>
+              </Reveal>
+
+              <motion.ol
+                className="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-8"
+                initial="hidden"
+                whileInView="show"
+                viewport={viewport}
+                variants={stagger}
+              >
+                {steps.map((s, i) => (
+                  <motion.li key={s.title} variants={fadeUp} className="group">
+                    <span
+                      aria-hidden
+                      className="block font-display text-6xl font-bold leading-none text-primary/25 transition-colors duration-300 group-hover:text-primary/50"
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <s.icon className="mt-4 size-6 text-primary transition-transform duration-300 ease-out group-hover:-translate-y-0.5" />
+                    <h3 className="mt-3 text-lg font-semibold tracking-tight">{s.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
+                  </motion.li>
+                ))}
+              </motion.ol>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* ----------------------------------------------------- how it works */}
-        <section id="how" className="border-b border-foreground/15 py-16 sm:py-20">
-          <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-            <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-              <h2 className="text-balance text-display font-semibold tracking-tight">{t.howTitle}</h2>
-              <p className="text-pretty text-base leading-relaxed text-muted-foreground lg:pt-2">
-                {t.howBody}
-              </p>
-            </div>
+          {/* ---- testimonials ---- */}
+          <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
+            <Reveal>
+              <h2 className="text-poster font-semibold tracking-[-0.03em]">{t.testimonialsTitle}</h2>
+              <p className="mt-4 max-w-2xl text-pretty text-muted-foreground">{t.testimonialsBody}</p>
+            </Reveal>
 
-            <ol className="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-8">
-              {steps.map((s, i) => (
-                <li key={s.title}>
-                  <span className="block font-display text-5xl font-semibold leading-none tabular-nums text-primary/30">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-4 text-lg font-semibold tracking-tight">{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* ---------------------------------------------------- testimonials */}
-        <section className="border-b border-foreground/15 py-16 sm:py-20">
-          <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-            <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-              <h2 className="text-balance text-display font-semibold tracking-tight">
-                {t.testimonialsTitle}
-              </h2>
-              <p className="text-pretty text-base leading-relaxed text-muted-foreground lg:pt-2">
-                {t.testimonialsBody}
-              </p>
-            </div>
-
-            <div className="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-8">
-              {quotes.map((item) => (
-                <figure key={item.name} className="border-t-2 border-foreground pt-5">
-                  <blockquote className="font-display text-lg leading-snug text-foreground/90">
-                    “{item.quote}”
-                  </blockquote>
-                  <figcaption className="mt-4 font-mono text-[11px] text-muted-foreground">
-                    {item.name} — {item.role}
+            <motion.div
+              className="mt-12 grid gap-8 sm:grid-cols-3"
+              initial="hidden"
+              whileInView="show"
+              viewport={viewport}
+              variants={stagger}
+            >
+              {quotes.map((q) => (
+                <motion.figure
+                  key={q.name}
+                  variants={fadeUp}
+                  className="border-t-4 border-foreground pt-5 transition-colors duration-300 hover:border-primary"
+                >
+                  <blockquote className="font-display text-lg leading-snug">“{q.quote}”</blockquote>
+                  <figcaption className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                    {q.name} — {q.role}
                   </figcaption>
-                </figure>
+                </motion.figure>
               ))}
+            </motion.div>
+          </section>
+
+          {/* ---- cta ---- */}
+          <section className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
+            <Reveal>
+              <div className="grid gap-8 border-2 border-foreground bg-foreground p-9 text-background sm:p-12 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
+                <div>
+                  <h2 className="text-poster font-semibold tracking-[-0.03em]">{t.landingCtaTitle}</h2>
+                  <p className="mt-4 max-w-xl text-pretty text-background/70">{t.landingCtaBody}</p>
+                </div>
+                <div className="flex flex-wrap gap-3 lg:justify-end">
+                  <Button asChild size="lg" className="bg-background text-foreground">
+                    <a href="/auth">
+                      {t.landingCta}
+                      <ArrowRight className="rtl:-scale-x-100" />
+                    </a>
+                  </Button>
+                  <Button
+                    asChild
+                    size="lg"
+                    variant="outline"
+                    className="border-background/35 bg-transparent text-background hover:border-background hover:bg-background/10 hover:text-background"
+                  >
+                    <a href="#features">{t.landingFeatures}</a>
+                  </Button>
+                </div>
+              </div>
+            </Reveal>
+          </section>
+        </main>
+
+        <footer className="border-t-2 border-foreground/20 py-8">
+          <div className="mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-5 px-4 sm:flex-row sm:items-center sm:px-6">
+            <div>
+              <Brand size="sm" />
+              <p className="mt-2 text-sm text-muted-foreground">{t.landingFooterTag}</p>
+            </div>
+            <div className="flex gap-2">
+              <a
+                aria-label="Email"
+                className="grid size-9 place-items-center border-2 border-foreground/20 transition-colors hover:border-primary hover:bg-secondary hover:text-primary"
+                href="mailto:anessme6@gmail.com"
+              >
+                <Mail className="size-4" />
+              </a>
+              <a
+                aria-label="Phone"
+                className="grid size-9 place-items-center border-2 border-foreground/20 transition-colors hover:border-primary hover:bg-secondary hover:text-primary"
+                href="tel:+213798798022"
+              >
+                <Phone className="size-4 rtl:-scale-x-100" />
+              </a>
+              <a
+                aria-label="WhatsApp"
+                className="grid size-9 place-items-center border-2 border-foreground/20 transition-colors hover:border-primary hover:bg-secondary hover:text-primary"
+                href="https://wa.me/213798798022"
+                rel="noreferrer"
+                target="_blank"
+              >
+                <MessageCircle className="size-4" />
+              </a>
             </div>
           </div>
-        </section>
+        </footer>
 
-        {/* --------------------------------------------------------------- CTA */}
-        <section className="py-16 sm:py-20">
-          <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-            <div className="grid gap-8 border border-foreground/20 bg-foreground p-8 text-background sm:p-12 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
-              <div>
-                <h2 className="max-w-2xl text-balance text-display font-semibold tracking-tight">
-                  {t.landingCtaTitle}
-                </h2>
-                <p className="mt-4 max-w-xl text-pretty text-sm leading-relaxed text-background/70">
-                  {t.landingCtaBody}
-                </p>
-              </div>
-              <div className="flex flex-col items-stretch gap-3 sm:flex-row lg:justify-end">
-                <Button
-                  asChild
-                  size="lg"
-                  className="h-12 gap-2 bg-background px-7 text-[15px] text-foreground hover:bg-background/90"
-                >
-                  <a href="/auth">
-                    {t.landingCta}
-                    <ArrowRight className="size-4 rtl:-scale-x-100" />
-                  </a>
-                </Button>
-                <Button
-                  asChild
-                  size="lg"
-                  variant="outline"
-                  className="h-12 gap-2 border-background/35 bg-transparent px-7 text-[15px] text-background hover:bg-background/10 hover:text-background"
-                >
-                  <a href="#features">{t.landingFeatures}</a>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
+        <FeedbackTab />
+      </div>
+    </MotionConfig>
+  );
+}
 
-      <footer className="border-t border-foreground/15 py-8">
-        <div className="mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-5 px-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:px-6">
-          <Brand size="sm" />
-          <p className="text-center sm:text-start">{t.landingFooterTag}</p>
-          <div className="flex items-center gap-2">
-            <a
-              href="mailto:anessme6@gmail.com"
-              aria-label="anessme6@gmail.com"
-              className="flex size-9 items-center justify-center border border-foreground/20 transition-colors hover:border-foreground hover:text-foreground"
-            >
-              <Mail className="size-4" />
-            </a>
-            <a
-              href="tel:+213798798022"
-              aria-label="0798 79 80 22"
-              className="flex size-9 items-center justify-center border border-foreground/20 transition-colors hover:border-foreground hover:text-foreground"
-            >
-              <Phone className="size-4 rtl:-scale-x-100" />
-            </a>
-            <a
-              href="https://wa.me/213798798022"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="WhatsApp"
-              className="flex size-9 items-center justify-center border border-foreground/20 transition-colors hover:border-foreground hover:text-foreground"
-            >
-              <MessageCircle className="size-4" />
-            </a>
-          </div>
-        </div>
-      </footer>
-
-      <FeedbackTab />
-    </div>
+/** Ruled stat row, kept as its own component so the map stays readable. */
+function RevealGroupRow({ stats }: { stats: { label: string; value: string }[] }) {
+  return (
+    <motion.dl
+      className="grid gap-px border-2 border-foreground/20 bg-foreground/15 sm:grid-cols-3"
+      initial="hidden"
+      whileInView="show"
+      viewport={viewport}
+      variants={stagger}
+    >
+      {stats.map((s) => (
+        <motion.div key={s.label} variants={fadeUp} className="bg-background px-6 py-7">
+          <dt className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+            {s.label}
+          </dt>
+          <dd className="mt-2 font-display text-4xl font-bold leading-none tabular-nums">{s.value}</dd>
+        </motion.div>
+      ))}
+    </motion.dl>
   );
 }

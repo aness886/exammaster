@@ -44,6 +44,11 @@
 
 /* Fluid type scale — each step interpolates from a mobile size to a desktop size. */
 @theme inline {
+  /* Poster scale: reserved for the landing hero. Deliberately oversized. */
+  --text-mega: clamp(2.75rem, 1.1rem + 7.4vw, 6.25rem);
+  --text-mega--line-height: 0.9;
+  --text-poster: clamp(2rem, 1.3rem + 3.4vw, 3.5rem);
+  --text-poster--line-height: 1.02;
   --text-hero: clamp(2.25rem, 1.6rem + 3.2vw, 3.75rem);
   --text-hero--line-height: 1.05;
   --text-display: clamp(1.875rem, 1.4rem + 2.4vw, 3rem);
@@ -225,19 +230,24 @@
 }
 
 @layer utilities {
+  /* Poster card: heavy rule, tight corners, hard offset shadow that the
+     pointer presses flat. This single surface reaches every screen in the app. */
   .card-soft {
-    @apply rounded-xl border border-border bg-card shadow-[0_1px_2px_rgba(12,40,30,0.05),0_14px_30px_-22px_rgba(12,40,30,0.35)];
+    @apply rounded-md border-2 border-foreground/20 bg-card;
+    box-shadow: 3px 3px 0 0 color-mix(in oklab, var(--foreground) 12%, transparent);
   }
-  /* Card that lifts and tints on hover — the main interactive surface. */
   .card-lift {
-    @apply rounded-xl border border-border bg-card shadow-[0_1px_2px_rgba(12,40,30,0.05),0_14px_30px_-22px_rgba(12,40,30,0.35)] transition-[transform,box-shadow,border-color] duration-200 ease-out;
+    @apply rounded-md border-2 border-foreground/20 bg-card transition-[transform,box-shadow,border-color] duration-200 ease-out;
+    box-shadow: 3px 3px 0 0 color-mix(in oklab, var(--foreground) 12%, transparent);
   }
   .card-lift:hover {
-    @apply -translate-y-0.5 border-primary/50 shadow-[0_2px_6px_rgba(12,40,30,0.06),0_28px_50px_-28px_rgba(12,40,30,0.5)];
+    @apply -translate-x-px -translate-y-px border-primary;
+    box-shadow: 5px 5px 0 0 var(--color-primary);
   }
   @media (prefers-reduced-motion: no-preference) {
     .card-lift:active {
-      @apply scale-[0.97] shadow-[0_1px_2px_rgba(12,40,30,0.05),0_10px_26px_-20px_rgba(12,40,30,0.35)];
+      @apply translate-x-[3px] translate-y-[3px];
+      box-shadow: 0 0 0 0 var(--color-primary);
     }
   }
   .no-scrollbar::-webkit-scrollbar {
@@ -246,6 +256,43 @@
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
+  }
+
+  /* --------------------------------------------------------- poster devices */
+  /* Solid offset shadow, the print-misregistration look. */
+  .poster-shadow {
+    box-shadow: 6px 6px 0 0 var(--color-foreground);
+  }
+  .poster-shadow-accent {
+    box-shadow: 6px 6px 0 0 var(--color-primary);
+  }
+  /* Diagonal hatch, for accent blocks that need texture rather than flat fill. */
+  .hatch {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      color-mix(in oklab, var(--foreground) 14%, transparent) 0 1px,
+      transparent 1px 7px
+    );
+  }
+  /* Dot grid, for empty panels that would otherwise read as unfinished. */
+  .dots {
+    background-image: radial-gradient(
+      color-mix(in oklab, var(--foreground) 18%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 14px 14px;
+  }
+
+  /* Running ticker. Duplicated track scrolls one half-width, so it loops seamlessly. */
+  .marquee-track {
+    animation: qh-marquee 34s linear infinite;
+  }
+  html[dir="rtl"] .marquee-track {
+    animation-direction: reverse;
+  }
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track {
+    animation-play-state: paused;
   }
 
   /* ------------------------------------------------------------ motion */
@@ -268,6 +315,16 @@
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* The track holds two copies of its content side by side, hence -50%. */
+@keyframes qh-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
   }
 }
 

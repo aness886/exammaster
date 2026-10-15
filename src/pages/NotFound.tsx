@@ -1,31 +1,33 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Home, LayoutDashboard } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n/i18n";
 import { Brand } from "@/components/Brand";
 import { NotFoundArt } from "@/components/Illustrations";
+import { EASE } from "@/lib/motion";
 import { Link } from "react-router";
 
 export default function NotFound() {
   const { t } = useI18n();
+  const reduce = useReducedMotion();
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="flex h-16 items-center border-b border-foreground/15 px-4 sm:px-6">
+      <header className="flex h-16 items-center border-b-2 border-foreground/20 px-4 sm:px-6">
         <Brand />
       </header>
 
       <main className="flex flex-1 items-center justify-center px-4 pb-16">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.21, 0.47, 0.32, 0.98] }}
+          initial={reduce ? false : { opacity: 0, y: 20 }}
+          animate={reduce ? undefined : { opacity: 1, y: 0 }}
+          transition={reduce ? undefined : { duration: 0.5, ease: EASE }}
           className="text-center"
         >
           <NotFoundArt className="mx-auto w-full max-w-sm" />
-          <p className="mt-6 font-display text-7xl font-semibold leading-none tabular-nums text-primary/25">
+          <p className="mt-6 font-display text-[clamp(4.5rem,16vw,9rem)] font-bold leading-[0.85] tabular-nums text-primary/25">
             404
           </p>
-          <h1 className="mt-4 text-2xl font-semibold tracking-tight">{t.notFoundBody}</h1>
+          <h1 className="mt-4 text-title font-semibold tracking-tight">{t.notFoundBody}</h1>
           <p className="mx-auto mt-2 max-w-sm text-pretty text-sm text-muted-foreground">
             {t.notFoundHint}
           </p>

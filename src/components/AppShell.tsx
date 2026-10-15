@@ -20,6 +20,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { useAuth } from "@/hooks/use-auth";
 import { useAccess } from "@/hooks/use-access";
 import { useI18n } from "@/i18n/i18n";
+import { EASE } from "@/lib/motion";
 
 export interface Crumb {
   label: string;
@@ -61,7 +62,7 @@ export function AppShell({
 
   return (
     <div className="relative min-h-screen">
-      <header className="sticky top-0 z-40 border-b border-foreground/15 bg-background">
+      <header className="sticky top-0 z-40 border-b-2 border-foreground/20 bg-background">
         <div className={`mx-auto flex h-16 w-full ${width} items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6`}>
           <div className="flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2">
             <NavDrawer />
@@ -81,7 +82,7 @@ export function AppShell({
           </div>
           <div className="flex min-w-0 shrink items-center gap-1 sm:gap-1.5">
             {isAdmin && (
-              <span className="hidden items-center gap-1 border border-chart-2/40 px-2 py-0.5 text-xs font-semibold text-chart-2 sm:inline-flex">
+              <span className="hidden items-center gap-1 border-2 border-chart-2/50 px-2 py-0.5 text-xs font-semibold text-chart-2 sm:inline-flex">
                 <ShieldCheck className="size-3.5" />
                 {t.admin}
               </span>
@@ -151,9 +152,10 @@ export function AppShell({
       </header>
 
       <motion.main
+        key={pathname}
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: [0.21, 0.47, 0.32, 0.98] }}
+        transition={{ duration: 0.4, ease: EASE }}
         className={`relative z-10 mx-auto w-full ${width} px-4 py-8 sm:px-6 sm:py-10 ${className}`}
       >
         {children}
@@ -178,12 +180,12 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
           {c.to ? (
             <Link
               to={c.to}
-              className="rounded-md px-1.5 py-0.5 transition-colors hover:bg-accent/60 hover:text-foreground"
+              className="rounded-md px-1.5 py-0.5 font-medium transition-colors hover:bg-accent/60 hover:text-foreground"
             >
               {c.label}
             </Link>
           ) : (
-            <span className="max-w-[16rem] truncate rounded-md bg-accent/50 px-1.5 py-0.5 font-medium text-foreground">
+            <span className="max-w-[16rem] truncate border-2 border-foreground/20 bg-secondary px-1.5 py-0.5 font-semibold text-foreground">
               {c.label}
             </span>
           )}
@@ -209,7 +211,7 @@ export function PageTitle({
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="flex items-start gap-3.5">
         {icon && (
-          <span className="mt-0.5 flex size-11 shrink-0 items-center justify-center rounded-md border border-foreground/15 bg-secondary text-primary">
+          <span className="mt-0.5 flex size-11 shrink-0 items-center justify-center border-2 border-foreground/20 bg-secondary text-primary">
             {icon}
           </span>
         )}
@@ -243,9 +245,9 @@ export function StatTile({
     violet: "text-chart-4",
   };
   return (
-    <div className="flex items-center gap-3.5 border border-foreground/15 bg-card p-4">
+    <div className="card-lift group flex items-center gap-3.5 p-4">
       <span
-        className={`flex size-11 shrink-0 items-center justify-center rounded-md border border-foreground/10 bg-secondary ${tones[tone]}`}
+        className={`flex size-11 shrink-0 items-center justify-center border-2 border-foreground/10 bg-secondary transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3 ${tones[tone]}`}
       >
         {icon}
       </span>

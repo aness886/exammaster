@@ -41,94 +41,105 @@ export function ShareResultCard({
     const ctx = canvas.getContext("2d");
     if (!ctx) return null;
 
-    // Background gradient (navy → teal → green, matching the brand).
-    const bg = ctx.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, "#0E2547");
-    bg.addColorStop(0.5, "#0E7C6E");
-    bg.addColorStop(1, "#1FA97A");
-    ctx.fillStyle = bg;
+    // Poster palette: paper, ink, one accent. Matches the site language.
+    const PAPER = "#F7FBF7";
+    const INK = "#123A2E";
+    const ACCENT = "#1E9C78";
+    const M = 80;
+    const cardW = W - M * 2;
+    const cardH = H - M * 2;
+
+    ctx.fillStyle = PAPER;
     ctx.fillRect(0, 0, W, H);
 
-    // Soft radial highlight.
-    const glow = ctx.createRadialGradient(W / 2, H * 0.35, 40, W / 2, H * 0.35, W * 0.7);
-    glow.addColorStop(0, "rgba(255,255,255,0.22)");
-    glow.addColorStop(1, "rgba(255,255,255,0)");
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, W, H);
+    // Hard offset accent block behind the sheet.
+    ctx.fillStyle = ACCENT;
+    ctx.fillRect(M + 22, M + 22, cardW, cardH);
+
+    // The sheet, with a solid ink masthead band.
+    const bandH = 132;
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(M, M, cardW, cardH);
+    ctx.fillStyle = INK;
+    ctx.fillRect(M, M, cardW, bandH);
 
     ctx.textAlign = "center";
 
     // Layout anchors scale with the canvas height so both formats share code.
-    const topY = story ? 330 : 130;
-    const ringCy = story ? 880 : 520;
-    const ringR = story ? 240 : 190;
+    const topY = M + bandH + 92;
+    const ringCy = story ? 1000 : 560;
+    const ringR = story ? 250 : 165;
 
-    // Wordmark
-    ctx.fillStyle = "rgba(255,255,255,0.95)";
-    ctx.font = "700 46px Inter, system-ui, sans-serif";
-    ctx.fillText("QuizPharm", W / 2, topY);
+    // Wordmark, set in the ink band.
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "800 52px Inter, system-ui, sans-serif";
+    ctx.fillText("QuizPharm", W / 2, M + 88);
 
     // Exam title (wrapped)
-    ctx.fillStyle = "rgba(255,255,255,0.75)";
-    ctx.font = "500 30px Inter, system-ui, sans-serif";
+    ctx.fillStyle = INK;
+    ctx.font = "600 30px Inter, system-ui, sans-serif";
     const words = examTitle.split(/\s+/);
     const lines: string[] = [];
     let line = "";
     for (const word of words) {
       const test = line ? `${line} ${word}` : word;
-      if (ctx.measureText(test).width > W - 220) {
+      if (ctx.measureText(test).width > cardW - 120) {
         lines.push(line);
         line = word;
       } else line = test;
     }
     if (line) lines.push(line);
-    lines.slice(0, story ? 3 : 2).forEach((l, i) => ctx.fillText(l, W / 2, topY + 60 + i * 40));
+    lines.slice(0, story ? 3 : 2).forEach((l, i) => ctx.fillText(l, W / 2, topY + i * 40));
 
     // Score ring
     const cx = W / 2;
     const cy = ringCy;
     const r = ringR;
     ctx.lineWidth = 34;
-    ctx.strokeStyle = "rgba(255,255,255,0.18)";
+    ctx.strokeStyle = "rgba(18,58,46,0.15)";
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
     ctx.stroke();
 
-    const ring = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
-    ring.addColorStop(0, "#FFFFFF");
-    ring.addColorStop(1, "rgba(255,255,255,0.75)");
-    ctx.strokeStyle = ring;
+    ctx.strokeStyle = ACCENT;
     ctx.lineCap = "round";
     ctx.beginPath();
     ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + (Math.max(0, Math.min(100, pct)) / 100) * Math.PI * 2);
     ctx.stroke();
 
     // Mark + percentage
-    ctx.fillStyle = "#FFFFFF";
-    ctx.font = `800 ${story ? 150 : 120}px Inter, system-ui, sans-serif`;
+    ctx.fillStyle = INK;
+    ctx.font = `800 ${story ? 150 : 118}px Inter, system-ui, sans-serif`;
     ctx.fillText(`${mark20.toFixed(2).replace(/\.00$/, "")}/20`, cx, cy + 30);
-    ctx.font = "600 40px Inter, system-ui, sans-serif";
-    ctx.fillStyle = "rgba(255,255,255,0.85)";
-    ctx.fillText(`${pct}%`, cx, cy + 90);
+    ctx.font = "700 40px Inter, system-ui, sans-serif";
+    ctx.fillStyle = ACCENT;
+    ctx.fillText(`${pct}%`, cx, cy + 92);
 
     // Stat row
-    ctx.font = "600 34px Inter, system-ui, sans-serif";
-    ctx.fillStyle = "rgba(255,255,255,0.9)";
-    ctx.fillText(`${correct}/${total}`, cx, cy + r + 70);
+    ctx.font = "700 34px Inter, system-ui, sans-serif";
+    ctx.fillStyle = INK;
+    ctx.fillText(`${correct}/${total}`, cx, cy + r + 88);
     ctx.font = "400 26px Inter, system-ui, sans-serif";
-    ctx.fillStyle = "rgba(255,255,255,0.7)";
-    ctx.fillText(t.correctStat, cx, cy + r + 110);
+    ctx.fillStyle = "rgba(18,58,46,0.6)";
+    ctx.fillText(t.correctStat, cx, cy + r + 128);
 
     if (typeof rank === "number") {
-      ctx.fillStyle = "rgba(255,255,255,0.9)";
+      ctx.fillStyle = INK;
       ctx.font = "700 34px Inter, system-ui, sans-serif";
-      ctx.fillText(`#${rank} ${t.rank}`, cx, cy + r + 170);
+      ctx.fillText(`#${rank} ${t.rank}`, cx, cy + r + 188);
     }
 
-    // Footer
+    // Accent foot bar, then re-stroke the sheet so the border sits on top.
+    ctx.fillStyle = ACCENT;
+    ctx.fillRect(M, M + cardH - 16, cardW, 16);
+    ctx.lineWidth = 8;
+    ctx.strokeStyle = INK;
+    ctx.strokeRect(M, M, cardW, cardH);
+
+    // Caption under the sheet.
     ctx.font = "500 26px Inter, system-ui, sans-serif";
-    ctx.fillStyle = "rgba(255,255,255,0.65)";
-    ctx.fillText(t.landingFooterTag, cx, H - 70);
+    ctx.fillStyle = "rgba(18,58,46,0.6)";
+    ctx.fillText(t.landingFooterTag, cx, M + cardH + 46);
 
     return canvas;
     },
