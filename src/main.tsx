@@ -182,6 +182,7 @@ createRoot(document.getElementById("root")!).render(
             <AnimatedRoutes>
             <Routes>
               <Route path="/" element={<RootRoute />} />
+        <Route path="/home" element={<Landing />} />
               <Route
                 path="/auth"
                 element={<AuthPage redirectAfterAuth="/dashboard" />}

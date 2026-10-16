@@ -53,7 +53,7 @@ const SECTIONS: {
   {
     titleKey: "navMain",
     items: [
-      { to: "/", icon: HomeIcon, labelKey: "home", always: true },
+      { to: "/home", icon: HomeIcon, labelKey: "home", always: true },
       { to: "/dashboard", icon: DashIcon, labelKey: "dashboard" },
     ],
   },
