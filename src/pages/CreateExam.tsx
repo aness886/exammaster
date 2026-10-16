@@ -671,7 +671,7 @@ export default function CreateExam() {
                   setGradingPickerOpen(false);
                 }}
                 className={gradingMode === mode
-                  ? "rounded-lg border-2 border-primary bg-primary/5 px-3 py-2.5 text-left"
+                  ? "rounded-lg is-selected px-3 py-2.5 text-left"
                   : "rounded-lg border border-border px-3 py-2.5 text-left hover:bg-accent/40"}
               >
                 <div className="font-medium text-sm text-foreground">{label}</div>

@@ -826,7 +826,7 @@ export default function QuestionEditor() {
                       onClick={() => setMulti(i, multi)}
                       className={
                         q.multi === multi
-                          ? "rounded-xl border-2 border-primary bg-primary/5 px-3 py-2 text-sm font-semibold"
+                          ? "rounded-xl is-selected px-3 py-2 text-sm font-semibold"
                           : "rounded-xl border border-border px-3 py-2 text-sm transition-colors hover:bg-accent/50"
                       }
                     >
@@ -1099,7 +1099,7 @@ export default function QuestionEditor() {
                 onClick={() => setPaperMode(m)}
                 className={
                   paperMode === m
-                    ? "rounded-lg border-2 border-primary bg-primary/5 px-3 py-2.5 text-left"
+                    ? "rounded-lg is-selected px-3 py-2.5 text-left"
                     : "rounded-lg border border-border px-3 py-2.5 text-left hover:bg-accent/40"
                 }
               >

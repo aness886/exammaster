@@ -320,7 +320,7 @@ export function StudyPanel({
                 onClick={() => setGoalDraft(n)}
                 className={
                   goalDraft === n
-                    ? "rounded-xl border-2 border-primary bg-primary/5 py-2.5 text-sm font-bold"
+                    ? "rounded-xl is-selected py-2.5 text-sm font-bold"
                     : "rounded-xl border border-border py-2.5 text-sm transition-colors hover:bg-accent/50"
                 }
               >

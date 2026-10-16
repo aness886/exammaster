@@ -185,7 +185,7 @@ export default function Pricing() {
         className="mx-auto mt-6 max-w-md"
       >
         <Card className="card-lift relative overflow-hidden py-0">
-          <div aria-hidden className="bg-primary h-1.5" />
+          <div aria-hidden className="h-1.5 bg-[image:var(--gradient-primary)]" />
           <CardContent className="px-6 py-8 text-center">
             <TrophyArt className="mx-auto w-24" />
             <p className="mt-1 text-sm font-semibold uppercase tracking-wide text-muted-foreground">

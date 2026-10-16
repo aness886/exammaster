@@ -81,7 +81,7 @@ export default function Concours() {
                   onClick={() => toggle(m.moduleId)}
                   className={
                     picked.includes(m.moduleId)
-                      ? "flex items-center gap-2.5 rounded-xl border-2 border-primary bg-primary/5 px-3 py-2.5 text-start text-sm font-semibold text-primary"
+                      ? "flex items-center gap-2.5 rounded-xl is-selected px-3 py-2.5 text-start text-sm font-semibold text-primary"
                       : "flex items-center gap-2.5 rounded-xl border border-border px-3 py-2.5 text-start text-sm transition-colors hover:bg-muted/50"
                   }
                 >
@@ -143,7 +143,7 @@ export default function Concours() {
                 onClick={() => setView(value)}
                 className={
                   view === value
-                    ? "flex items-center gap-2 rounded-xl border-2 border-primary bg-primary/5 px-3 py-3 text-sm font-bold text-primary"
+                    ? "flex items-center gap-2 rounded-xl is-selected px-3 py-3 text-sm font-bold text-primary"
                     : "flex items-center gap-2 rounded-xl border border-border px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/50"
                 }
               >

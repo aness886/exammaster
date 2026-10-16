@@ -16,7 +16,6 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { TactileButton } from "@/components/TactileButton";
 import { useAuth } from "@/hooks/use-auth";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -134,10 +133,10 @@ function OmrDemo() {
         my.set(0);
       }}
     >
-      {/* hard offset accent block — the shared poster device */}
-      <span aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 bg-primary" />
-      <div className="relative border-2 border-foreground/25 bg-card">
-        <div className="flex items-baseline justify-between border-b-2 border-foreground/25 bg-foreground px-4 py-2.5 text-background">
+      {/* soft premium accent behind the sheet */}
+      <span aria-hidden className="absolute inset-0 translate-x-2 translate-y-2 rounded-[var(--radius-lg)] bg-[image:var(--gradient-primary)] opacity-15 blur-[2px]" />
+      <div className="relative overflow-hidden rounded-[var(--radius-lg)] border border-foreground/10 bg-card shadow-[var(--shadow-lift)]">
+        <div className="flex items-baseline justify-between bg-[image:var(--gradient-premium)] px-4 py-2.5 text-white">
           <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em]">
             {String(struck).padStart(2, "0")} / 04
           </span>
@@ -146,12 +145,12 @@ function OmrDemo() {
           </span>
           <span className="flex gap-1" aria-hidden>
             {[0, 1, 2, 3].map((i) => (
-              <span key={i} className={`size-1.5 ${i < struck ? "bg-background" : "bg-background/30"}`} />
+              <span key={i} className={`size-1.5 rounded-full ${i < struck ? "bg-white" : "bg-white/35"}`} />
             ))}
           </span>
         </div>
 
-        <ul className="divide-y divide-foreground/12">
+        <ul className="divide-y divide-foreground/8">
           {[0, 1, 2, 3].map((q) => (
             <li key={q} className="flex items-center gap-3 px-4 py-3">
               <span className="w-6 font-mono text-[11px] font-bold tabular-nums text-muted-foreground">
@@ -170,10 +169,10 @@ function OmrDemo() {
                         setAuto(false);
                         setPicks((p) => (p[q] === o ? { ...p, [q]: -1 } : { ...p, [q]: o }));
                       }}
-                      className={`grid size-8 cursor-pointer place-items-center rounded-[2px] border-2 font-mono text-[11px] font-bold transition-[background-color,border-color,box-shadow,transform] duration-150 ease-out motion-safe:active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
+                      className={`grid size-8 cursor-pointer place-items-center rounded-lg border font-mono text-[11px] font-bold transition-[background-color,border-color,box-shadow,transform] duration-150 ease-out motion-safe:active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
                         active
-                          ? "border-foreground bg-primary text-primary-foreground shadow-[2px_2px_0_0_var(--color-foreground)]"
-                          : "border-foreground/25 text-muted-foreground hover:-translate-y-px hover:border-primary hover:text-primary"
+                          ? "border-transparent bg-[image:var(--gradient-primary)] text-white shadow-[var(--shadow-lift)]"
+                          : "border-foreground/15 text-muted-foreground hover:-translate-y-px hover:border-primary hover:text-primary"
                       }`}
                     >
                       {letter}
@@ -194,7 +193,7 @@ function OmrDemo() {
             animate={{ opacity: 1, scale: 1, rotate: -12 }}
             exit={{ opacity: 0, scale: 0.8 }}
             transition={{ type: "spring", stiffness: 380, damping: 17 }}
-            className="pointer-events-none absolute -bottom-5 end-6 flex items-center gap-2 border-[3px] border-primary bg-card px-4 py-2 shadow-[4px_4px_0_0_var(--color-primary)]"
+            className="pointer-events-none absolute -bottom-5 end-6 flex items-center gap-2 rounded-full border border-primary/30 bg-card px-4 py-2 shadow-[var(--shadow-glow)]"
           >
             <Check className="size-5 text-primary" strokeWidth={3} />
             <span className="font-mono text-sm font-bold tabular-nums">04 / 04</span>
@@ -213,23 +212,23 @@ function Ticker({ items }: { items: { label: string; value: string }[] }) {
         <span key={i} className="flex shrink-0 items-center gap-3 px-5">
           <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">{item.label}</span>
           <span className="font-display text-sm font-bold tabular-nums">{item.value}</span>
-          <span aria-hidden className="size-1 bg-primary" />
+          <span aria-hidden className="size-1 rounded-full bg-[image:var(--gradient-primary)]" />
         </span>
       ))}
     </span>
   ));
 
   return (
-    <div className="marquee overflow-hidden border-y-2 border-foreground/20 py-3">
+    <div className="marquee overflow-hidden border-y border-foreground/10 bg-card/50 py-3">
       <div className="marquee-track flex w-max">{repeated}</div>
     </div>
   );
 }
 
 /**
- * Landing, set as a printed exam poster: oversized Fraunces headline, hard
- * offset blocks, ruled index, ghost numerals, an ink CTA panel. No pill
- * badges, gradient text, blob backdrops or floating soft-shadow cards.
+ * Landing, set as a premium SaaS hero: gradient headline, glass header,
+ * soft-shadow cards, gradient CTA panels, static testimonial grid. Fraunces
+ * display type + indigo/violet accents throughout.
  */
 export default function Landing() {
   const { isAuthenticated } = useAuth();
@@ -269,7 +268,7 @@ export default function Landing() {
           {t.skipToContent}
         </a>
 
-        <header className="sticky top-0 z-40 border-b-2 border-foreground/20 bg-background">
+        <header className="sticky top-0 z-40 glass border-b border-foreground/10">
           <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
             <div className="flex min-w-0 items-center gap-1">
               <NavDrawer />
@@ -311,16 +310,20 @@ export default function Landing() {
 
         <main id="main">
           {/* ---- hero ---- */}
-          <section className="mx-auto w-full max-w-6xl px-4 pb-14 pt-14 sm:px-6 sm:pt-20">
-            <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          <section className="relative mx-auto w-full max-w-6xl px-4 pb-14 pt-14 sm:px-6 sm:pt-20">
+            <span
+              aria-hidden
+              className="hero-gradient pointer-events-none absolute -top-24 end-0 h-96 w-96 rounded-full opacity-20 blur-3xl"
+            />
+            <div className="relative grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
               <div>
-                <span className="fade-up-start inline-flex items-center gap-2 border-2 border-foreground/20 bg-secondary px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.18em]">
+                <span className="fade-up-start inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
                   {t.landingBadge}
                 </span>
 
                 <h1 className="fade-up-start fade-up-delay-1 mt-6 text-balance font-semibold text-mega tracking-[-0.035em]">
                   {t.landingHeroTitle1}{" "}
-                  <span className="text-primary">{t.landingHeroTitle2}</span>
+                  <span className="text-gradient">{t.landingHeroTitle2}</span>
                 </h1>
                 <motion.span
                   aria-hidden
@@ -328,7 +331,7 @@ export default function Landing() {
                   whileInView={{ scaleX: 1 }}
                   viewport={viewport}
                   transition={{ duration: 0.7, ease: EASE, delay: 0.5 }}
-                  className="mt-6 block h-1.5 w-40 origin-left bg-primary rtl:origin-right"
+                  className="mt-6 block h-1.5 w-40 origin-left rounded-full bg-[image:var(--gradient-primary)] rtl:origin-right"
                 />
 
                 <p className="fade-up-start fade-up-delay-2 mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -336,21 +339,21 @@ export default function Landing() {
                 </p>
 
                 <div className="fade-up-start fade-up-delay-3 mt-8 flex flex-wrap items-center gap-4">
-                  <TactileButton asChild size="lg">
+                  <Button asChild size="lg" variant="premium">
                     <a href="/auth">
                       {t.landingCta}
                       <ArrowRight className="rtl:-scale-x-100" />
                     </a>
-                  </TactileButton>
+                  </Button>
                   <a
-                    className="border-b-2 border-foreground/30 text-sm font-semibold transition-colors hover:border-primary hover:text-primary"
+                    className="border-b border-foreground/30 text-sm font-semibold transition-colors hover:border-primary hover:text-primary"
                     href="#how"
                   >
                     {t.landingHow}
                   </a>
                 </div>
 
-                <ul className="fade-up-start fade-up-delay-4 mt-9 grid gap-3 border-t-2 border-foreground/20 pt-6 sm:grid-cols-3">
+                <ul className="fade-up-start fade-up-delay-4 mt-9 grid gap-3 border-t border-foreground/10 pt-6 sm:grid-cols-3">
                   {[t.featureOneTime, t.featureTrackProgress, t.featureRealTiming].map((label) => (
                     <li key={label} className="flex items-start gap-2 text-sm font-semibold">
                       <Check className="mt-0.5 size-4 shrink-0 text-primary" />
@@ -382,7 +385,7 @@ export default function Landing() {
             </Reveal>
 
             <motion.ol
-              className="mt-12 border-t-2 border-foreground/20"
+              className="mt-12 overflow-hidden rounded-[var(--radius-lg)] border border-foreground/10"
               initial="hidden"
               whileInView="show"
               viewport={viewport}
@@ -392,7 +395,7 @@ export default function Landing() {
                 <motion.li
                   key={f.title}
                   variants={fadeUp}
-                  className="group grid gap-4 border-b-2 border-foreground/15 py-6 transition-colors hover:bg-secondary/50 sm:grid-cols-[4.5rem_2.5rem_1fr] sm:items-baseline sm:gap-6"
+                  className="group grid gap-4 border-b border-foreground/8 bg-card px-6 py-6 transition-colors last:border-0 hover:bg-accent/50 sm:grid-cols-[4.5rem_2.5rem_1fr] sm:items-baseline sm:gap-6"
                 >
                   <span className="font-mono text-sm font-bold tabular-nums text-muted-foreground">
                     {String(i + 1).padStart(2, "0")}
@@ -407,15 +410,14 @@ export default function Landing() {
             </motion.ol>
 
             <Reveal className="mt-10">
-              <div className="relative">
-                <span aria-hidden className="absolute inset-0 translate-x-2.5 translate-y-2.5 bg-foreground" />
-                <div className="relative grid gap-6 border-2 border-foreground bg-foreground p-7 text-background lg:grid-cols-[1fr_auto] lg:items-center">
+              <div className="relative overflow-hidden rounded-[var(--radius-lg)]">
+                <div className="relative grid gap-6 bg-[image:var(--gradient-premium)] p-7 text-white shadow-[var(--shadow-lift)] lg:grid-cols-[1fr_auto] lg:items-center">
                   <div>
-                    <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-background/60">
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-white/70">
                       350 DZD
                     </span>
                     <h3 className="mt-2 text-title font-semibold tracking-tight">{t.landingPassCardTitle}</h3>
-                    <p className="mt-2 max-w-xl text-sm text-background/70">{t.landingPassCardBody}</p>
+                    <p className="mt-2 max-w-xl text-sm text-white/75">{t.landingPassCardBody}</p>
                   </div>
                   <Button asChild size="lg" className="bg-background text-foreground">
                     <a href="/auth">
@@ -429,7 +431,7 @@ export default function Landing() {
           </section>
 
           {/* ---- how ---- */}
-          <section id="how" className="border-y-2 border-foreground/20 bg-secondary/40">
+          <section id="how" className="border-y border-foreground/10 bg-secondary/40">
             <div className="mx-auto w-full max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6">
               <Reveal>
                 <h2 className="text-poster font-semibold tracking-[-0.03em]">{t.howTitle}</h2>
@@ -467,49 +469,42 @@ export default function Landing() {
               <p className="mt-4 max-w-2xl text-pretty text-muted-foreground">{t.testimonialsBody}</p>
             </Reveal>
 
-            <div className="marquee mt-12 overflow-hidden">
-              <div className="marquee-track flex w-max">
-                {quotes.map((q) => (
-                  <figure
-                    key={q.name}
-                    className="w-[18rem] shrink-0 border-2 border-foreground/20 bg-card p-5 me-8 sm:w-[22rem]"
-                  >
-                    <blockquote className="font-display text-base leading-snug">“{q.quote}”</blockquote>
-                    <figcaption className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-                      {q.name} — {q.role}
-                    </figcaption>
-                  </figure>
-                ))}
-                {quotes.map((q) => (
-                  <figure
-                    key={`dup-${q.name}`}
-                    aria-hidden
-                    className="w-[18rem] shrink-0 border-2 border-foreground/20 bg-card p-5 me-8 sm:w-[22rem]"
-                  >
-                    <blockquote className="font-display text-base leading-snug">“{q.quote}”</blockquote>
-                    <figcaption className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-                      {q.name} — {q.role}
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            </div>
+            <motion.div
+              className="mt-12 grid gap-6 md:grid-cols-3"
+              initial="hidden"
+              whileInView="show"
+              viewport={viewport}
+              variants={stagger}
+            >
+              {quotes.map((q) => (
+                <motion.figure
+                  key={q.name}
+                  variants={fadeUp}
+                  className="rounded-[var(--radius-lg)] border border-foreground/10 bg-card p-5 shadow-[var(--shadow-soft)]"
+                >
+                  <blockquote className="font-display text-base leading-snug">“{q.quote}”</blockquote>
+                  <figcaption className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                    {q.name} — {q.role}
+                  </figcaption>
+                </motion.figure>
+              ))}
+            </motion.div>
           </section>
 
           {/* ---- cta ---- */}
           <section className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
             <Reveal>
-              <div className="grid gap-8 border-2 border-foreground bg-foreground p-9 text-background sm:p-12 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
+              <div className="grid gap-8 rounded-[var(--radius-lg)] bg-[image:var(--gradient-premium)] p-9 text-white shadow-[var(--shadow-lift)] sm:p-12 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
                 <div>
                   <h2 className="text-poster font-semibold tracking-[-0.03em]">{t.landingCtaTitle}</h2>
-                  <p className="mt-4 max-w-xl text-pretty text-background/70">{t.landingCtaBody}</p>
+                  <p className="mt-4 max-w-xl text-pretty text-white/75">{t.landingCtaBody}</p>
                 </div>
                 <div className="flex flex-wrap gap-3 lg:justify-end">
-                  <TactileButton
+                  <Button
                     asChild
                     size="lg"
-                    variant="paper"
-                    className="group relative overflow-hidden"
+                    variant="secondary"
+                    className="group relative overflow-hidden shadow-[var(--shadow-lift)]"
                   >
                     <a href="/auth">
                       <span
@@ -519,12 +514,12 @@ export default function Landing() {
                       {t.landingCta}
                       <ArrowRight className="rtl:-scale-x-100" />
                     </a>
-                  </TactileButton>
+                  </Button>
                   <Button
                     asChild
                     size="lg"
                     variant="outline"
-                    className="border-background/35 bg-transparent text-background hover:border-background hover:bg-background/10 hover:text-background"
+                    className="border-white/40 bg-transparent text-white hover:border-white hover:bg-white/10 hover:text-white"
                   >
                     <a href="#features">{t.landingFeatures}</a>
                   </Button>
@@ -534,7 +529,7 @@ export default function Landing() {
           </section>
         </main>
 
-        <footer className="border-t-2 border-foreground/20 py-8">
+        <footer className="border-t border-foreground/10 py-8">
           <div className="mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-5 px-4 sm:flex-row sm:items-center sm:px-6">
             <div>
               <Brand size="sm" />
@@ -543,21 +538,21 @@ export default function Landing() {
             <div className="flex gap-2">
               <a
                 aria-label="Email"
-                className="grid size-9 place-items-center border-2 border-foreground/20 transition-colors hover:border-primary hover:bg-secondary hover:text-primary"
+                className="grid size-9 place-items-center rounded-lg border border-foreground/10 transition-colors hover:border-primary hover:bg-secondary hover:text-primary"
                 href="mailto:anessme6@gmail.com"
               >
                 <Mail className="size-4" />
               </a>
               <a
                 aria-label="Phone"
-                className="grid size-9 place-items-center border-2 border-foreground/20 transition-colors hover:border-primary hover:bg-secondary hover:text-primary"
+                className="grid size-9 place-items-center rounded-lg border border-foreground/10 transition-colors hover:border-primary hover:bg-secondary hover:text-primary"
                 href="tel:+213798798022"
               >
                 <Phone className="size-4 rtl:-scale-x-100" />
               </a>
               <a
                 aria-label="WhatsApp"
-                className="grid size-9 place-items-center border-2 border-foreground/20 transition-colors hover:border-primary hover:bg-secondary hover:text-primary"
+                className="grid size-9 place-items-center rounded-lg border border-foreground/10 transition-colors hover:border-primary hover:bg-secondary hover:text-primary"
                 href="https://wa.me/213798798022"
                 rel="noreferrer"
                 target="_blank"
@@ -604,14 +599,14 @@ function CountUp({ value }: { value: string }) {
 function RevealGroupRow({ stats }: { stats: { label: string; value: string }[] }) {
   return (
     <motion.dl
-      className="grid gap-px border-2 border-foreground/20 bg-foreground/15 sm:grid-cols-3"
+      className="grid gap-4 sm:grid-cols-3"
       initial="hidden"
       whileInView="show"
       viewport={viewport}
       variants={stagger}
     >
       {stats.map((s) => (
-        <motion.div key={s.label} variants={fadeUp} className="bg-background px-6 py-7">
+        <motion.div key={s.label} variants={fadeUp} className="surface-premium px-6 py-7">
           <dt className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
             {s.label}
           </dt>

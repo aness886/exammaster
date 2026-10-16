@@ -83,7 +83,7 @@ export function AppShell({
           </div>
           <div className="flex min-w-0 shrink items-center gap-1 sm:gap-1.5">
             {isAdmin && (
-              <span className="hidden items-center gap-1 border-2 border-chart-2/50 px-2 py-0.5 text-xs font-semibold text-chart-2 sm:inline-flex">
+              <span className="hidden items-center gap-1 rounded-full border border-chart-2/40 bg-chart-2/10 px-2 py-0.5 text-xs font-semibold text-chart-2 sm:inline-flex">
                 <ShieldCheck className="size-3.5" />
                 {t.admin}
               </span>
@@ -187,7 +187,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
               {c.label}
             </Link>
           ) : (
-            <span className="max-w-[16rem] truncate border-2 border-foreground/20 bg-secondary px-1.5 py-0.5 font-semibold text-foreground">
+            <span className="max-w-[16rem] truncate rounded-md border border-foreground/10 bg-secondary px-1.5 py-0.5 font-semibold text-foreground">
               {c.label}
             </span>
           )}
@@ -213,7 +213,7 @@ export function PageTitle({
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="flex items-start gap-3.5">
         {icon && (
-          <span className="mt-0.5 flex size-11 shrink-0 items-center justify-center border-2 border-foreground/20 bg-secondary text-primary icon-bold">
+          <span className="mt-0.5 flex size-11 shrink-0 items-center justify-center rounded-xl border border-foreground/10 bg-gradient-to-br from-primary/15 to-violet-500/10 text-primary shadow-[var(--shadow-soft)] icon-bold">
             {icon}
           </span>
         )}
@@ -249,7 +249,7 @@ export function StatTile({
   return (
     <div className="card-lift group flex items-center gap-3.5 p-4">
       <span
-        className={`flex size-11 shrink-0 items-center justify-center border-2 border-foreground/10 bg-secondary transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3 icon-bold ${tones[tone]}`}
+        className={`flex size-11 shrink-0 items-center justify-center rounded-xl border border-foreground/10 bg-gradient-to-br from-primary/12 to-violet-500/10 transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3 icon-bold ${tones[tone]}`}
       >
         {icon}
       </span>

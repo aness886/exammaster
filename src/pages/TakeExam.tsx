@@ -866,7 +866,7 @@ export default function TakeExam() {
                             : isWrongPick
                               ? "flex w-full cursor-pointer items-center gap-3 rounded-xl border-2 border-destructive bg-destructive/10 px-4 py-3 transition-all"
                               : isSel
-                                ? "flex w-full cursor-pointer items-center gap-3 rounded-xl border-2 border-primary bg-primary/10 px-4 py-3 transition-all"
+                                ? "flex w-full cursor-pointer items-center gap-3 rounded-xl is-selected px-4 py-3 shadow-[var(--shadow-lift)] ring-1 ring-primary/30 transition-all"
                                 : "flex w-full cursor-pointer items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 transition-all hover:-translate-y-px hover:border-primary/40 hover:bg-accent/40 hover:shadow-md"
                         }
                         onClick={(e) => {
@@ -882,7 +882,7 @@ export default function TakeExam() {
                           <span
                             className={
                               isSel
-                                ? "flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground"
+                                ? "flex size-7 shrink-0 items-center justify-center rounded-lg bg-[image:var(--gradient-primary)] text-xs font-bold text-white"
                                 : "flex size-7 shrink-0 items-center justify-center rounded-lg border border-border bg-muted text-xs font-semibold text-muted-foreground"
                             }
                           >
@@ -1027,7 +1027,7 @@ export default function TakeExam() {
                               key={oi}
                               className={
                                 isSel
-                                  ? "flex w-full cursor-pointer items-center gap-3 rounded-xl border-2 border-primary bg-primary/10 px-4 py-3 transition-all"
+                                  ? "flex w-full cursor-pointer items-center gap-3 rounded-xl is-selected px-4 py-3 shadow-[var(--shadow-lift)] ring-1 ring-primary/30 transition-all"
                                   : "flex w-full cursor-pointer items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 transition-all hover:-translate-y-px hover:border-primary/40 hover:bg-accent/40 hover:shadow-md"
                               }
                               onClick={(e) => {
@@ -1043,7 +1043,7 @@ export default function TakeExam() {
                                 <span
                                   className={
                                     isSel
-                                      ? "flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground"
+                                      ? "flex size-7 shrink-0 items-center justify-center rounded-lg bg-[image:var(--gradient-primary)] text-xs font-bold text-white"
                                       : "flex size-7 shrink-0 items-center justify-center rounded-lg border border-border bg-muted text-xs font-semibold text-muted-foreground"
                                   }
                                 >

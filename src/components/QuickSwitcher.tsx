@@ -6,10 +6,10 @@ import {
   Flame,
   GraduationCap,
   LayoutDashboard,
+  MonitorCog,
   NotebookPen,
   Plus,
   Search,
-  ShieldCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -56,7 +56,7 @@ export function QuickSwitcher() {
       { to: "/bookmarks", label: t.bookmarks, icon: BookMarked },
       { to: "/create", label: t.createExamBtn, icon: Plus },
     ];
-    if (isAdmin) list.push({ to: "/admin", label: t.admin, icon: ShieldCheck });
+    if (isAdmin) list.push({ to: "/admin", label: t.admin, icon: MonitorCog });
     return list;
   }, [t, isAdmin]);
 

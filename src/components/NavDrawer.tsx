@@ -13,9 +13,9 @@ import {
   Layers,
   Menu,
   Monitor,
+  MonitorCog,
   Moon,
   Search,
-  ShieldCheck,
   Sun,
   Target,
   Ticket,
@@ -72,7 +72,7 @@ const SECTIONS: {
   },
   {
     titleKey: "navAccount",
-    items: [{ to: "/admin", icon: ShieldCheck, labelKey: "admin", adminOnly: true }],
+    items: [{ to: "/admin", icon: MonitorCog, labelKey: "admin", adminOnly: true }],
   },
 ];
 

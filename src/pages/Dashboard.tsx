@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { api } from "@/convex/_generated/api";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import {
@@ -67,7 +68,11 @@ export default function Dashboard() {
       />
 
       {years === undefined ? (
-        <p className="mt-6 text-sm text-muted-foreground">{t.loading}</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label={t.loading}>
+          {[0, 1, 2].map((i) => (
+            <Skeleton key={i} className="h-32 w-full" />
+          ))}
+        </div>
       ) : !years || years.length === 0 ? (
         <div className="mt-6">
           <EmptyState

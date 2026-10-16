@@ -275,6 +275,46 @@ export function ReceiptArt({ className = "" }: { className?: string }) {
   );
 }
 
+export function AdminArt({ className = "" }: { className?: string }) {
+  const reduce = useReducedMotion();
+  return (
+    <Art className={className}>
+      {/* gear, slow-rotating behind the console */}
+      <motion.g
+        animate={reduce ? undefined : { rotate: 360 }}
+        transition={reduce ? undefined : { duration: 26, ease: "linear", repeat: Infinity }}
+        style={{ transformOrigin: "150px 112px" }}
+      >
+        {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+          <rect key={i} x="141" y="52" width="18" height="28" fill="currentColor" transform={`rotate(${i * 45} 150 112)`} />
+        ))}
+        <circle cx="150" cy="112" r="46" fill="var(--card)" stroke="currentColor" strokeWidth={10} />
+        <circle cx="150" cy="112" r="15" fill="var(--primary)" stroke="currentColor" strokeWidth={3} />
+      </motion.g>
+      {/* monitor console in front */}
+      <rect x="98" y="150" width="104" height="70" fill="var(--card)" stroke="currentColor" strokeWidth={3} />
+      <rect x="108" y="160" width="84" height="34" fill="var(--primary)" />
+      <Bars y={204} widths={[60]} h={6} x={108} gap={0} />
+      <rect x="142" y="220" width="16" height="18" fill="currentColor" />
+      <rect x="118" y="238" width="64" height="10" fill="currentColor" />
+      {/* node dots */}
+      {[[56, 66], [244, 82], [250, 222]].map(([cx, cy], i) => (
+        <motion.circle
+          key={i}
+          cx={cx}
+          cy={cy}
+          r="6"
+          fill="var(--primary)"
+          stroke="currentColor"
+          strokeWidth={3}
+          animate={reduce ? undefined : { opacity: [1, 0.35, 1] }}
+          transition={reduce ? undefined : { duration: 2.6, repeat: Infinity, delay: i * 0.5 }}
+        />
+      ))}
+    </Art>
+  );
+}
+
 export function SearchArt({ className = "" }: { className?: string }) {
   return (
     <Art className={className} label="Search">
@@ -302,12 +342,12 @@ export function EmptyState({
   const reduce = useReducedMotion();
   return (
     <div
-      className={`relative overflow-hidden rounded-md border-2 border-dashed border-foreground/20 bg-card text-center ${
+      className={`surface-premium relative overflow-hidden text-center ${
         compact ? "p-8" : "px-6 py-14"
       }`}
     >
-      {/* accent corner block, the poster device shared with the illustration family */}
-      <span aria-hidden className="absolute left-0 top-0 h-1.5 w-full bg-primary" />
+      {/* gradient accent hairline */}
+      <span aria-hidden className="absolute left-0 top-0 h-1 w-full bg-[image:var(--gradient-primary)]" />
       {art ? (
         <motion.div
           className="coupon-cut mx-auto max-w-[15rem] bg-background p-4"

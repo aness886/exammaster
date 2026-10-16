@@ -34,7 +34,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { QuestionHealthPanel, ReportsPanel } from "@/components/AdminQualityPanels";
-import { EmptyState } from "@/components/Illustrations";
+import { AdminArt, EmptyState } from "@/components/Illustrations";
 
 import { PHARMACY_CURRICULUM } from '@/lib/pharmacyCurriculum';
 
@@ -50,8 +50,8 @@ import {
   Crown,
   CreditCard,
   Flag,
+  MonitorCog,
   RotateCcw,
-  ShieldCheck,
   Sparkles,
   Trash2,
   TriangleAlert,
@@ -134,6 +134,7 @@ export default function Admin() {
     return (
       <AppShell width="max-w-4xl">
         <EmptyState
+          art={<AdminArt className="w-full" />}
           title={t.noAdminYet}
           body={t.noAdminBody}
           action={
@@ -214,7 +215,7 @@ export default function Admin() {
   return (
     <AppShell width="max-w-5xl" crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: t.adminConsole }]}>
       <PageTitle
-        icon={<ShieldCheck className="size-5" />}
+        icon={<MonitorCog className="size-5" />}
         title={t.adminConsole}
         subtitle={t.adminConsoleBody}
       />
@@ -784,7 +785,7 @@ export default function Admin() {
                 onClick={() => setDays(n)}
                 className={
                   days === n
-                    ? "rounded-xl border-2 border-primary bg-primary/5 py-2.5 text-sm font-bold"
+                    ? "rounded-xl is-selected py-2.5 text-sm font-bold"
                     : "rounded-xl border border-border py-2.5 text-sm transition-colors hover:bg-accent/50"
                 }
               >

@@ -9,8 +9,18 @@ import type { Transition, Variants } from "framer-motion";
 /** Fast, decisive ease-out — the house curve. */
 export const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
+/** Duration language: short micro, moderate panels, longer decorative. */
+export const DUR_SHORT = 0.15;
+export const DUR_MID = 0.25;
+export const DUR_LARGE = 0.5;
+
 export const spring: Transition = { type: "spring", stiffness: 320, damping: 28 };
 export const springSnap: Transition = { type: "spring", stiffness: 520, damping: 26 };
+
+/** Micro-interaction: buttons, chips, toggles — tactile but instant. */
+export const micro: Transition = { duration: DUR_SHORT, ease: EASE };
+/** Panel/dialog transitions. */
+export const panel: Transition = { duration: DUR_MID, ease: EASE };
 
 /** `whileInView` config — fire once, a little before the element is fully on screen. */
 export const viewport = { once: true, amount: 0.2 } as const;

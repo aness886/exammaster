@@ -9,13 +9,15 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        /* Tactile face: shaped surface, firm inset edge, depth that compresses flat on press. */
+        /* Premium face: solid primary, soft depth, gentle lift on hover. */
         default:
-          "bg-primary text-primary-foreground shadow-[3px_3px_0_0_var(--color-foreground),inset_0_-3px_0_0_rgba(0,0,0,0.25)] hover:-translate-x-px hover:-translate-y-px hover:shadow-[5px_5px_0_0_var(--color-foreground),inset_0_-3px_0_0_rgba(0,0,0,0.25)] motion-safe:active:translate-x-[3px] motion-safe:active:translate-y-[3px] motion-safe:active:shadow-[inset_0_-3px_0_0_rgba(0,0,0,0.25)] active:brightness-[0.96]",
+          "bg-primary text-primary-foreground shadow-[var(--shadow-soft)] hover:-translate-y-px hover:shadow-[var(--shadow-lift)] motion-safe:active:translate-y-0 motion-safe:active:scale-[0.98] active:brightness-[0.97]",
+        premium:
+          "text-white shadow-[var(--shadow-lift)] hover:-translate-y-px hover:shadow-[var(--shadow-glow)] motion-safe:active:translate-y-0 motion-safe:active:scale-[0.98] border border-white/20 bg-[image:var(--gradient-primary)]",
         destructive:
-          "bg-destructive text-white hover:bg-destructive/90 shadow-[3px_3px_0_0_var(--color-foreground),inset_0_-3px_0_0_rgba(0,0,0,0.25)] motion-safe:active:translate-x-[3px] motion-safe:active:translate-y-[3px] motion-safe:active:shadow-[inset_0_-3px_0_0_rgba(0,0,0,0.25)] active:brightness-[0.96] focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
+          "bg-destructive text-white hover:bg-destructive/90 shadow-[var(--shadow-soft)] motion-safe:active:scale-[0.98] active:brightness-[0.96] focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
         outline:
-          "border-2 border-foreground/25 bg-background hover:border-primary hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
+          "border border-foreground/15 bg-background hover:border-primary hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost:
