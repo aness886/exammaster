@@ -3,10 +3,10 @@ import type { ReactNode } from "react";
 import { EASE } from "@/lib/motion";
 
 /**
- * Duotone poster illustrations: flat ink (`currentColor`) + one accent
- * (`--primary`) on paper (`--card`), thick rules, hard offset blocks, no
- * gradients. All art is decorative, so it is `aria-hidden` unless a label
- * is passed. Colours come from theme tokens, so dark mode works untouched.
+ * Soft premium illustrations: flat ink (`currentColor`) + indigo accent
+ * (`--primary`) on paper (`--card`), rounded sheets, no gradients. All art
+ * is decorative, so it is `aria-hidden` unless a label is passed. Colours
+ * come from theme tokens, so dark mode works untouched.
  */
 
 type ArtProps = {
@@ -17,7 +17,7 @@ type ArtProps = {
   children: ReactNode;
 };
 
-/** Bold poster frame: accent offset block, paper sheet, solid ink header band. */
+/** Soft premium frame: tinted echo block, rounded paper sheet, indigo band. */
 function Sheet({
   children,
   x = 42,
@@ -37,9 +37,14 @@ function Sheet({
 }) {
   return (
     <>
-      <rect x={x + 8} y={y + 8} width={w} height={h} fill="var(--primary)" />
-      <rect x={x} y={y} width={w} height={h} fill="var(--card)" stroke="currentColor" strokeWidth={3} />
-      {band ? <rect x={x} y={y} width={w} height={bandH} fill="currentColor" /> : null}
+      <rect x={x + 8} y={y + 8} width={w} height={h} rx={12} fill="var(--primary)" opacity={0.18} />
+      <rect x={x} y={y} width={w} height={h} rx={12} fill="var(--card)" stroke="currentColor" strokeWidth={2} />
+      {band ? (
+        <path
+          d={`M ${x} ${y + 12} a 12 12 0 0 1 12 -12 h ${w - 24} a 12 12 0 0 1 12 12 v ${bandH - 12} H ${x} Z`}
+          fill="var(--primary)"
+        />
+      ) : null}
       {children}
     </>
   );
