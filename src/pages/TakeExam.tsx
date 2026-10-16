@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { useAccess } from "@/hooks/use-access";
 import { useI18n, interpolate } from "@/i18n/i18n";
 import { Button } from "@/components/ui/button";
+import { EmptyShelfArt, EmptyState } from "@/components/Illustrations";
 import { Card, CardContent } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -435,6 +436,7 @@ export default function TakeExam() {
       if (e.key >= "1" && e.key <= "9") {
         const oi = Number(e.key) - 1;
         const q = qs[i];
+        if (!q) return;
         if (oi < q.options.length) {
           e.preventDefault();
           pushUndo(i);
@@ -504,6 +506,25 @@ export default function TakeExam() {
     if (!mockPaper || !attempt || !questions) return spinner;
   } else {
     if (!examData || !attempt || !questions || !answers) return spinner;
+  }
+
+  // A paper that loads with zero questions used to crash on `q.options`
+  // below — show an empty state instead.
+  if (questions.length === 0) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-6 py-16 text-center">
+        <EmptyState
+          art={<EmptyShelfArt className="w-full" />}
+          title={t.examEmptyTitle}
+          body={t.examEmptyBody}
+          action={
+            <Button asChild>
+              <Link to="/dashboard">{t.backToDashboard}</Link>
+            </Button>
+          }
+        />
+      </div>
+    );
   }
 
   const timeLow = !stopwatch && remaining !== null && remaining < 60_000;
