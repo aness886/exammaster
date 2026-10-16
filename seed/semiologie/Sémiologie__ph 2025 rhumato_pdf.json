@@ -1,0 +1,336 @@
+{
+  "lecture": "Sémiologie rhumatologique : arthrite et arthrose",
+  "module": "Sémiologie",
+  "questions": [
+    {
+      "correctIndex": 1,
+      "explanation": "La douleur et la gêne fonctionnelle (impossibilité de réaliser un geste) sont les deux motifs les plus fréquents.",
+      "options": [
+        "La fièvre et la toux",
+        "La douleur et la gêne fonctionnelle",
+        "Le prurit et l'ictère",
+        "La diarrhée et les vomissements"
+      ],
+      "prompt": "Quels sont les deux motifs de consultation les plus fréquents en locomoteur ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "La sémiologie concerne le squelette axial (rachis, sacro-iliaques) et périphérique (membres).",
+      "options": [
+        "Uniquement les mains",
+        "Uniquement les pieds",
+        "Uniquement le crâne",
+        "Le squelette axial et le squelette périphérique"
+      ],
+      "prompt": "Quels squelettes la sémiologie concerne-t-elle ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "On distingue les pathologies articulaires (capsule), abarticulaires (tendons, ligaments) et les enthèses (insertions).",
+      "options": [
+        "Articulaires, abarticulaires et enthèses",
+        "Uniquement osseuses",
+        "Uniquement musculaires",
+        "Uniquement cutanées"
+      ],
+      "prompt": "Quels niveaux lésionnels distingue-t-on en périphérie ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "L'enthèse correspond à l'insertion des tendons et ligaments sur l'os.",
+      "options": [
+        "Le cartilage",
+        "La synoviale",
+        "L'insertion des tendons et ligaments sur l'os",
+        "Le liquide synovial"
+      ],
+      "prompt": "Qu'est-ce qu'une enthèse ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "L'articulation synoviale comprend cartilage hyalin, capsule tapissée de synoviale et liquide synovial.",
+      "options": [
+        "Uniquement l'os",
+        "Cartilage hyalin, capsule avec synoviale et liquide synovial",
+        "Uniquement les muscles",
+        "Uniquement la peau"
+      ],
+      "prompt": "Que comprend une articulation synoviale périphérique ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "On recherche pathologies rhumatismales, diabète, HTA, dyslipidémie, cardiovasculaire et prises médicamenteuses.",
+      "options": [
+        "Uniquement l'âge",
+        "Uniquement le sexe",
+        "Uniquement la profession",
+        "Pathologies, diabète, HTA, dyslipidémie, médicaments"
+      ],
+      "prompt": "Que recherchent les antécédents personnels ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "L'interrogatoire précise localisation, irradiations, chronologie, caractéristiques, déclenchants, date et mode évolutif.",
+      "options": [
+        "Localisation, irradiations, chronologie, caractéristiques, date et mode évolutif",
+        "Uniquement le poids",
+        "Uniquement la taille",
+        "Uniquement le groupe sanguin"
+      ],
+      "prompt": "Que précise l'interrogatoire de la douleur ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Moins de 3 mois : douleur aiguë ; plus de 3 mois : douleur chronique.",
+      "options": [
+        "Aiguë > 1 an",
+        "Chronique < 1 mois",
+        "Aiguë < 3 mois, chronique > 3 mois",
+        "Aiguë = 6 mois"
+      ],
+      "prompt": "Comment classe-t-on la durée de la douleur ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "L'examen est toujours bilatéral et comparatif, en trois temps : inspection, palpation, mobilisation.",
+      "options": [
+        "Unilatéral rapide",
+        "Bilatéral comparatif : inspection, palpation, mobilisation",
+        "Sans inspection",
+        "Sans palpation"
+      ],
+      "prompt": "Quels sont les principes de l'examen articulaire ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "L'inspection recherche rougeur, œdème, déformation, attitude vicieuse, amyotrophie et boiterie.",
+      "options": [
+        "Uniquement la taille",
+        "Uniquement le poids",
+        "Uniquement la tension",
+        "Rougeur, œdème, déformation, attitude vicieuse, amyotrophie, boiterie"
+      ],
+      "prompt": "Que recherche l'inspection ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "La palpation (dos de la main) recherche la chaleur locale, les points douloureux et les gonflements (épanchement, synovite).",
+      "options": [
+        "Chaleur locale, points douloureux, gonflement et synovite",
+        "Uniquement le pouls",
+        "Uniquement la tension",
+        "Uniquement la température centrale"
+      ],
+      "prompt": "Que recherche la palpation ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "La mobilisation active est réalisée par le patient, la passive par l'examinateur, la contrariée contre résistance.",
+      "options": [
+        "Il n'y a qu'un type",
+        "Active et passive sont identiques",
+        "Active par le patient, passive par l'examinateur, contrariée contre résistance",
+        "La mobilisation est interdite"
+      ],
+      "prompt": "Quels sont les trois types de mobilisation ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "L'examen extra-articulaire porte sur l'état général, le neurologique, le cutanéo-muqueux, le digestif et l'ORL.",
+      "options": [
+        "Uniquement les articulations",
+        "État général, neurologique, cutanéo-muqueux, digestif, ORL",
+        "Uniquement le cœur",
+        "Uniquement les poumons"
+      ],
+      "prompt": "Que comprend l'examen extra-articulaire ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "La douleur mécanique est aggravée par l'activité, calmée par le repos, en fin de journée, sans recrudescence nocturne ni dérouillage matinal.",
+      "options": [
+        "Au repos améliorée par l'activité",
+        "Matinale avec dérouillage",
+        "Nocturne",
+        "Aggravée par l'activité, calmée par le repos, sans réveil nocturne ni dérouillage"
+      ],
+      "prompt": "Quelles sont les caractéristiques d'une douleur mécanique ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "La douleur inflammatoire survient au repos, améliorée par l'activité, matinale, nocturne, avec dérouillage de plus de 30 minutes.",
+      "options": [
+        "Au repos améliorée par l'activité avec dérouillage prolongé > 30 min",
+        "Calmée par le repos",
+        "Vespérale sans raideur",
+        "Uniquement à l'effort"
+      ],
+      "prompt": "Quelles sont les caractéristiques d'une douleur inflammatoire ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "L'arthrose et les tendinopathies chroniques, fractures et entorses donnent des douleurs mécaniques.",
+      "options": [
+        "La polyarthrite",
+        "Le lupus",
+        "L'arthrose, les tendinopathies, fractures et entorses",
+        "La goutte"
+      ],
+      "prompt": "Quelles pathologies donnent des douleurs mécaniques ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "L'intensité est quantifiée par l'échelle visuelle analogique de 0 à 10.",
+      "options": [
+        "Le thermomètre",
+        "L'échelle visuelle analogique de 0 à 10",
+        "Le pèse-personne",
+        "Le tensiomètre"
+      ],
+      "prompt": "Comment quantifie-t-on l'intensité ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "Raideur, impotence, boiterie, blocage et instabilité ligamentaire traduisent le retentissement fonctionnel.",
+      "options": [
+        "La fièvre",
+        "La toux",
+        "Le prurit",
+        "Raideur, impotence, boiterie, blocage, instabilité"
+      ],
+      "prompt": "Quels signes traduisent le retentissement fonctionnel ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "L'arthrite est une inflammation de la synoviale (synovite) infectieuse, immunologique ou inflammatoire avec activation synoviocytaire.",
+      "options": [
+        "Une inflammation de la synoviale infectieuse, immunologique ou inflammatoire",
+        "Une usure mécanique du cartilage",
+        "Une fracture",
+        "Une tumeur"
+      ],
+      "prompt": "Qu'est-ce que l'arthrite ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Hypertrophie synoviale, métalloprotéases, pincement, épanchement, destruction sous-chondrale, ostéolyse et érosions décrivent la physiopathologie.",
+      "options": [
+        "Simple contracture",
+        "Entorse bénigne",
+        "Hypertrophie synoviale, pincement, épanchement, érosions",
+        "Simple œdème"
+      ],
+      "prompt": "Quelle est la physiopathologie de l'arthrite ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "Douleur inflammatoire, rougeur, gonflement, raideur, impotence, signes généraux, destruction, déformation, syndrome inflammatoire et liquide inflammatoire.",
+      "options": [
+        "Douleur mécanique isolée",
+        "Douleur inflammatoire avec rougeur, gonflement, signes généraux et liquide inflammatoire",
+        "Aucun signe",
+        "Simple fatigue"
+      ],
+      "prompt": "Quelle est la symptomatologie de l'arthrite ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "Infections ostéo-articulaires, arthrites réactionnelles, rhumatismes inflammatoires chroniques et microcristallins (goutte, chondrocalcinose).",
+      "options": [
+        "Uniquement l'arthrose",
+        "Uniquement la fracture",
+        "Uniquement l'entorse",
+        "Infections, réactionnelles, inflammatoires chroniques, microcristallines"
+      ],
+      "prompt": "Quelles sont les étiologies de l'arthrite ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "L'arthrose est une pathologie mécanique dégénérative liée à la perte des propriétés du cartilage avec déséquilibre matriciel.",
+      "options": [
+        "Une pathologie mécanique dégénérative du cartilage",
+        "Une infection articulaire",
+        "Une maladie auto-immune",
+        "Une tumeur"
+      ],
+      "prompt": "Qu'est-ce que l'arthrose ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Elle touche les articulations sollicitées (rachis, doigts, genoux, hanche), aggravée par surpoids, traumatismes et activités.",
+      "options": [
+        "Les articulations temporaires",
+        "Les petites articulations seules",
+        "Rachis, doigts, genoux, hanche, aggravée par surpoids et traumatismes",
+        "Toutes également"
+      ],
+      "prompt": "Quelles articulations touche l'arthrose ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "Dégradation du cartilage par apoptose chondrocytaire, remodelage sous-chondral, mise à nu et ostéophytes périphériques.",
+      "options": [
+        "Infection synoviale",
+        "Dégradation cartilagineuse, remodelage osseux et ostéophytes",
+        "Épanchement purulent",
+        "Tumeur"
+      ],
+      "prompt": "Quelle est la physiopathologie de l'arthrose ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "Douleur mécanique, gonflement, chaleur, pas de rougeur, nodules périarticulaires, pas de signes généraux, raideur matinale brève, liquide non inflammatoire.",
+      "options": [
+        "Douleur inflammatoire avec fièvre",
+        "Destruction rapide",
+        "Liquide inflammatoire",
+        "Douleur mécanique sans rougeur ni signes généraux, liquide non inflammatoire"
+      ],
+      "prompt": "Quelle est la symptomatologie de l'arthrose ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "Le paracétamol (respect de posologie) et la codéine sont cités pour la douleur.",
+      "options": [
+        "Paracétamol et codéine en respectant les posologies",
+        "Aucun antalgique",
+        "Morphine systématique",
+        "Aspirine seule"
+      ],
+      "prompt": "Quels antalgiques sont cités ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Les AINS oraux causent des troubles digestifs ; les corticoïdes sont réservés aux crises aiguës ou rhumatismes immunologiques.",
+      "options": [
+        "Sans effet secondaire",
+        "Sans précaution",
+        "AINS avec troubles digestifs, corticoïdes en crises ou rhumatismes immunologiques",
+        "Interdits"
+      ],
+      "prompt": "Quelles précautions pour AINS et corticoïdes ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "Pas de traitement spécifique ; glucosamine-chondroïtine pour le cartilage et acide hyaluronique intra-articulaire lubrifiant.",
+      "options": [
+        "Antibiotiques",
+        "Glucosamine-chondroïtine et acide hyaluronique intra-articulaire",
+        "Chimiothérapie",
+        "Radiothérapie"
+      ],
+      "prompt": "Quel traitement de fond de l'arthrose est cité ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "Activité douce régulière (hors poussées), perte de poids, modérer les charges, éviter la station immobile, posture, canne et semelles.",
+      "options": [
+        "Repos complet permanent",
+        "Sport intense",
+        "Immobilisation",
+        "Activité douce, perte de poids, posture, canne, semelles"
+      ],
+      "prompt": "Quelles mesures hygiéno-diététiques et aides sont citées dans l’arthrose ?"
+    }
+  ]
+}
