@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { EASE } from "@/lib/motion";
 
 /**
@@ -216,14 +216,74 @@ export function FlashcardsArt({ className = "" }: { className?: string }) {
   );
 }
 
+const MISSED_PAGE =
+  "M800 4947 c-49 -16 -133 -102 -148 -153 -7 -23 -12 -67 -12 -98 l0 -56 -136 0 c-78 0 -154 -5 -178 -12 -55 -16 -138 -99 -154 -154 -18 -60 -18 -3928 0 -3988 17 -58 100 -138 158 -154 35 -10 311 -12 1210 -10 1127 3 1166 4 1202 22 l38 19 117 -55 c224 -107 382 -142 633 -141 130 0 186 4 266 21 297 64 539 195 749 406 434 437 537 1107 256 1665 -60 118 -155 246 -266 356 -213 214 -467 348 -757 400 l-98 17 0 462 0 461 -503 502 -502 503 -920 -1 c-640 -1 -931 -4 -955 -12z m1760 -523 c0 -267 4 -389 12 -418 16 -55 99 -138 154 -154 29 -8 151 -12 418 -12 l376 0 0 -400 0 -400 -47 0 c-120 0 -346 -48 -478 -102 -38 -15 -79 -28 -90 -28 -11 0 -186 30 -388 67 -340 62 -371 66 -395 52 -49 -27 -49 -39 20 -453 l65 -388 -29 -71 c-16 -40 -40 -115 -53 -167 -81 -323 -53 -625 89 -952 l16 -38 -690 0 -691 0 -24 25 -25 24 0 1871 0 1871 25 24 24 25 856 0 855 0 0 -376z m536 -422 c-184 -1 -314 2 -330 8 -15 5 -31 21 -36 35 -6 15 -10 157 -10 333 l0 307 340 -340 340 -340 -304 -3z m-2456 -1261 c0 -1942 -6 -1789 72 -1868 74 -76 40 -73 872 -73 l741 -1 40 -57 c22 -31 86 -103 141 -159 l102 -103 -1120 0 -1119 0 -24 25 -25 24 0 1951 0 1951 25 24 c23 24 29 25 160 25 l135 0 0 -1739z m3025 128 c476 -58 872 -363 1044 -804 62 -157 84 -281 84 -465 0 -123 -4 -177 -22 -260 -107 -501 -491 -884 -992 -991 -135 -29 -361 -32 -491 -6 -527 105 -920 498 -1025 1025 -23 118 -23 346 0 464 10 49 34 132 53 185 63 174 63 131 1 503 -31 184 -55 335 -54 336 1 1 151 -25 332 -58 l330 -60 45 17 c301 115 464 142 695 114z";
+
+const MISSED_LINES = [
+  "M985 3655 c-16 -15 -25 -36 -25 -55 0 -19 9 -40 25 -55 l24 -25 231 0 231 0 24 25 c16 15 25 36 25 55 0 19 -9 40 -25 55 l-24 25 -231 0 -231 0 -24 -25z",
+  "M1705 3655 c-16 -15 -25 -36 -25 -55 0 -19 9 -40 25 -55 l24 -25 791 0 791 0 24 25 c16 15 25 36 25 55 0 19 -9 40 -25 55 l-24 25 -791 0 -791 0 -24 -25z",
+  "M985 3335 c-16 -15 -25 -36 -25 -55 0 -19 9 -40 25 -55 l24 -25 391 0 391 0 24 25 c16 15 25 36 25 55 0 19 -9 40 -25 55 l-24 25 -391 0 -391 0 -24 -25z",
+  "M2025 3335 c-16 -15 -25 -36 -25 -55 0 -19 9 -40 25 -55 l24 -25 631 0 631 0 24 25 c16 15 25 36 25 55 0 19 -9 40 -25 55 l-24 25 -631 0 -631 0 -24 -25z",
+  "M985 3015 c-16 -15 -25 -36 -25 -55 0 -19 9 -40 25 -55 l24 -25 431 0 431 0 24 25 c16 15 25 36 25 55 0 19 -9 40 -25 55 l-24 25 -431 0 -431 0 -24 -25z",
+  "M985 2695 c-16 -15 -25 -36 -25 -55 0 -19 9 -40 25 -55 l24 -25 431 0 431 0 24 25 c16 15 25 36 25 55 0 19 -9 40 -25 55 l-24 25 -431 0 -431 0 -24 -25z",
+  "M985 2375 c-16 -15 -25 -36 -25 -55 0 -19 9 -40 25 -55 l24 -25 471 0 471 0 24 25 c33 32 33 78 0 110 l-24 25 -471 0 -471 0 -24 -25z",
+  "M985 2055 c-16 -15 -25 -36 -25 -55 0 -19 9 -40 25 -55 l24 -25 471 0 471 0 24 25 c33 32 33 78 0 110 l-24 25 -471 0 -471 0 -24 -25z",
+  "M985 1735 c-16 -15 -25 -36 -25 -55 0 -19 9 -40 25 -55 l24 -25 431 0 431 0 24 25 c16 15 25 36 25 55 0 19 -9 40 -25 55 l-24 25 -431 0 -431 0 -24 -25z",
+  "M985 1415 c-16 -15 -25 -36 -25 -55 0 -19 9 -40 25 -55 l24 -25 431 0 431 0 24 25 c16 15 25 36 25 55 0 19 -9 40 -25 55 l-24 25 -431 0 -431 0 -24 -25z",
+];
+
+const MISSED_X =
+  "M2902 2324 c-84 -42 -132 -121 -132 -216 1 -90 25 -125 222 -325 l182 -183 -186 -187 c-164 -167 -187 -194 -203 -242 -63 -191 115 -369 306 -306 48 16 75 39 242 203 l187 186 183 -181 c100 -99 197 -188 216 -197 94 -49 212 -26 284 54 70 77 86 185 41 272 -9 18 -98 115 -197 215 l-181 183 185 187 c209 212 225 237 217 342 -9 120 -99 210 -219 219 -105 8 -130 -8 -342 -217 l-187 -185 -183 182 c-124 122 -198 188 -228 202 -64 29 -142 27 -207 -6z";
+
 export function MissedArt({ className = "" }: { className?: string }) {
+  const reduce = useReducedMotion();
+  const [replay, setReplay] = useState(0);
+  const again = () => setReplay((r) => r + 1);
   return (
-    <Art className={className}>
-      <Sheet>
-        <Bars y={80} widths={[88, 60]} h={7} />
-        <circle cx="150" cy="182" r="58" fill="var(--primary)" stroke="currentColor" strokeWidth={3} />
-        <path d="M124 156l52 52M176 156l-52 52" fill="none" stroke="currentColor" strokeWidth={15} strokeLinecap="round" />
-      </Sheet>
+    <Art className={className} viewBox="0 0 512 512">
+      <motion.g
+        transform="translate(0,512) scale(0.1,-0.1)"
+        style={{ cursor: reduce ? undefined : "pointer" }}
+        onHoverStart={reduce ? undefined : again}
+        onTap={reduce ? undefined : again}
+      >
+        {/* exam sheet draws its outline, then the answer lines stagger in */}
+        <motion.path
+          d={MISSED_PAGE}
+          fill="var(--card)"
+          stroke="currentColor"
+          strokeWidth={70}
+          strokeLinejoin="round"
+          initial={reduce ? false : { pathLength: 0, opacity: 0 }}
+          whileInView={reduce ? undefined : { pathLength: 1, opacity: 1 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={reduce ? undefined : { duration: 0.9, ease: EASE }}
+        />
+        {MISSED_LINES.map((d, i) => (
+          <motion.path
+            key={i}
+            d={d}
+            fill={i % 3 === 0 ? "var(--primary)" : "currentColor"}
+            opacity={0.75}
+            initial={reduce ? false : { opacity: 0 }}
+            whileInView={reduce ? undefined : { opacity: 0.75 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={reduce ? undefined : { delay: 0.5 + i * 0.09, duration: 0.3 }}
+          />
+        ))}
+        {/* the X pops in with a spring; hover/tap replays it */}
+        <motion.path
+          key={replay}
+          d={MISSED_X}
+          fill="var(--destructive)"
+          stroke="none"
+          style={{ transformBox: "fill-box", transformOrigin: "center" }}
+          initial={reduce ? false : { scale: 0, rotate: -12 }}
+          whileInView={reduce ? undefined : { scale: 1, rotate: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={reduce ? undefined : { delay: 1.1, type: "spring", stiffness: 320, damping: 14 }}
+        />
+      </motion.g>
     </Art>
   );
 }
