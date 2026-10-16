@@ -484,22 +484,20 @@ export function HeroArt({ className = "" }: { className?: string }) {
   );
 }
 
-/** Empty-state panel. Shared by every list screen in the app. Set frameless
- * to let the art sit directly on the panel with no separating frame. */
+/** Empty-state panel. Shared by every list screen in the app. Art sits
+ * directly on the panel with no separating frame. */
 export function EmptyState({
   art,
   title,
   body,
   action,
   compact = false,
-  frameless = false,
 }: {
   art?: ReactNode;
   title: string;
   body?: string;
   action?: ReactNode;
   compact?: boolean;
-  frameless?: boolean;
 }) {
   const reduce = useReducedMotion();
   return (
@@ -512,11 +510,7 @@ export function EmptyState({
       <span aria-hidden className="absolute left-0 top-0 h-1 w-full bg-[image:var(--gradient-primary)]" />
       {art ? (
         <motion.div
-          className={
-            frameless
-              ? "mx-auto max-w-[15rem]"
-              : "coupon-cut mx-auto max-w-[15rem] bg-background p-4"
-          }
+          className="mx-auto max-w-[15rem]"
           initial={reduce ? false : { opacity: 0, y: 14 }}
           animate={reduce ? undefined : { opacity: 1, y: 0 }}
           transition={reduce ? undefined : { duration: 0.5, ease: EASE }}
