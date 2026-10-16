@@ -11,17 +11,17 @@ import {
   Languages,
   Menu,
   Monitor,
-  MonitorCog,
   Moon,
+  Search,
   Sun,
   Ticket,
 } from "lucide-react";
 import {
+  AdminIcon,
   BookmarkIcon,
   CardsIcon,
   DashIcon,
   HomeIcon,
-  SearchIcon,
   StatsIcon,
   TargetIcon,
   TrophyIcon,
@@ -62,7 +62,7 @@ const SECTIONS: {
     items: [
       { to: "/missed", icon: TargetIcon, labelKey: "missedNav" },
       { to: "/flashcards", icon: CardsIcon, labelKey: "flashcards" },
-      { to: "/search", icon: SearchIcon, labelKey: "searchNav" },
+      { to: "/search", icon: Search, labelKey: "searchNav" },
       { to: "/bookmarks", icon: BookmarkIcon, labelKey: "bookmarks" },
       { to: "/stats", icon: StatsIcon, labelKey: "myStats" },
     ],
@@ -77,7 +77,7 @@ const SECTIONS: {
   },
   {
     titleKey: "navAccount",
-    items: [{ to: "/admin", icon: MonitorCog, labelKey: "admin", adminOnly: true }],
+    items: [{ to: "/admin", icon: AdminIcon, labelKey: "admin", adminOnly: true }],
   },
 ];
 

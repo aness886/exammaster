@@ -1,156 +1,103 @@
-import { createContext, useContext, useId, type SVGProps } from "react";
+import type { SVGProps } from "react";
 
 /**
- * QuizPharm hand-drawn icon set: 24x24, round caps, currentColor linework
- * with one indigo→violet gradient accent per glyph. Same metrics as Lucide
- * so they drop into any `icon:` slot unchanged.
+ * User-supplied icon set (from Downloads/clips): solid silhouettes on a
+ * 128 grid, painted with currentColor. Same component contract as before
+ * ({ className } etc.) so every usage keeps working.
  */
 
 type IconProps = SVGProps<SVGSVGElement>;
 
-const GradientId = createContext("");
-
 function Frame({ children, ...props }: IconProps) {
-  const raw = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const id = `qp-${raw}`;
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-      {...props}
-    >
-      <defs>
-        <linearGradient id={id} x1="4" y1="4" x2="20" y2="20">
-          <stop offset="0" stopColor="#4F46E5" />
-          <stop offset="1" stopColor="#7C3AED" />
-        </linearGradient>
-      </defs>
-      <GradientId.Provider value={id}>{children}</GradientId.Provider>
+    <svg viewBox="0 0 128 128" fill="currentColor" aria-hidden {...props}>
+      <g transform="translate(0,128) scale(0.1,-0.1)" stroke="none">
+        {children}
+      </g>
     </svg>
   );
 }
 
-function Accent({
-  line = false,
-  children,
-}: {
-  line?: boolean;
-  children: React.ReactNode;
-}) {
-  const id = useContext(GradientId);
-  return line ? (
-    <g stroke={`url(#${id})`} fill="none">{children}</g>
-  ) : (
-    <g fill={`url(#${id})`} stroke="none">{children}</g>
-  );
-}
-
-/** Home — roof line with a filled gradient door. */
-export function HomeIcon(props: IconProps) {
+/** Admin — person with gear. */
+export function AdminIcon(props: IconProps) {
   return (
     <Frame {...props}>
-      <Accent>
-        <rect x="10.6" y="13.5" width="2.8" height="5" rx="1" />
-      </Accent>
-      <path d="m4 11 8-7 8 7" />
-      <path d="M6.5 9.5V20h11V9.5" />
+      <path d="M322 1262 c-66 -24 -118 -65 -159 -126 -43 -63 -56 -116 -51 -201 8 -116 71 -211 176 -262 48 -24 69 -28 137 -28 105 1 167 27 234 101 114 125 114 303 0 428 -85 94 -221 129 -337 88z" />
+      <path d="M910 600 c0 -37 -3 -41 -48 -64 -27 -13 -54 -32 -61 -40 -12 -15 -17 -14 -46 4 -18 11 -36 20 -41 20 -12 0 -57 -80 -50 -87 3 -4 18 -14 33 -23 25 -15 27 -20 27 -90 1 -73 1 -74 -31 -93 -18 -10 -33 -21 -33 -24 0 -12 46 -83 55 -83 6 0 23 9 39 19 l30 20 28 -24 c15 -13 44 -29 63 -36 33 -12 35 -16 35 -56 l0 -43 50 0 50 0 0 43 c0 40 2 44 35 56 19 7 48 23 63 36 l28 24 30 -20 c16 -10 34 -19 39 -19 9 0 55 71 55 83 0 3 -14 14 -32 25 -31 20 -32 23 -32 93 -1 72 -1 73 31 92 18 10 33 21 33 24 0 11 -46 83 -54 83 -5 0 -23 -9 -41 -20 -29 -18 -34 -19 -46 -4 -7 8 -34 27 -61 40 -45 23 -48 27 -48 64 l0 40 -50 0 -50 0 0 -40z m105 -225 c50 -49 15 -135 -55 -135 -41 0 -80 39 -80 80 0 41 39 80 80 80 19 0 40 -9 55 -25z" />
+      <path d="M132 504 c-29 -14 -64 -41 -78 -60 -46 -60 -53 -96 -54 -276 l0 -168 336 0 335 0 -35 43 c-104 127 -130 300 -67 442 l20 45 -203 0 c-198 0 -203 -1 -254 -26z" />
     </Frame>
   );
 }
 
-/** Dashboard dial — gauge face with gradient needle. */
+/** Dashboard. */
 export function DashIcon(props: IconProps) {
   return (
     <Frame {...props}>
-      <path d="M4 14a8 8 0 1 1 16 0" />
-      <Accent line>
-        <path d="M12 14 16 9.5" strokeWidth={2.4} strokeLinecap="round" />
-      </Accent>
-      <circle cx="12" cy="14" r="1.4" fill="currentColor" stroke="none" />
-      <path d="M4 18h16" opacity={0.5} />
+      <path d="M207 1219 c-77 -18 -141 -69 -180 -143 -21 -39 -22 -56 -25 -309 -4 -303 1 -332 64 -406 68 -78 92 -85 319 -91 l200 -5 3 -52 3 -53 -119 0 c-102 0 -121 -3 -135 -18 -23 -26 -21 -58 5 -76 19 -14 65 -16 298 -16 298 0 320 4 320 54 0 46 -26 56 -154 56 l-117 0 3 52 3 53 200 5 c227 6 251 13 319 91 63 74 68 103 64 406 -3 254 -4 270 -25 309 -30 56 -79 103 -133 128 -43 20 -62 21 -460 23 -228 1 -432 -3 -453 -8z m897 -225 c20 -20 20 -48 0 -68 -12 -13 -38 -16 -119 -16 -100 0 -105 1 -121 25 -15 23 -15 27 0 50 16 24 21 25 121 25 81 0 107 -3 119 -16z m-732 -154 l3 -140 98 -98 c53 -53 97 -100 97 -104 0 -15 -99 -43 -150 -42 -97 1 -185 57 -233 148 -17 32 -22 59 -22 116 0 85 20 134 77 190 28 28 98 69 120 70 3 0 8 -63 10 -140z m195 104 c76 -44 123 -126 123 -217 0 -51 -25 -147 -38 -147 -4 0 -44 37 -89 82 l-83 83 0 118 c0 135 -3 132 87 81z m535 -161 c25 -22 23 -59 -4 -77 -16 -12 -47 -16 -115 -16 -80 0 -96 3 -113 20 -24 24 -25 38 -4 68 14 20 23 22 116 22 80 0 105 -3 120 -17z m-4 -209 c26 -18 28 -50 5 -76 -14 -15 -32 -18 -119 -18 -95 0 -104 2 -118 22 -21 30 -20 44 4 68 17 17 33 20 113 20 68 0 99 -4 115 -16z" />
     </Frame>
   );
 }
 
-/** Missed/target — rings with a gradient bullseye. */
+/** Home. */
+export function HomeIcon(props: IconProps) {
+  return (
+    <Frame {...props}>
+      <path d="M579 1271 c-14 -4 -35 -13 -47 -20 -22 -11 -484 -506 -515 -551 -15 -22 -17 -56 -17 -298 0 -305 3 -320 66 -368 36 -28 42 -29 170 -32 l132 -4 4 194 c3 178 5 197 27 241 43 87 150 157 241 157 91 0 191 -65 238 -154 26 -49 27 -57 30 -244 l4 -194 132 4 c128 3 134 4 170 32 63 48 66 63 66 368 0 243 -2 276 -18 299 -35 54 -494 540 -524 555 -36 19 -122 27 -159 15z" />
+      <path d="M559 457 c-18 -12 -44 -38 -56 -56 -22 -32 -23 -43 -23 -217 l0 -184 160 0 160 0 0 184 c0 174 -1 185 -23 217 -53 79 -148 103 -218 56z" />
+    </Frame>
+  );
+}
+
+/** Missed questions. */
 export function TargetIcon(props: IconProps) {
   return (
     <Frame {...props}>
-      <circle cx="12" cy="12" r="8" />
-      <circle cx="12" cy="12" r="4.5" opacity={0.55} />
-      <Accent>
-        <circle cx="12" cy="12" r="1.8" />
-      </Accent>
+      <path d="M176 1264 c-32 -10 -64 -31 -96 -63 -79 -79 -80 -87 -80 -561 0 -465 2 -479 73 -552 77 -80 90 -83 361 -86 l238 -3 -36 44 c-77 94 -115 225 -97 338 28 171 137 294 311 350 l55 18 -131 0 c-119 1 -134 3 -165 24 -19 12 -44 42 -56 67 -22 41 -23 57 -23 242 l0 198 -152 -1 c-106 0 -168 -5 -202 -15z" />
+      <path d="M640 1066 c0 -180 1 -185 22 -200 18 -13 56 -16 200 -16 98 0 178 2 178 5 0 3 -10 25 -21 48 -42 83 -326 347 -374 347 -3 0 -5 -83 -5 -184z" />
+      <path d="M885 631 c-92 -24 -173 -90 -215 -176 -34 -69 -35 -198 -2 -265 34 -71 75 -114 144 -151 58 -31 70 -34 148 -33 72 0 93 4 136 26 75 40 107 70 145 140 31 58 34 70 34 148 0 78 -3 90 -34 148 -57 104 -144 160 -260 167 -36 2 -79 1 -96 -4z m32 -193 l43 -42 43 42 c46 45 70 51 99 25 28 -25 22 -54 -24 -100 l-42 -43 42 -43 c45 -46 51 -70 25 -99 -25 -28 -54 -22 -100 24 l-43 42 -43 -42 c-46 -45 -70 -51 -99 -25 -28 25 -22 54 24 100 l42 43 -42 43 c-45 46 -51 70 -25 99 25 28 54 22 100 -24z" />
     </Frame>
   );
 }
 
-/** Flashcards — fanned stack with gradient top card edge. */
+/** Flashcards. */
 export function CardsIcon(props: IconProps) {
   return (
     <Frame {...props}>
-      <path d="M7 8.5 12 6l7 4-7 4z" opacity={0.55} />
-      <path d="M5 12.5 12 16l7-3.5" />
-      <Accent line>
-        <path d="M5 16.5 12 20l7-3.5" strokeWidth={2.4} />
-      </Accent>
+      <path d="M640 1271 c-45 -14 -84 -39 -114 -70 l-30 -31 75 0 c134 0 237 -48 312 -146 70 -92 77 -134 77 -488 0 -230 -4 -325 -14 -364 l-13 -52 41 23 c70 41 94 90 201 412 89 267 100 308 100 370 -1 79 -21 127 -76 183 -45 46 -60 52 -254 113 -168 52 -255 66 -305 50z" />
+      <path d="M225 1063 c-87 -19 -158 -72 -198 -148 -21 -39 -22 -50 -22 -380 0 -381 0 -380 75 -455 70 -70 90 -75 328 -78 175 -3 221 -1 261 13 65 21 129 78 157 139 23 50 24 55 24 382 l0 332 -28 53 c-16 31 -46 68 -70 86 -70 53 -122 63 -326 62 -100 -1 -190 -3 -201 -6z" />
     </Frame>
   );
 }
 
-/** Search — lens with gradient glint. */
-export function SearchIcon(props: IconProps) {
-  return (
-    <Frame {...props}>
-      <circle cx="11" cy="11" r="6.5" />
-      <path d="m16 16 4.5 4.5" />
-      <Accent>
-        <circle cx="8.8" cy="8.8" r="1.6" />
-      </Accent>
-    </Frame>
-  );
-}
-
-/** Bookmarks — ribbon with gradient fold. */
+/** Bookmarks. */
 export function BookmarkIcon(props: IconProps) {
   return (
     <Frame {...props}>
-      <path d="M7 4h10v16l-5-3.5L7 20z" />
-      <Accent line>
-        <path d="M7 4h10v4H7z" opacity={0.85} />
-      </Accent>
+      <path d="M250 1271 c-73 -23 -146 -87 -177 -156 -16 -36 -18 -82 -21 -492 -2 -300 1 -466 8 -492 21 -79 106 -131 187 -116 32 6 64 33 215 183 l178 176 178 -176 c151 -150 183 -177 215 -183 81 -15 166 37 187 116 7 26 10 192 8 492 -3 410 -5 456 -21 492 -23 50 -80 110 -132 138 -39 21 -51 22 -420 24 -209 1 -391 -2 -405 -6z" />
     </Frame>
   );
 }
 
-/** Stats — rising bars with gradient tip on the lead bar. */
+/** Stats. */
 export function StatsIcon(props: IconProps) {
   return (
     <Frame {...props}>
-      <path d="M4 20h16" opacity={0.5} />
-      <path d="M7 20v-5M12 20V9M17 20v-8" />
-      <Accent>
-        <circle cx="12" cy="6.5" r="1.7" />
-      </Accent>
+      <path d="M25 1255 l-25 -24 0 -489 c0 -573 -2 -561 90 -652 91 -92 79 -90 652 -90 l489 0 24 25 c16 15 25 36 25 55 0 19 -9 40 -25 55 l-24 25 -483 0 c-449 0 -486 1 -517 18 -19 10 -43 34 -53 53 -17 31 -18 68 -18 517 l0 483 -25 24 c-15 16 -36 25 -55 25 -19 0 -40 -9 -55 -25z" />
+      <path d="M1058 1184 c-62 -53 -128 -103 -147 -111 -45 -19 -89 -10 -137 29 -98 78 -219 100 -313 57 -44 -19 -170 -113 -204 -151 -25 -29 -22 -74 8 -103 40 -41 71 -33 164 40 46 36 94 68 107 71 43 11 94 -4 132 -37 85 -75 216 -97 312 -53 42 20 244 181 283 226 42 49 4 128 -60 128 -25 0 -55 -19 -145 -96z" />
+      <path d="M1092 827 c-21 -23 -22 -31 -22 -268 0 -244 0 -246 23 -267 39 -37 98 -28 122 19 22 41 22 457 0 498 -24 48 -87 57 -123 18z" />
+      <path d="M455 775 l-25 -24 0 -219 c0 -215 0 -219 23 -240 45 -42 117 -20 132 41 4 13 5 112 3 221 l-3 198 -28 24 c-36 31 -71 31 -102 -1z" />
+      <path d="M775 615 c-24 -23 -25 -29 -25 -163 0 -132 1 -140 23 -160 45 -43 117 -20 133 42 3 13 4 77 2 141 -3 114 -4 117 -31 141 -36 31 -71 31 -102 -1z" />
     </Frame>
   );
 }
 
-/** Sims/trophy — cup with gradient bowl. */
+/** Concours blanc. */
 export function TrophyIcon(props: IconProps) {
   return (
     <Frame {...props}>
-      <path d="M8 5h8v5a4 4 0 0 1-8 0z" opacity={0.55} />
-      <Accent>
-        <path d="M8 5h8v3H8z" opacity={0.9} />
-      </Accent>
-      <path d="M8 7H5.5a2.5 2.5 0 0 0 0 5H8M16 7h2.5a2.5 2.5 0 0 1 0 5H16" />
-      <path d="M12 14v3M8.5 20h7M10 17h4" />
+      <path d="M287 1073 c-156 -144 -234 -223 -253 -258 l-29 -50 -3 -263 c-4 -318 2 -348 79 -423 82 -80 87 -80 580 -77 l424 3 50 26 c59 31 119 104 134 165 6 24 11 134 11 245 l0 201 -42 -41 c-24 -23 -66 -53 -94 -68 -51 -27 -52 -28 -56 -80 -9 -105 -98 -197 -204 -209 -129 -16 -238 66 -267 201 -11 50 -21 68 -63 110 -64 65 -74 100 -74 268 l0 136 -77 3 -77 3 127 115 c70 63 130 123 133 133 8 26 -22 67 -50 67 -17 0 -88 -60 -249 -207z m123 -343 c24 -24 25 -38 4 -68 -13 -20 -24 -22 -94 -22 -70 0 -81 2 -94 22 -21 30 -20 44 4 68 16 16 33 20 90 20 57 0 74 -4 90 -20z m54 -216 c20 -20 20 -48 0 -68 -12 -13 -38 -16 -119 -16 -100 0 -105 1 -121 25 -15 23 -15 27 0 50 16 24 21 25 121 25 81 0 107 -3 119 -16z m-2 -211 c25 -22 23 -59 -4 -77 -16 -12 -47 -16 -115 -16 -80 0 -96 3 -113 20 -24 24 -25 38 -4 68 14 20 23 22 116 22 80 0 105 -3 120 -17z" />
+      <path d="M840 1267 c-98 -28 -193 -115 -229 -210 -18 -51 -21 -78 -21 -223 l0 -164 34 -38 34 -37 169 -3 c154 -3 174 -1 228 19 75 28 155 102 192 178 24 48 28 69 28 141 0 71 -4 94 -26 141 -57 122 -168 198 -296 205 -38 2 -88 -2 -113 -9z m166 -113 c19 -9 44 -30 56 -47 26 -36 35 -116 18 -157 -28 -67 -129 -116 -176 -85 -45 29 -24 84 38 99 53 12 61 76 13 98 -31 14 -75 -12 -75 -44 0 -29 -28 -58 -56 -58 -32 0 -58 41 -50 77 24 108 134 163 232 117z m-30 -379 c33 -50 -20 -104 -71 -71 -29 19 -32 51 -8 78 23 26 59 23 79 -7z" />
+      <path d="M720 470 c0 -29 33 -82 62 -100 70 -43 162 -14 192 60 9 22 16 43 16 45 0 3 -61 5 -135 5 -86 0 -135 -4 -135 -10z" />
     </Frame>
   );
 }
