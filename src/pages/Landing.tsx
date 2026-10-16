@@ -21,6 +21,7 @@ import {
   UserPlus,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
 import { Button } from "@/components/ui/button";
 import { HeroArt } from "@/components/Illustrations";
 import { useAuth } from "@/hooks/use-auth";
@@ -209,9 +210,15 @@ function Ticker({ items }: { items: { label: string; value: string }[] }) {
  * display type + indigo/violet accents throughout.
  */
 export default function Landing() {
-  const { isAuthenticated } = useAuth();
+  const { isLoading: authLoading, isAuthenticated } = useAuth();
   const { t } = useI18n();
+  const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
+
+  // Signed-in visitors skip the marketing page and land on their dashboard.
+  useEffect(() => {
+    if (!authLoading && isAuthenticated) navigate("/dashboard", { replace: true });
+  }, [authLoading, isAuthenticated, navigate]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
