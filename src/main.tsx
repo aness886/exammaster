@@ -8,14 +8,14 @@ import { ConvexReactClient } from "convex/react";
 import { AnimatePresence, motion } from "framer-motion";
 import React, { StrictMode, useEffect, lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router";
-import { useAuth } from "@/hooks/use-auth";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router";
 import type { ReactNode } from "react";
 import "./index.css";
 import { initAnalytics, track } from "@/lib/analytics";
 import { initMonitoring, captureError } from "@/lib/monitoring";
 
 // Lazy load route components for better code splitting
+const Landing = lazy(() => import("./pages/Landing.tsx"));
 const AuthPage = lazy(() => import("./pages/Auth.tsx"));
 const Dashboard = lazy(() => import("./pages/Dashboard.tsx"));
 const YearPage = lazy(() => import("./pages/YearPage.tsx"));
@@ -33,22 +33,12 @@ const Missed = lazy(() => import("./pages/Missed.tsx"));
 const SearchPage = lazy(() => import("./pages/Search.tsx"));
 const Concours = lazy(() => import("./pages/Concours.tsx"));
 const Admin = lazy(() => import("./pages/Admin.tsx"));
-const Landing = lazy(() => import("./pages/Landing.tsx"));
 const Stats = lazy(() => import("./pages/Stats.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 
 // Simple loading fallback for route transitions
 function RouteLoading() {
   return <LoadingScreen lines={3} />;
-}
-
-// Root shows the marketing landing to visitors and sends signed-in users
-// straight to the dashboard.
-function RootRoute() {
-  const { isAuthenticated, isLoading } = useAuth();
-  if (isLoading) return <LoadingScreen lines={3} />;
-  if (isAuthenticated) return <Navigate to="/dashboard" replace />;
-  return <Landing />;
 }
 
 /** Cross-fades between routes so navigation feels continuous, not a hard cut. */
@@ -181,8 +171,7 @@ createRoot(document.getElementById("root")!).render(
           <Suspense fallback={<RouteLoading />}>
             <AnimatedRoutes>
             <Routes>
-              <Route path="/" element={<RootRoute />} />
-        <Route path="/home" element={<Landing />} />
+              <Route path="/" element={<Landing />} />
               <Route
                 path="/auth"
                 element={<AuthPage redirectAfterAuth="/dashboard" />}
