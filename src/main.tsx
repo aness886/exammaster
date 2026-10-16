@@ -117,6 +117,25 @@ if (!convexUrl) {
 }
 const convex = new ConvexReactClient(convexUrl);
 
+/**
+ * Drive the static boot loader through real milestones: module execution
+ * means chunks are loaded (80%), then 100% right before React replaces #root.
+ */
+const bootFill = document.getElementById("qpBootFill");
+if (bootFill) {
+  const creep = (window as unknown as { __qpBootCreep?: number }).__qpBootCreep;
+  if (creep) clearInterval(creep);
+  bootFill.style.width = "80%";
+}
+function bootDone(render: () => void) {
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      if (bootFill) bootFill.style.width = "100%";
+      setTimeout(render, 220);
+    }),
+  );
+}
+
 
 
 function RouteSyncer() {
@@ -160,7 +179,7 @@ function RouteSyncer() {
 initAnalytics();
 initMonitoring();
 
-createRoot(document.getElementById("root")!).render(
+bootDone(() => createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <RootErrorBoundary>
       <ThemeProvider>
@@ -332,4 +351,5 @@ createRoot(document.getElementById("root")!).render(
       </ThemeProvider>
     </RootErrorBoundary>
   </StrictMode>,
-);
+  ));
+
