@@ -19,7 +19,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useI18n } from "@/i18n/i18n";
 import { Brand } from "@/components/Brand";
-import { AnswerSheetArt } from "@/components/Illustrations";
+import { HeroArt } from "@/components/Illustrations";
 import { motion } from "framer-motion";
 import { ArrowRight, Loader2, Mail, ShieldCheck, UserX } from "lucide-react";
 import { Suspense, useEffect, useState } from "react";
@@ -168,7 +168,7 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
             transition={{ duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
             className="relative hidden md:block"
           >
-            <AnswerSheetArt className="relative w-full" />
+            <HeroArt className="relative w-full" />
             <p className="relative mt-6 text-balance text-center text-sm text-muted-foreground">
               {t.landingHeroBody}
             </p>
