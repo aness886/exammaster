@@ -23,17 +23,19 @@ import { useAuth } from "@/hooks/use-auth";
 import { useAccess } from "@/hooks/use-access";
 import {
   ArrowRight,
-  Bookmark,
   CheckCircle2,
   ChevronRight,
   CircleX,
   GraduationCap,
-  Layers,
   Lock,
   Plus,
-  RotateCcw,
-  Swords,
 } from "lucide-react";
+import {
+  BookmarkIcon,
+  CardsIcon,
+  TargetIcon,
+  TrophyIcon,
+} from "@/components/icons";
 
 /**
  * The signed-in home screen: every university year with its lock state, each
@@ -82,10 +84,10 @@ export default function Dashboard() {
     : null;
 
   const quickActions = [
-    { to: "/flashcards", label: t.flashcards, icon: Layers, tone: "text-primary" },
-    { to: "/missed", label: t.missedNav, icon: RotateCcw, tone: "text-chart-3" },
-    { to: "/bookmarks", label: t.bookmarks, icon: Bookmark, tone: "text-chart-4" },
-    { to: "/concours", label: t.concoursNav, icon: Swords, tone: "text-chart-2" },
+    { to: "/flashcards", label: t.flashcards, icon: CardsIcon, tone: "text-primary" },
+    { to: "/missed", label: t.missedNav, icon: TargetIcon, tone: "text-chart-3" },
+    { to: "/bookmarks", label: t.bookmarks, icon: BookmarkIcon, tone: "text-chart-4" },
+    { to: "/concours", label: t.concoursNav, icon: TrophyIcon, tone: "text-chart-2" },
   ];
 
   return (

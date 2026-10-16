@@ -4,26 +4,28 @@ import { Link, useLocation } from "react-router";
 import { useTheme } from "next-themes";
 import {
   ArrowRight,
-  Bookmark,
   FilePlus2,
   FlaskConical,
-  Gauge,
   GraduationCap,
   History,
-  Home,
   Languages,
-  Layers,
   Menu,
   Monitor,
   MonitorCog,
   Moon,
-  Search,
   Sun,
-  Target,
   Ticket,
-  TrendingUp,
-  Trophy,
 } from "lucide-react";
+import {
+  BookmarkIcon,
+  CardsIcon,
+  DashIcon,
+  HomeIcon,
+  SearchIcon,
+  StatsIcon,
+  TargetIcon,
+  TrophyIcon,
+} from "@/components/icons";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Brand } from "@/components/Brand";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
@@ -51,24 +53,24 @@ const SECTIONS: {
   {
     titleKey: "navMain",
     items: [
-      { to: "/", icon: Home, labelKey: "home", always: true },
-      { to: "/dashboard", icon: Gauge, labelKey: "dashboard" },
+      { to: "/", icon: HomeIcon, labelKey: "home", always: true },
+      { to: "/dashboard", icon: DashIcon, labelKey: "dashboard" },
     ],
   },
   {
     titleKey: "navLearn",
     items: [
-      { to: "/missed", icon: Target, labelKey: "missedNav" },
-      { to: "/flashcards", icon: Layers, labelKey: "flashcards" },
-      { to: "/search", icon: Search, labelKey: "searchNav" },
-      { to: "/bookmarks", icon: Bookmark, labelKey: "bookmarks" },
-      { to: "/stats", icon: TrendingUp, labelKey: "myStats" },
+      { to: "/missed", icon: TargetIcon, labelKey: "missedNav" },
+      { to: "/flashcards", icon: CardsIcon, labelKey: "flashcards" },
+      { to: "/search", icon: SearchIcon, labelKey: "searchNav" },
+      { to: "/bookmarks", icon: BookmarkIcon, labelKey: "bookmarks" },
+      { to: "/stats", icon: StatsIcon, labelKey: "myStats" },
     ],
   },
   {
     titleKey: "navPractise",
     items: [
-      { to: "/concours", icon: Trophy, labelKey: "concoursNav" },
+      { to: "/concours", icon: TrophyIcon, labelKey: "concoursNav" },
       { to: "/pricing", icon: Ticket, labelKey: "buySemesterPass", always: true },
       { to: "/billing", icon: History, labelKey: "paymentHistory" },
     ],
