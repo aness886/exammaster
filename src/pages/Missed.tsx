@@ -119,6 +119,7 @@ export default function Missed() {
         ) : rows.length === 0 ? (
           <EmptyState
             art={<MissedArt className="w-full" />}
+            frameless
             title={dueOnly ? t.missedEmptyDueTitle : t.missedEmptyTitle}
             body={dueOnly ? t.missedEmptyDueBody : t.missedEmptyBody}
             action={
