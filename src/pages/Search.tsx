@@ -1,10 +1,13 @@
 import { useQuery } from "convex/react";
 import { useState } from "react";
+import { Link } from "react-router";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Select,
   SelectContent,
@@ -98,14 +101,34 @@ export default function SearchPage() {
             art={<SearchArt className="w-full" />}
             title={t.searchIdleTitle}
             body={t.searchIdleBody}
+            action={
+              <Button asChild>
+                <Link to="/dashboard">{t.browseExams}</Link>
+              </Button>
+            }
           />
         ) : results === undefined ? (
-          <p className="text-sm text-muted-foreground">{t.loading}</p>
+          <div className="space-y-3">
+            <Skeleton className="h-20 w-full" />
+            <Skeleton className="h-20 w-full" />
+          </div>
         ) : list.length === 0 ? (
           <EmptyState
             art={<SearchArt className="w-full" />}
             title={t.searchEmptyTitle}
             body={t.searchEmptyBody}
+            action={
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setText("");
+                  setModuleId(ALL);
+                  setDifficulty(ALL);
+                }}
+              >
+                {t.clearFilters}
+              </Button>
+            }
           />
         ) : (
           <>

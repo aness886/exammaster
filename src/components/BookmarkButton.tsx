@@ -2,6 +2,7 @@ import { useMutation, useQuery } from "convex/react";
 import type { Id } from "@/convex/_generated/dataModel";
 import { api } from "@/convex/_generated/api";
 import { Star } from "lucide-react";
+import { motion } from "framer-motion";
 import { useI18n } from "@/i18n/i18n";
 
 /**
@@ -32,6 +33,7 @@ export function BookmarkButton({
         void toggle({ questionId: questionId as Id<"questions">, examId: examId as Id<"exams"> });
       }}
       title={active ? t.bookmarked : t.bookmark}
+      aria-label={active ? t.bookmarked : t.bookmark}
       className={
         active
           ? compact
@@ -43,7 +45,16 @@ export function BookmarkButton({
       }
       aria-pressed={active}
     >
-      <Star className={`size-3.5 ${active ? "fill-current" : ""}`} />
+      <motion.span
+        key={String(active)}
+        aria-hidden
+        className="flex"
+        initial={{ scale: 0.6 }}
+        animate={{ scale: 1 }}
+        transition={{ type: "spring", stiffness: 520, damping: 22 }}
+      >
+        <Star className={`size-3.5 ${active ? "fill-current" : ""}`} />
+      </motion.span>
       {!compact && (active ? t.bookmarked : t.bookmark)}
     </button>
   );

@@ -1,8 +1,11 @@
-import { animate, AnimatePresence, motion, MotionConfig, useInView, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import {
   ArrowRight,
+  Bookmark,
   Check,
   CheckCheck,
+  CheckCircle2,
+  CircleX,
   ClipboardCheck,
   Compass,
   CreditCard,
@@ -11,11 +14,15 @@ import {
   Mail,
   MessageCircle,
   Phone,
+  RotateCcw,
+  Sparkles,
   Timer,
+  TrendingUp,
   UserPlus,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { HeroArt } from "@/components/Illustrations";
 import { useAuth } from "@/hooks/use-auth";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -59,148 +66,119 @@ function EntranceObserver() {
   return null;
 }
 
-const OPTION_LETTERS = ["A", "B", "C", "D"];
+const DEMO_CORRECT = 1; // B
 
 /**
- * A live OMR bubble sheet. The product is a timed MCQ paper, so the hero shows
- * the real artefact: it marks itself on arrival, runs a live countdown, tilts
- * toward the pointer, and slams a completion stamp. The first click or keypress
- * hands control to the visitor. Keyboard-operable buttons.
+ * Interactive MCQ preview: a clearly labelled demo question with selectable
+ * options, submit, an animated correction (correct answer + explanation) and
+ * retry. Keyboard-operable native buttons.
  */
-const AUTO_PICKS: [number, number][] = [
-  [0, 1],
-  [1, 0],
-  [2, 3],
-  [3, 1],
-];
-const DEMO_SECONDS = 5 * 60;
+function McqDemo() {
+  const { t } = useI18n();
+  const [pick, setPick] = useState<number | null>(null);
+  const [submitted, setSubmitted] = useState(false);
+  const options = [t.demoOptA, t.demoOptB, t.demoOptC, t.demoOptD];
+  const letters = ["A", "B", "C", "D"];
 
-function OmrDemo() {
-  const [picks, setPicks] = useState<Record<number, number>>({});
-  const [auto, setAuto] = useState(true);
-  const [secs, setSecs] = useState(DEMO_SECONDS);
-  const started = useRef(false);
-  const reduce = useReducedMotion();
-  const rootRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(rootRef, { once: true, amount: 0.4 });
-  const [finePointer] = useState(
-    () => typeof window !== "undefined" && window.matchMedia("(pointer: fine)").matches
-  );
-  const struck = Object.keys(picks).length;
-
-  // Self-marking demo: runs once, until the visitor takes over.
-  useEffect(() => {
-    if (!inView || reduce || !auto || started.current) return;
-    started.current = true;
-    const timers = AUTO_PICKS.map(([q, o], i) =>
-      window.setTimeout(() => setPicks((p) => ({ ...p, [q]: o })), 700 + i * 550)
-    );
-    return () => timers.forEach((id) => window.clearTimeout(id));
-  }, [inView, reduce, auto]);
-
-  // Live exam countdown, starts when the sheet scrolls into view.
-  useEffect(() => {
-    if (!inView) return;
-    const id = window.setInterval(() => setSecs((s) => (s > 0 ? s - 1 : 0)), 1000);
-    return () => window.clearInterval(id);
-  }, [inView]);
-
-  // Pointer tilt, fine pointers only.
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [5, -5]), { stiffness: 200, damping: 20 });
-  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-6, 6]), { stiffness: 200, damping: 20 });
-
-  const mm = String(Math.floor(secs / 60)).padStart(2, "0");
-  const ss = String(secs % 60).padStart(2, "0");
+  const retry = () => {
+    setPick(null);
+    setSubmitted(false);
+  };
 
   return (
-    <motion.div
-      ref={rootRef}
-      className="relative"
-      style={
-        reduce || !finePointer ? undefined : { rotateX, rotateY, transformPerspective: 900 }
-      }
-      onMouseMove={(e) => {
-        if (reduce || !finePointer) return;
-        const r = rootRef.current?.getBoundingClientRect();
-        if (!r) return;
-        mx.set((e.clientX - r.left) / r.width - 0.5);
-        my.set((e.clientY - r.top) / r.height - 0.5);
-      }}
-      onMouseLeave={() => {
-        mx.set(0);
-        my.set(0);
-      }}
-    >
-      {/* soft premium accent behind the sheet */}
-      <span aria-hidden className="absolute inset-0 translate-x-2 translate-y-2 rounded-[var(--radius-lg)] bg-[image:var(--gradient-primary)] opacity-15 blur-[2px]" />
-      <div className="relative overflow-hidden rounded-[var(--radius-lg)] border border-foreground/10 bg-card shadow-[var(--shadow-lift)]">
-        <div className="flex items-baseline justify-between bg-[image:var(--gradient-premium)] px-4 py-2.5 text-white">
-          <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em]">
-            {String(struck).padStart(2, "0")} / 04
-          </span>
-          <span className="font-mono text-[11px] font-bold tabular-nums tracking-[0.14em]">
-            {mm}:{ss}
-          </span>
-          <span className="flex gap-1" aria-hidden>
-            {[0, 1, 2, 3].map((i) => (
-              <span key={i} className={`size-1.5 rounded-full ${i < struck ? "bg-white" : "bg-white/35"}`} />
-            ))}
-          </span>
-        </div>
+    <div className="surface-premium rounded-[var(--radius-lg)] p-6 sm:p-8">
+      <span className="inline-flex items-center rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
+        {t.demoBadge}
+      </span>
+      <p className="mt-4 font-display text-lg font-semibold leading-snug sm:text-xl">{t.demoStem}</p>
 
-        <ul className="divide-y divide-foreground/8">
-          {[0, 1, 2, 3].map((q) => (
-            <li key={q} className="flex items-center gap-3 px-4 py-3">
-              <span className="w-6 font-mono text-[11px] font-bold tabular-nums text-muted-foreground">
-                {String(q + 1).padStart(2, "0")}
+      <div role="radiogroup" aria-label={t.demoStem} className="mt-5 grid gap-3">
+        {options.map((opt, i) => {
+          const isPick = pick === i;
+          const isCorrect = i === DEMO_CORRECT;
+          const showCorrect = submitted && isCorrect;
+          const showWrong = submitted && isPick && !isCorrect;
+          return (
+            <button
+              key={opt}
+              type="button"
+              role="radio"
+              aria-checked={isPick}
+              disabled={submitted}
+              onClick={() => setPick(i)}
+              className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm font-medium transition-[background-color,border-color,box-shadow] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-default ${
+                showCorrect
+                  ? "border-emerald-500/60 bg-emerald-500/10 shadow-[var(--shadow-soft)]"
+                  : showWrong
+                    ? "border-destructive/60 bg-destructive/10"
+                    : isPick
+                      ? "is-selected"
+                      : "border-foreground/15 hover:border-primary/50 hover:bg-primary/[0.04]"
+              } ${submitted && !showCorrect && !showWrong ? "opacity-60" : ""}`}
+            >
+              <span
+                aria-hidden
+                className={`grid size-7 shrink-0 place-items-center rounded-lg font-mono text-xs font-bold ${
+                  showCorrect || (isPick && !submitted)
+                    ? "bg-[image:var(--gradient-primary)] text-white"
+                    : "bg-muted text-muted-foreground"
+                }`}
+              >
+                {letters[i]}
               </span>
-              <span className="flex flex-1 gap-2">
-                {OPTION_LETTERS.map((letter, o) => {
-                  const active = picks[q] === o;
-                  return (
-                    <button
-                      key={letter}
-                      type="button"
-                      aria-pressed={active}
-                      aria-label={`${q + 1}${letter}`}
-                      onClick={() => {
-                        setAuto(false);
-                        setPicks((p) => (p[q] === o ? { ...p, [q]: -1 } : { ...p, [q]: o }));
-                      }}
-                      className={`grid size-8 cursor-pointer place-items-center rounded-lg border font-mono text-[11px] font-bold transition-[background-color,border-color,box-shadow,transform] duration-150 ease-out motion-safe:active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
-                        active
-                          ? "border-transparent bg-[image:var(--gradient-primary)] text-white shadow-[var(--shadow-lift)]"
-                          : "border-foreground/15 text-muted-foreground hover:-translate-y-px hover:border-primary hover:text-primary"
-                      }`}
-                    >
-                      {letter}
-                    </button>
-                  );
-                })}
-              </span>
-            </li>
-          ))}
-        </ul>
+              <span className="flex-1">{opt}</span>
+              {showCorrect && <CheckCircle2 className="size-5 shrink-0 text-emerald-600" />}
+              {showWrong && <CircleX className="size-5 shrink-0 text-destructive" />}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="mt-5 flex flex-wrap items-center gap-3">
+        {!submitted ? (
+          <Button disabled={pick === null} onClick={() => setSubmitted(true)}>
+            {t.demoSubmit}
+            <ArrowRight className="rtl:-scale-x-100" />
+          </Button>
+        ) : (
+          <Button variant="outline" onClick={retry}>
+            <RotateCcw />
+            {t.demoRetry}
+          </Button>
+        )}
       </div>
 
       <AnimatePresence>
-        {struck >= 4 && (
+        {submitted && (
           <motion.div
-            aria-hidden
-            initial={{ opacity: 0, scale: 2.2, rotate: -30 }}
-            animate={{ opacity: 1, scale: 1, rotate: -12 }}
-            exit={{ opacity: 0, scale: 0.8 }}
-            transition={{ type: "spring", stiffness: 380, damping: 17 }}
-            className="pointer-events-none absolute -bottom-5 end-6 flex items-center gap-2 rounded-full border border-primary/30 bg-card px-4 py-2 shadow-[var(--shadow-glow)]"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25, ease: EASE }}
+            className={`mt-5 rounded-xl border p-4 ${
+              pick === DEMO_CORRECT
+                ? "border-emerald-500/40 bg-emerald-500/[0.07]"
+                : "border-destructive/40 bg-destructive/[0.06]"
+            }`}
           >
-            <Check className="size-5 text-primary" strokeWidth={3} />
-            <span className="font-mono text-sm font-bold tabular-nums">04 / 04</span>
+            <p className="flex items-center gap-2 text-sm font-bold">
+              {pick === DEMO_CORRECT ? (
+                <>
+                  <CheckCircle2 className="size-5 text-emerald-600" />
+                  {t.demoCorrect}
+                </>
+              ) : (
+                <>
+                  <CircleX className="size-5 text-destructive" />
+                  {t.demoMiss}
+                </>
+              )}
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t.demoExplanation}</p>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.div>
+    </div>
   );
 }
 
@@ -227,12 +205,20 @@ function Ticker({ items }: { items: { label: string; value: string }[] }) {
 
 /**
  * Landing, set as a premium SaaS hero: gradient headline, glass header,
- * soft-shadow cards, gradient CTA panels, static testimonial grid. Fraunces
+ * soft-shadow cards, interactive MCQ preview, gradient CTA panel. Fraunces
  * display type + indigo/violet accents throughout.
  */
 export default function Landing() {
   const { isAuthenticated } = useAuth();
   const { t } = useI18n();
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const features = [
     { icon: Library, title: t.featureBankTitle, body: t.featureBankBody },
@@ -240,24 +226,21 @@ export default function Landing() {
     { icon: Compass, title: t.featureNavTitle, body: t.featureNavBody },
     { icon: CheckCheck, title: t.featureGradeTitle, body: t.featureGradeBody },
     { icon: History, title: t.featureHistoryTitle, body: t.featureHistoryBody },
+    { icon: Sparkles, title: t.featureExplainTitle, body: t.featureExplainBody },
+    { icon: Bookmark, title: t.featureBookmarkTitle, body: t.featureBookmarkBody },
+    { icon: TrendingUp, title: t.featureWeakTitle, body: t.featureWeakBody },
   ];
 
   const stats = [
-    { label: t.tickerQuestions, value: "300+" },
+    { label: t.tickerLanguages, value: "FR · AR" },
     { label: t.tickerPass, value: "350 DZD" },
-    { label: t.tickerAttempts, value: "∞" },
+    { label: t.tickerTiming, value: t.tickerTimingValue },
   ];
 
   const steps = [
     { icon: UserPlus, title: t.howStep1Title, body: t.howStep1Body },
     { icon: CreditCard, title: t.howStep2Title, body: t.howStep2Body },
     { icon: ClipboardCheck, title: t.howStep3Title, body: t.howStep3Body },
-  ];
-
-  const quotes = [
-    { quote: t.testimonial1Quote, name: t.testimonial1Name, role: t.testimonial1Role },
-    { quote: t.testimonial2Quote, name: t.testimonial2Name, role: t.testimonial2Role },
-    { quote: t.testimonial3Quote, name: t.testimonial3Name, role: t.testimonial3Role },
   ];
 
   return (
@@ -268,13 +251,21 @@ export default function Landing() {
           {t.skipToContent}
         </a>
 
-        <header className="sticky top-0 z-40 glass border-b border-foreground/10">
+        <header
+          className={`sticky top-0 z-40 glass border-b border-foreground/10 transition-shadow duration-300 ${scrolled ? "shadow-[var(--shadow-soft)]" : ""}`}
+        >
           <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
             <div className="flex min-w-0 items-center gap-1">
               <NavDrawer />
               <Brand />
             </div>
             <nav className="hidden items-center gap-7 text-sm font-semibold md:flex">
+              <a className="transition-colors hover:text-primary" href="/dashboard">
+                {t.navPractice}
+              </a>
+              <a className="transition-colors hover:text-primary" href="/concours">
+                {t.navSimulations}
+              </a>
               <a className="transition-colors hover:text-primary" href="#features">
                 {t.landingFeatures}
               </a>
@@ -340,21 +331,18 @@ export default function Landing() {
 
                 <div className="fade-up-start fade-up-delay-3 mt-8 flex flex-wrap items-center gap-4">
                   <Button asChild size="lg" variant="premium">
-                    <a href="/auth">
-                      {t.landingCta}
+                    <a href="/dashboard">
+                      {t.heroPrimary}
                       <ArrowRight className="rtl:-scale-x-100" />
                     </a>
                   </Button>
-                  <a
-                    className="border-b border-foreground/30 text-sm font-semibold transition-colors hover:border-primary hover:text-primary"
-                    href="#how"
-                  >
-                    {t.landingHow}
-                  </a>
+                  <Button asChild size="lg" variant="secondary">
+                    <a href="/concours">{t.heroSecondary}</a>
+                  </Button>
                 </div>
 
                 <ul className="fade-up-start fade-up-delay-4 mt-9 grid gap-3 border-t border-foreground/10 pt-6 sm:grid-cols-3">
-                  {[t.featureOneTime, t.featureTrackProgress, t.featureRealTiming].map((label) => (
+                  {[t.heroBullet1, t.heroBullet2, t.heroBullet3].map((label) => (
                     <li key={label} className="flex items-start gap-2 text-sm font-semibold">
                       <Check className="mt-0.5 size-4 shrink-0 text-primary" />
                       <span>{label}</span>
@@ -364,9 +352,16 @@ export default function Landing() {
               </div>
 
               <div className="fade-up-start fade-up-delay-2">
-                <OmrDemo />
+                <HeroArt className="mx-auto w-full max-w-md" />
               </div>
             </div>
+          </section>
+
+          {/* ---- interactive MCQ preview ---- */}
+          <section className="mx-auto w-full max-w-3xl px-4 py-14 sm:px-6">
+            <Reveal>
+              <McqDemo />
+            </Reveal>
           </section>
 
           {/* ---- ticker ---- */}
@@ -462,35 +457,6 @@ export default function Landing() {
             </div>
           </section>
 
-          {/* ---- testimonials ---- */}
-          <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-            <Reveal>
-              <h2 className="text-poster font-semibold tracking-[-0.03em]">{t.testimonialsTitle}</h2>
-              <p className="mt-4 max-w-2xl text-pretty text-muted-foreground">{t.testimonialsBody}</p>
-            </Reveal>
-
-            <motion.div
-              className="mt-12 grid gap-6 md:grid-cols-3"
-              initial="hidden"
-              whileInView="show"
-              viewport={viewport}
-              variants={stagger}
-            >
-              {quotes.map((q) => (
-                <motion.figure
-                  key={q.name}
-                  variants={fadeUp}
-                  className="rounded-[var(--radius-lg)] border border-foreground/10 bg-card p-5 shadow-[var(--shadow-soft)]"
-                >
-                  <blockquote className="font-display text-base leading-snug">“{q.quote}”</blockquote>
-                  <figcaption className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-                    {q.name} — {q.role}
-                  </figcaption>
-                </motion.figure>
-              ))}
-            </motion.div>
-          </section>
-
           {/* ---- cta ---- */}
           <section className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
             <Reveal>
@@ -514,14 +480,6 @@ export default function Landing() {
                       {t.landingCta}
                       <ArrowRight className="rtl:-scale-x-100" />
                     </a>
-                  </Button>
-                  <Button
-                    asChild
-                    size="lg"
-                    variant="outline"
-                    className="border-white/40 bg-transparent text-white hover:border-white hover:bg-white/10 hover:text-white"
-                  >
-                    <a href="#features">{t.landingFeatures}</a>
                   </Button>
                 </div>
               </div>
@@ -569,31 +527,7 @@ export default function Landing() {
   );
 }
 
-/** Numeric stat values count up when scrolled into view; non-numeric ones render as-is. */
-function CountUp({ value }: { value: string }) {
-  const m = /^(\d+)(.*)$/.exec(value);
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
-  const reduce = useReducedMotion();
-  const to = m ? parseInt(m[1], 10) : 0;
-  const [n, setN] = useState(reduce ? to : 0);
-  useEffect(() => {
-    if (!inView || reduce || !/^(\d+)/.test(value)) return;
-    const controls = animate(0, to, {
-      duration: 1.5,
-      ease: EASE,
-      onUpdate: (v) => setN(Math.round(v)),
-    });
-    return () => controls.stop();
-  }, [inView, reduce, value, to]);
-  if (!m) return <span className="tabular-nums">{value}</span>;
-  return (
-    <span ref={ref} className="tabular-nums">
-      {n}
-      {m[2]}
-    </span>
-  );
-}
+import { CountUp } from "@/components/CountUp";
 
 /** Ruled stat row, kept as its own component so the map stays readable. */
 function RevealGroupRow({ stats }: { stats: { label: string; value: string }[] }) {

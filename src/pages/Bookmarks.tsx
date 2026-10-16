@@ -1,15 +1,17 @@
 import { useMutation, useQuery } from "convex/react";
 import { useState } from "react";
+import { Link } from "react-router";
 import { toast } from "sonner";
 import { api } from "@/convex/_generated/api";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { AppShell, PageTitle } from "@/components/AppShell";
 import { BookmarkArt, EmptyState } from "@/components/Illustrations";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { useI18n } from "@/i18n/i18n";
-import { BookMarked, Lightbulb, NotebookPen } from "lucide-react";
+import { Bookmark, Lightbulb, NotebookPen } from "lucide-react";
 
 const LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H"] as const;
 
@@ -30,16 +32,28 @@ export default function Bookmarks() {
   return (
     <AppShell width="max-w-4xl" crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: t.bookmarks }]}>
       <PageTitle
-        icon={<BookMarked className="size-5" />}
+        icon={<Bookmark className="size-5" />}
         title={t.bookmarks}
         subtitle={t.bookmarksBody}
       />
 
       <div className="mt-7">
         {bookmarks === undefined ? (
-          <p className="text-sm text-muted-foreground">{t.loading}</p>
+          <div className="space-y-3">
+            <Skeleton className="h-24 w-full" />
+            <Skeleton className="h-24 w-full" />
+          </div>
         ) : items.length === 0 ? (
-          <EmptyState art={<BookmarkArt className="w-full" />} title={t.noBookmarks} body={t.noteEmpty} />
+          <EmptyState
+            art={<BookmarkArt className="w-full" />}
+            title={t.noBookmarks}
+            body={t.noteEmpty}
+            action={
+              <Button asChild>
+                <Link to="/dashboard">{t.browseExams}</Link>
+              </Button>
+            }
+          />
         ) : (
           <div className="space-y-3">
             {items.map((b) => {

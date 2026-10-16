@@ -17,14 +17,14 @@ import { useI18n, interpolate } from "@/i18n/i18n";
 import { AppShell } from "@/components/AppShell";
 import { ScoreRing } from "@/components/ScoreRing";
 import { ShareResultCard } from "@/components/ShareResultCard";
-import { EmptyState, TrophyArt } from "@/components/Illustrations";
+import { EmptyState, SearchArt } from "@/components/Illustrations";
 import {
   Brain,
   CheckCircle2,
   ChevronRight,
   Circle,
   CircleDashed,
-  Clock,
+  Clock3,
   Filter,
   Flag,
   GraduationCap,
@@ -34,7 +34,7 @@ import {
   Share2,
   Target,
   TrendingUp,
-  XCircle,
+  CircleX,
 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -42,6 +42,7 @@ import { Link, useNavigate, useParams } from "react-router";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/hooks/use-auth";
 import { printCertificate } from "@/lib/certificate";
+import { fadeUp, stagger } from "@/lib/motion";
 import { Award, Printer } from "lucide-react";
 
 const LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"] as const;
@@ -205,7 +206,7 @@ export default function Result() {
   const statTiles = [
     { icon: CheckCircle2, label: t.correctStat, value: correctCount, tone: "green" as const },
     { icon: CircleDashed, label: t.partialStat, value: partialCount, tone: "amber" as const },
-    { icon: XCircle, label: t.wrong, value: wrongCount, tone: "rose" as const },
+    { icon: CircleX, label: t.wrong, value: wrongCount, tone: "rose" as const },
     { icon: Circle, label: t.unansweredStat, value: unansweredCount, tone: "primary" as const },
   ];
 
@@ -268,7 +269,7 @@ export default function Result() {
                 })}
               </span>
               <span className="flex items-center gap-1.5 border border-border/70 bg-background/70 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur">
-                <Clock className="size-3.5" />
+                <Clock3 className="size-3.5" />
                 {interpolate(t.timeUsed, {
                   m: Math.floor(timeTakenSec / 60),
                   s: timeTakenSec % 60,
@@ -426,7 +427,12 @@ export default function Result() {
           </div>
         </div>
 
-        <div className="mt-5 space-y-3">
+        <motion.div
+          className="mt-5 space-y-3"
+          initial="hidden"
+          animate="show"
+          variants={stagger}
+        >
           {(() => {
             const visible = questions
               .map((q, i) => ({ q, i }))
@@ -438,9 +444,14 @@ export default function Result() {
             if (visible.length === 0) {
               return (
                 <EmptyState
-                  art={<TrophyArt className="w-full" />}
+                  art={<SearchArt className="w-full" />}
                   title={t.emptyWrongTitle}
                   body={t.emptyWrongBody}
+                  action={
+                    <Button variant="outline" onClick={() => setFilter("all")}>
+                      {t.filterAll}
+                    </Button>
+                  }
                 />
               );
             }
@@ -450,7 +461,8 @@ export default function Result() {
               const status = per?.[i]?.status ?? "unanswered";
               const keys = q.multi ? (q.correctIndexes ?? [q.correctIndex]) : [q.correctIndex];
               return (
-                <Card key={q._id} className="card-lift py-0">
+                <motion.div key={q._id} variants={fadeUp}>
+                <Card className="card-lift py-0">
                   <CardContent className="py-5">
                     <div className="flex items-start gap-3">
                       <span
@@ -564,10 +576,11 @@ export default function Result() {
                     </div>
                   </CardContent>
                 </Card>
+                </motion.div>
               );
             });
           })()}
-        </div>
+        </motion.div>
       </section>
 
       {/* Report-a-question dialog */}

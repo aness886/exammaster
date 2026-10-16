@@ -341,6 +341,16 @@
   }
 }
 
+/* Slow ambient drift for background blobs (Auth, hero echoes). */
+@keyframes qh-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(4%, -6%, 0) scale(1.08);
+  }
+}
+
 /* ------------------------------------------------------------ entrance animations */
 @keyframes fade-up-scale {
   from {

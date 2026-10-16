@@ -5,8 +5,8 @@ import { StatTile } from "@/components/AppShell";
 import { useI18n, interpolate } from "@/i18n/i18n";
 import {
   Activity,
-  BarChart3,
-  Clock,
+  ChartNoAxesCombined,
+  Clock3,
   Flame,
   ListChecks,
   Target,
@@ -16,6 +16,9 @@ import {
 } from "lucide-react";
 // The canonical shapes live in @/lib/stats-types (shared with the queries).
 import type { CohortStats as CohortShape, StudentStats as StudentShape } from "@/lib/stats-types";
+import { Link } from "react-router";
+import { Button } from "@/components/ui/button";
+import { EmptyState, EmptyShelfArt } from "@/components/Illustrations";
 import {
   PredictionPanel,
   ReviewPresetControl,
@@ -28,6 +31,7 @@ import {
   BarChart,
   CartesianGrid,
   Cell,
+  Legend,
   Line,
   LineChart,
   ResponsiveContainer,
@@ -96,9 +100,15 @@ export function StudentStatsView({ data }: { data: StudentShape | undefined }) {
 
   if (!data || data.totals.attempts === 0) {
     return (
-      <p className="card-soft mt-6 p-6 text-center text-sm text-muted-foreground">
-        {t.statsNoData}
-      </p>
+      <EmptyState
+        art={<EmptyShelfArt className="w-full" />}
+        title={t.statsNoData}
+        action={
+          <Button asChild>
+            <Link to="/dashboard">{t.browseExams}</Link>
+          </Button>
+        }
+      />
     );
   }
 
@@ -125,7 +135,7 @@ export function StudentStatsView({ data }: { data: StudentShape | undefined }) {
         <StatTile
           icon={<TrendingUp className="size-5" />}
           label={`${t.bestScore}`}
-          value={`${data.totals.avgScore}%`}
+          value={`${data.totals.bestScore}%`}
           tone="amber"
         />
         <StatTile
@@ -147,13 +157,13 @@ export function StudentStatsView({ data }: { data: StudentShape | undefined }) {
           tone="green"
         />
         <StatTile
-          icon={<Clock className="size-5" />}
+          icon={<Clock3 className="size-5" />}
           label={t.statsTime}
           value={hours(data.totals.timeMs)}
           tone="amber"
         />
         <StatTile
-          icon={<BarChart3 className="size-5" />}
+          icon={<ChartNoAxesCombined className="size-5" />}
           label={t.statsPapersTaken}
           value={data.totals.distinctExams}
           tone="violet"
@@ -197,11 +207,13 @@ export function StudentStatsView({ data }: { data: StudentShape | undefined }) {
               <Line
                 type="monotone"
                 dataKey="pct"
+                name={t.accuracy}
                 stroke="var(--primary)"
                 strokeWidth={2.5}
                 dot={{ r: 2.5 }}
                 activeDot={{ r: 5 }}
               />
+              <Legend wrapperStyle={{ fontSize: 11 }} />
             </LineChart>
           </ResponsiveContainer>
         </div>
@@ -233,7 +245,8 @@ export function StudentStatsView({ data }: { data: StudentShape | undefined }) {
                 }
                 formatter={(v: number | string) => [`${v} min`, t.statsPracticeMinutes]}
               />
-              <Bar dataKey="minutes" fill="var(--chart-2)" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="minutes" name={t.statsPracticeMinutes} fill="var(--chart-2)" radius={[6, 6, 0, 0]} />
+              <Legend wrapperStyle={{ fontSize: 11 }} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -485,7 +498,7 @@ export function CohortStatsView({
           tone="amber"
         />
         <StatTile
-          icon={<Clock className="size-5" />}
+          icon={<Clock3 className="size-5" />}
           label={t.statsTime}
           value={hours(data.totals.timeMs)}
           tone="violet"

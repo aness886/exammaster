@@ -1,6 +1,7 @@
 import { useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
@@ -259,6 +260,7 @@ export default function CreateExam() {
                 )}
                 {importing ? t.readingFile : t.importFile}
               </Button>
+              {importing ? <Skeleton className="h-1.5 w-full" role="progressbar" /> : null}
               <Button onClick={() => setPasteOpen((o) => !o)} className="gap-2">
                 <Plus className="size-4" />
                 {pasteOpen ? t.hidePasteBox : t.pasteQuestions}

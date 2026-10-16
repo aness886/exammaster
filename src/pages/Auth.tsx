@@ -156,7 +156,11 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
       </div>
 
       {/* Auth Content */}
-      <div className="relative z-10 flex flex-1 items-center justify-center px-4 pb-16">
+      <div className="relative z-10 flex flex-1 items-center justify-center overflow-hidden px-4 pb-16">
+        <div aria-hidden className="pointer-events-none absolute inset-0 motion-reduce:hidden">
+          <div className="absolute -top-24 start-1/4 size-96 animate-[qh-drift_14s_ease-in-out_infinite_alternate] rounded-full bg-primary/10 blur-3xl" />
+          <div className="absolute -bottom-32 end-1/5 size-80 animate-[qh-drift_18s_ease-in-out_infinite_alternate-reverse] rounded-full bg-violet-500/10 blur-3xl" />
+        </div>
         <div className="grid w-full max-w-4xl items-center gap-10 md:grid-cols-2">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}

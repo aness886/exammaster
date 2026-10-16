@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router";
 import {
-  BarChart3,
-  BookMarked,
+  ChartNoAxesCombined,
+  Bookmark,
   Flame,
   GraduationCap,
   LayoutDashboard,
@@ -48,12 +48,12 @@ export function QuickSwitcher() {
   const items = useMemo(() => {
     const list = [
       { to: "/dashboard", label: t.dashboard, icon: LayoutDashboard },
-      { to: "/stats", label: t.myStats, icon: BarChart3 },
+      { to: "/stats", label: t.myStats, icon: ChartNoAxesCombined },
       { to: "/missed", label: t.missedNav, icon: NotebookPen },
       { to: "/search", label: t.searchNav, icon: Search },
       { to: "/concours", label: t.concoursNav, icon: Flame },
       { to: "/flashcards", label: t.flashcards, icon: GraduationCap },
-      { to: "/bookmarks", label: t.bookmarks, icon: BookMarked },
+      { to: "/bookmarks", label: t.bookmarks, icon: Bookmark },
       { to: "/create", label: t.createExamBtn, icon: Plus },
     ];
     if (isAdmin) list.push({ to: "/admin", label: t.admin, icon: MonitorCog });

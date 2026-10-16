@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useAccess } from "@/hooks/use-access";
 import { useI18n, formatDZD, interpolate } from "@/i18n/i18n";
 import { AppShell, PageTitle } from "@/components/AppShell";
@@ -182,14 +183,17 @@ export default function Billing() {
       <section className="mt-10">
         <PageTitle icon={<History className="size-5" />} title={t.paymentHistory} />
         {payments === undefined ? (
-          <p className="mt-4 text-sm text-muted-foreground">{t.loading}</p>
+          <div className="mt-4 space-y-2.5">
+            <Skeleton className="h-16 w-full" />
+            <Skeleton className="h-16 w-full" />
+          </div>
         ) : history.length === 0 ? (
           <div className="mt-5">
             <EmptyState
               compact
               art={<ReceiptArt className="w-full" />}
               title={t.noPaymentsYet}
-              body={t.billingSupport}
+              body={t.noPaymentsBody}
               action={
                 <Button asChild className="gap-2">
                   <Link to="/pricing">

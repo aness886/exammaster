@@ -1,8 +1,10 @@
 import type { ComponentType } from "react";
+import { motion } from "framer-motion";
 import { Link, useLocation } from "react-router";
 import { useTheme } from "next-themes";
 import {
-  BookMarked,
+  ArrowRight,
+  Bookmark,
   FilePlus2,
   FlaskConical,
   Gauge,
@@ -28,6 +30,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useI18n } from "@/i18n/i18n";
 import { useAccess } from "@/hooks/use-access";
 import { useAuth } from "@/hooks/use-auth";
+import { spring } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 interface NavItem {
@@ -58,7 +61,7 @@ const SECTIONS: {
       { to: "/missed", icon: Target, labelKey: "missedNav" },
       { to: "/flashcards", icon: Layers, labelKey: "flashcards" },
       { to: "/search", icon: Search, labelKey: "searchNav" },
-      { to: "/bookmarks", icon: BookMarked, labelKey: "bookmarks" },
+      { to: "/bookmarks", icon: Bookmark, labelKey: "bookmarks" },
       { to: "/stats", icon: TrendingUp, labelKey: "myStats" },
     ],
   },
@@ -123,9 +126,10 @@ export function NavDrawer() {
               <p className="text-sm font-bold leading-tight">{t.appName}</p>
               <Link
                 to="/auth"
-                className="text-xs font-semibold text-primary underline-offset-2 hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-primary underline-offset-2 hover:underline"
               >
-                {t.signIn} →
+                {t.signIn}
+                <ArrowRight className="size-3.5" />
               </Link>
             </div>
           </div>
@@ -150,12 +154,20 @@ export function NavDrawer() {
                         key={item.to}
                         to={item.to}
                         className={cn(
-                          "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors",
+                          "group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors",
                           active
-                            ? "bg-primary/10 text-primary"
+                            ? "text-primary"
                             : "text-foreground/80 hover:bg-accent/60 hover:text-foreground",
                         )}
                       >
+                        {active && (
+                          <motion.span
+                            layoutId="nav-active-pill"
+                            aria-hidden
+                            className="absolute inset-0 rounded-xl bg-primary/10"
+                            transition={spring}
+                          />
+                        )}
                         <span
                           className={cn(
                             "flex size-8 shrink-0 items-center justify-center rounded-lg ring-1 ring-inset transition-colors icon-bold",
@@ -164,7 +176,7 @@ export function NavDrawer() {
                               : "bg-muted/60 text-muted-foreground ring-foreground/10 group-hover:text-foreground",
                           )}
                         >
-                          <item.icon className="size-4" />
+                          <item.icon className={`size-4 ${active ? "fill-current" : ""}`} />
                         </span>
                         <span className="truncate">{t[item.labelKey]}</span>
                       </Link>

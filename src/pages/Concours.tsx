@@ -8,7 +8,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
+import { Skeleton } from "@/components/ui/skeleton";
 import { AppShell, PageTitle } from "@/components/AppShell";
+import { EmptyState, EmptyShelfArt } from "@/components/Illustrations";
 import { useI18n, interpolate } from "@/i18n/i18n";
 import { List, Play, Presentation, Swords, Timer } from "lucide-react";
 
@@ -69,9 +71,16 @@ export default function Concours() {
           <p className="text-sm font-bold">{t.concoursModules}</p>
           <p className="mt-1 text-xs text-muted-foreground">{t.concoursModulesHint}</p>
           {sources === undefined ? (
-            <p className="mt-3 text-sm text-muted-foreground">{t.loading}</p>
+            <div className="mt-3 grid gap-2 sm:grid-cols-2">
+              <Skeleton className="h-12 w-full" />
+              <Skeleton className="h-12 w-full" />
+            </div>
           ) : list.length === 0 ? (
-            <p className="mt-3 text-sm text-muted-foreground">{t.concoursNoModules}</p>
+            <EmptyState
+              art={<EmptyShelfArt className="w-full" />}
+              title={t.concoursNoModules}
+              body={t.concoursModulesHint}
+            />
           ) : (
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
               {list.map((m) => (

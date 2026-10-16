@@ -21,7 +21,7 @@ import { useI18n, interpolate } from "@/i18n/i18n";
 import { AppShell } from "@/components/AppShell";
 import { LockArt } from "@/components/Illustrations";
 import {
-  Clock,
+  Clock3,
   Copy,
   EyeOff,
   FileText,
@@ -211,7 +211,7 @@ export default function ExamDetail() {
       icon: Presentation,
       label: t.studentSetsView,
     },
-    { icon: Clock, label: t.studentSetsTime },
+    { icon: Clock3, label: t.studentSetsTime },
     ...(settings.shuffleQuestions || settings.shuffleOptions
       ? [{ icon: Shuffle, label: t.summaryShuffle }]
       : []),
@@ -279,7 +279,7 @@ export default function ExamDetail() {
                 {exam.questionCount} {t.mcQuestions}
               </span>
               <span className="flex items-center gap-1.5">
-                <Clock className="size-4" />
+                <Clock3 className="size-4" />
                 {t.studentSetsTime}
               </span>
             </div>

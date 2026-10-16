@@ -252,7 +252,7 @@ export function BookmarkArt({ className = "" }: { className?: string }) {
             strokeLinejoin="round"
             style={{ transformOrigin: "191px 92px" }}
             animate={reduce ? undefined : { rotate: [0, 2.5, -2.5, 0] }}
-            transition={reduce ? undefined : { duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            transition={reduce ? undefined : { duration: 4, repeat: Infinity, ease: EASE }}
           />
         </motion.g>
       </Sheet>
@@ -322,10 +322,104 @@ export function AdminArt({ className = "" }: { className?: string }) {
 
 export function SearchArt({ className = "" }: { className?: string }) {
   return (
-    <Art className={className} label="Search">
+    <Art className={className}>
       <circle cx="136" cy="134" r="52" fill="var(--primary)" stroke="currentColor" strokeWidth={11} />
       <path d="M174 172l38 38" fill="none" stroke="currentColor" strokeWidth={17} strokeLinecap="round" />
       <Bars y={118} widths={[54, 34]} h={8} x={110} gap={18} />
+    </Art>
+  );
+}
+
+/** Hero composition: layered exam sheets, floating question card, progress
+ * ring, result chip, and small science motifs. Floats gently unless the
+ * visitor prefers reduced motion. */
+export function HeroArt({ className = "" }: { className?: string }) {
+  const reduce = useReducedMotion();
+  const float = (delay = 0) =>
+    reduce
+      ? undefined
+      : { y: [0, -8, 0], transition: { duration: 6, repeat: Infinity, ease: EASE, delay } };
+  const ringC = 2 * Math.PI * 34;
+  return (
+    <Art className={className} viewBox="0 0 320 300">
+      {/* layered exam sheets */}
+      <rect x="40" y="72" width="150" height="180" rx="12" fill="var(--primary)" opacity={0.16} />
+      <rect
+        x="30"
+        y="60"
+        width="150"
+        height="180"
+        rx="12"
+        fill="var(--card)"
+        stroke="currentColor"
+        strokeWidth={3}
+      />
+      <rect x="30" y="60" width="150" height="30" fill="var(--primary)" />
+      <Bars y={112} widths={[96, 70]} h={8} x={50} gap={20} />
+      {[0, 1, 2].map((i) => (
+        <g key={i}>
+          <circle
+            cx="62"
+            cy={162 + i * 26}
+            r="8"
+            fill={i === 0 ? "var(--primary)" : "none"}
+            stroke="currentColor"
+            strokeWidth={3}
+          />
+          <rect x="78" y={158 + i * 26} width={i === 1 ? 84 : 64} height="8" fill="currentColor" opacity={0.7} />
+        </g>
+      ))}
+      {/* floating question card */}
+      <motion.g animate={float(0.6)}>
+        <rect
+          x="176"
+          y="36"
+          width="118"
+          height="88"
+          rx="12"
+          fill="var(--card)"
+          stroke="currentColor"
+          strokeWidth={3}
+        />
+        <rect x="176" y="36" width="118" height="20" fill="var(--primary)" />
+        <rect x="190" y="68" width="72" height="8" fill="currentColor" opacity={0.75} />
+        <rect x="190" y="84" width="48" height="8" fill="currentColor" opacity={0.45} />
+        <rect x="190" y="100" width="90" height="12" rx="6" fill="var(--primary)" opacity={0.85} />
+      </motion.g>
+      {/* progress ring */}
+      <motion.g animate={float(1.4)}>
+        <circle cx="234" cy="188" r="34" fill="var(--card)" stroke="currentColor" strokeWidth={3} />
+        <circle
+          cx="234"
+          cy="188"
+          r="34"
+          fill="none"
+          stroke="var(--primary)"
+          strokeWidth={9}
+          strokeLinecap="round"
+          strokeDasharray={`${ringC * 0.72} ${ringC}`}
+          transform="rotate(-90 234 188)"
+        />
+        <text x="234" y="193" textAnchor="middle" fontSize="15" fontWeight="700" fill="currentColor">
+          72%
+        </text>
+      </motion.g>
+      {/* result chip */}
+      <motion.g animate={float(2.1)}>
+        <rect x="168" y="238" width="112" height="32" rx="16" fill="var(--primary)" />
+        <path d="M186 254l7 7 13-14" fill="none" stroke="#fff" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
+        <text x="208" y="261" fontSize="14" fontWeight="700" fill="#fff">
+          18/20
+        </text>
+      </motion.g>
+      {/* science motifs: flask + atom */}
+      <g stroke="currentColor" strokeWidth={3} fill="none" strokeLinecap="round">
+        <path d="M52 252h28l-6-16 10-18h-36l10 18z" />
+        <ellipse cx="272" cy="70" rx="20" ry="8" />
+        <ellipse cx="272" cy="70" rx="20" ry="8" transform="rotate(60 272 70)" />
+        <ellipse cx="272" cy="70" rx="20" ry="8" transform="rotate(120 272 70)" />
+      </g>
+      <circle cx="272" cy="70" r="3.5" fill="var(--primary)" />
     </Art>
   );
 }

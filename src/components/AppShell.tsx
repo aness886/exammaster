@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
-import { ArrowLeft, BarChart3, ShieldCheck, LayoutDashboard, LogOut, Home } from "lucide-react";
+import { ArrowLeft, ChartNoAxesCombined, ShieldCheck, LayoutDashboard, LogOut, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -12,6 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Brand } from "@/components/Brand";
+import { CountUp } from "@/components/CountUp";
 import { FeedbackTab } from "@/components/FeedbackTab";
 import { InstallPrompt } from "@/components/InstallPrompt";
 import { NavDrawer } from "@/components/NavDrawer";
@@ -119,7 +120,7 @@ export function AppShell({
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild className="gap-2">
                     <Link to="/stats">
-                      <BarChart3 className="size-4" />
+                      <ChartNoAxesCombined className="size-4" />
                       {t.myStats}
                     </Link>
                   </DropdownMenuItem>
@@ -254,7 +255,9 @@ export function StatTile({
         {icon}
       </span>
       <div className="min-w-0">
-        <p className="font-display text-2xl font-semibold leading-tight tabular-nums">{value}</p>
+        <p className="font-display text-2xl font-semibold leading-tight tabular-nums">
+          <CountUp value={String(value)} />
+        </p>
         <p className="truncate text-xs text-muted-foreground sm:text-sm">{label}</p>
       </div>
     </div>

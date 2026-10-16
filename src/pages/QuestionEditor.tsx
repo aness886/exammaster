@@ -4,6 +4,7 @@ import { api } from "@/convex/_generated/api";
 import type { Doc, Id } from "@/convex/_generated/dataModel";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -38,7 +39,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { useI18n, interpolate } from "@/i18n/i18n";
 import { AppShell, PageTitle } from "@/components/AppShell";
-import { EmptyState, NotFoundArt } from "@/components/Illustrations";
+import { EmptyState, EmptyShelfArt, NotFoundArt } from "@/components/Illustrations";
 import {
   Bell,
   ChevronLeft,
@@ -50,6 +51,7 @@ import {
   Plus,
   Save,
   Search,
+  Settings2,
   Tag,
   Target,
   Trash2,
@@ -643,8 +645,9 @@ export default function QuestionEditor() {
           onClick={() => fileRef.current?.click()}
         >
           <FileUp className="size-4" />
-          {t.importFile}
+          {importing ? t.readingFile : t.importFile}
         </Button>
+        {importing ? <Skeleton className="h-1.5 w-full" role="progressbar" /> : null}
         <input
           ref={fileRef}
           type="file"
@@ -697,7 +700,7 @@ export default function QuestionEditor() {
       <div className="mt-6 space-y-4">
           {questions.length === 0 && (
             <EmptyState
-              art={<NotFoundArt className="w-full" />}
+              art={<EmptyShelfArt className="w-full" />}
               title={t.emptyQuestionsTitle}
               body={t.emptyQuestionsBody}
               action={
@@ -772,6 +775,7 @@ export default function QuestionEditor() {
                       size="icon"
                       className="size-7 text-muted-foreground"
                       disabled={i === 0}
+                      aria-label={t.moveQuestionUp}
                       onClick={() =>
                         setQuestions((qs) => {
                           if (!qs) return qs;
@@ -788,6 +792,7 @@ export default function QuestionEditor() {
                       size="icon"
                       className="size-7 text-muted-foreground"
                       disabled={i === questions.length - 1}
+                      aria-label={t.moveQuestionDown}
                       onClick={() =>
                         setQuestions((qs) => {
                           if (!qs) return qs;
@@ -804,6 +809,7 @@ export default function QuestionEditor() {
                       size="icon"
                       className="size-7 text-muted-foreground hover:text-destructive"
                       onClick={() => setConfirmDelete(i)}
+                      aria-label={t.deleteQuestion}
                     >
                       <Trash2 className="size-3.5" />
                     </Button>
@@ -889,6 +895,7 @@ export default function QuestionEditor() {
                           className="size-8 shrink-0 text-muted-foreground hover:text-destructive"
                           disabled={q.options.length <= 2}
                           onClick={() => removeOption(i, oi)}
+                          aria-label={t.removeOption}
                         >
                           <Trash2 className="size-3.5" />
                         </Button>
@@ -1088,7 +1095,10 @@ export default function QuestionEditor() {
       <Dialog open={gradingOpen} onOpenChange={setGradingOpen}>
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle>{t.gradingLabel}</DialogTitle>
+            <DialogTitle className="flex items-center gap-2">
+              <Settings2 className="size-5 text-primary" />
+              {t.gradingLabel}
+            </DialogTitle>
             <DialogDescription>{t.gradingHelp}</DialogDescription>
           </DialogHeader>
           <div className="space-y-2">

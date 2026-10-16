@@ -5,6 +5,7 @@ import type { Id } from "@/convex/_generated/dataModel";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Select,
   SelectContent,
@@ -111,12 +112,20 @@ export default function Missed() {
 
       <div className="mt-6 space-y-3">
         {missed === undefined ? (
-          <p className="text-sm text-muted-foreground">{t.loading}</p>
+          <div className="space-y-3">
+            <Skeleton className="h-24 w-full" />
+            <Skeleton className="h-24 w-full" />
+          </div>
         ) : rows.length === 0 ? (
           <EmptyState
             art={<MissedArt className="w-full" />}
             title={dueOnly ? t.missedEmptyDueTitle : t.missedEmptyTitle}
             body={dueOnly ? t.missedEmptyDueBody : t.missedEmptyBody}
+            action={
+              <Button asChild>
+                <Link to="/flashcards">{t.startPractice}</Link>
+              </Button>
+            }
           />
         ) : (
           rows.map((r) => (

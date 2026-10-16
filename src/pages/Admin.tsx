@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -46,7 +47,7 @@ import { useAccess } from "@/hooks/use-access";
 import { useI18n, interpolate } from "@/i18n/i18n";
 import {
   Activity,
-  BarChart3,
+  ChartNoAxesCombined,
   Crown,
   CreditCard,
   Flag,
@@ -226,7 +227,7 @@ export default function Admin() {
           [
             ["students", t.studentProgress, Users],
             ["revenue", t.revenueTab, CreditCard],
-            ["stats", t.statsTab, BarChart3],
+            ["stats", t.statsTab, ChartNoAxesCombined],
             ["quality", t.qualityTab, Flag],
             ["trash", t.trashTab, Trash2],
           ] as const
@@ -381,10 +382,16 @@ export default function Admin() {
                     </AreaChart>
                   </ResponsiveContainer>
                 </div>
-              ) : (
+              ) : revenue ? (
                 <p className="py-10 text-center text-sm text-muted-foreground">
-                  {revenue ? t.revenueEmpty : t.loading}
+                  {t.revenueEmpty}
                 </p>
+              ) : (
+                <div className="space-y-2 py-10" aria-busy="true" aria-live="polite">
+                  <span className="sr-only">{t.loading}</span>
+                  <Skeleton className="h-40 w-full" />
+                  <Skeleton className="h-4 w-2/3" />
+                </div>
               )}
             </CardContent>
           </Card>
@@ -394,7 +401,11 @@ export default function Admin() {
       {tab === "stats" && (
         <section className="mt-8">
           {cohort === undefined ? (
-            <p className="py-16 text-center text-sm text-muted-foreground">{t.loading}</p>
+            <div className="space-y-2 py-16" aria-busy="true" aria-live="polite">
+              <span className="sr-only">{t.loading}</span>
+              <Skeleton className="h-24 w-full" />
+              <Skeleton className="h-40 w-full" />
+            </div>
           ) : (
             <CohortStatsView
               data={cohort}

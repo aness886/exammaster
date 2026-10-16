@@ -9,20 +9,18 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Badge as UiBadge } from "@/components/ui/badge";
-import { Award, BellRing, Crown, Flame, Target, TrendingUp } from "lucide-react";
+import { Award, BellRing, Crown, Flame, Gem, Moon, Star, Target, TrendingUp, Zap } from "lucide-react";
 import { useEffect, useState } from "react";
 
-/** Badge catalogue mirroring convex/gamification.ts. */
+/** Badge catalogue mirroring convex/gamification.ts (icons, never emoji). */
 const BADGE_DEFS = [
-  { id: "first_exam", emoji: "🎯", labelKey: "badgeFirstExam" },
-  { id: "streak_3", emoji: "🔥", labelKey: "badgeStreak3" },
-  { id: "streak_7", emoji: "⚡", labelKey: "badgeStreak7" },
-  { id: "perfect_20", emoji: "🌟", labelKey: "badgePerfect20" },
-  { id: "ten_exams", emoji: "💎", labelKey: "badgeTenExams" },
-  { id: "night_owl", emoji: "🦉", labelKey: "badgeNightOwl" },
+  { id: "first_exam", icon: Target, labelKey: "badgeFirstExam" },
+  { id: "streak_3", icon: Flame, labelKey: "badgeStreak3" },
+  { id: "streak_7", icon: Zap, labelKey: "badgeStreak7" },
+  { id: "perfect_20", icon: Star, labelKey: "badgePerfect20" },
+  { id: "ten_exams", icon: Gem, labelKey: "badgeTenExams" },
+  { id: "night_owl", icon: Moon, labelKey: "badgeNightOwl" },
 ] as const;
-
-const MEDALS = ["🥇", "🥈", "🥉"];
 
 /**
  * Progress layer of the student home: this week's leaderboard, the badge
@@ -55,7 +53,7 @@ export function ProgressBoard({ practisedToday }: { practisedToday: boolean }) {
       for (const id of fresh) {
         const def = BADGE_DEFS.find((b) => b.id === id);
         toast.success(
-          `${def?.emoji ?? "🏅"} ${t.badgeNew}: ${def ? t[def.labelKey] : id}`,
+          `${t.badgeNew}: ${def ? t[def.labelKey] : id}`,
         );
       }
     }
@@ -139,8 +137,12 @@ export function ProgressBoard({ practisedToday }: { practisedToday: boolean }) {
                       : "flex items-center gap-3 px-4 py-2.5"
                   }
                 >
-                  <span className="w-6 shrink-0 text-center text-sm font-extrabold">
-                    {MEDALS[r.rank - 1] ?? `#${r.rank}`}
+                  <span className="flex w-6 shrink-0 items-center justify-center text-sm font-extrabold">
+                    {r.rank === 1 ? (
+                      <Crown className="size-4 text-chart-4" />
+                    ) : (
+                      `#${r.rank}`
+                    )}
                   </span>
                   <span className="min-w-0 flex-1 truncate text-sm font-medium">
                     {r.name}
@@ -215,7 +217,7 @@ export function ProgressBoard({ practisedToday }: { practisedToday: boolean }) {
                       : "flex flex-col items-center gap-1 rounded-xl border border-border/50 bg-muted/25 px-2 py-3 text-center opacity-50 grayscale"
                   }
                 >
-                  <span className="text-2xl leading-none">{b.emoji}</span>
+                  <b.icon className="size-6 leading-none text-chart-4" />
                   <span className="text-[10px] font-semibold leading-tight">
                     {t[b.labelKey]}
                   </span>

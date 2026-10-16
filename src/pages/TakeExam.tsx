@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from "convex/react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { api } from "@/convex/_generated/api";
 import type { Doc, Id } from "@/convex/_generated/dataModel";
 import { toast } from "sonner";
@@ -35,10 +35,11 @@ import {
   Send,
   Sparkles,
   Undo2,
-  XCircle,
+  CircleX,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BookmarkButton } from "@/components/BookmarkButton";
+import { LoadingScreen } from "@/components/LoadingScreen";
 import { cachePaper, readCachedPaper, type CachedPaper } from "@/lib/offline-paper";
 import {
   Dialog,
@@ -166,6 +167,8 @@ export default function TakeExam() {
   const [confirmSubmit, setConfirmSubmit] = useState(false);
   const [confirmQuit, setConfirmQuit] = useState(false);
   const [reviewOpen, setReviewOpen] = useState(false);
+  const [keysOpen, setKeysOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
   const [remaining, setRemaining] = useState<number | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [savedAt, setSavedAt] = useState<number | null>(null);
@@ -493,17 +496,7 @@ export default function TakeExam() {
           {t.offlineBanner}
         </div>
       )}
-      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-background">
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 1.1, repeat: Infinity, ease: "linear" }}
-          className="size-10 rounded-full border-[3px] border-primary/20 border-t-primary"
-        />
-        <div className="text-center">
-          <p className="text-sm font-semibold">{t.preparingExam}</p>
-          <p className="mt-1 text-xs text-muted-foreground/70">{t.dontRefresh}</p>
-        </div>
-      </div>
+      <LoadingScreen lines={3} label={`${t.preparingExam}. ${t.dontRefresh}`} />
     </>
   );
 
@@ -572,7 +565,7 @@ export default function TakeExam() {
             className="h-full rounded-full bg-primary"
             initial={false}
             animate={{ width: `${questions.length ? (answeredCount / questions.length) * 100 : 0}%` }}
-            transition={{ duration: 0.4, ease: "easeOut" }}
+            transition={{ duration: reduceMotion ? 0 : 0.4, ease: "easeOut" }}
           />
         </div>
 
@@ -594,7 +587,7 @@ export default function TakeExam() {
           ))}
         </div>
 
-        <div className="mt-3 grid grid-cols-6 gap-1.5 lg:grid-cols-5">
+        <div className="mt-3 grid grid-cols-4 gap-1.5 sm:grid-cols-8 lg:grid-cols-5">
           {questions.map((_, i) => {
             const answered = selectionFor(i).length > 0;
             const isFlagged = flagged.has(i);
@@ -602,17 +595,17 @@ export default function TakeExam() {
             const hidden =
               (paletteFilter === "unanswered" && answered) ||
               (paletteFilter === "flagged" && !isFlagged);
-            if (hidden) return <span key={i} className="size-8" />;
+            if (hidden) return <span key={i} className="size-10 sm:size-9" />;
             return (
               <button
                 key={i}
                 type="button"
-                aria-label={interpolate(t.jumpToQuestion, { n: i + 1 })}
+                aria-label={`${interpolate(t.jumpToQuestion, { n: i + 1 })} — ${answered ? t.filterAnswered : t.filterUnanswered}${isFlagged ? `, ${t.filterFlagged}` : ""}`}
                 onClick={() => goTo(i)}
                 className={
                   isCurrent
-                    ? "flex size-8 items-center justify-center rounded-lg text-xs font-extrabold text-primary-foreground bg-primary transition-transform hover:scale-105"
-                    : "flex size-8 items-center justify-center rounded-lg text-xs font-semibold transition-all duration-200 hover:scale-105 " +
+                    ? "flex size-10 items-center justify-center rounded-lg text-xs font-extrabold text-primary-foreground bg-primary transition-transform hover:scale-105 sm:size-9"
+                    : "flex size-10 items-center justify-center rounded-lg text-xs font-semibold transition-all duration-200 hover:scale-105 sm:size-9 " +
                       (answered
                         ? "bg-primary/12 text-primary"
                         : isFlagged
@@ -662,29 +655,45 @@ export default function TakeExam() {
         </div>
 
         {/* Keyboard cheat sheet */}
-        <details className="group mt-3 rounded-xl border border-border/60 bg-muted/30 px-3 py-2">
-          <summary className="flex cursor-pointer list-none items-center gap-1.5 text-[11px] font-semibold text-muted-foreground">
+        <div className="mt-3 rounded-xl border border-border/60 bg-muted/30 px-3 py-2">
+          <button
+            type="button"
+            onClick={() => setKeysOpen((v) => !v)}
+            aria-expanded={keysOpen}
+            className="flex w-full cursor-pointer items-center gap-1.5 text-[11px] font-semibold text-muted-foreground"
+          >
             <Keyboard className="size-3.5" />
             {t.keyboardShortcuts}
-          </summary>
-          <dl className="mt-2 grid grid-cols-2 gap-x-2 gap-y-1 text-[10px] text-muted-foreground">
-            {(
-              [
-                ["1–6", t.keyAnswer],
-                ["← →", t.keyNext],
-                ["F", t.keyFlag],
-                ["Z", t.keyUndo],
-              ] as const
-            ).map(([k, label]) => (
-              <div key={k} className="flex items-center gap-1.5">
-                <kbd className="rounded border border-border bg-card px-1 py-0.5 font-mono text-[9px]">
-                  {k}
-                </kbd>
-                <span className="truncate">{label}</span>
-              </div>
-            ))}
-          </dl>
-        </details>
+          </button>
+          <AnimatePresence initial={false}>
+            {keysOpen && (
+              <motion.dl
+                key="keys"
+                className="grid grid-cols-2 gap-x-2 gap-y-1 overflow-hidden text-[10px] text-muted-foreground"
+                initial={{ height: 0, opacity: 0, marginTop: 0 }}
+                animate={{ height: "auto", opacity: 1, marginTop: 8 }}
+                exit={{ height: 0, opacity: 0, marginTop: 0 }}
+                transition={{ duration: reduceMotion ? 0 : 0.25, ease: "easeOut" }}
+              >
+                {(
+                  [
+                    ["1–6", t.keyAnswer],
+                    ["← →", t.keyNext],
+                    ["F", t.keyFlag],
+                    ["Z", t.keyUndo],
+                  ] as const
+                ).map(([k, label]) => (
+                  <div key={k} className="flex items-center gap-1.5">
+                    <kbd className="rounded border border-border bg-card px-1 py-0.5 font-mono text-[9px]">
+                      {k}
+                    </kbd>
+                    <span className="truncate">{label}</span>
+                  </div>
+                ))}
+              </motion.dl>
+            )}
+          </AnimatePresence>
+        </div>
       </div>
       <p className="mt-3 text-center text-xs leading-relaxed text-muted-foreground">
         {t.autosaveHint}
@@ -715,7 +724,7 @@ export default function TakeExam() {
             </Button>
             <div className="min-w-0">
               <p className="truncate text-sm font-bold">{paperTitle}</p>
-              <p className="text-xs text-muted-foreground">
+              <p className="hidden text-xs text-muted-foreground min-[420px]:block">
                 {interpolate(t.questionOf, { i: current + 1, n: questions.length })}
               </p>
             </div>
@@ -745,10 +754,10 @@ export default function TakeExam() {
               <div
                 className={
                   timeLow
-                    ? "animate-pulse rounded-xl bg-destructive/12 px-3.5 py-1.5 font-mono text-lg font-bold tabular-nums text-destructive ring-1 ring-destructive/25"
+                    ? "rounded-xl px-2 py-1.5 font-mono text-base font-bold tabular-nums sm:px-3.5 sm:text-lg text-destructive ring-1 ring-destructive/25"
                     : timeWarn
-                      ? "rounded-xl bg-chart-3/12 px-3.5 py-1.5 font-mono text-lg font-bold tabular-nums text-chart-3 ring-1 ring-chart-3/25"
-                      : "rounded-xl bg-primary/10 px-3.5 py-1.5 font-mono text-lg font-bold tabular-nums text-primary ring-1 ring-primary/20"
+                      ? "rounded-xl bg-chart-3/12 px-2 py-1.5 font-mono text-base font-bold tabular-nums sm:px-3.5 sm:text-lg text-chart-3 ring-1 ring-chart-3/25"
+                      : "rounded-xl bg-primary/10 px-2 py-1.5 font-mono text-base font-bold tabular-nums sm:px-3.5 sm:text-lg text-primary ring-1 ring-primary/20"
                 }
                 title={stopwatch ? t.elapsedLabel : t.timeLeftLabel}
               >
@@ -789,7 +798,7 @@ export default function TakeExam() {
             animate={{
               width: `${questions.length ? ((current + 1) / questions.length) * 100 : 0}%`,
             }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
+            transition={{ duration: reduceMotion ? 0 : 0.35, ease: "easeOut" }}
           />
         </div>
       </header>
@@ -860,14 +869,24 @@ export default function TakeExam() {
                     return (
                       <label
                         key={oi}
+                        tabIndex={0}
+                        role={q.multi === true ? "checkbox" : "radio"}
+                        aria-checked={isSel}
+                        onKeyDown={(e) => {
+                          if (e.key !== "Enter" && e.key !== " ") return;
+                          e.preventDefault();
+                          if (answersLocked) return;
+                          pushUndo(current);
+                          q.multi === true ? handleToggleMulti(current, oi) : handleSingle(current, oi);
+                        }}
                         className={
                           isKey
-                            ? "flex w-full cursor-pointer items-center gap-3 rounded-xl border-2 border-chart-2 bg-chart-2/10 px-4 py-3 transition-all"
+                            ? "flex w-full cursor-pointer items-center gap-3 rounded-xl border-2 border-chart-2 bg-chart-2/10 px-4 py-3 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                             : isWrongPick
-                              ? "flex w-full cursor-pointer items-center gap-3 rounded-xl border-2 border-destructive bg-destructive/10 px-4 py-3 transition-all"
+                              ? "flex w-full cursor-pointer items-center gap-3 rounded-xl border-2 border-destructive bg-destructive/10 px-4 py-3 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                               : isSel
-                                ? "flex w-full cursor-pointer items-center gap-3 rounded-xl is-selected px-4 py-3 shadow-[var(--shadow-lift)] ring-1 ring-primary/30 transition-all"
-                                : "flex w-full cursor-pointer items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 transition-all hover:-translate-y-px hover:border-primary/40 hover:bg-accent/40 hover:shadow-md"
+                                ? "flex w-full cursor-pointer items-center gap-3 rounded-xl is-selected px-4 py-3 shadow-[var(--shadow-lift)] ring-1 ring-primary/30 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                                : "flex w-full cursor-pointer items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 transition-all hover:-translate-y-px hover:border-primary/40 hover:bg-accent/40 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                         }
                         onClick={(e) => {
                           e.preventDefault();
@@ -891,7 +910,7 @@ export default function TakeExam() {
                         )}
                         <span className={isSel ? "font-medium" : ""}>{q.options[oi]}</span>
                         {isKey && <CheckCircle2 className="ms-auto size-4 shrink-0 text-chart-2" />}
-                        {isWrongPick && <XCircle className="ms-auto size-4 shrink-0 text-destructive" />}
+                        {isWrongPick && <CircleX className="ms-auto size-4 shrink-0 text-destructive" />}
                       </label>
                     );
                   })}
@@ -912,11 +931,19 @@ export default function TakeExam() {
                     }
                   >
                     {instantResult.status === "correct" ? (
-                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-chart-2" />
+                      <motion.span
+                        aria-hidden
+                        className="mt-0.5 flex shrink-0"
+                        initial={{ scale: reduceMotion ? 1 : 0.5 }}
+                        animate={{ scale: 1 }}
+                        transition={{ type: "spring", stiffness: 520, damping: 22 }}
+                      >
+                        <CheckCircle2 className="size-4 text-chart-2" />
+                      </motion.span>
                     ) : instantResult.status === "partial" ? (
                       <Circle className="mt-0.5 size-4 shrink-0 text-chart-3" />
                     ) : (
-                      <XCircle className="mt-0.5 size-4 shrink-0 text-destructive" />
+                      <CircleX className="mt-0.5 size-4 shrink-0 text-destructive" />
                     )}
                     <div>
                       <p className="font-bold">
@@ -941,7 +968,11 @@ export default function TakeExam() {
                     variant="ghost"
                     size="sm"
                     className="mt-4 gap-1.5 text-muted-foreground"
-                    onClick={() => handleSingle(current, null)}
+                    onClick={() => {
+                      pushUndo(current);
+                      if (q.multi === true) persist(current, { choices: [] });
+                      else handleSingle(current, null);
+                    }}
                   >
                     <Circle className="size-3.5" />
                     {t.clearAnswer}
@@ -1025,10 +1056,20 @@ export default function TakeExam() {
                           return (
                             <label
                               key={oi}
+                              tabIndex={0}
+                              role={qq.multi === true ? "checkbox" : "radio"}
+                              aria-checked={isSel}
+                              onKeyDown={(e) => {
+                                if (e.key !== "Enter" && e.key !== " ") return;
+                                e.preventDefault();
+                                if (locked) return;
+                                pushUndo(i);
+                                qq.multi === true ? handleToggleMulti(i, oi) : handleSingle(i, oi);
+                              }}
                               className={
                                 isSel
-                                  ? "flex w-full cursor-pointer items-center gap-3 rounded-xl is-selected px-4 py-3 shadow-[var(--shadow-lift)] ring-1 ring-primary/30 transition-all"
-                                  : "flex w-full cursor-pointer items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 transition-all hover:-translate-y-px hover:border-primary/40 hover:bg-accent/40 hover:shadow-md"
+                                  ? "flex w-full cursor-pointer items-center gap-3 rounded-xl is-selected px-4 py-3 shadow-[var(--shadow-lift)] ring-1 ring-primary/30 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                                  : "flex w-full cursor-pointer items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 transition-all hover:-translate-y-px hover:border-primary/40 hover:bg-accent/40 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                               }
                               onClick={(e) => {
                                 e.preventDefault();
@@ -1156,28 +1197,29 @@ export default function TakeExam() {
             ))}
           </div>
 
-          <div className="grid grid-cols-8 gap-1.5 sm:grid-cols-10">
+          <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-8">
             {questions.map((_, i) => {
               const answered = selectionFor(i).length > 0;
               const isFlagged = flagged.has(i);
               const hidden =
                 (paletteFilter === "unanswered" && answered) ||
                 (paletteFilter === "flagged" && !isFlagged);
-              if (hidden) return <span key={i} className="h-8" />;
+              if (hidden) return <span key={i} className="h-10 sm:h-9" />;
               return (
                 <button
                   key={i}
                   type="button"
+                  aria-label={`${interpolate(t.jumpToQuestion, { n: i + 1 })} — ${answered ? t.filterAnswered : t.filterUnanswered}${isFlagged ? `, ${t.filterFlagged}` : ""}`}
                   onClick={() => {
                     goTo(i);
                     setReviewOpen(false);
                   }}
                   className={
                     isFlagged
-                      ? "relative flex h-8 items-center justify-center rounded-lg bg-chart-3/20 text-xs font-bold text-chart-3 transition-transform hover:scale-105"
+                      ? "relative flex h-10 items-center justify-center rounded-lg bg-chart-3/20 text-xs font-bold text-chart-3 transition-transform hover:scale-105 sm:h-9"
                       : answered
-                        ? "flex h-8 items-center justify-center rounded-lg bg-chart-2/18 text-xs font-bold text-chart-2 transition-transform hover:scale-105"
-                        : "flex h-8 items-center justify-center rounded-lg bg-muted text-xs font-bold text-muted-foreground transition-transform hover:scale-105"
+                        ? "flex h-10 items-center justify-center rounded-lg bg-chart-2/18 text-xs font-bold text-chart-2 transition-transform hover:scale-105 sm:h-9"
+                        : "flex h-10 items-center justify-center rounded-lg bg-muted text-xs font-bold text-muted-foreground transition-transform hover:scale-105 sm:h-9"
                   }
                 >
                   {i + 1}

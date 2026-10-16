@@ -1,10 +1,12 @@
 import { useQuery } from "convex/react";
 import { useState } from "react";
+import { Link } from "react-router";
 import { motion } from "framer-motion";
 import { api } from "@/convex/_generated/api";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import { Skeleton } from "@/components/ui/skeleton";
 import { AppShell, PageTitle } from "@/components/AppShell";
 import { EmptyState, FlashcardsArt } from "@/components/Illustrations";
 import { useI18n, interpolate } from "@/i18n/i18n";
@@ -41,9 +43,22 @@ export default function Flashcards() {
 
       <div className="mt-7">
         {cards === undefined ? (
-          <p className="text-sm text-muted-foreground">{t.loading}</p>
+          <div className="space-y-3">
+            <Skeleton className="h-5 w-32" />
+            <Skeleton className="h-2 w-full" />
+            <Skeleton className="h-48 w-full" />
+          </div>
         ) : !card ? (
-          <EmptyState art={<FlashcardsArt className="w-full" />} title={t.noFlashcards} body={t.noHistory} />
+          <EmptyState
+            art={<FlashcardsArt className="w-full" />}
+            title={t.noFlashcards}
+            body={t.noHistory}
+            action={
+              <Button asChild>
+                <Link to="/dashboard">{t.browseExams}</Link>
+              </Button>
+            }
+          />
         ) : (
           <>
             <div className="flex items-center justify-between gap-3">

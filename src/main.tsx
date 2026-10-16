@@ -1,4 +1,5 @@
 import { Toaster } from "@/components/ui/sonner";
+import { LoadingScreen } from "@/components/LoadingScreen";
 import { RequireAuth } from "@/components/RequireAuth";
 import { ConvexAuthProvider } from "@convex-dev/auth/react";
 import { LangProvider } from "@/i18n/i18n";
@@ -37,15 +38,7 @@ const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 
 // Simple loading fallback for route transitions
 function RouteLoading() {
-  return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background">
-      <div className="relative size-12">
-        <div className="absolute inset-0 animate-spin rounded-full border-[3px] border-primary/20 border-t-primary" />
-        <div className="absolute inset-2 rounded-md bg-primary/20" />
-      </div>
-      <p className="text-sm font-medium text-muted-foreground">Loading…</p>
-    </div>
-  );
+  return <LoadingScreen lines={3} />;
 }
 
 /** Cross-fades between routes so navigation feels continuous, not a hard cut. */

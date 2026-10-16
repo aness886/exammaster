@@ -1,11 +1,12 @@
 import { useQuery } from "convex/react";
 import { Link } from "react-router";
-import { BarChart3 } from "lucide-react";
+import { ChartNoAxesCombined } from "lucide-react";
 import { api } from "@/convex/_generated/api";
 import { AppShell, PageTitle } from "@/components/AppShell";
 import { StudentStatsView } from "@/components/StatsPanels";
 import { Button } from "@/components/ui/button";
-import { EmptyState } from "@/components/Illustrations";
+import { Skeleton } from "@/components/ui/skeleton";
+import { EmptyState, EmptyShelfArt } from "@/components/Illustrations";
 import { useI18n } from "@/i18n/i18n";
 
 /**
@@ -23,15 +24,24 @@ export default function Stats() {
       crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: t.myStats }]}
     >
       <PageTitle
-        icon={<BarChart3 className="size-5" />}
+        icon={<ChartNoAxesCombined className="size-5" />}
         title={t.myStats}
         subtitle={t.myStatsBody}
       />
 
       {stats === undefined ? (
-        <p className="py-16 text-center text-sm text-muted-foreground">{t.loading}</p>
+        <div className="space-y-3">
+          <div className="grid gap-3 sm:grid-cols-4">
+            <Skeleton className="h-24 w-full" />
+            <Skeleton className="h-24 w-full" />
+            <Skeleton className="h-24 w-full" />
+            <Skeleton className="h-24 w-full" />
+          </div>
+          <Skeleton className="h-64 w-full" />
+        </div>
       ) : stats === null ? (
         <EmptyState
+          art={<EmptyShelfArt className="w-full" />}
           title={t.myStats}
           body={t.myStatsBody}
           action={

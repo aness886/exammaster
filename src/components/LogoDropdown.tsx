@@ -10,11 +10,13 @@ import {
 } from "@/components/ui/dropdown-menu";
 import logo from "@/assets/brand-mark.svg";
 import { useAuth } from "@/hooks/use-auth";
+import { useI18n } from "@/i18n/i18n";
 import { Home, LogOut } from "lucide-react";
 import { useNavigate } from "react-router";
 
 export function LogoDropdown() {
   const { isAuthenticated, signOut } = useAuth();
+  const { t } = useI18n();
   const navigate = useNavigate();
 
   const handleSignOut = async () => {
@@ -33,7 +35,7 @@ export function LogoDropdown() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="h-10 w-10">
+        <Button variant="ghost" size="icon" className="h-10 w-10" aria-label={t.appName}>
           <img
             src={logo}
             alt="Logo"
