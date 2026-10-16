@@ -33,6 +33,7 @@ const Missed = lazy(() => import("./pages/Missed.tsx"));
 const SearchPage = lazy(() => import("./pages/Search.tsx"));
 const Concours = lazy(() => import("./pages/Concours.tsx"));
 const Admin = lazy(() => import("./pages/Admin.tsx"));
+const Landing = lazy(() => import("./pages/Landing.tsx"));
 const Stats = lazy(() => import("./pages/Stats.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 
@@ -41,12 +42,13 @@ function RouteLoading() {
   return <LoadingScreen lines={3} />;
 }
 
-// No marketing landing: root sends signed-in users to the dashboard and
-// everyone else straight to auth.
+// Root shows the marketing landing to visitors and sends signed-in users
+// straight to the dashboard.
 function RootRoute() {
   const { isAuthenticated, isLoading } = useAuth();
   if (isLoading) return <LoadingScreen lines={3} />;
-  return <Navigate to={isAuthenticated ? "/dashboard" : "/auth"} replace />;
+  if (isAuthenticated) return <Navigate to="/dashboard" replace />;
+  return <Landing />;
 }
 
 /** Cross-fades between routes so navigation feels continuous, not a hard cut. */

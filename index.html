@@ -107,53 +107,23 @@
   }
   </script>
 
-  <!-- Minimal styling for the pre-rendered copy below. React replaces #root on
-       boot, so these rules only apply for crawlers and the first paint. -->
+  <!-- Minimal styling for the boot shell below. React replaces #root on
+       boot, so these rules only apply for the first paint. -->
   <style>
-    .pr {
-      max-width: 46rem;
-      margin: 0 auto;
-      padding: 4rem 1.5rem 3rem;
+    .boot {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-      color: #141c3f;
-      line-height: 1.6;
-    }
-    .pr-badge {
-      display: inline-block;
-      background: #E3E9FF;
-      color: #1E2A5A;
-      border-radius: 999px;
-      padding: 0.3rem 0.9rem;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-    .pr h1 {
-      font-size: clamp(1.9rem, 5vw, 2.75rem);
-      line-height: 1.15;
-      margin: 1.25rem 0 0.75rem;
       font-weight: 800;
+      font-size: 1.25rem;
       letter-spacing: -0.02em;
+      color: #141c3f;
+      background: #f4f6ff;
     }
-    .pr p.lead { font-size: 1.05rem; color: #44508a; }
-    .pr ul { padding-left: 1.1rem; color: #2c3766; }
-    .pr li { margin: 0.35rem 0; }
-    .pr-cta { margin: 1.75rem 0; display: flex; gap: 0.75rem; flex-wrap: wrap; }
-    .pr-cta a {
-      display: inline-block;
-      border-radius: 0.75rem;
-      padding: 0.7rem 1.25rem;
-      font-weight: 700;
-      text-decoration: none;
-      background: #1E2A5A; color: #fff;
-    }
-    .pr-cta a.alt { background: #E8EDFF; color: #1E2A5A; }
-    .pr small { color: #64748b; }
     @media (prefers-color-scheme: dark) {
-      .pr { color: #e8ebfb; }
-      .pr p.lead, .pr li { color: #a9b4dd; }
-      .pr-badge { background: #1a2450; color: #cfd9ff; }
-      .pr-cta a.alt { background: #1a2450; color: #cfd9ff; }
-      .pr small { color: #93a0cf; }
+      .boot { color: #e8ebfb; background: #0a0e24; }
     }
   </style>
 
@@ -183,30 +153,9 @@
     })();
   </script>
   <div id="root">
-    <!-- Server-side copy so search engines and link scrapers see real content
-         instead of an empty shell. React replaces it as soon as it mounts. -->
-    <div class="pr">
-      <span class="pr-badge">For pharmacy university students</span>
-      <h1>QuizPharm — Timed MCQ Exam Simulator for Pharmacy Students</h1>
-      <p class="lead">
-        Practise pharmacy MCQs under real exam conditions: timed concours papers with
-        per-section timers, instant-feedback practice mode, flashcards built from your
-        weakest questions, bookmarks and progress analytics. English, French and
-        Arabic — one semester pass for 350&nbsp;DZD.
-      </p>
-      <ul>
-        <li>Timed exam mode with per-section countdowns and strict marking</li>
-        <li>Practice mode with instant feedback and explanations after each question</li>
-        <li>Flashcards from the questions you get wrong most</li>
-        <li>Progress analytics: score trends, accuracy by paper and by topic</li>
-        <li>Import your own QCMs from PDF, Word, HTML, CSV or Excel</li>
-      </ul>
-      <div class="pr-cta">
-        <a href="/auth">Get started</a>
-        <a class="alt" href="/pricing">Get the semester pass — 350 DZD</a>
-      </div>
-      <small>QuizPharm · MCQ exam practice for pharmacy students in Algeria.</small>
-    </div>
+    <!-- Neutral boot shell: React replaces it as soon as it mounts. Kept
+         content-free so no page ever flashes before the app takes over. -->
+    <div class="boot" aria-hidden="true"><span>QuizPharm</span></div>
   </div>
   <script type="module" src="/src/main.tsx"></script>
 </body>
