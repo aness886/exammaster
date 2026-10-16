@@ -7,6 +7,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { LoadingScreen } from "@/components/LoadingScreen";
 import { useAuth } from "@/hooks/use-auth";
 import { Loader2, Lock } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -55,11 +56,7 @@ export function RequireAuth({
 
   if (isLoading) {
     if (!stuck) {
-      return (
-        <main className="flex min-h-screen items-center justify-center bg-background">
-          <Loader2 className="size-6 animate-spin text-muted-foreground" />
-        </main>
-      );
+      return <LoadingScreen />;
     }
     return (
       <main className="flex min-h-screen items-center justify-center bg-background p-6">
