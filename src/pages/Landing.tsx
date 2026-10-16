@@ -24,6 +24,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { Button } from "@/components/ui/button";
 import { HeroArt } from "@/components/Illustrations";
+import { LoadingScreen } from "@/components/LoadingScreen";
 import { useAuth } from "@/hooks/use-auth";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -216,8 +217,17 @@ export default function Landing() {
   const [scrolled, setScrolled] = useState(false);
 
   // Signed-in visitors skip the marketing page and land on their dashboard.
+  // The choice is remembered for the tab session so a refresh shows a loader
+  // (never the landing) while the stored session restores.
+  const [skipLanding] = useState(() => sessionStorage.getItem("qp-home") === "dash");
   useEffect(() => {
-    if (!authLoading && isAuthenticated) navigate("/dashboard", { replace: true });
+    if (authLoading) return;
+    if (isAuthenticated) {
+      sessionStorage.setItem("qp-home", "dash");
+      navigate("/dashboard", { replace: true });
+    } else {
+      sessionStorage.removeItem("qp-home");
+    }
   }, [authLoading, isAuthenticated, navigate]);
 
   useEffect(() => {
@@ -249,6 +259,10 @@ export default function Landing() {
     { icon: CreditCard, title: t.howStep2Title, body: t.howStep2Body },
     { icon: ClipboardCheck, title: t.howStep3Title, body: t.howStep3Body },
   ];
+
+  if ((authLoading && skipLanding) || (!authLoading && isAuthenticated)) {
+    return <LoadingScreen label={t.loading} />;
+  }
 
   return (
     <MotionConfig reducedMotion="user">
