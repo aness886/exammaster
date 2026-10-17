@@ -1,0 +1,396 @@
+{
+  "module": "Pharmacognosie",
+  "lecture": "Drogues à protides (S1 - Cours 3)",
+  "questions": [
+    {
+      "type": "multi",
+      "prompt": "À propos de l'introduction sur les protides, quelles sont les réponses justes ?",
+      "options": [
+        "Ce sont les molécules organiques les plus abondantes dans les cellules, et c'est par elles que l'information génétique s'exprime",
+        "Leur nom dérive du grec protos signifiant 'premier', reflet de leur importance centrale dans les processus physiologiques",
+        "Les acides aminés servent de précurseurs à de nombreux composés biologiquement actifs appartenant aux métabolites secondaires : amines, glucosinolates, bétalaïnes et même alcaloïdes",
+        "Les composés phénylpropaniques proviennent des acides aminés après désamination",
+        "Ce sont des métabolites tertiaires dépourvus d'azote"
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Les protéines sont les molécules organiques les plus abondantes des cellules et c'est par elles que s'exprime l'information génétique (protos = 'premier'). Les acides aminés servent de précurseurs aux amines, glucosinolates, bétalaïnes et alcaloïdes (métabolites secondaires), et, après désamination, aux composés phénylpropaniques."
+    },
+    {
+      "type": "single",
+      "prompt": "En termes quantitatifs, que représentent les protéines pour les organismes vivants ?",
+      "options": [
+        "Moins de 10 % du poids sec",
+        "Environ 25 % du poids sec",
+        "Souvent plus de 50 % du poids sec des organismes vivants",
+        "Environ 80 % du poids humide des feuilles",
+        "Un pourcentage négligeable, non mesurable"
+      ],
+      "correctIndexes": [2],
+      "explanation": "Les protéines représentent souvent plus de 50 % du poids sec des organismes vivants."
+    },
+    {
+      "type": "multi",
+      "prompt": "Considérant les protides, les peptides et la structure primaire, quelles propositions sont exactes ?",
+      "options": [
+        "Un peptide est un polymère d'acides aminés reliés entre eux par des ponts disulfures",
+        "Les protides constituent un groupe important de substances azotées, comprenant les acides aminés naturels et les composés qui, par hydrolyse, donnent totalement ou partiellement des acides aminés",
+        "Un acide aminé renferme un groupe carboxylique (-COOH) et un groupe aminé (-NH2) attachés au carbone appelé par convention carbone alpha, avec un radical R variable",
+        "Les peptides sont des polymères d'acides aminés reliés entre eux par des liaisons peptidiques entre le carboxyle d'une molécule d'aminoacide et le groupement aminé d'une autre",
+        "La structure primaire correspond à la séquence linéaire d'acides aminés, et une mutation à ce niveau peut altérer la fonction de la protéine"
+      ],
+      "correctIndexes": [1, 2, 3, 4],
+      "explanation": "Les protides incluent les acides aminés naturels et les composés libérant des acides aminés par hydrolyse ; l'acide aminé porte -COOH, -NH2 et un radical R sur le carbone alpha. Les peptides, polymères d'acides aminés par liaisons peptidiques, constituent les protéines dont la structure primaire (séquence linéaire) peut être altérée par une mutation."
+    },
+    {
+      "type": "multi",
+      "prompt": "Au regard de la classification des protéines, qu'est-ce qui distingue holoprotéines et hétéroprotéines ?",
+      "options": [
+        "Les holoprotéines donnent uniquement des acides aminés par hydrolyse (ex. : zéine du maïs, phaséoline des Fabaceae)",
+        "Les hétéroprotéines sont constituées d'acides aminés et d'un groupement variable appelé groupement prosthétique",
+        "Les chromoprotéines, nucléoprotéines et lipoprotéines sont des exemples d'hétéroprotéines",
+        "Les holoprotéines renferment obligatoirement une partie non glucidique pour exercer leur activité",
+        "La zéine du maïs est l'exemple canonique d'une chromoprotéine"
+      ],
+      "correctIndexes": [0, 1, 2],
+      "explanation": "Les holoprotéines (zéine du maïs, phaséoline des Fabaceae) ne donnent que des acides aminés par hydrolyse, tandis que les hétéroprotéines associent des acides aminés à un groupement prosthétique (chromoprotéines, nucléoprotéines, lipoprotéines)."
+    },
+    {
+      "type": "single",
+      "prompt": "Une protéine formée de plusieurs sous-unités : comment se définit sa structure quaternaire ?",
+      "options": [
+        "La séquence linéaire d'acides aminés constituant la protéine",
+        "Le repliement local en hélice alpha et en feuillet bêta",
+        "Des ponts disulfures établis entre cystéines voisines",
+        "La réplication fidèle du gène codant la protéine",
+        "L'organisation tridimensionnelle d'un agrégat protéique de plusieurs chaînes polypeptidiques (sous-unités) associées entre elles par des interactions non covalentes"
+      ],
+      "correctIndexes": [4],
+      "explanation": "La structure quaternaire est l'organisation tridimensionnelle d'un agrégat de plusieurs chaînes polypeptidiques (sous-unités) associées par des interactions non covalentes (liaisons hydrogène, forces hydrophobes, interactions ioniques) ; ces sous-unités souvent homologues ou identiques deux à deux forment des dimères, trimères ou tétramères."
+    },
+    {
+      "type": "multi",
+      "prompt": "De quoi dépend le repliement tridimensionnel global de la chaîne polypeptidique (structure tertiaire) ?",
+      "options": [
+        "Il est stabilisé par des interactions variées entre les chaînes latérales des acides aminés",
+        "On y retrouve des liaisons hydrogène, des interactions hydrophobes, des ponts disulfures (covalents) et des forces électrostatiques",
+        "La forme tridimensionnelle d'une protéine est cruciale pour sa fonction biologique",
+        "Elle permet à la protéine de se lier à d'autres molécules spécifiques",
+        "Il ne dépend que du squelette principal, sans aucune intervention des chaînes latérales"
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "La structure tertiaire est le repliement tridimensionnel global de la chaîne, stabilisé par liaisons hydrogène, interactions hydrophobes, ponts disulfures covalents et forces électrostatiques entre chaînes latérales ; cette forme est cruciale pour la fonction biologique et la liaison à d'autres molécules spécifiques."
+    },
+    {
+      "type": "multi",
+      "prompt": "En biosynthèse, qu'est-ce que la transamination ?",
+      "options": [
+        "C'est un transfert d'un groupe amine d'un acide aminé à un alpha-cétoacide",
+        "Elle est catalysée par des aminotransférases spécifiques",
+        "Elle se déroule sans intervention d'aucune enzyme",
+        "Le glutamate, qui joue un rôle central, transfère son groupe amine à un alpha-cétoacide tel que l'alpha-cétoglutarate, le pyruvate ou l'oxaloacétate",
+        "Ce processus permet la biosynthèse des acides aminés à partir de précurseurs simples et est commun à tous les organismes vivants"
+      ],
+      "correctIndexes": [0, 1, 3, 4],
+      "explanation": "La transamination transfère un groupe amine d'un acide aminé à un alpha-cétoacide (alpha-cétoglutarate, pyruvate, oxaloacétate) sous l'action d'aminotransférases spécifiques, avec le glutamate comme acteur central. Elle assure la biosynthèse des acides aminés à partir de précurseurs simples chez tous les organismes vivants."
+    },
+    {
+      "type": "single",
+      "prompt": "Que catalyse la glutamate-oxaloacétate aminotransférase (GOT) ?",
+      "options": [
+        "La conversion du pyruvate en glutamine",
+        "La formation d'aspartate à partir d'oxaloacétate et de glutamate",
+        "Le transfert du groupe amine vers l'alpha-cétoglutarate seul",
+        "L'hydrolyse de l'asparagine en acide aspartique",
+        "La désamination oxydative du glutamate par l'oxygène"
+      ],
+      "correctIndexes": [1],
+      "explanation": "La glutamate-oxaloacétate aminotransférase (GOT) catalyse la formation d'aspartate à partir d'oxaloacétate et de glutamate."
+    },
+    {
+      "type": "multi",
+      "prompt": "Quelles propositions décrivent la solubilité et la charge électrique des protéines ?",
+      "options": [
+        "La solubilité dépend de la nature des chaînes latérales des acides aminés : les hydrophiles (asparagine, sérine) la favorisent, tandis que les hydrophobes (leucine, phénylalanine) tendent à rendre la protéine insoluble",
+        "La protéine peut devenir insoluble à l'intérieur des membranes ou dans des environnements aqueux lorsqu'elle est riche en acides aminés hydrophobes",
+        "La combinaison des acides aminés impliqués - hydrophobes ou hydrophiles, aromatiques ou aliphatiques, amidés, hydroxylés, soufrés, dibasiques ou diacides - détermine ces propriétés",
+        "Quel que soit le pH, la charge nette de la protéine reste rigoureusement constante",
+        "Les acides aminés dibasiques (lysine, arginine) portent une charge positive et les diacides (acide glutamique, acide aspartique) une charge négative"
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "La solubilité dépend des chaînes latérales : hydrophiles (asparagine, sérine) solubilisantes, hydrophobes (leucine, phénylalanine) insolubilisantes, surtout dans les membranes et environnements aqueux. Les dibasiques (lysine, arginine) chargent positivement, les diacides (acide glutamique, acide aspartique) négativement, et ces acides aminés déterminent la charge nette à différents pH."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la structure secondaire, quelles affirmations sont exactes ?",
+      "options": [
+        "Elle fait référence à des motifs locaux réguliers qui se forment par des interactions de liaisons hydrogène entre les atomes du squelette principal de la chaîne polypeptidique",
+        "L'hélice alpha est une spirale stabilisée par des liaisons hydrogène",
+        "Le feuillet bêta consiste en des segments de la chaîne polypeptidique qui se replient en feuillets, également stabilisés par des liaisons hydrogène",
+        "L'hélice alpha et le feuillet bêta sont les deux structures secondaires les plus courantes",
+        "Elle repose sur les ponts disulfures et les interactions ioniques entre sous-unités"
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "La structure secondaire regroupe des motifs locaux réguliers formés par des liaisons hydrogène du squelette principal ; l'hélice alpha (spirale) et le feuillet bêta (segments repliés en feuillets) en sont les deux formes les plus courantes. Ponts disulfures et interactions entre sous-unités relèvent des structures tertiaire et quaternaire."
+    },
+    {
+      "type": "single",
+      "prompt": "À quelle longueur d'onde, en UV, absorbent les acides aminés aromatiques d'une protéine ?",
+      "options": [
+        "195 nm",
+        "260 nm",
+        "275 nm",
+        "280 nm",
+        "300 nm"
+      ],
+      "correctIndexes": [3],
+      "explanation": "Les acides aminés aromatiques (tryptophane, tyrosine, phénylalanine) absorbent la lumière UV à 280 nm, et leur présence influence le comportement optique de la protéine."
+    },
+    {
+      "type": "multi",
+      "prompt": "Faits marquants des réactions de Biuret et de la ninhydrine, quelles affirmations sont justes ?",
+      "options": [
+        "La réaction de Biuret n'exige qu'une seule liaison peptidique",
+        "La réaction de Biuret s'applique au moins deux liaisons peptidiques, sur une solution protéique en milieu alcalin en présence de Cu2+, avec coloration allant du rouge au violet",
+        "La réaction à la ninhydrine concerne les groupes -NH2 et -COOH libres, à l'exception de la proline et de l'hydroxyproline",
+        "La ninhydrine se mène avec une solution protéique + ninhydrine, BM bouillant (1 min), et provoque une coloration allant du bleu au rouge violacé",
+        "Ces deux réactions se distinguent par leurs groupes responsables : liaisons peptidiques pour le Biuret, groupes -NH2 et -COOH libres pour la ninhydrine"
+      ],
+      "correctIndexes": [1, 2, 3, 4],
+      "explanation": "Biuret : au moins deux liaisons peptidiques, solution protéique alcaline + Cu2+ (coloration rouge → violet). Ninhydrine : groupes -NH2 et -COOH libres (sauf proline et hydroxyproline), bain-marie bouillant 1 min (coloration bleu → rouge violacé)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Quelles propriétés caractérisent les réactions xanthoprotéique et de Million ?",
+      "options": [
+        "La réaction xanthoprotéique porte sur les acides aminés avec noyau aromatique, avec une solution protéique + acide nitrique concentré au point d'ébullition (1-2 min) et donne une coloration jaune",
+        "La réaction de Million met en jeu deux groupes aminés libres de la protéine",
+        "La réaction xanthoprotéique aboutit à un précipité noir de sulfure de plomb",
+        "La réaction de Million se pratique avec de l'acide nitrique concentré à froid",
+        "La réaction de Million porte sur la tyrosine (-OH en para/diortho dans un noyau benzénique), avec nitrate mercurique et mercureux en milieu acide nitreux à chaud, formant un coagulat rouge brique"
+      ],
+      "correctIndexes": [0, 4],
+      "explanation": "Xanthoprotéique : acides aminés à noyau aromatique + acide nitrique concentré au point d'ébullition (1-2 min) → coloration jaune. Million : tyrosine (-OH en para/diortho) avec nitrates mercurique et mercureux en milieu acide nitreux à chaud → coagulat rouge brique."
+    },
+    {
+      "type": "single",
+      "prompt": "La réaction du soufre s'applique à la méthionine, la cystéine et la cystine, et aboutit (soude concentrée + acétate neutre de plomb) à :",
+      "options": [
+        "Un précipité noir de sulfure de plomb",
+        "Une coloration allant du rouge au violet",
+        "Un coagulat rouge brique",
+        "Une coloration jaune",
+        "Une coloration bleu à rouge violacé"
+      ],
+      "correctIndexes": [0],
+      "explanation": "La réaction du soufre (méthionine, cystéine, cystine) : solution protéique + soude concentrée + acétate neutre de plomb → précipité noir de sulfure de plomb."
+    },
+    {
+      "type": "multi",
+      "prompt": "Quels sont les emplois et propriétés physiologiques cités pour les protides ?",
+      "options": [
+        "Les produits à base de soja (tofu, tempeh, substituts de viande) constituent une source principale de protéines dans l'alimentation humaine et animale",
+        "Certaines drogues à protides ont des emplois thérapeutiques et diététiques : levure de bière, fenugrec",
+        "Les protéines alimentaires visent à remédier à la pénurie de protéines animales, aux régimes végétariens et aux allergies aux protéines animales",
+        "Les protéines édulcorantes sont utilisées dans des produits alimentaires à faible teneur en calories",
+        "Aucune toxicité n'est rapportée pour les protides, totalement inoffensifs"
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Le cours cite : soja (tofu, tempeh, substituts de viande) comme source principale de protéines ; levure de bière et fenugrec en thérapeutique et diététique ; apport protéique face à la pénurie de protéines animales, régimes végétariens et allergies aux protéines animales ; protéines édulcorantes à faible teneur calorique ; et une toxicité liée à certains protides (toxalbumines du Ricin)."
+    },
+    {
+      "type": "multi",
+      "prompt": "À propos des hétérosides cyanogénétiques, quelles sont les réponses justes ?",
+      "options": [
+        "Ce sont des dérivés des acides aminés présents dans le règne végétal principalement sous forme de 2-hydroxynitriles, fréquents chez les Rosaceae, Fabaceae, Poaceae, Araceae, Euphorbiaceae et Passifloraceae",
+        "Ils peuvent être présents dans tous les organes des plantes mais sont particulièrement concentrés dans les jeunes organes",
+        "Le sucre est presque toujours du β-D-glucose (c'est le cas du prunasoside), mais d'autres sucres comme le gentiobiose peuvent être présents (amygdaloside)",
+        "Le sucre lié à l'aglycone est quasi exclusivement du fructose",
+        "Ils libèrent de l'acide cyanhydrique par hydrolyse enzymatique (β-glucosidases) après une rupture tissulaire (broyage, mastication) ou par hydrolyse chimique en milieu acide faible et à chaud"
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "Hétérosides de nitrile alcool (2-hydroxynitriles) fréquents chez Rosaceae, Fabaceae, Poaceae, Araceae, Euphorbiaceae et Passifloraceae, concentrés dans les jeunes organes. Sucre : β-D-glucose (prunasoside) ou gentiobiose (amygdaloside) ; l'HCN est libéré par les β-glucosidases après rupture tissulaire, ou en milieu acide faible et à chaud."
+    },
+    {
+      "type": "single",
+      "prompt": "Dans les feuilles fraîches du laurier-cerise (Prunus laurocerasus, Rosaceae), la teneur en prunasoside atteint :",
+      "options": [
+        "0,012 à 0,018 g pour 100 g",
+        "0,5 à 1 g pour 100 g",
+        "0,12 à 0,18 g pour 100 g",
+        "1 à 2 g pour 100 g",
+        "5 à 10 g pour 100 g"
+      ],
+      "correctIndexes": [2],
+      "explanation": "Le laurier-cerise (Prunus laurocerasus, Rosaceae) renferme du prunasoside à la concentration de 0,12 à 0,18 g pour 100 g de feuilles fraîches."
+    },
+    {
+      "type": "single",
+      "prompt": "Comment évolue l'effet physiologique de l'acide cyanhydrique selon la dose ?",
+      "options": [
+        "Il reste dépourvu d'effet quelle que soit la dose",
+        "À faible dose il déclenche un coma profond, à forte dose il est antitussif",
+        "À toute dose il provoque des convulsions isolées",
+        "À forte dose il agit exclusivement comme stimulant respiratoire",
+        "À faible dose, l'HCN agit comme stimulant respiratoire ; à forte dose il devient extrêmement toxique (modification du rythme respiratoire, céphalées, vertiges, troubles de la conscience, coma profond, dépression respiratoire potentiellement fatale)"
+      ],
+      "correctIndexes": [4],
+      "explanation": "Les propriétés physiologiques de l'HCN varient selon la dose : stimulant respiratoire à faible dose, extrêmement toxique à forte dose, avec modification du rythme respiratoire, céphalées, vertiges, troubles de la conscience, coma profond et dépression respiratoire potentiellement fatale."
+    },
+    {
+      "type": "multi",
+      "prompt": "Quant à l'abricotier (Prunus armeniaca, Rosaceae), quels éclaircissements fournit le cours ?",
+      "options": [
+        "Arbre robuste à feuilles caduques, originaire de Chine et du Japon, aujourd'hui cultivé en Asie, en Afrique du Nord et en Californie ; le fruit est une drupe jaune-orangé",
+        "Les parties utilisées sont le fruit, les graines et l'écorce ; l'écorce est riche en tanins astringents",
+        "Les graines renferment surtout des flavonoïdes (phytoestrogènes) et sont dépourvues de toute toxicité",
+        "Les graines contiennent jusqu'à 8 % d'amygdaline, glucoside cyanogénétique libérant de l'acide cyanhydrique (prussique) ; leur consommation est fortement déconseillée même à faibles doses",
+        "En médecine traditionnelle chinoise, les graines sont utilisées à faibles doses contre la toux, l'asthme, l'excès de mucus et la constipation ; le Laetrile (amygdaline) est un extrait anticancéreux controversé et l'huile grasse des graines, proche de celle de l'amandier, sert en cosmétique"
+      ],
+      "correctIndexes": [0, 1, 3, 4],
+      "explanation": "Abricotier d'origine chinoise et japonaise (Asie, Afrique du Nord, Californie) ; parties utilisées : fruit, graines, écorce riche en tanins astringents. Les graines contiennent jusqu'à 8 % d'amygdaline et libèrent donc de l'HCN : hautement toxiques même à faible dose, mais utilisées à microdoses en médecine traditionnelle chinoise (toux, asthme, mucus, constipation) ; le Laetrile est controversé et l'huile grasse, proche de celle de l'amandier, est hydratante et apaisante en cosmétique."
+    },
+    {
+      "type": "single",
+      "prompt": "Que se passe-t-il lors de l'hydrolyse des glucosinolates en présence de myrosinase ?",
+      "options": [
+        "La génine stable est directement éliminée sans réarrangement",
+        "Après la rupture tissulaire, l'enzyme myrosinase libère une génine instable qui se réarrange en isothiocyanates en milieu neutre",
+        "La myrosinase transforme le glucose en acide sinapique",
+        "Il se forme exclusivement du sulfure de mercure",
+        "Les isothiocyanates se transforment en amygdaline"
+      ],
+      "correctIndexes": [1],
+      "explanation": "L'hydrolyse des glucosinolates après la rupture tissulaire, grâce à la myrosinase, libère une génine instable qui se réarrange en isothiocyanates en milieu neutre ; ceux-ci participent aux effets anticancéreux et à l'odeur caractéristique."
+    },
+    {
+      "type": "multi",
+      "prompt": "La moutarde noire (Brassica nigra L Koch, Brassicaceae) : quelles propositions reflètent fidèlement le cours ?",
+      "options": [
+        "Les graines, petites (1-2 mm de diamètre), sont brillantes et de couleur noire avec un reflet rouge, d'odeur piquante et de saveur amère",
+        "On y trouve la sinapine (alcaloïde), l'acide sinapique (acide phénolique) et la myrosine, une enzyme qui intervient dans la dégradation des glucosides",
+        "La sinigrine, glucosinolate, libère après dégradation par la myrosine en présence d'eau froide l'isosulfocyanate d'allyle (essence de moutarde), du glucose et du sulfate de potasse, avec de petites quantités de cyanure d'allyle et de sulfure de carbone",
+        "Le sinigrine, principal composé actif, possède des propriétés rubéfiantes et révulsives ; la moutarde stimule l'appétit à faible dose et sert en cataplasmes révulsifs (bronchite, douleurs rhumatismales, affections grippales)",
+        "La sinigrine réagit avec la liqueur de Fehling et sert d'édulcorant intense dans les sirops"
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Les graines de moutarde noire (1-2 mm, noires à reflet rouge, piquantes et amères) renferment sinapine (alcaloïde), acide sinapique (phénolique), myrosine (enzyme) et sinigrine, qui à froid donne l'isosulfocyanate d'allyle, glucose et sulfate de potasse (plus cyanure d'allyle et sulfure de carbone en traces). Rubéfiante et révulsive en cataplasme (bronchite, rhumatismes, grippes), la moutarde stimule aussi l'appétit à faible dose."
+    },
+    {
+      "type": "multi",
+      "prompt": "Pour quelles raisons l'ail (Allium sativum L, Liliaceae ou Alliaceae) est-il recommandé ?",
+      "options": [
+        "On l'utilise surtout comme colorant rouge alimentaire (additif E162)",
+        "Le bulbe contient des fructanes, polysaccharides aux propriétés prébiotiques, et des saponosides aux effets anti-inflammatoires et antioxydants",
+        "L'alliine - sulfoxyde de S-allyl-L-(+)-cystéine, constituant principal de l'ail frais non contusé - se transforme en allicine lors de la rupture des cellules végétales (écrasement, mastication)",
+        "L'allicine est responsable des propriétés antiseptiques et antibactériennes de l'ail",
+        "En usage interne : antiseptique, vermifuge, antidiabétique, antispasmodique, hypotenseur, tonique et anti-asthénique ; en usage externe : antiseptique local et coricide (élimination des poux et parasites cutanés)"
+      ],
+      "correctIndexes": [1, 2, 3, 4],
+      "explanation": "Le bulbe d'ail contient des fructanes prébiotiques et des saponosides anti-inflammatoires/antioxydants ; l'alliine (sulfoxyde de S-allyl-L-(+)-cystéine) devient allicine à la rupture cellulaire, responsable des actions antiseptique et antibactérienne. Interne : antiseptique, vermifuge, antidiabétique, antispasmodique, hypotenseur, tonique ; externe : antiseptique et coricide."
+    },
+    {
+      "type": "single",
+      "prompt": "Que sont les bétalaïnes ?",
+      "options": [
+        "Des protéines de réserve des graines de légumineuses",
+        "Des alcaloïdes tropaniques des Solanacées",
+        "Des enzymes de fermentation de la bière",
+        "Des pigments végétaux caractéristiques de certaines plantes et champignons (Amanite tue-mouches, Amanite César), qui remplacent les anthocyanosides dans les fleurs, feuilles et fruits ; le rouge betterave (E162) en est un colorant alimentaire",
+        "Des tanins condensés de l'écorce de l'abricotier"
+      ],
+      "correctIndexes": [3],
+      "explanation": "Les bétalaïnes sont des pigments végétaux caractéristiques de certaines plantes et champignons (Amanite tue-mouches, Amanite César) ; elles remplacent les anthocyanosides dans les fleurs, feuilles et fruits, et le rouge betterave (E162, colorant alimentaire) provient des racines de betterave."
+    },
+    {
+      "type": "multi",
+      "prompt": "Dans les semences, quelles caractéristiques distinguent les protéines de réserve ?",
+      "options": [
+        "Elles servent de source d'acides aminés lors de la germination",
+        "Chez les dicotylédones, ce sont principalement des globulines - viciline, glycinine et phaséoline des légumineuses (fève, haricot, pois, soja), ainsi qu'arachine et conarachine dans les graines d'arachide",
+        "Chez les monocotylédones, elles sont surtout des prolamines et glutélines, comme la gliadine du blé (Poaceae), qui contribuent à la structure et à la texture des produits céréaliers (pain, pâtes)",
+        "Les monocotylédones n'accumulent aucune protéine de réserve",
+        "Elles représentent une source majeure de protéines dans l'alimentation humaine et animale, notamment dans les produits à base de soja (tofu, tempeh, substituts de viande)"
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "Protéines de réserve des graines = source d'acides aminés lors de la germination : globulines (viciline, glycinine, phaséoline ; arachine, conarachine de l'arachide) chez les dicotylédones, prolamines et glutélines (gliadine du blé, Poaceae) chez les monocotylédones. Source majeure de protéines alimentaires, notamment via le soja."
+    },
+    {
+      "type": "multi",
+      "prompt": "Quelles protéines végétales sont utilisées comme édulcorantes ?",
+      "options": [
+        "La thaumatine, extraite de Thaumatococcus daniellii (Marantaceae), édulcorante 2000 à 3000 fois plus sucrée que le sucre, commercialisée sous le nom TALIN et inscrite à la liste des additifs alimentaires autorisés de l'UE (E957)",
+        "La moneline, extraite de Dioscoreophyllum volkensii (Menispermaceae), possède un pouvoir sucrant similaire à celui de la thaumatine",
+        "La miraculine, protéine du Synsepalum dulcificum (Sapotaceae), modifie la perception du goût en rendant les aliments acides sucrés",
+        "Ces protéines édulcorantes servent dans des produits alimentaires à faible teneur en calories",
+        "La thaumatine provient des graines de soja et remplace l'aspartame sur la pharmacopée européenne"
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Thaumatine (Thaumatococcus daniellii, Marantaceae) : 2000-3000 fois plus sucrée que le sucre, TALIN, E957 ; moneline (Dioscoreophyllum volkensii, Menispermaceae) : pouvoir sucrant similaire ; miraculine (Synsepalum dulcificum, Sapotaceae) : rend les aliments acides sucrés. Toutes s'emploient dans des produits alimentaires à faible teneur en calories."
+    },
+    {
+      "type": "single",
+      "prompt": "Très toxique et antitumorale, quelle lectine bloque la synthèse protéique en inactivant la sous-unité 28S ?",
+      "options": [
+        "L'arbrine des graines d'Abrus precatorius (Fabaceae), qui provoque une gastroentérite sévère, une confusion et un coma convulsif",
+        "La ricine, lectine très toxique des graines de ricin (Ricinus communis, Euphorbiaceae)",
+        "La viscumine du gui (Viscum album, Viscaceae)",
+        "La trichosantine du melon amer (Trichosantes kirilowi, Cucurbitaceae), utilisée pour ses propriétés antivirales mais abortive à grande quantité",
+        "Les luffaculine et luffine des graines de luffa, abortives et inhibitrices de la réplication du VIH in vitro"
+      ],
+      "correctIndexes": [1],
+      "explanation": "La ricine, très toxique et antitumorale, des graines de ricin (Ricinus communis, Euphorbiaceae) bloque la synthèse protéique en inactivant la sous-unité 28S. Arbrine : gastroentérite sévère, confusion, coma convulsif ; viscumine (gui) : même blocage de la 28S ; trichosantine : antivirale (VIH in vitro) mais abortive ; luffaculine/luffine : abortives et anti-VIH."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les enzymes d'origine végétale - papaïne et bromélaïne -, quelles sont les réponses justes ?",
+      "options": [
+        "La papaïne est extraite de la papaye (Carica papaya, Caricaceae) : l'incision du fruit peu avant la maturité donne le suc de papayer",
+        "La papaïne sert au traitement symptomatique des troubles dyspeptiques et à la cicatrisation des lésions muqueuses en association aux antibiotiques",
+        "La papaïne formule aussi des liquides de nettoyage des lentilles, et les enzymes végétales sont utilisées dans la transformation alimentaire et la digestion",
+        "La bromélaïne, extraite du melon non amer, est le seul anticoagulant oral disponible",
+        "La bromélaïine est extraite de l'ananas (Ananas comosus, Bromeliaceae) et est anti-inflammatoire, anti-agrégant plaquettaire et fibrinolytique"
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "Papaïne (Carica papaya, Caricaceae), du suc obtenu en incisant le fruit peu avant maturité : dyspepsies, cicatrisation des lésions muqueuses avec antibiotiques, liquides de nettoyage des lentilles. Bromélaïne (Ananas comosus, Bromeliaceae) : anti-inflammatoire, anti-agrégant plaquettaire, fibrinolytique ; les enzymes végétales s'emploient aussi en transformation alimentaire et digestion."
+    },
+    {
+      "type": "single",
+      "prompt": "Sur la levure de bière (Saccharomyces cerevisiae), la teneur en protéines relevée dans la composition chimique atteint :",
+      "options": [
+        "2 à 10 µm, comme le diamètre des cellules",
+        "20 à 30 %",
+        "35 à 50 %",
+        "60 à 70 %",
+        "90 %, avec pic de lysine"
+      ],
+      "correctIndexes": [2],
+      "explanation": "La levure de bière renferme 35-50 % de protéines, riches en acides aminés essentiels (lysine, tryptophane), peptides et enzymes ; les glucides comptent pour 20-30 % (tréhalose, glucanes), les lipides pour 2-3 %, avec vitamines du groupe B et minéraux (chrome, sélénium, fer, zinc). Cellules de 2 à 10 µm."
+    },
+    {
+      "type": "multi",
+      "prompt": "Le soja (Glycine soja L Merr, Fabaceae-Papilionoideae) : quelles affirmations sont justes ?",
+      "options": [
+        "Originaire de Chine, il est aujourd'hui cultivé principalement en Chine, aux États-Unis et au Brésil ; ses feuilles sont trifoliolées, ses fleurs bleu violacé, et la drogue est constituée les graines",
+        "Le soja fournit environ 90 % de protéines et est dépourvu d'huile",
+        "Ses protéines (40 %), incomparables, sont riches en lysine, acide aminé essentiel souvent limité dans les autres protéines végétales",
+        "Il renferme environ 20 % d'huile riche en acides gras polyinsaturés (oméga-3 et oméga-6) et des glucides complexes, principalement des fibres et des oligosaccharides",
+        "Transformé en tofu, tempeh, lait de soja, miso, protéines texturées ou farine pour le bétail, il contribue à abaisser le cholestérol sanguin, et ses isoflavones (phytoestrogènes) participent à des actions anti-inflammatoires et antioxydantes"
+      ],
+      "correctIndexes": [0, 2, 3, 4],
+      "explanation": "Soja (Glycine soja, Chine : USA, Brésil) : graines renfermant 40 % de protéines riches en lysine (complètes), 20 % d'huile en AG polyinsaturés (oméga-3/oméga-6) et des glucides complexes (fibres, oligosaccharides). Usages : tofu, tempeh, lait de soja, miso, substituts de viande, farine animale ; effets cardiovasculaires (cholestérol) et isoflavones antioxydantes et anti-inflammatoires."
+    },
+    {
+      "type": "multi",
+      "prompt": "Conformément au cours, quels emplois la levure de bière trouve-t-elle ?",
+      "options": [
+        "En pharmacie : antiinfectieux, antifuronculeux, antianémique et hypoglycémiant ; elle traite les troubles intestinaux et sert de prévention lors de la prise d'antibiotiques",
+        "Après irradiation UV, elle est une source de vitamine D2 antirachitique",
+        "Elle est déconseillée aux végétariens et frappée d'interdiction en diététique",
+        "En industrie : fermentation du pain et des produits fermentés (alimentaire), extraction de vitamines B (pharmaceutique), soins de la peau et des cheveux (cosmétique), extraction d'acides nucléiques et de glutathion (biochimique)",
+        "En diététique, complément nutritionnel (protéines, glucides, fibres, vitamines B), elle favorise la digestion, équilibre la flore intestinale, rassasie à faible apport calorique et améliore la régénération cellulaire et la tonicité de la peau, des cheveux et des ongles"
+      ],
+      "correctIndexes": [0, 1, 3, 4],
+      "explanation": "Levure de bière (Saccharomyces cerevisiae, Ph. Fse Xe éd.) : en pharmacie antiinfectieuse, antifuronculeuse, antianémique, hypoglycémiante, utile sur les troubles intestinaux et en prévention sous antibiotiques ; après irradiation UV, source de vitamine D2 antirachitique ; en diététique, complément protéique et vitaminique rassasiant ; en industrie, fermentation, vitamines B, cosmétiques, acides nucléiques et glutathion."
+    }
+  ]
+}

@@ -1,0 +1,502 @@
+{
+  "lecture": "Tanins (S1 - Cours 5)",
+  "module": "Pharmacognosie",
+  "questions": [
+    {
+      "type": "multi",
+      "prompt": "Concernant la définition et les généralités des tanins : Cochez les réponses justes.",
+      "options": [
+        "Ce sont des composés d'origine exclusivement animale.",
+        "Les tanins sont des substances végétales de saveur astringente, à structure polyphénolique.",
+        "Leur masse moléculaire est comprise entre 500 et 3000.",
+        "Leur masse moléculaire est toujours inférieure à 200.",
+        "Leur importance historique tient à la transformation de la peau fraîche en cuir imputrescible."
+      ],
+      "correctIndexes": [
+        1,
+        2,
+        4
+      ],
+      "explanation": "Les tanins sont des substances végétales astringentes et polyphénoliques, de masse moléculaire comprise entre 500 et 3000 ; leur importance historique est liée à la propriété tannante, c'est-à-dire à la transformation de la peau fraîche en un matériau imputrescible : le cuir."
+    },
+    {
+      "type": "single",
+      "prompt": "Dans quelles familles botaniques les tanins sont-ils particulièrement abondants ?",
+      "options": [
+        "Solanacées, Papavéracées, Ranonculacées",
+        "Poacées, Cyperacées, Orchidacées",
+        "Cupulifères, Polygonacées, Rosacées, Fabacées, Myrtacées, Rubiacées",
+        "Lamiacées, Boraginacées, Scrophulariacées",
+        "Algues rouges et champignons filamenteux"
+      ],
+      "correctIndexes": [
+        2
+      ],
+      "explanation": "Très répandus dans le règne végétal, les tanins sont particulièrement abondants chez les Cupulifères, Polygonacées, Rosacées, Fabacées, Myrtacées et Rubiacées."
+    },
+    {
+      "type": "multi",
+      "prompt": "À propos des organes végétaux qui peuvent renfermer des tanins : Cochez les réponses justes.",
+      "options": [
+        "Les racines ou rhizomes, comme le Ratanhia et la Rhubarbe.",
+        "Ils sont strictement absents des fleurs et des graines.",
+        "Les écorces, comme le Chêne et le Quinquina.",
+        "Les pétales de coquelicot, principale source industrielle des gallicotanins.",
+        "Le bois, comme l'Acacia à cachou, et les feuilles, comme l'Hamamélis."
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Les tanins existent dans divers organes : racines ou rhizomes (Ratanhia, Rhubarbe), écorces (Chêne, Quinquina), bois (Acacia à cachou), feuilles (Hamamélis), fleurs (rose rouge), graines (noix d'Aréca, Kola)."
+    },
+    {
+      "type": "single",
+      "prompt": "D'après quel critère la classification actuelle des tanins est-elle établie ?",
+      "options": [
+        "La constitution chimique des différents tanins.",
+        "La couleur de la solution aqueuse.",
+        "La famille botanique de la drogue.",
+        "La solubilité dans l'éther éthylique.",
+        "L'intensité de la saveur astringente."
+      ],
+      "correctIndexes": [
+        0
+      ],
+      "explanation": "La classification actuellement admise est établie d'après la constitution chimique : les tanins sont divisés en deux groupes, tanins hydrolysables et tanins condensés."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la localisation et l'accumulation des tanins dans la plante : Cochez les réponses justes.",
+      "options": [
+        "Ils sont quelquefois combinés aux protéines et aux alcaloïdes.",
+        "Ils sont localisés dans les vacuoles.",
+        "Ils s'accumulent dans les chloroplastes.",
+        "Ils sont toujours combinés aux protéines, jamais aux alcaloïdes.",
+        "On note une accumulation dans les écorces âgées et les tissus d'origine pathologique (galles)."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        4
+      ],
+      "explanation": "Les tanins sont localisés dans les vacuoles, quelquefois combinés aux protéines et aux alcaloïdes ; on note une accumulation dans les écorces âgées et dans les galles (tissus d'origine pathologique)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Les tanins hydrolysables (pyrogalliques) sont :",
+      "options": [
+        "Des polymères flavaniques liés entre eux par des liaisons carbone-carbone.",
+        "Des esters d'un sucre, très généralement le glucose, et d'un nombre variable de molécules d'acide phénol.",
+        "Des produits d'association d'un ester de sucre à un alcaloïde.",
+        "Des esters qui donnent, par hydrolyse, des oses et de l'acide gallique dans le cas des tanins galliques.",
+        "Des esters scindés par les acides ou les enzymes en oses et en acide ellagique dans le cas des tanins ellagiques."
+      ],
+      "correctIndexes": [
+        1,
+        3,
+        4
+      ],
+      "explanation": "Les tanins hydrolysables sont des esters d'un sucre (très généralement le glucose) et d'acides phénols : acide gallique (tanins galliques) ou acide ellagique, produit de condensation de 2 molécules d'acide gallique (tanins ellagiques)."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel est le poids moléculaire des tanins condensés ?",
+      "options": [
+        "Compris entre 50 et 200.",
+        "Compris entre 500 et 3000.",
+        "Supérieur à 50000.",
+        "Compris entre 300 et 5000.",
+        "Exactement égal à 1000."
+      ],
+      "correctIndexes": [
+        3
+      ],
+      "explanation": "Le poids moléculaire des tanins condensés est compris entre 300 et 5000 (l'intervalle 500-3000 est celui de l'ensemble des tanins)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les tanins complexes : Cochez les réponses justes.",
+      "options": [
+        "Plusieurs représentants en ont été isolés depuis 1985.",
+        "Ils ont été décrits avant les tanins galliques simples.",
+        "Ils résultent de l'addition d'un dérivé phenyl chromanique (flavonol, procyanidol) sur une molécule d'ester hexahydroxydiphénique du glucose.",
+        "Ce sont des polymères de catéchines liés par liaisons carbone-carbone.",
+        "Ce sont des ellagitanins modifiés."
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Depuis 1985, plusieurs représentants des tanins complexes ont été isolés : ce sont des ellagitanins modifiés résultant de l'addition d'un dérivé phenyl chromanique (flavonol, procyanidol et autres) sur une molécule d'ester hexahydroxydiphénique du glucose."
+    },
+    {
+      "type": "multi",
+      "prompt": "Les tanins condensés (pyrocatéchiques) sont :",
+      "options": [
+        "Des polymères flavaniques formés de 2 ou plusieurs molécules de flavanne-3-ols (catéchols) ou de flavanne-3,4-diols (leucoanthocyanes).",
+        "Des substances facilement hydrolysables en oses et acides phénols.",
+        "Des substances dépourvues de sucres dans leur structure.",
+        "Des polymères dont les unités sont liées entre elles le plus souvent par des liaisons 4-8 ou 4-6.",
+        "Des esters d'un sucre et de l'acide ellagique."
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Les tanins condensés sont des polymères flavaniques, sans sucres dans leur structure, non hydrolysables, dont les unités sont liées par des liaisons carbone-carbone, le plus souvent 4-8 ou 4-6."
+    },
+    {
+      "type": "multi",
+      "prompt": "Parmi les propositions suivantes, relatives à la répartition végétale des tanins : Cochez les réponses justes.",
+      "options": [
+        "Les tanins condensés ont été isolés ou identifiés dans tous les groupes végétaux, Gymnospermes et Fougères y compris.",
+        "Les tanins galliques et ellagiques simples et complexes sont caractéristiques des Angiospermes Dicotylédones.",
+        "L'acide chlorogénique ou caféyl-3-quinique est rattaché aux tanins.",
+        "L'acide chlorogénique et ses dérivés sont appelés café-tanins.",
+        "Les tanins condensés sont absents des Gymnospermes."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Les tanins condensés se rencontrent dans tous les groupes végétaux (Gymnospermes et Fougères y compris), tandis que les tanins galliques et ellagiques, simples et complexes, sont caractéristiques des Angiospermes Dicotylédones ; l'acide chlorogénique (caféyl-3-quinique) et ses dérivés, appelés café-tanins, sont rattachés aux tanins (tannoïdes)."
+    },
+    {
+      "type": "single",
+      "prompt": "Avec les sels ferriques, quelle précipitation obten-on avec les tanins hydrolysables (galliques et ellagiques) ?",
+      "options": [
+        "Un précipité brun-vert.",
+        "Un précipité bleu-noir.",
+        "Un précipité rouge.",
+        "Un précipité rosé.",
+        "Une complexation sans changement de teinte."
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "Avec les sels ferriques, les tanins hydrolysables donnent des précipités colorés bleu-noir, tandis que les tanins condensés donnent des précipités brun-verts."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les propriétés physico-chimiques des tanins : Cochez les réponses justes.",
+      "options": [
+        "Ce sont des corps généralement amorphes.",
+        "Ils sont insolubles dans l'eau froide, mais solubles dans l'eau chaude en donnant des solutions colloïdales.",
+        "Ils sont solubles dans l'alcool et l'acétone.",
+        "Ils sont solubles dans l'éther.",
+        "Ils cristallisent facilement dans l'eau bouillante."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les tanins sont des corps généralement amorphes, insolubles dans l'eau froide mais solubles dans l'eau chaude (solutions colloïdales), solubles dans l'alcool et l'acétone, et insolubles dans l'éther."
+    },
+    {
+      "type": "multi",
+      "prompt": "Les tanins précipitent avec :",
+      "options": [
+        "Les sels de métaux lourds : fer, plomb, zinc, cuivre.",
+        "L'eau de chaux, la baryte et le tungstate de sodium.",
+        "Les protéines en général : poudre de peau, gélatine, albumines.",
+        "Les alcaloïdes, ce qui en fait des contrepoisons efficaces.",
+        "L'éther, en donnant des solutions colloïdales stables."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Les tanins sont précipités par les sels de métaux lourds (fer, plomb, zinc, cuivre), l'eau de chaux, la baryte, le tungstate de sodium, les protéines (poudre de peau, gélatine, albumines) et les alcaloïdes (d'où leur qualité de contrepoisons) ; ils sont au contraire insolubles dans l'éther."
+    },
+    {
+      "type": "single",
+      "prompt": "Quelle coloration les tanins galliques donnent-ils avec l'iodate de potassium ?",
+      "options": [
+        "Une coloration rouge violacée.",
+        "Une coloration brune.",
+        "Aucune réaction visible.",
+        "Une coloration d'abord rosée, virant au pourpre puis au bleu.",
+        "Une coloration rosée."
+      ],
+      "correctIndexes": [
+        4
+      ],
+      "explanation": "Les tanins galliques donnent une coloration rosée avec l'iodate de potassium, tandis que l'acide gallique libre est, lui, coloré en orange par ce réactif."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant le réactif de Stiasny (formol chlorhydrique) : Cochez les réponses justes.",
+      "options": [
+        "Il précipite les tanins condensés (catéchiques) uniquement.",
+        "Il permet la différenciation entre tanins galliques et catéchiques sur l'infusé de drogue.",
+        "Il sert à la précipitation pondérale des tanins condensés pour leur dosage.",
+        "Il colore les tanins ellagiques en pourpre.",
+        "Il est inactif sur les tanins catéchiques."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le réactif de Stiasny (formol chlorhydrique) ne précipite que les tanins catéchiques (condensés) ; il différencie galliques et catéchiques à l'infusé de drogue et sert au dosage pondéral des tanins condensés uniquement."
+    },
+    {
+      "type": "multi",
+      "prompt": "À propos de la caractérisation des tanins, on peut préciser que :",
+      "options": [
+        "Les tanins ellagiques sont colorés par l'acide nitreux en milieu acétique (coloration d'abord rosée, virant au pourpre puis au bleu).",
+        "Les tanins condensés donnent une coloration bleu-noir avec les sels ferriques.",
+        "Les tanins condensés sont colorés en rouge par la vanilline chlorhydrique.",
+        "L'acide gallique libre est coloré en orange par l'iodate de potassium.",
+        "La vanilline chlorhydrique colore les tanins galliques en bleu."
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Caractérisation : les tanins ellagiques sont colorés par l'acide nitreux en milieu acétique (rosée, pourpre, bleu), les tanins condensés par la vanilline chlorhydrique (rouge), et l'acide gallique libre est orange par l'iodate de potassium ; avec les sels ferriques, les condensés donnent du brun-vert, non du bleu-noir."
+    },
+    {
+      "type": "single",
+      "prompt": "Depuis quelle année plusieurs représentants d'une nouvelle catégorie de tanins, les tanins complexes, ont-ils été isolés ?",
+      "options": [
+        "1955",
+        "1975",
+        "1985",
+        "1995",
+        "2005"
+      ],
+      "correctIndexes": [
+        2
+      ],
+      "explanation": "Depuis 1985, plusieurs représentants des tanins complexes (ellagitanins modifiés) ont été isolés."
+    },
+    {
+      "type": "multi",
+      "prompt": "À propos de l'extraction des tanins : Cochez les réponses justes.",
+      "options": [
+        "Elle s'effectue exclusivement dans l'éther éthylique.",
+        "Elle est réalisée, en règle générale, par un mélange d'eau et d'acétone.",
+        "L'acétone est ensuite éliminée par distillation.",
+        "Les pigments sont éliminés par l'acétate d'éthyle, qui les précipite sélectivement.",
+        "La solution aqueuse est débarrassée des pigments et des lipides à l'aide d'un solvant tel que le dichlorométhane."
+      ],
+      "correctIndexes": [
+        1,
+        2,
+        4
+      ],
+      "explanation": "L'extraction des tanins est en règle générale réalisée par un mélange eau-acétone ; l'acétone est éliminée par distillation, puis les pigments et lipides sont extraits de la solution aqueuse par le dichlorométhane."
+    },
+    {
+      "type": "single",
+      "prompt": "Quelle technique la Pharmacopée française retient-elle pour le dosage des tanins totaux de la racine de Ratanhia ?",
+      "options": [
+        "La méthode colorimétrique basée sur la réduction du réactif phosphotungstique.",
+        "La méthode volumétrique au permanganate de potassium.",
+        "La méthode pondérale d'adsorption sur poudre de peau standard chromée.",
+        "La méthode biologique sur hématies.",
+        "La chromatographie sur couche mince densitométrique."
+      ],
+      "correctIndexes": [
+        0
+      ],
+      "explanation": "La méthode colorimétrique, fondée sur la réduction du réactif phosphotungstique (coloration bleue évaluée par rapport à un témoin), est la technique retenue par la Pharmacopée française pour le dosage des tanins totaux de la racine de Ratanhia."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les méthodes de dosage des tanins : Cochez les réponses justes.",
+      "options": [
+        "La méthode pondérale repose sur l'adsorption des tanins sur de la poudre de peau standard chromée.",
+        "La méthode colorimétrique repose sur l'oxydation des tanins par le permanganate de potassium.",
+        "La méthode volumétrique repose sur l'oxydation des tanins par des solutions titrées de permanganate ou de bichromate de potassium.",
+        "La méthode biologique utilise la fixation des tanins sur les hématies en les agglutinant et l'estimation colorimétrique de l'hémoglobine résiduelle.",
+        "La précipitation par le réactif de Stiasny permet le dosage pondéral des tanins condensés uniquement."
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Dosage pondéral par adsorption sur poudre de peau standard chromée (différence S-N entre matières solubles totales et résidu = tanins ; utilisée pour Salicaire, Ronce), dosage volumétrique par oxydation au permanganate ou au bichromate (excès titré), dosage biologique par agglutination des hématies ; la méthode colorimétrique, elle, repose sur la réduction du réactif phosphotungstique."
+    },
+    {
+      "type": "multi",
+      "prompt": "Les tanins sont doués de propriétés :",
+      "options": [
+        "D'activateurs enzymatiques systématiques.",
+        "Astringentes, en usages externe et interne, liées à leur pouvoir de former des complexes avec les macromolécules.",
+        "Antimicrobiennes, antivirales et hypoglycémiantes.",
+        "De contrepoison vis-à-vis des alcaloïdes et des métaux lourds.",
+        "D'hyperglycémiant diabétogène documenté."
+      ],
+      "correctIndexes": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "La plupart des propriétés biologiques des tanins tiennent à leur pouvoir de former des complexes avec les macromolécules : astringents (usages externe et interne), antimicrobiens, antiviraux, hypoglycémiants ; ce sont des inhibiteurs enzymatiques et de bons contrepoisons des alcaloïdes et métaux lourds."
+    },
+    {
+      "type": "single",
+      "prompt": "Qu'est-ce que le cachou, drogue issue d'Acacia catechu (Légumineuses-Mimosées) ?",
+      "options": [
+        "Une galle tumorale des bourgeons provoquée par un insecte.",
+        "Une résine exsudée de l'écorce.",
+        "Un décocté de fleurs séchées, riche en tanins ellagiques.",
+        "Un extrait sec du bois obtenu après décoction et évaporation.",
+        "Une poudre de catéchol obtenue par sublimation."
+      ],
+      "correctIndexes": [
+        3
+      ],
+      "explanation": "Le cachou est l'extrait sec obtenu du bois d'Acacia catechu (arbre du Sud-Est asiatique) après décoction et évaporation ; il contient environ 20 à 40 % de catéchols et tanins catéchiques."
+    },
+    {
+      "type": "multi",
+      "prompt": "Les emplois des tanins comprennent :",
+      "options": [
+        "En pharmacie, l'action astringente, antidiarrhéique et hémostatique.",
+        "L'usage de vasoconstricteurs des veines et petits vaisseaux et de protecteurs veineux dans le traitement des varices et hémorroïdes.",
+        "L'absence de tout emploi en cosmétologie.",
+        "L'exclusion de toute utilisation dans l'industrie du cuir.",
+        "L'usage d'astringents en cosmétologie, notamment sous forme de lotions."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        4
+      ],
+      "explanation": "En pharmacie : action astringente, antidiarrhéique, vasoconstrictrice (veines et petits vaisseaux), hémostatique et surtout protecteurs veineux (varices, hémorroïdes) ; les tanins sont aussi des astringents cosmétologiques (lotions) et servent dans les industries du cuir, des vernis et des peintures."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la Rose rouge ou rose de Provins (Rosa gallica, Rosacées) : Cochez les réponses justes.",
+      "options": [
+        "La drogue est constituée par les pétales et est inscrite à la Pharmacopée française.",
+        "Les pétales des fleurs non épanouies doivent contenir au moins 15 % de tanins galliques.",
+        "L'action astringente est utilisée en usage externe (gargarisme, collutoire) et en cosmétologie (lotions).",
+        "La drogue officinale est la racine séchée des réceptacles floraux.",
+        "Le seuil pharmacopéique exigé en tanins galliques est de 70 %."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "La rose rouge (Rosa gallica, Rosacées) fournit une drogue à base de pétales (Ph. Française) ; les pétales des fleurs non épanouies doivent contenir au moins 15 % de tanins galliques ; l'action astringente est utilisée en usage externe (gargarisme, collutoire) et en cosmétologie (lotions)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Chez l'Hamamélis (Hamamélis virginiana, Hamamélidacées), on peut remarquer :",
+      "options": [
+        "Que la drogue est constituée par la feuille et l'écorce.",
+        "Que c'est un arbuste originaire d'Asie orientale.",
+        "Que la feuille se reconnaît à l'asymétrie de sa base, à son bord crénelé et à ses nervures secondaires parallèles formant un angle aigu.",
+        "Que la poudre est marquée par des poils tecteurs pluricellulaires isolés.",
+        "Que la feuille est identifiée par des poils tecteurs unicellulaires groupés en bouquet et par la présence de sclérites au niveau du limbe."
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "L'Hamamélis est un arbuste d'Amérique du Nord, dont les drogues sont la feuille et l'écorce ; la feuille est asymétrique à la base, à bord crénelé, à nervures secondaires parallèles en angle aigu ; l'identification anatomique repose sur les poils tecteurs unicellulaires groupés en bouquet et sur la présence de sclérites."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel tanin officinal est extrait à partir de la noix de galle du Chêne à galles (Quercus lusitania var. infectoria) ?",
+      "options": [
+        "L'hamamélitanin purifié par acétate d'éthyle.",
+        "Le tanin officinal dit « tanin à l'éther ».",
+        "L'acide ratanhiatannique.",
+        "Le tanin dit « au vinaigre ».",
+        "L'acide chlorogénique."
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "Les noix de galle, masses globuleuses de 1 à 2,5 cm contenant 60 à 70 % de tanins galliques (esters du glucose et de l'acide gallique), servent à l'extraction du tanin officinal dit « tanin à l'éther »."
+    },
+    {
+      "type": "multi",
+      "prompt": "Chez l'Hamamélis (composition et action) :",
+      "options": [
+        "La feuille est surtout riche en tanins condensés.",
+        "La feuille renferme un faible pourcentage d'essence, une résine et surtout des composés phénoliques.",
+        "Les tanins galliques (5 à 10 %) sont représentés par l'hamamélitanin, diester gallique de l'hamamélose, dont la présence est controversée.",
+        "La majorité de l'hamamélitanin serait présente dans les écorces.",
+        "Trois propriétés principales expliquent les applications thérapeutiques : action astringente, antimicrobienne et vitaminique P."
+      ],
+      "correctIndexes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Chez l'Hamamélis : la feuille renferme un faible pourcentage d'essence, une résine et des composés phénoliques ; tanins galliques 5-10 % (hamamélitanin, diester gallique de l'hamamélose, présence controversée) dont la majorité serait dans les écorces ; actions astringente, antimicrobienne et vitaminique P ; les feuilles sont utilisées dans les affections veineuses (extrait mou, extrait fluide, eau distillée, teinture)."
+    },
+    {
+      "type": "multi",
+      "prompt": "La Salicaire (Lythrum salicaria, Lythracées) :",
+      "options": [
+        "Fournit une drogue à base de sommité fleurie, inscrite à la Pharmacopée française.",
+        "Renferme des anthocyanes (fleurs), des flavones (feuilles) et surtout environ 10 % de tanins ellagiques.",
+        "Est dosée par la méthode biologique (agglutination des hématies).",
+        "Est utilisée, par décocté et extrait fluide, comme antidiarrhéique chez le nourrisson et en médecine vétérinaire.",
+        "Est un arbuste de lieux secs du bassin méditerranéen."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "La Salicaire (herbe des lieux humides de France) fournit une sommité fleurie de la Pharmacopée française, riche en anthocyanes (fleurs), flavones (feuilles) et environ 10 % de tanins ellagiques ; le décocté et l'extrait fluide sont antidiarrhéiques (nourrisson, médecine vétérinaire) ; son contrôle pondéral s'effectue par adsorption sur poudre de peau, et elle est préconisée comme cicatrisant dans les ulcères variqueux."
+    },
+    {
+      "type": "multi",
+      "prompt": "À propos du Ratanhia (Krameria triandra) et de la galle du Chêne à galles : Cochez les réponses justes.",
+      "options": [
+        "Le Ratanhia (Légumineuses) est un arbuste du bassin méditerranéen.",
+        "Le Ratanhia est un sous-arbrisseau originaire d'Amérique du Sud (notamment du Pérou), dont la racine mesure 20 à 30 cm de long.",
+        "Les racines de Ratanhia renferment 10 à 15 % de tanins catéchiques (acide ratanhiatannique).",
+        "Les galles, tumeurs des bourgeons provoquées par la piqûre de la femelle du Cynips gallae tinctoriae, renferment 60 à 70 % de tanins galliques.",
+        "La galle du Chêne est un organe physiologique normal de l'arbuste."
+      ],
+      "correctIndexes": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le Ratanhia (Krameria triandra, Légumineuses) est un sous-arbrisseau d'Amérique du Sud (Pérou) dont les racines renferment 10 à 15 % de tanins catéchiques ; les galles sont des tumeurs pathologiques des bourgeons provoquées par la femelle du Cynips gallae tinctoriae, contenant 60 à 70 % de tanins galliques."
+    },
+    {
+      "type": "multi",
+      "prompt": "Le contrôle et la présentation du Ratanhia :",
+      "options": [
+        "L'examen microscopique de la poudre montre des fibres libériennes isolées ou en amas, jaune d'or, à lumen lisse, et des fibres ligneuses grises, en amas, à lumen festonné.",
+        "La caractérisation des tanins s'effectue sur un infusé à 10 % à l'aide du chlorure ferrique et de l'acide phosphotungstique.",
+        "La présence de tanins galliques est mise en évidence par le réactif de Stiasny.",
+        "La drogue se présente en fragments cylindriques très durs, brun-rouge, de saveur astringente et un peu amère, sans odeur.",
+        "La racine se présente en grappes souples et fraîches, à odeur piquante caractéristique."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Contrôle du Ratanhia : poudre montrant des fibres libériennes jaune d'or à lumen lisse et des fibres ligneuses grises à lumen festonné ; caractérisation sur infusé à 10 % (chlorure ferrique, acide phosphotungstique), la précipitation par le Stiasny signant les tanins catéchiques ; fragments cylindriques très durs, brun-rouge, sans odeur, saveur astringente et un peu amère ; le dosage colorimétrique des tanins totaux exige un minimum de 10 %."
+    }
+  ]
+}

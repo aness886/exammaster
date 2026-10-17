@@ -1,0 +1,396 @@
+{
+  "module": "Pharmacognosie",
+  "lecture": "Huiles essentielles - généralités (S1 - Cours 8)",
+  "questions": [
+    {
+      "type": "multi",
+      "prompt": "Les plantes dites « aromatiques » : Cochez les réponses justes.",
+      "options": [
+        "Ne représentent que 10 % des espèces végétales.",
+        "Synthétisent et sécrètent d'infimes quantités d'essences aromatiques ou d'huiles essentielles par l'intermédiaire de poils, de poches ou de canaux sécréteurs.",
+        "Se répartissent de façon uniforme dans l'ensemble des familles botaniques.",
+        "Appartiennent, à l'échelle des genres, à un nombre limité de familles : Myrtaceae, Lauraceae, Rutaceae, Lamiaceae, Asteraceae, Cupressaceae, Poaceae, Zingiberaceae et Piperaceae.",
+        "Produisent obligatoirement des huiles essentielles entièrement dépourvues de terpènes."
+      ],
+      "correctIndexes": [0, 1, 3],
+      "explanation": "Seules 10 % des espèces végétales sont aromatiques : elles élaborent des huiles essentielles via poils, poches ou canaux sécréteurs ; les genres concernés se concentrent dans un nombre limité de familles (Myrtaceae, Lauraceae, Rutaceae, Lamiaceae, Asteraceae, Cupressaceae, Poaceae, Zingiberaceae, Piperaceae)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Les terpénoïdes et leur classification : Cochez les réponses justes.",
+      "options": [
+        "Ils résultent de la condensation « tête à queue » d'unités isoprènes (2-méthylbutadiène).",
+        "Les composés lourds, au-delà de 20 carbones, se retrouvent massivement dans les huiles essentielles.",
+        "Leur classification repose sur le nombre d'unités isoprène (molécule pentacarbonée) : C10 monoterpènes, C15 sesquiterpènes, C20 diterpènes, C30 triterpènes (dont les stéroïdes), C40 caroténoïdes.",
+        "Ils sont produits par de nombreuses plantes, mais aussi par des animaux (phéromones et hormones sesquiterpéniques d'insectes, diterpènes).",
+        "Le caoutchouc, polyterpène, compte parmi les composés les plus prescrits en thérapeutique."
+      ],
+      "correctIndexes": [0, 2, 3],
+      "explanation": "Les terpénoïdes (polymères d'unités isoprènes assemblées « tête à queue ») : mono C10, sesqui C15, di C20, sesterterpènes C25, tri C30/stéroïdes, caroténoïdes C40, polyterpènes type caoutchouc sans application thérapeutique ; plus de 30 000 terpènes (plus grand groupe de produits naturels connu) ; seules les molécules de 10 à 20 C entrent dans les HE ; « terpène » vient de la térébenthine (oléorésine des Pinus)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Les deux voies biogénétiques des terpènes : Cochez les réponses justes.",
+      "options": [
+        "La voie de l'acide mévalonique, la plus importante, part du métabolisme du glucose vers l'acide pyruvique, puis l'acétyl-CoA et l'acide mévalonique, pour aboutir à l'isopenténylpyrophosphate (IPP), unité activée.",
+        "L'isopenténylpyrophosphate peut former du DMAPP (diméthylallylpyrophosphate).",
+        "La voie du MEP (méthylérythritol phosphate), découverte dans les années 90, est une voie alternative qui peut coexister avec la voie mévalonique.",
+        "Ces deux voies nécessitent obligatoirement l'acide shikimique.",
+        "Dans la voie du MEP, l'acide pyruvique donne le MEP (glycéraldéhyde) avant de générer l'isopenténylpyrophosphate."
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "Voie mévalonique (la plus importante) : glucose → acide pyruvique → acétyl-CoA → acide mévalonique → IPP (unité activée), d'où dérive le DMAPP ; voie du MEP (années 90, coexistante) : acide pyruvique → MEP (glycéraldéhyde) → IPP ; ces deux voies expliquent tous les composés terpéniques."
+    },
+    {
+      "type": "single",
+      "prompt": "Dans la voie de l'acide mévalonique, l'unité isoprénique activée obtenue à la fin est : Cochez la réponse juste.",
+      "options": [
+        "L'acétyl-CoA.",
+        "L'acide pyruvique.",
+        "L'acide mévalonique.",
+        "L'isopenténylpyrophosphate (IPP).",
+        "L'acide shikimique."
+      ],
+      "correctIndexes": [3],
+      "explanation": "Glucose → acide pyruvique → acétyl-CoA → acide mévalonique → isopenténylpyrophosphate (IPP), unité isoprénique activée ; le DMAPP en dérive ensuite."
+    },
+    {
+      "type": "multi",
+      "prompt": "La définition d'une huile essentielle : Cochez les réponses justes.",
+      "options": [
+        "C'est un produit odorant, généralement de composition complexe, obtenu à partir d'une matière première végétale botaniquement définie.",
+        "Elle s'obtient soit par entraînement à la vapeur d'eau, soit par distillation sèche, soit par un procédé mécanique approprié sans chauffage.",
+        "Sa définition exige obligatoirement une extraction par solvant organique volatil.",
+        "Elle se distingue des huiles végétales par sa volatilité.",
+        "Elle peut contenir des terpènes, des dérivés aromatiques ou des dérivés soufrés."
+      ],
+      "correctIndexes": [0, 1, 3, 4],
+      "explanation": "HE : produit odorant, généralement de composition complexe, issu d'une matière végétale botaniquement définie par entraînement à la vapeur d'eau, distillation sèche ou procédé mécanique sans chauffage ; volatile, donc distincte des huiles végétales ; peut contenir terpènes, dérivés aromatiques ou soufrés."
+    },
+    {
+      "type": "multi",
+      "prompt": "Les catégories d'huiles essentielles et de produits aromatiques : Cochez les réponses justes.",
+      "options": [
+        "Une huile essentielle déterpénée est privée, partiellement ou totalement, des hydrocarbures monoterpéniques.",
+        "Une huile essentielle rectifiée a subi une distillation fractionnée destinée à supprimer certains constituants ou à en modifier la teneur.",
+        "La concrète est extraite à partir de plante fraîche à l'aide d'un solvant non aqueux.",
+        "La résinoïde est obtenue à partir de plante fraîche, la concrète à partir de matière sèche.",
+        "L'absolue provient de la concrète ou de la résinoïde, extraites à l'éthanol qui sera ensuite évaporé pour se débarrasser des cires."
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "HE pharmaceutiques : déterpénée (privée partiellement ou totalement des hydrocarbures monoterpéniques), déterpénée et désesquiterpénée, rectifiée (distillation fractionnée), privée de « x » ; non pharmaceutiques : concrète (plante fraîche, solvant non aqueux), résinoïde (matière sèche), pommade florale (corps gras parfumé par enfleurage à froid ou à chaud), absolue (extraction à l'éthanol évaporé pour éliminer les cires)."
+    },
+    {
+      "type": "single",
+      "prompt": "Fenouil et angélique, plantes à huile essentielle, appartiennent à la famille des : Cochez la réponse juste.",
+      "options": [
+        "Lamiaceae.",
+        "Rutaceae.",
+        "Apiaceae.",
+        "Poaceae.",
+        "Cupressaceae."
+      ],
+      "correctIndexes": [2],
+      "explanation": "Les Apiaceae (fenouil, angélique) figurent parmi les familles à huiles essentielles, avec Pinaceae, Cupressaceae, Poaceae, Myrtaceae, Lauraceae, Rutaceae et Lamiaceae."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la répartition des huiles essentielles dans le végétal : Cochez les réponses justes.",
+      "options": [
+        "Elles se rencontrent dans des organes variés : racines, écorce, bois, tiges feuillées, fleurs, graines (muscade) et fruits (écorce d'agrumes).",
+        "Elles se localisent dans des cellules épidermiques, des poils, des canaux ou à l'intérieur des tissus : la menthe poivrée les stocke dans des cellules, l'eucalyptus dans des poches.",
+        "La teneur en huile essentielle reste strictement constante, quel que soit l'organe, la saison ou l'heure de récolte.",
+        "La variabilité quantitative et qualitative dépend des organes, de la saison, de l'heure de récolte et du nom vernaculaire.",
+        "Elles sont présentes uniquement dans les organes reproducteurs : les racines, l'écorce et le bois n'en contiennent jamais."
+      ],
+      "correctIndexes": [0, 1, 3],
+      "explanation": "Familles à HE : Pinaceae, Cupressaceae, Poaceae, Myrtaceae (eucalyptus, girofliers), Lauraceae, Rutaceae, Apiaceae, Lamiaceae ; organes variés (racines, écorce, bois, tiges feuillées, fleurs, graines, fruits) ; localisation dans cellules épidermiques, poils, canaux ou à l'intérieur des tissus (menthe poivrée : cellules ; eucalyptus : poches) ; variabilité selon organe, saison, heure et nom vernaculaire."
+    },
+    {
+      "type": "multi",
+      "prompt": "Le rôle des essences chez la plante : Cochez les réponses justes.",
+      "options": [
+        "Elles semblent jouer un rôle important dans l'adaptation de la plante à son environnement.",
+        "Leur fonction exacte est parfaitement connue depuis longtemps et limitée à la photosynthèse.",
+        "Certains composés volatiles modulent le comportement des microorganismes, champignons, insectes et herbivores : tools de défense contre les prédateurs, de répulsion des insectes et herbivores ou de protection contre les pathogènes, et attirent pollinisateurs et disséminateurs de graines.",
+        "Elles sont impliquées dans des processus allélopathiques et des interactions tritrophiques, certains de leurs composants pouvant être des messagers internes, des intermédiaires du métabolisme ou une source d'énergie lorsque la photosynthèse ne suffit plus.",
+        "Elles n'interviennent dans aucune interaction de la plante avec son environnement et restent totalement inertes."
+      ],
+      "correctIndexes": [0, 2, 3],
+      "explanation": "Fonction exacte encore mal connue, mais rôle dans l'adaptation à l'environnement : défense contre prédateurs, répulsion des insectes et herbivores, protection contre les pathogènes, attraction des pollinisateurs et disséminateurs ; processus allélopathiques et interactions tritrophiques ; messagers internes, intermédiaires métaboliques, source d'énergie quand la photosynthèse n'est plus suffisante."
+    },
+    {
+      "type": "multi",
+      "prompt": "La notion de chémotype (race chimique) : Cochez les réponses justes.",
+      "options": [
+        "Il est défini par la dénomination commune de la plante.",
+        "Le terme a été utilisé pour la première fois en 1968 par R. Santesson et son fils, qui le définissent comme un « groupe chimiquement défini au sein d'une population d'individus morphologiquement indiscernables ».",
+        "Il permet de distinguer deux ou plusieurs huiles essentielles de composition chimique différente produites à partir de plantes de la même espèce.",
+        "La composition chimique des huiles essentielles ne dépend que de la détermination génétique.",
+        "Elle est aussi influencée par la qualité du sol, le climat, l'altitude, l'hygrométrie, etc."
+      ],
+      "correctIndexes": [1, 2, 4],
+      "explanation": "Chémotype (Santesson, 1968) : « groupe chimiquement défini au sein d'une population d'individus morphologiquement indiscernables » ; il distingue des HE d'espèces identiques mais de compositions chimiques différentes, définies par la dénomination scientifique ; la composition dépend aussi du sol, du climat, de l'altitude, de l'hygrométrie."
+    },
+    {
+      "type": "single",
+      "prompt": "Le thym à thymol et le thym à linalol : Cochez la réponse juste.",
+      "options": [
+        "Correspondent à deux espèces botaniques distinctes du genre Thymus.",
+        "Représentent deux chémotypes de la même espèce : Thymus vulgaris L.",
+        "Diffèrent uniquement par l'organe de récolte.",
+        "Constituent deux variétés de Lavandula angustifolia Mill.",
+        "Sont obtenus par des méthodes d'extraction différentes."
+      ],
+      "correctIndexes": [1],
+      "explanation": "Thym à thymol et thym à linalol : deux chémotypes de Thymus vulgaris L. ; à l'inverse, la lavande fine (Lavandula angustifolia Mill.) et la lavande aspic (Lavandula latifolia Medik.) sont deux espèces différentes."
+    },
+    {
+      "type": "multi",
+      "prompt": "À propos des monoterpènes : Cochez les réponses justes.",
+      "options": [
+        "Leur précurseur direct est le cation alpha-terpinyl.",
+        "Leur précurseur est le pyrophosphate de géranyle (GPP), issu de la condensation d'un IPP et d'un DMAPP par une liaison 1'-4.",
+        "Ils peuvent être acycliques, mono-, bi- voire tricycliques, et à l'origine d'alcools, esters, phénols, cétones, lactones, aldéhydes ou oxydes.",
+        "Ils sont de loin les moins représentés des terpènes dans les huiles essentielles.",
+        "Les acycliques ont une structure simple où l'on visualise l'assemblage « tête-queue » des unités isoprènes, comme dans le beta-ocimène, le géraniol, le linalol ou le citronellol."
+      ],
+      "correctIndexes": [1, 2, 4],
+      "explanation": "Monoterpènes (C10) : précurseur = pyrophosphate de géranyle (GPP), condensation IPP-DMAPP en 1'-4 ; environ 1500 connus, les plus représentés dans les HE ; acycliques (beta-ocimène, géraniol, linalol, citronellol), monocycliques (les plus nombreux, cation alpha-terpinyl, squelette p-menthane : limonène, terpinènes, terpinolène), bi- et tricycliques."
+    },
+    {
+      "type": "single",
+      "prompt": "Le précurseur des sesquiterpènes (C15) est : Cochez la réponse juste.",
+      "options": [
+        "Le pyrophosphate de géranyle (GPP).",
+        "Le cation alpha-terpinyl.",
+        "L'acide shikimique.",
+        "Le pyrophosphate de farnésyle (FPP).",
+        "L'acide mévalonique."
+      ],
+      "correctIndexes": [3],
+      "explanation": "Le pyrophosphate de farnésyle (FPP), obtenu par addition d'un IPP sur le pyrophosphate de géranyle, est le précurseur des sesquiterpènes ; ses trois doubles liaisons offrent de nombreuses possibilités de cyclisation."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les monoterpènes aromatiques et bicycliques : Cochez les réponses justes.",
+      "options": [
+        "Le cycle benzénique définit les monoterpènes aromatiques, courants dans les huiles essentielles et souvent marqueurs d'une activité biologique.",
+        "Le p-cymène et deux de ses dérivés hydroxylés, le thymol et le carvacrol, sont connus pour leur activité antimicrobienne puissante.",
+        "Les structures tricycliques sont les plus courantes parmi les monoterpènes.",
+        "Le squelette pinane donne l'alpha-pinène et le beta-pinène, constituants importants de l'huile essentielle de pin aux propriétés antiseptiques.",
+        "Le squelette thujane donne les thujones, très convulsivantes et capables d'entraîner des hallucinations, présentes dans l'armoise et l'absinthe."
+      ],
+      "correctIndexes": [0, 1, 3, 4],
+      "explanation": "Monoterpènes aromatiques (cycle benzénique) : p-cymène, thymol, carvacrol (activité antimicrobienne puissante) ; bicycliques : bornane, carane, camphane, fenchane, pinane, thujane ; pinane → alpha/beta-pinène (HE de pin, antiseptique) ; thujane → thujones très convulsivantes (armoise, absinthe) ; 1,8-cinéole, 1,4-cinéole, ascaridol ; tricycliques rares (tricyclène)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Les sesquiterpènes : Cochez les réponses justes.",
+      "options": [
+        "Le pyrophosphate de farnésyle (FPP), précurseur du groupe, comporte trois doubles liaisons.",
+        "Avec plus de 120 squelettes identifiés pour plus de mille composés, ils constituent le deuxième groupe le plus présent dans les huiles essentielles après les monoterpènes.",
+        "Le (E)-nérolidol, présent dans le néroli (fleurs de Citrus aurantium L.), représente au maximum 10 % de certaines huiles essentielles.",
+        "Le farnésol est un composé important de l'huile essentielle de fleurs de rose (Rosa x damascena Mill.) et du bois de santal australien (Santalum spicatum A.DC.).",
+        "L'huile essentielle de camomille allemande (Matricaria recutita L.) est riche en alpha- et beta-bisabolol et en chamazulène, de la famille des azulènes, responsable d'une coloration bleue caractéristique."
+      ],
+      "correctIndexes": [0, 1, 3, 4],
+      "explanation": "Sesquiterpènes (C15) : précurseur FPP (3 doubles liaisons) ; plus de 120 squelettes pour plus de mille composés, deuxième groupe le plus fréquent ; le (E)-nérolidol peut représenter jusqu'à 90 % de certaines HE de néroli ; farnésol (rose, santal) ; camomille allemande : alpha/beta-bisabolol et chamazulène (coloration bleue) ; tricycliques : cédrène, santalol."
+    },
+    {
+      "type": "single",
+      "prompt": "Le chamazulène, responsable de la coloration bleue de l'huile essentielle de camomille allemande, appartient aux : Cochez la réponse juste.",
+      "options": [
+        "Phénylpropanoïdes.",
+        "Monoterpènes aromatiques.",
+        "Azulènes, groupe des sesquiterpènes bicycliques.",
+        "Norisoprénoïdes (C13).",
+        "Diterpènes (C20)."
+      ],
+      "correctIndexes": [2],
+      "explanation": "Le chamazulène, du groupe des azulènes (sesquiterpènes bicycliques), donne sa coloration bleue caractéristique à l'huile essentielle de camomille allemande (Matricaria recutita L.)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Les composés phénylpropaniques : Cochez les réponses justes.",
+      "options": [
+        "Ils sont issus de la voie de biosynthèse de l'acide shikimique, présente chez les micro-organismes et les plantes mais totalement absente du règne animal, la phénylalanine étant transformée par la phénylalanine ammonia-lyase (PAL) en acide cinnamique.",
+        "Leur squelette, noté C6C3, comporte un cycle aromatique à six carbones portant une chaîne latérale à trois carbones.",
+        "Ils sont aussi fréquents et aussi abondants dans les huiles essentielles que les terpènes.",
+        "L'eugénol compte pour 70 à 90 % de la composition de l'huile essentielle de clou de girofle (Syzygium aromaticum L.).",
+        "Chez l'animal, la voie de l'acide shikimique permet la synthèse des acides aminés aromatiques."
+      ],
+      "correctIndexes": [0, 1, 3],
+      "explanation": "Phénylpropanoïdes : voie de l'acide shikimique (micro-organismes, plantes ; absente du règne animal) → tryptophane, tyrosine, phénylalanine → PAL → acide cinnamique ; squelette C6C3 avec groupement oxygéné en C3/C4/C5 ; environ 50 composés dans les HE, moins fréquents que les terpènes, exceptions : eugénol 70-90 % de l'HE de clou de girofle ; voie parallèle des benzénoïdes C6C1 (vanilline) ; familles riches : Apiaceae, Lamiaceae, Myrtaceae, Piperaceae, Rutaceae."
+    },
+    {
+      "type": "single",
+      "prompt": "Le squelette caractéristique des phénylpropanoïdes est noté : Cochez la réponse juste.",
+      "options": [
+        "C6C1.",
+        "C6C2.",
+        "C5H8.",
+        "C6C3.",
+        "C15."
+      ],
+      "correctIndexes": [3],
+      "explanation": "Phénylpropanoïdes : cycle aromatique à six carbones portant une chaîne latérale à trois carbones en C1 (C6C3) ; les benzénoïdes sont en C6C1 (vanilline) ; quelques composés en C6C2 (phénylacétaldéhyde du genre Petunia) ont été décrits."
+    },
+    {
+      "type": "multi",
+      "prompt": "Parmi les autres composés retrouvés dans les huiles essentielles : Cochez les réponses justes.",
+      "options": [
+        "Les ionones (norisoprénoïdes C13) proviennent de l'hydrogénation directe des stérols.",
+        "Les norisoprénoïdes (C13), dont les principaux représentants sont les ionones, proviennent de l'auto-oxydation des carotènes.",
+        "Les irons (C14), cétones issues de la dégradation de triterpènes bicycliques, apparaissent lors du vieillissement des rhizomes d'iris.",
+        "Les composés azotés et soufrés sont totalement absents des huiles essentielles.",
+        "La peroxydation des acides linoléique et alpha-linolénique aboutit, après coupure, à des acides en C9 ou C12 puis aux alcools, aldéhydes et esters correspondants."
+      ],
+      "correctIndexes": [1, 2, 4],
+      "explanation": "Composés atypiques des HE : dégradation des acides gras (peroxydation du linoléique et de l'alpha-linolénique → C9/C12, puis alcools, aldéhydes, esters ; beta-oxydation ; acides jasmoniques), norisoprénoïdes C13 (ionones par auto-oxydation des carotènes), irons C14 (dégradation de triterpènes bicycliques vieillissants des rhizomes d'iris), composés azotés ou soufrés issus de la dégradation des acides aminés."
+    },
+    {
+      "type": "multi",
+      "prompt": "Les facteurs de variabilité des huiles essentielles : Cochez les réponses justes.",
+      "options": [
+        "On citera l'espèce et la variété, le chémotype et la partie de la plante utilisée.",
+        "La composition de l'huile essentielle ne varie qu'avec la méthode d'extraction.",
+        "La période de récolte, le cycle végétatif et les facteurs environnementaux influencent également la composition.",
+        "Les traitements post-récolte et la conservation, de la récolte de la matière première au stockage de l'huile essentielle, peuvent induire des variations, voire l'apparition de nouvelles molécules.",
+        "Deux plantes de la même espèce botanique produisent toujours des huiles essentielles de composition identique."
+      ],
+      "correctIndexes": [0, 2, 3],
+      "explanation": "Variabilité : espèce et variété, chémotype, partie de la plante utilisée, période de récolte et cycle végétatif, facteurs environnementaux, traitements post-récolte et conservation ; tout le traitement, de la récolte au stockage, peut induire des variations ou l'apparition de nouvelles molécules ; certains facteurs peuvent être contrôlés (irrigation, période de récolte, méthode d'extraction) pour anticiper la composition de l'extrait."
+    },
+    {
+      "type": "multi",
+      "prompt": "Les propriétés générales des huiles essentielles : Cochez les réponses justes.",
+      "options": [
+        "À température ambiante elles sont liquides, sauf exceptions : visqueuse chez la myrrhe, pâteuse pour le bois de gaïac, solide pour le cèdre de Virginie, parfois la rose, ou un mélange solide-liquide pour la badiane.",
+        "Elles sont volatiles, ce qui les rend entraînables à la vapeur et particulièrement odorantes, et les différencie des huiles végétales grasses ou « fixes ».",
+        "Aucune exception à leur état liquide n'est connue.",
+        "Elles sont lipophiles, très peu solubles dans l'eau, mais leur solubilité est totale dans les huiles grasses, très grande dans les alcools à titres élevés et dans les solvants organiques.",
+        "Elles sont miscibles à l'eau en toutes proportions, formant une solution homogène."
+      ],
+      "correctIndexes": [0, 1, 3],
+      "explanation": "HE liquides à température ambiante (exceptions : myrrhe visqueuse, bois de gaïac pâteux, cèdre de Virginie solide, parfois rose, badiane solide-liquide) ; volatiles, entraînables à la vapeur, odorantes ; contrairement aux huiles fixes (taches indélébiles), leur tache tend à disparaître plus ou moins rapidement ; lipophiles, très peu solubles dans l'eau (exceptions : verbénone du romarin, lavandulol de la lavande vraie ; composants hydrosolubles → émulsions avec l'HE d'écorce de cannelle de Ceylan) ; solubles dans les huiles grasses, les alcools à titres élevés et les solvants organiques."
+    },
+    {
+      "type": "single",
+      "prompt": "Le pouvoir rotatoire de l'huile essentielle de menthe poivrée (Mentha x piperita L.), mesuré au polarimètre selon la norme NF T 75-113, est de : Cochez la réponse juste.",
+      "options": [
+        "-17,75°, lévogyre.",
+        "+105°, dextrogyre.",
+        "+17,75°, dextrogyre.",
+        "-105°, lévogyre.",
+        "0°, sans déviation du plan de polarisation."
+      ],
+      "correctIndexes": [0],
+      "explanation": "Pouvoir rotatoire (NF T 75-113, polarimètre) : valeurs négatives = lévogyre, positives = dextrogyre ; +105° chez l'oranger (Citrus sinensis) ; -17,75° chez la menthe poivrée (Mentha x piperita L.)."
+    },
+    {
+      "type": "multi",
+      "prompt": "La densité et l'indice de réfraction des huiles essentielles : Cochez les réponses justes.",
+      "options": [
+        "La densité ou densité relative est le rapport de la masse volumique de l'huile essentielle à celle de l'eau distillée, à 20 °C ; elle se mesure selon la norme NF T 75-111 à l'aide d'un pycnomètre.",
+        "Toutes les huiles essentielles ont une densité très supérieure à celle de l'eau.",
+        "La valeur de 0,92 peut être considérée comme une moyenne ; quelques huiles ont une densité très supérieure à l'eau, comme la gaulthérie couchée (1,1807) et l'oignon (1,54 à 1,58).",
+        "L'indice de réfraction des huiles essentielles est toujours inférieur à 1.",
+        "L'indice de réfraction, grandeur sans unité mesurée au réfractomètre selon la norme NF T 75-112, est généralement élevé (écorce de cannelier de Ceylan : 1,573-1,591)."
+      ],
+      "correctIndexes": [0, 2, 4],
+      "explanation": "Densité relative (NF T 75-111, pycnomètre) : rapport à l'eau distillée à 20 °C, sans dimension, très souvent inférieure à 1, moyenne de 0,92 (mandarine 0,9929, santal 0,9741, cannelier 1,0027 ; gaulthérie couchée 1,1807 ; oignon 1,54-1,58) ; indice de réfraction (NF T 75-112, réfractomètre), sans unité, généralement élevé (cannelier de Ceylan : 1,573-1,591)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Les procédés d'obtention des huiles essentielles : Cochez les réponses justes.",
+      "options": [
+        "La neuvième édition de la Pharmacopée européenne indique qu'elles sont obtenues par hydrodistillation, distillation sèche ou procédé mécanique sans chauffage.",
+        "L'expression à froid, réalisée à température ambiante sous un courant d'eau par une action abrasive sur la surface du fruit, s'applique uniquement aux huiles essentielles d'agrumes, issues de fruits non fermentés ou ne contenant pas plus de 1 % d'alcool.",
+        "L'enfleurage à froid et la macération à chaud donnent des produits couramment employés en usage médical.",
+        "L'extraction par solvants volatiles s'opère forcément à haute température, ce qui modifie les structures moléculaires de la part aromatique.",
+        "L'extraction par CO2 à l'état supercritique évite les phénomènes d'hydrolyse, d'oxydation et de réarrangement thermique."
+      ],
+      "correctIndexes": [0, 1, 4],
+      "explanation": "Ph. Eur. (9e éd.) : hydrodistillation, distillation sèche, procédé mécanique sans chauffage ; expression à froid réservée aux agrumes ; solvants volatiles opérés le plus souvent à température ambiante, sans altération moléculaire, mais problème de résidus et toxicité des solvants (benzène) ; enfleurage (imprégnation à froid sur châssis de matière grasse) et macération (fleurs renouvelées dans une graisse chaude) donnent des produits occasionnels, impropres à l'usage médical ; CO2 supercritique : solvant à « géométrie variable » évitant hydrolyse, oxydation, réarrangement thermique ; la distillation reste la méthode de référence."
+    },
+    {
+      "type": "single",
+      "prompt": "À l'heure actuelle, la méthode de référence pour l'obtention des huiles essentielles est : Cochez la réponse juste.",
+      "options": [
+        "L'extraction par solvants volatiles.",
+        "L'expression à froid.",
+        "L'extraction par CO2 à l'état supercritique.",
+        "L'enfleurage.",
+        "La distillation."
+      ],
+      "correctIndexes": [4],
+      "explanation": "Il existe de nombreuses variantes d'extraction, mais à l'heure actuelle la distillation reste la méthode de référence."
+    },
+    {
+      "type": "multi",
+      "prompt": "Par hydrodistillation et entraînement à la vapeur d'eau : Cochez les réponses justes.",
+      "options": [
+        "L'hydrodistillation consiste à immerger directement le matériel végétal dans un alambic rempli d'eau porté à ébullition, les vapeurs hétérogènes étant condensées puis l'huile essentielle séparée par décantation.",
+        "Dans l'entraînement à la vapeur d'eau, les plantes sont plongées directement dans l'eau du ballon générateur.",
+        "L'hydrodistillation est avantageuse car elle économise la vapeur et augmente la production pour un même volume d'appareillage.",
+        "L'entraînement à la vapeur d'eau est rapide et permet d'obtenir de grandes quantités d'huile essentielle, mais il est limité par les risques d'altération de ses constituants.",
+        "L'hydrodistillation exige un entraînement par une vapeur d'eau surchauffée à plus de 300 °C."
+      ],
+      "correctIndexes": [0, 2, 3],
+      "explanation": "Hydrodistillation : matériel végétal immergé dans un alambic d'eau portée à ébullition, condensation des vapeurs hétérogènes, décantation ; économique en vapeur et productive ; entraînement à la vapeur d'eau : plantes sur grille perforée au-dessus du fond rempli d'eau, rapide, grandes quantités, mais altération possible des constituants ; séparation par décantation."
+    },
+    {
+      "type": "multi",
+      "prompt": "Le contrôle des huiles essentielles et des drogues qui les contiennent : Cochez les réponses justes.",
+      "options": [
+        "La détermination quantitative dans les drogues se fait par entraînement à la vapeur d'eau, le distillat étant recueilli dans un tube gradué en présence de xylène (appareil d'hydrodistillation de Clevenger).",
+        "Le xylène, solvant organique apolaire et léger, se mélange à l'huile essentielle (de densité proche de celle de l'eau) et l'empêche de repartir avec l'eau, qui retourne dans le ballon générateur.",
+        "Le contrôle qualitatif se limite à l'examen macroscopique de la drogue.",
+        "L'analyse de l'huile essentielle selon la Pharmacopée européenne couvre des indices physiques (densité relative, indice de réfraction, angle de rotation optique, point de solidification...), des indices chimiques (acide, ester, peroxyde) et des analyses chromatographiques (CCM, CLHP pour les furocoumarines de Citrus, CPG-SM), ainsi qu'un dosage UV (pro-azulène d'achillée).",
+        "La densité relative et l'indice de réfraction sont déterminés directement sur la drogue sèche, sans isolement de l'huile essentielle."
+      ],
+      "correctIndexes": [0, 1, 3],
+      "explanation": "Contrôle quantitatif : entraînement à la vapeur d'eau, distillat recueilli dans un tube gradué en présence de xylène (appareil de Clevenger) ; contrôle qualitatif : dénomination botanique avec chimiotype, examens macroscopiques et microscopiques, puis CCM ; analyse de l'HE (Ph. Eur.) : indices physiques, indices chimiques (acide, ester, peroxyde), CCM, CLHP (furocoumarines de Citrus), CPG-SM, dosage UV (pro-azulène d'achillée)."
+    },
+    {
+      "type": "single",
+      "prompt": "L'absolue est obtenue à partir de la concrète ou de la résinoïde : Cochez la réponse juste.",
+      "options": [
+        "Par entraînement à la vapeur d'eau.",
+        "Par extraction à l'éthanol, évaporé ensuite afin de se débarrasser des cires.",
+        "Par expression à froid des fruits.",
+        "Par macération à chaud dans un bac de graisse.",
+        "Par distillation sèche."
+      ],
+      "correctIndexes": [1],
+      "explanation": "Absolue : la concrète et la résinoïde sont extraites à l'éthanol, qui sera évaporé ensuite afin de se débarrasser des cires."
+    },
+    {
+      "type": "multi",
+      "prompt": "Les propriétés pharmacologiques des huiles essentielles : Cochez les réponses justes.",
+      "options": [
+        "Anti-infectieuses : antibactérienne, antivirale, antifongique, antiparasitaire et antiseptique.",
+        "Neurotropes : antispasmodique, antiarythmique, antalgique-analgésique-anesthésique, calmante, hypnotique et anxiolytique.",
+        "Vasculotropes et digestives : hyperémiante, phlébotonique-lymphotonique, hypotensive ; eupeptique-carminative, cholagogue-cholérétique, hépatostimulantes-hépatoprotectrices.",
+        "Uniquement cosmétiques, à l'exclusion de tout emploi thérapeutique.",
+        "Insectifuges et insecticides, anti-inflammatoires, antihistaminiques, immunorégulatrices, anticatarrhales (expectorante, mucolytiques), endocrinorégulatrices, antitumorales, cicatrisantes, analeptiques et thermorégulatrices."
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "Palette extrêmement large d'activités : anti-infectieuses (antibactérienne, antivirale, antifongique, antiparasitaire, antiseptique), insectifuge-insecticide, anti-inflammatoire, antihistaminique, immunorégulatrice, anticatarrhales (expectorante, mucolytique), neurotropes (antispasmodique, antiarythmique, antalgique, calmante-hypnotique-anxiolytique), endocrinorégulatrices, vasculotropes (hyperémiante, phlébotonique-lymphotonique, anticoagulante-fibrinolytique, antihématome-hémostatique, hypotensive), antitumorales, digestives (eupeptique-carminative, cholagogue-cholérétique, hépatostimulantes-hépatoprotectrices), cicatrisantes, analeptiques, thermorégulatrices."
+    },
+    {
+      "type": "multi",
+      "prompt": "La toxicité des huiles essentielles : Cochez les réponses justes.",
+      "options": [
+        "Elles exposent à une hépatotoxicité, à une dermotoxicité (irritations, brûlures, hypersensibilité, phototoxicité), à une neurotoxicité (dépression ou excitation du système nerveux central, effet stupéfiant, convulsions) et à une néphrotoxicité.",
+        "Elles peuvent avoir des effets tératogènes et abortifs, des propriétés carcinogéniques, et provoquer une hypersensibilité.",
+        "Les intoxications aiguës graves sont fréquentes chez l'adulte consommant par voie orale.",
+        "La principale toxicité chronique en aromathérapie résulte de l'usage prolongé d'huiles essentielles phénoliques, dangereuses pour les hépatocytes.",
+        "Une huile essentielle a exactement les mêmes indications et la même toxicité que la plante dont elle provient."
+      ],
+      "correctIndexes": [0, 1, 3],
+      "explanation": "Toxicité : hépatotoxicité, dermotoxicité (irritations, brûlures, hypersensibilité, phototoxicité) et irritation des muqueuses, neurotoxicité (dépression/excitation du SNC, effet stupéfiant, convulsions), néphrotoxicité, effets tératogènes et abortifs, propriétés carcinogéniques, hypersensibilité ; intoxications aiguës graves rares (ingestion accidentelle par de jeunes enfants) ; toxicité chronique principale : HE phénoliques en usage prolongé (hépatocytes) ; une HE n'a ni les mêmes indications ni la même toxicité qu'une plante (ne pas mélanger aromathérapie et phytothérapie)."
+    }
+  ]
+}

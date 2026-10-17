@@ -1,0 +1,500 @@
+{
+  "lecture": "Flavonoïdes (S1 - Cours 6)",
+  "module": "Pharmacognosie",
+  "questions": [
+    {
+      "type": "multi",
+      "prompt": "Concernant la définition et les généralités des flavonoïdes : Cochez les réponses justes.",
+      "options": [
+        "Ce sont des colorants spécifiques des champignons inférieurs.",
+        "Les flavonoïdes sont des pigments quasiment universels des végétaux.",
+        "Ils sont responsables de la coloration des fleurs, des fruits et parfois des feuilles.",
+        "Ils se rencontrent presque toujours sous forme de génines libres dans la plante.",
+        "Ils se présentent le plus souvent sous forme d'hétérosides (flavonosides) dont la génine dérive du noyau phényl-chromone ou flavone."
+      ],
+      "correctIndexes": [
+        1,
+        2,
+        4
+      ],
+      "explanation": "Les flavonoïdes sont des pigments quasi universels responsables de la coloration des fleurs, des fruits et parfois des feuilles ; le plus souvent sous forme d'hétérosides (flavonosides) leur génine dérive du noyau phényl-chromone (flavone) ; ils se caractérisent par les propriétés de l'action vitaminique P."
+    },
+    {
+      "type": "single",
+      "prompt": "Chez quels végétaux les flavonoïdes sont-ils les plus rencontrés ?",
+      "options": [
+        "Algues supérieures et champignons filamenteux",
+        "Poacées et Cyperacées",
+        "Angiospermes : Polygonacées (Sarrasin), Rutacées (Citrus), Fabacées (Sophora), Apiacées et Astéracées (chardon-Marie)",
+        "Gymnospermes exclusivement",
+        "Bryophytes et ptéridophytes exclusivement"
+      ],
+      "correctIndexes": [
+        2
+      ],
+      "explanation": "Assez rares chez les végétaux inférieurs (algues), on retrouve les flavonoïdes chez les bryophytes (mousses) et les ptéridophytes (fougères), mais c'est surtout chez les angiospermes qu'ils sont les plus rencontrés."
+    },
+    {
+      "type": "multi",
+      "prompt": "À propos de la répartition des flavonoïdes dans le règne végétal et dans la plante : Cochez les réponses justes.",
+      "options": [
+        "Ils sont assez rarement rencontrés chez les végétaux inférieurs tels que les algues.",
+        "Ils sont absents des mousses et des fougères.",
+        "Ils existent au niveau de tous les organes aériens.",
+        "Leur teneur est maximale dans les racines âgées.",
+        "Leur teneur maximale se rencontre dans les organes jeunes tels que les feuilles et les boutons floraux."
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Les flavonoïdes sont rares chez les algues, présents chez les mousses et les fougères ; ils se trouvent au niveau de tous les organes aériens, avec une teneur maximale dans les organes jeunes (feuilles, boutons floraux)."
+    },
+    {
+      "type": "single",
+      "prompt": "Les flavonoïdes sont des solides cristallisés dont la teinte varie :",
+      "options": [
+        "Du brun foncé au noir anthracite.",
+        "Du blanc ivoire au jaune vif.",
+        "Du rouge framboise au violet pourpre.",
+        "Du bleu au vert émeraude.",
+        "De l'incolore absolu au gris métallique."
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "Les flavonoïdes sont des solides cristallisés dont la teinte varie du blanc ivoire au jaune vif."
+    },
+    {
+      "type": "multi",
+      "prompt": "Les génines flavoniques sont :",
+      "options": [
+        "Des dérivés polyhydroxylés de la chromone ou benzo-γ-pyrone.",
+        "Parfois méthylés ou O-méthylés.",
+        "Des dérivés azotés de la pyrimidine.",
+        "Des dérivés parmi lesquels on distingue les flavones vraies, les isoflavones, les flavonols, les flavanones et les chalcones.",
+        "Des dérivés universellement dépourvus de groupements hydroxyles phénoliques."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Les génines sont des dérivés polyhydroxylés, parfois méthylés ou O-méthylés, de la chromone (benzo-γ-pyrone) ; on distingue les flavones vraies, les isoflavones, les flavonols, les flavanones et les chalcones."
+    },
+    {
+      "type": "multi",
+      "prompt": "À propos des flavones vraies : Cochez les réponses justes.",
+      "options": [
+        "Ce sont des dérivés de la phényl-2-chromone, polyhydroxylés, parfois méthylés ou O-méthylés.",
+        "L'apigénine est une tétrahydroxy-5,7,3',4' flavone (R=H).",
+        "La lutéoline est une tétrahydroxy-5,7,3',4' flavone (R=OH).",
+        "L'apigénine est une trihydroxy-5,7,4' flavone (R=H).",
+        "Elles dérivent toutes de la phényl-3-chromone."
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Les flavones vraies dérivent de la phényl-2-chromone et représentent 80 % des flavonoïdes ; exemples : apigénine (trihydroxy-5,7,4' flavone et R=H) et lutéoline (tétrahydroxy-5,7,3',4' flavone et R=OH) ; les dérivés de la phényl-3-chromone sont les isoflavones."
+    },
+    {
+      "type": "single",
+      "prompt": "Quelle proportion des flavonoïdes les flavones vraies représentent-elles ?",
+      "options": [
+        "80 %",
+        "20 %",
+        "50 %",
+        "95 %",
+        "40 %"
+      ],
+      "correctIndexes": [
+        0
+      ],
+      "explanation": "Les flavones vraies constituent le groupe le plus important, représentant 80 % des flavonoïdes."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les isoflavones et les flavonols, quelles sont les affirmations exactes ? (Plusieurs réponses possibles)",
+      "options": [
+        "Les isoflavones représentent 5 % des flavonoïdes",
+        "La génistine est une isoflavone caractéristique du soja",
+        "Le quercétol est un flavonol",
+        "Le kaempférol, la myricétol et le galangine sont des flavonols",
+        "La tangerétine (flavone hexa- et oxyméthylquée des Citrus) est un flavonol"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Les isoflavones (génistine du soja) représentent 5 %, les flavanones 10 % et le reste 5 %. Les flavonols regroupent quercétol, kaempférol, myricétol et galangine ; la tangerétine est une flavone vraie, pas un flavonol."
+    },
+    {
+      "type": "multi",
+      "prompt": "Parmi ces molécules, lesquelles appartiennent aux flavanones et chalcones ? (Plusieurs réponses possibles)",
+      "options": [
+        "La naringénine",
+        "L'hespérétol",
+        "L'isoliquiritigénine",
+        "La chrysine",
+        "L'apigénine"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les flavanones (10 % des flavonoïdes) comportent naringénine et hespérétol ; les chalcones (5 %) sont représentées par des molécules isomériques d'isoflavones comme l'isoliquiritigénine. Chrysine et apigénine sont des flavones vraies."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les autres flavonoïdes (xanthones, aurones, biflavonoïdes), quelles associations molécule-classe sont correctes ? (Plusieurs réponses possibles)",
+      "options": [
+        "La gentisine est une xanthone",
+        "L'aurensidine est une aurone",
+        "La biflavonoïdes sont des dimères unis par une liaison C6/C8",
+        "La biflavonoïdes résultent de la combinaison de deux flavones ou de flavones et flavanones",
+        "La tangérétine est une xanthone"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Gentisine appartient aux xanthones, aurensidine aux aurones (ou benzalcoumarones) ; les biflavonoïdes sont des dimères unis par une liaison C6/C8, combinant deux flavones ou flavones et flavanones. La tangerétine (flavone hexa- et oxyméthylquée des Citrus) est une flavone vraie, pas une xanthone."
+    },
+    {
+      "type": "single",
+      "prompt": "Quels sont les sucres le plus fréquemment rencontrés fixés sur les flavonoïdes ?",
+      "options": [
+        "Uniquement le glucose",
+        "Le xylose, le rhamnose, le galactose",
+        "Uniquement le rhamnose",
+        "Le galactose et l'arabinose",
+        "Le glucose et le rhamnose, parfois le galactose"
+      ],
+      "correctIndexes": [
+        4
+      ],
+      "explanation": "Les oses les plus fréquents sont le glucose et le rhamnose, parfois le galactose."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les hétérosides de flavonoïdes, quelles sont les affirmations correctes ? (Plusieurs réponses possibles)",
+      "options": [
+        "Les sucres de saturation sont fixés en 3 ou 7",
+        "Il peut s'agir de mono-, bi- ou triosides",
+        "Il s'agit exclusivement de génines sous forme de C-glucosides",
+        "Les oses sont tous fixés sur un même carbone ou sur deux carbones",
+        "La liaison est une liaison O le plus fréquemment"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        4
+      ],
+      "explanation": "Pour former des hétérosides, les sucres sont fixés en 3 ou 7, en mono-, bi- ou triosides, tous sur un même carbone ou même parfois sur 2 carbones ; la liaison est en O le plus fréquemment."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la solubilité des flavonoïdes, quelles sont les affirmations exactes ? (Plusieurs réponses possibles)",
+      "options": [
+        "Les génines sont peu solubles dans l'eau et solubles dans l'éther",
+        "Les hétérosides sont solubles dans l'eau, surtout à chaud",
+        "Ils sont insolubles dans l'éther",
+        "Les génines sont très solubles dans l'eau à froid",
+        "Ils sont le plus souvent insolubles dans le chloroforme"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        4
+      ],
+      "explanation": "Les flavonoïdes à l'état d'hétérosides sont solubles dans l'eau surtout à chaud, mais le plus souvent insolubles dans l'éther et le chloroforme ; à l'état de génines ils sont peu solubles dans l'eau et solubles dans l'éther et l'alcool à chaud."
+    },
+    {
+      "type": "single",
+      "prompt": "En solution alcaline, les flavonoïdes possèdent une coloration... quelle est-elle ?",
+      "options": [
+        "Bleue, disparaissant par addition d'acide",
+        "Verte, peu marquée",
+        "Jaune, qui s'intensifie par addition d'acide",
+        "Jaune, disparaissant par addition d'acide",
+        "Rose, persistante malgré l'addition d'acide"
+      ],
+      "correctIndexes": [
+        3
+      ],
+      "explanation": "En solution alcaline, les flavonoïdes prennent une coloration jaune, disparaissant par addition d'acide."
+    },
+    {
+      "type": "multi",
+      "prompt": "Comment procède-t-on pour l'extraction de flavonoïdes à partir d'une drogue végétale ? (Plusieurs réponses possibles)",
+      "options": [
+        "Les génines cristallisent par refroidissement de la solution alcoolique épuisée",
+        "Pour l'usage thérapeutique, on prépare des dérivés hydrosolubles",
+        "On épuise la drogue par le chloroforme à froid",
+        "Après évaporation, on reprend dans l'eau chaude puis on épuise dans l'acétate d'éthyle ou le butanol",
+        "On passe les flavonoïdes en solution au moyen d'un alcool, à froid"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "On extrait les flavonoïdes par l'eau ou l'alcool à chaud ; les génines cristallisent par refroidissement. Après évaporation, on reprend dans l'eau chaude puis on épuise dans l'acétate d'éthyle ou le butanol, et pour l'usage thérapeutique on prépare des dérivés hydrosolubles."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la réaction de la cyanidine, quelles affirmations sont correctes ? (Plusieurs réponses possibles)",
+      "options": [
+        "La réaction s'observe avec l'hydrogène naissant en solution alcoolique",
+        "La coloration rouge cerise correspond aux flavonols",
+        "La coloration rouge violacée correspond aux flavones",
+        "La coloration orangée correspond aux flavones",
+        "La réaction est négative avec les chalcones"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "En présence d'hydrogène naissant en solution alcoolique, la coloration rouge cerise correspond aux flavonols, la couleur rouge violacée aux flavanones et la coloration orangée aux flavones ; la réaction est négative avec les chalcones et les isoflavones."
+    },
+    {
+      "type": "single",
+      "prompt": "La réaction à la cyanidine est négative avec :",
+      "options": [
+        "Les flavones et les flavanones",
+        "Les flavonols et les aurones",
+        "Les chalcones et les isoflavones",
+        "Les xanthones et les biflavonoïdes",
+        "Toutes les familles de flavonoïdes"
+      ],
+      "correctIndexes": [
+        2
+      ],
+      "explanation": "La réaction donne des résultats positifs au niveau des flavones, flavonols, flavanones et aurones ; elle est négative avec les chalcones et les isoflavones."
+    },
+    {
+      "type": "multi",
+      "prompt": "Comment identifier les flavonoïdes en chromatographie et par quelles réactions colorées ? (Plusieurs réponses possibles)",
+      "options": [
+        "Les chalcones et les aurones sont visibles directement avec une teinte jaune ou orange",
+        "Les flavonoïdes à l'état de génines dérivent librement : ils sont bornés entre chromatographie électronique",
+        "Avec une liqueur alcoolique de potasse, les taches apparaissent en jaune",
+        "Avec le chlorure ferrique, les taches deviennent vert-brun",
+        "Tous les flavonoïdes demeurent invisibles et ne présentent aucune réaction colorée"
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Par chromatographie sur papier ou CCM, les chalcones et les aurones sont directement visibles (teinte jaune-orange) ; avec le FeCl3 les taches deviennent vert-brun et l'anisaldéhyde sulfurique donne du jaune-orange, une réaction à la potasse rendant les taches jaunes. Les flavonoïdes donnent des réactions colorées caractéristiques."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel est le titre des boutons floraux de Sophora japonica et à quoi correspond-il ?",
+      "options": [
+        "25 à 35 % de rutoside",
+        "12 à 18 % de rutine",
+        "5 à 10 % de rutine",
+        "15 à 20 % de rutine",
+        "30 % de quercétol"
+      ],
+      "correctIndexes": [
+        3
+      ],
+      "explanation": "Les boutons floraux (Flos Sophorae) titrent 15 à 20 % de rutine ; ils sont un des constituants naturels les plus riches, identiques à la rutine obtenue du sarrasin."
+    },
+    {
+      "type": "multi",
+      "prompt": "Quelles sont les méthodes de dosage des flavonoïdes ? (Plusieurs réponses possibles)",
+      "options": [
+        "Par colorimétrie avec l'AlCl3, réaction colorimétrique spécifique",
+        "Par chromatographie liquide haute performance, méthode rapide et précise",
+        "Par pondération gravimétrique directe de la drogue",
+        "Uniquement par dosage acidimétrique",
+        "Uniquement par spectroscopie ultraviolette simple"
+      ],
+      "correctIndexes": [
+        0,
+        1
+      ],
+      "explanation": "Les flavonoïdosides se dosent par colorimétrie (réaction colorimétrique spécifique avec l'AlCl3) et par chromatographie liquide haute performance, méthode rapide et précise largement utilisée."
+    },
+    {
+      "type": "multi",
+      "prompt": "Quelles sont les propriétés vitaminiques P des flavonoïdes ? (Plusieurs réponses possibles)",
+      "options": [
+        "Elles agissent contre les capillaires et les petites veines",
+        "Elles augmentent la résistance capillaire",
+        "Elles augmentent la perméabilité capillaire",
+        "Elles réduisent la perméabilité capillaire",
+        "Elles suppriment totalement la coagulation"
+      ],
+      "correctIndexes": [
+        1,
+        3
+      ],
+      "explanation": "Les flavonoïdes sont des facteurs de perméabilité capillaire ; ils agissent sur les capillaires et les petites veines, augmentent la résistance capillaire et diminuent la perméabilité capillaire."
+    },
+    {
+      "type": "single",
+      "prompt": "D'où tire-t-on la silymarine ?",
+      "options": [
+        "De l'écorce de Sophora japonica",
+        "Des graines du chardon-Marie (Silybum marianum)",
+        "Des fleurs des lamiacées",
+        "Des feuilles de Ginkgo biloba",
+        "Des fleurs du Genêt à balai"
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "La silymarine est extraite des graines du chardon-Marie (Silybum marianum) ; elle provient de la combinaison d'un dihydroflavonol (dihydroquercétol) et d'un alcool coniférylique, et son intérêt s'est manifesté dans différentes maladies du foie (Légalon, solution Stago)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Quelles sont les autres propriétés des flavonoïdes (hors action vitaminique P) ? (Plusieurs réponses possibles)",
+      "options": [
+        "Anti-inflammatoires",
+        "Hépatoprotectrices (Isobutrine)",
+        "Antitussives (Lespedeza capitata)",
+        "Antidiarrhéiques (fleur du Genêt)",
+        "Antispasmodiques (thym, lamiacées) et hypocholestérolémiantes"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        4
+      ],
+      "explanation": "Les flavonoïdes sont antiallergiques, hépatoprotecteurs (Isobutrine), antispasmodiques et hypocholestérolémiants (thym, lamiacées), diurétiques (fleur du Genêt), antiazotémiques (Lespedeza capitata), cytostatiques et antibactériens."
+    },
+    {
+      "type": "multi",
+      "prompt": "Quelles sont les indications des flavonoïdes ? (Plusieurs réponses possibles)",
+      "options": [
+        "Insuffisance rénale terminale",
+        "Jambes lourdes et crampes",
+        "Fragilité capillaire de la peau et protection capillaire",
+        "Troubles visuels du diabète et de l'hypertension artérielle liés à une lésion de la rétine",
+        "Hémorroïdes, phlébites, synthèses anti-inflammatoires (topiques ou oraux)"
+      ],
+      "correctIndexes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Les flavonoïdes protègent la paroi vasculaire des capillaires et des petites veines ; ils sont utilisés dans les synthèses anti-inflammatoires (topiques ou oraux), protecteurs capillaires, dans les affections veineuses, les troubles visuels du diabète et de l'hypertension liés à une lésion de la rétine."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant le rutoside, quelles sont les affirmations exactes ? (Plusieurs réponses possibles)",
+      "options": [
+        "C'est un rhamnoglucoside-3 du quercétol",
+        "Il est commercialisé en pharmacie française sous forme de phosphate trisodique de rutine",
+        "Il est très rare dans le monde végétal",
+        "Il ne se prépare qu'à partir de sources tropicales inaccessibles",
+        "On le prépare à partir du sarrasin et du Sophora du Japon"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        4
+      ],
+      "explanation": "Le rutoside (rutine) est un rhamnoglucoside-3 du quercétol, commercialisé sous forme de phosphate trisodique de rutine ; il est très répandu dans le monde végétal et se prépare à partir des akènes de sarrasin et des boutons floraux de Sophora du Japon."
+    },
+    {
+      "type": "single",
+      "prompt": "Quels sont les biflavonoïdes contenus dans les feuilles de Ginkgo biloba ?",
+      "options": [
+        "La ginkgétine et l'isoginkgétine",
+        "La rutine et la quercétine",
+        "La silymarine et l'isobutrine",
+        "Le scoparoside et le lespécapitoside",
+        "L'hespéridine et la naringine"
+      ],
+      "correctIndexes": [
+        0
+      ],
+      "explanation": "Les feuilles de Ginkgo biloba (« éventail bilobé ») contiennent des biflavones : la ginkgétine et l'isoginkgétine ; on les utilise dans les affections veineuses et les œdèmes (Ginkor, Tanakan)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant le scoparoside et le lespécapitoside, quelles sont les affirmations exactes ? (Plusieurs réponses possibles)",
+      "options": [
+        "Le scoparoside est un 8-C-glucoside de méthyl-3' lutéoline, contenu dans les fleurs du Genêt à balai",
+        "Le scoparoside, diurétique, est contenu dans les rameaux",
+        "Le lespécapitoside est un 6-C-glucoside de la lutéoline, contenu dans Lespedeza capitata",
+        "Le lespécapitoside est antiazotémique et fait baisser l'urémie",
+        "Le scoparoside est antibactérien"
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Le scoparoside (8-C-glucoside de méthyl-3' lutéoline) des fleurs du Genêt à balai est diurétique, alors que les rameaux fournissent la spartéine ; le lespécapitoside (6-C-glucoside de lutéoline, Lespedeza capitata) est antiazotémique (Lespenephryl), existant aussi sous forme d'homoorientine, isoorientine."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les emplois de la rutine, quelles sont les affirmations correctes ? (Plusieurs réponses possibles)",
+      "options": [
+        "La rutine ne s'administre que par voie intraveineuse",
+        "La rutine s'administre par voies buccale et intramusculaire",
+        "Le phosphate trisodique de rutine est commercialisé en France (Solurutine)",
+        "Le Solurutine est surtout un anticoagulant",
+        "La rutine, drogue vasculotrope, figure dans diverses associations (Esberiven)"
+      ],
+      "correctIndexes": [
+        1,
+        2,
+        4
+      ],
+      "explanation": "La rutine s'administre par voies buccale et intramusculaire ; le rutoside est utilisé comme protecteur capillaire, le phosphate trisodique de rutine (Solurutine) étant commercialisé en France, et la rutine figure dans diverses associations (Esberiven)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les sources du rutoside, quelles sont les affirmations exactes ? (Plusieurs réponses possibles)",
+      "options": [
+        "Les akènes de sarrasin contiennent de l'amidon, qui donne la farine de blé noir",
+        "Le sarrasin (Polygonacées) présente une teneur en rutine de 2-3 %, à 5-8 % pour certaines variétés améliorées",
+        "L'eucalyptus pourrait constituer une source sans aucun inconvénient",
+        "L'eucalyptus pourrait servir de source, mais des complications dues aux tanins existent",
+        "Le rendement de la rutine du Sophora serait seulement d'environ 1 à 2 %"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Les akènes de sarrasin (Polygonacées) contiennent du rutoside (2-3 %, jusqu'à 5-8 % pour certaines variétés améliorées) et de l'amidon (farine de blé noir) ; l'eucalyptus pourrait être une source mais avec des complications dues aux tanins (pigments foliaires). Le rendement de la rutine du Sophora serait de 15 à 20 %."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les citroflavonoïdes, quelles sont les affirmations exactes ? (Plusieurs réponses possibles)",
+      "options": [
+        "Ce sont des extraits de Citrus qui comportent une action vitaminique P",
+        "Ce sont des extraits de cryptogames vasculaires",
+        "L'hespéridoside est le rutinoside-7 de l'hespérétol (hespéridine)",
+        "Ils sont extraits de la racine de l'oranger",
+        "La naringine est commercialisée en France (Cyclo 3, Cyclorel)"
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Les citroflavonoïdes sont des extraits de Citrus à action vitaminique P, sous-produit des jus d'orange, citron, pamplemousse ; l'hespéridoside (rutinoside-7 de l'hespérétol) est commercialisé en France (Daflon, Frubiose), le naringoside (Bivenon ou Cyclo 3, Cyclorel) et la diosmine (Diovenor) aussi."
+    }
+  ]
+}

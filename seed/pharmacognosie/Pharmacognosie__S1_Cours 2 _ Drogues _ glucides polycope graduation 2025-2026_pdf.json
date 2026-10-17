@@ -1,0 +1,396 @@
+{
+  "module": "Pharmacognosie",
+  "lecture": "Drogues à glucides (S1 - Cours 2)",
+  "questions": [
+    {
+      "type": "multi",
+      "prompt": "Concernant les drogues à glucides, quelles sont les réponses justes ?",
+      "options": [
+        "Ce sont des métabolites primaires, substances de réserve et de stockage de l'énergie solaire",
+        "Ce sont des précurseurs de métabolites secondaires",
+        "Selon leur fonction carbonyle, on distingue des aldoses (ex. glucose) et des cétoses (ex. fructose)",
+        "Ils possèdent des fonctions alcool primaires et secondaires et des carbones asymétriques",
+        "Ce sont des métabolites secondaires de défense chimique"
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Le cours définit les glucides comme le groupe le plus simple des métabolites primaires, substances de réserve et de stockage de l'énergie solaire, précurseurs des métabolites secondaires. Ils portent des fonctions aldéhyde ou cétone, des fonctions alcool primaires (CH2OH) et secondaires, et 4 carbones asymétriques sur le glucose."
+    },
+    {
+      "type": "single",
+      "prompt": "Que signifient les termes aldose et cétose appliqués aux oses ?",
+      "options": [
+        "Un aldose porte une fonction cétone et un cétose une fonction aldéhyde",
+        "Le fructose est un aldose et le glucose un cétose",
+        "Un aldose possède une fonction aldéhyde et un cétose une fonction cétone (ex. glucose, fructose)",
+        "Ces termes décrivent le nombre de carbones de l'ose",
+        "Aldoses et cétoses sont dépourvus de carbones asymétriques"
+      ],
+      "correctIndexes": [2],
+      "explanation": "Les sucres possèdent des fonctions aldéhydes (aldoses, ex. le glucose) et des fonctions cétones (cétoses, ex. le fructose)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Parmi les propositions suivantes, lesquelles décrivent les propriétés physiques des glucides ?",
+      "options": [
+        "Grande solubilité dans l'eau due à la présence de nombreux groupements OH",
+        "Nombreux isomères des séries D ou L en raison des carbones asymétriques",
+        "Pouvoir rotatoire dextrogyre (+) ou lévogyre (-) en solution",
+        "Extraction sélective par l'alcool absolu",
+        "La plupart des composés naturels appartiennent à la série D"
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "Les nombreux OH entraînent une grande solubilité dans l'eau, et les carbones asymétriques donnent des isomères D/L avec un pouvoir rotatoire + ou -. La plupart des composés naturels sont de série D ; les glucides sont au contraire faiblement solubles dans l'alcool absolu (c'est la base de leur extraction)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Quelles réactions relèvent des propriétés chimiques des fonctions alcool des glucides ?",
+      "options": [
+        "L'estérification",
+        "L'éthérification",
+        "L'oxydation de la fonction alcoolique terminale conduisant à des acides uroniques (acide glycuronique, acide galacturonique)",
+        "La réaction vis-à-vis de la liqueur de Fehling",
+        "La formation d'osazones en présence d'hydrazine"
+      ],
+      "correctIndexes": [0, 1, 2],
+      "explanation": "Les fonctions alcool donnent estérification, éthérification et oxydation en acides uroniques par oxydation de la fonction alcoolique terminale. Le caractère réducteur vis-à-vis de la liqueur de Fehling et la formation d'osazones relèvent de la fonction carbonyle."
+    },
+    {
+      "type": "single",
+      "prompt": "Un procédé enzymatique de caractérisation des glucides repose sur une enzyme spécifique : que fait la notatine ?",
+      "options": [
+        "Elle oxyde le glucose en présence d'O2, avec formation concomitante de H2O2 (bandelettes réactives pour rechercher le sucre dans les urines)",
+        "Elle hydrolyse le saccharose en glucose et fructose (sucre inverti)",
+        "Elle réduit les sucres réducteurs en polyalcools",
+        "Elle révèle la chondroïtine sulfate en formant un coagulat rouge brique",
+        "Elle catalyse l'estérification des fonctions alcools"
+      ],
+      "correctIndexes": [0],
+      "explanation": "La notatine est spécifique du glucose qu'elle oxyde en présence d'O2 avec formation concomitante de H2O2 ; ce principe est utilisé dans les bandelettes réactives de recherche du sucre dans les urines."
+    },
+    {
+      "type": "multi",
+      "prompt": "Sur le glucose (dextrose), quelles sont les réponses justes ?",
+      "options": [
+        "Solutés isotoniques de 5 à 10% en perfusion lente intraveineuse pour prévenir les déshydratations ou traiter la cétose dans les dénutritions",
+        "Les solutés isotoniques servent aussi de diurétiques osmotiques",
+        "Solutés hypertoniques (15 à 50%) pour apport de calories en nutrition parentérale et traitement de l'hypoglycémie",
+        "Il est sous forme de cycle pyranose (β-D-glucose) et à répartition universelle",
+        "Il est surtout prescrit par voie orale comme laxatif de lest"
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Le glucose (β-D-glucose pyranose) a une répartition universelle. Isotoniques 5-10% : prévention des déshydratations, diurétique osmotique, prophylaxie/traitement de la cétose ; hypertoniques 15-50% : calories en nutrition parentérale et traitement de l'hypoglycémie. Après absorption orale, il est aliment énergétique, inscrit sur la liste des médicaments essentiels de l'OMS."
+    },
+    {
+      "type": "single",
+      "prompt": "Quelle affirmation concernant le fructose (lévulose) est exacte ?",
+      "options": [
+        "Moins sucrant que le saccharose et sans apport calorique",
+        "Il déclenche une forte sécrétion d'insuline",
+        "Sa résorption intestinale est rapide",
+        "Plus sucrant que le saccharose (×1,7) à caloricité égale, il ne déclenche pas de sécrétion d'insuline : c'est un sucre intéressant chez le diabétique",
+        "Il est extrait du dextran après hydrolyse"
+      ],
+      "correctIndexes": [3],
+      "explanation": "Sucre des fruits et du miel (β-D-fructofuranose), extrait de l'inuline après hydrolyse, le fructose est 1,7 fois plus sucrant que le saccharose avec le même nombre de calories ; sa résorption intestinale lente évite la sécrétion d'insuline, d'où son intérêt chez le diabétique."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la D-glucosamine (chitosamine), quelles sont les réponses justes ?",
+      "options": [
+        "Par rapport au glucose, elle porte une amine NH2 sur C2 : c'est la 2-amino-2-désoxy-D-glucose",
+        "Elle est obtenue à partir du cartilage, des aliments, des insectes et des carapaces de crustacés, et de certains champignons",
+        "Son efficacité clinique est contestée car on n'arrive pas à la prouver chez l'Homme",
+        "Elle augmente la résistance à l'insuline : prudence chez le diabétique ; allergies possibles (crustacés)",
+        "Elle est inscrite sur la liste des médicaments essentiels de l'OMS"
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "La glucosamine porte une NH2 sur C2 (2-amino-2-désoxy-D-glucose). Elle est utilisée dans l'arthrose du genou et formulée avec la chondroïtine sulfate (FLEXEA®, VOLTAFLEX®), mais son efficacité n'est pas prouvée ; attention à la résistance à l'insuline et aux réactions allergiques chez les allergiques aux crustacés."
+    },
+    {
+      "type": "single",
+      "prompt": "Quelle affirmation est exacte concernant le xylitol ?",
+      "options": [
+        "Plus sucrant et plus calorique que le saccharose",
+        "Pouvoir sucrant identique au saccharose mais deux fois moins calorique ; obtenu à partir de l'algue brune (thalle)",
+        "Il possède de nombreuses applications thérapeutiques officinales",
+        "Il est un édulcorant nettement cariogène",
+        "Il provient de la fermentation de souches de Leuconostoc mesenteroïdes"
+      ],
+      "correctIndexes": [1],
+      "explanation": "Le xylitol a un pouvoir sucrant identique au saccharose mais est 2 fois moins calorique ; il est obtenu à partir de l'algue brune (thalle). En industrie alimentaire, il sert d'édulcorant rafraîchissant sans application thérapeutique, et il est peu ou pas cariogène."
+    },
+    {
+      "type": "multi",
+      "prompt": "Quelles sont les caractéristiques des polyols (itols) ?",
+      "options": [
+        "Ils possèdent des fonctions alcool sur quasiment tous les carbones et sont acycliques dans la nature (pas de tendance à cycliser)",
+        "Ce sont des édulcorants pas ou peu cariogènes",
+        "Ils peuvent résulter de la réduction du groupement carbonyle (le sorbitol = réduction du glucose)",
+        "Ils sont tous officinaux avec des applications thérapeutiques reconnues",
+        "Ce sont des oses à fonction cétonique enclins à former des osazones"
+      ],
+      "correctIndexes": [0, 1, 2],
+      "explanation": "Les itols possèdent des alcools partout, restent acycliques dans la nature et sont des édulcorants peu ou pas cariogènes. Ils naissent de la réduction du groupement carbonyle (le sorbitol est le sucre de réduction du glucose). Tous ne sont pas thérapeutiques : le xylitol n'a pas d'application thérapeutique."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant le D-mannitol, quelles sont les réponses justes ?",
+      "options": [
+        "Obtenu à partir du frêne (Fraxinus ornus, Oleaceae), dont le suc épaissi à l'air constitue la Manne",
+        "En soluté hypertonique : diurétique osmotique et réduction de l'œdème cérébral",
+        "En poudre à inhaler chez l'adulte mucoviscidosique, avec un effet mucolytique sur les sécrétions",
+        "Il sert d'édulcorant pour les diabétiques, d'excipient en pharmacotechnie et d'additif alimentaire E421 ; il est aussi un laxatif doux",
+        "Il est fortement cariogène et déconseillé chez le diabétique"
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Le mannitol, obtenu du frêne (Manne), est intéressant pour les diabétiques et peu cariogène. Voie parentérale : diurétique osmotique, réduction de l'œdème cérébral ; voie orale : mucolytique de la mucoviscidose, laxatif doux, édulcorant chez les diabétiques (excipient, E421)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Quelles sont les observations exactes au sujet du sorbitol (D-glucitol) ?",
+      "options": [
+        "C'est le sucre de réduction du glucose, moins calorique et peu cariogène",
+        "Obtenu à partir des baies du sorbier des oiseaux (Sorbus aucuparia, Rosaceae)",
+        "Laxatif osmotique par voie orale et en micro-lavement rectal (constipation occasionnelle)",
+        "Effet cholagogue et régulateur des fonctions digestives (dyspepsies) ; substitut du saccharose pour le diabétique (E420)",
+        "Il est extrait du cartilage de bovins porcins et requins"
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Sorbitol = D-glucitol, sucre de réduction du glucose obtenu à partir des baies du sorbier des oiseaux. Il est laxatif osmotique (oral et micro-lavement), cholagogue, régulateur des fonctions digestives, substitut du sucre pour le diabétique, humectant/stabilisant, additif E420."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel est l'apport maximal toléré d'acide L-ascorbique chez l'adulte ?",
+      "options": [
+        "100 mg/jour",
+        "250 mg/jour",
+        "1 g/jour",
+        "5 g/jour",
+        "10 g/jour"
+      ],
+      "correctIndexes": [2],
+      "explanation": "L'apport maximal toléré d'acide ascorbique est de 1 g/jour pour un adulte ; il est additif alimentaire E300 et inscrit sur la liste des médicaments essentiels de l'OMS."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez les propositions exactes au sujet de l'acide L-ascorbique (vitamine C) :",
+      "options": [
+        "C'est un dérivé de sucre possédant une fonction ène-diol et une fonction cétone conjuguée, d'où des propriétés acides fortes et réductrices",
+        "Il est utilisé dans les hypovitaminoses C (scorbut) et proposé dans l'asthénie, les états grippaux et comme psychostimulant",
+        "C'est un oxydant très puissant, additif alimentaire E300 et médicament essentiel OMS",
+        "Il conserve son intérêt cosmétique : anti-radicalaire, antioxydant et dépigmentant",
+        "La chaleur détruit l'essentiel de l'acide ascorbique des fruits, mais son apport maximal toléré reste de 10 g/jour"
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Dérivé de sucre à fonction ène-diol et cétone conjuguée (propriétés acides et réductrices), il couvre les hypovitaminoses C (scorbut) et l'asthénie. Oxydant très puissant, E300, inscrit sur les médicaments essentiels OMS ; en cosmétique anti-radicalaire et dépigmentant ; l'apport maximal toléré est 1 g/jour."
+    },
+    {
+      "type": "multi",
+      "prompt": "Osides : quelles affirmations sont justes ?",
+      "options": [
+        "Les hétérosides sont formés de sucres et d'aglycones (partie non glucidique)",
+        "Les holosides sont des polymères d'oses formés par condensation",
+        "Les oligosaccharides comptent 2 à 10 oses, avec existence de diholosides hétérogènes",
+        "Les polysaccharides (polyosides) comptent plus de 10 oses et sont homogènes ou hétérogènes",
+        "Tout oside est hydrolysable en glucose seul"
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Dans les osides on retrouve des hétérosides (sucre + aglycone) et des holosides (polymères d'oses) : oligosaccharides de 2 à 10 oses (diholosides hétérogènes possibles) et polyosides de plus de 10 oses, homogènes ou hétérogènes."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel type de comportement du liquide définit la gélification des polysaccharides ?",
+      "options": [
+        "La destruction du réseau et la libération des macromolécules",
+        "La formation de réseaux macromoléculaires où les molécules d'eau sont emprisonnées dans un liquide captif",
+        "La volatilisation de l'eau sous forme de cycles ouverts",
+        "La polymérisation de l'eau de la solution",
+        "La dissolution du polysaccharide dans des solvants organiques"
+      ],
+      "correctIndexes": [1],
+      "explanation": "En gélification, les chaînes polymérisées du polysaccharide (composés poly-hydroxylés très polaires, forte affinité pour l'eau) se rangent et s'enroulent en formant des réseaux macromoléculaires où les molécules d'eau sont emprisonnées."
+    },
+    {
+      "type": "multi",
+      "prompt": "Sur l'amidon officinal, quelles sont les réponses justes ?",
+      "options": [
+        "Constituant universel des végétaux, c'est leur substance de réserve principale, accumulée dans les organes souterrains et les graines",
+        "Les 4 amidons principaux sont de maïs, de blé, de pomme de terre (fécules) et de riz",
+        "Il est formé uniquement de molécules de glucose, avec de l'amylose en faible quantité et de l'amylopectine majoritaire à D-glucoses ramifiés",
+        "En pharmacotechnie, il sert de liant, de désintégrant et d'anti-mottant facilitant la désintégration des poudres hydrophobes",
+        "La différenciation des 4 amidons repose sur le dosage des acides uroniques"
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Réserve principale des végétaux, l'amidon existe en 4 types (maïs, blé, fécule de pomme de terre, riz) différenciés après examen microscopique de la taille des graines et du hile. Formé uniquement de glucose (amylose + amylopectine ramifiée majoritaire), il est liant, désintégrant et anti-mottant."
+    },
+    {
+      "type": "multi",
+      "prompt": "Quelles sont les observations exactes sur la cellulose ?",
+      "options": [
+        "Polymère linéaire de D-glucose reliés par des liaisons beta 1→4, constituant majeur de la paroi cellulaire des végétaux",
+        "Elle n'est pas assimilable par l'homme, dont les enzymes spécifiques ne permettent pas sa dégradation",
+        "Obtenue à partir de plantes à fibres cellulosiques (cotonnier, lin, chanvre), surtout Gossypium : la fibre de coton est constituée de près de 90% de cellulose",
+        "Utilisée pour les pansements (ouate) et couches d'incontinence, et dans le coton hydrophile",
+        "Elle est assimilable par l'homme, comme l'amidon"
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "La cellulose est un polymère linéaire de D-glucose en liaisons beta 1→4, non assimilable par l'homme. Extraite du coton (Gossypium herbaceum et barbadense ; fibre à ~90% de cellulose), elle sert aux pansements (ouate), couches d'incontinence et coton hydrophile."
+    },
+    {
+      "type": "single",
+      "prompt": "Quelle affirmation est exacte concernant l'inuline ?",
+      "options": [
+        "C'est un homopolymère de D-glucose liés en beta 1→4",
+        "C'est un fructane : polymères de D-fructose liés à une molécule de glucose terminale, riches dans les racines des Astéracées (chicorée, pissenlit, artichaut, inule visqueuse, aunée)",
+        "Elle est résorbée et digérée au niveau de l'intestin grêle",
+        "Après administration IV, elle est métabolisée puis fixée aux protéines plasmatiques",
+        "Elle diminue la prolifération des bifidobactéries"
+      ],
+      "correctIndexes": [1],
+      "explanation": "L'inuline appartient aux fructanes : polymères de D-fructose avec glucose terminale, très riches dans les racines des Astéracées (chicorée, pissenlit, artichaut, inule visqueuse, aunée). Non résorbée par l'intestin grêle, elle est prébiotique (propriétés bifidogènes) et par IV, non métabolisée, filtrée au glomérule : utile pour explorer la fonction rénale."
+    },
+    {
+      "type": "multi",
+      "prompt": "Parmi les propositions sur le dextran (DCI 40, 60, 70), lesquelles sont justes ?",
+      "options": [
+        "Obtenu par fermentation de souches de Xanthomonas campestris sur un milieu riche en glucides",
+        "Obtenu par fermentation de Leuconostoc mesenteroïdes dans un milieu riche en saccharose, sous forme de poudre blanche",
+        "Polymères ramifiés d'alpha-D-glucose (glucanes) liés majoritairement par des liaisons 1→6 ; l'hydrolyse partielle amène la masse moléculaire de 40 à 70 × 10³",
+        "Dextrane 60 et 70 : substitut du plasma (choc hémorragique, brûlures étendues) ; Dextran 40 : réduit la viscosité sanguine",
+        "Dextranomère de détersion mécanique des plaies par absorption des exsudats, et sulfate de dextran dans les anti-inflammatoires"
+      ],
+      "correctIndexes": [1, 2, 3, 4],
+      "explanation": "Le dextran est obtenu par fermentation de Leuconostoc mesenteroïdes (mais aussi Lactobacillus, Streptococcus) dans un milieu riche en saccharose. Polymères ramifiés d'alpha-D-glucose en 1→6 : Dextrane 60/70 substitut du plasma, Dextrane 40 hypoglycémiant/hémodynamique, dextranomère de détersion des plaies."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la gomme xanthane, quelles sont les réponses justes ?",
+      "options": [
+        "Produite par fermentation de souches de Xanthomonas campestris sur un milieu riche en glucides",
+        "Polysaccharide ramifié de masse moléculaire élevée formé de glucose, de mannose, d'acide glucuronique et d'acide pyruvique",
+        "En pharmacie, c'est le stabilisant de premier choix des suspensions et émulsions, recherché pour la pseudoplasticité de ses solutions",
+        "Elle a des propriétés émollientes et hydratantes pour la peau en cosmetologie",
+        "Il s'agit d'un homopolymère linéaire de fructose"
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "La gomme xanthane, biotechnologie de Xanthomonas campestris sur milieu riche en glucides, est un polysaccharide ramifié à glucose, mannose, acide glucuronique et acide pyruvique. Elle est stabilisante, pseudoplastique, avec des propriétés émollientes et hydratantes cutanées."
+    },
+    {
+      "type": "multi",
+      "prompt": "Sur l'acide alginique et les alginates, quelles sont les réponses justes ?",
+      "options": [
+        "Ils sont obtenus à partir des algues brunes de la famille des Phéophycées",
+        "Les alginates sont les sels de l'acide alginique, un polymère d'acides uroniques",
+        "En pathologie digestive : laxatif de lest (il retient jusqu'à 300 fois son poids en eau) et effet filmogène gastroprotecteur (TOPAAL®, GAVISCONELL®, MAALOX REFLUX®)",
+        "Autres emplois : protecteur cutané (BIAFINE®), stabilisant des émulsions, désintégrant des comprimés, coupe-faim sans apport calorique",
+        "Ils sont extraits des algues rouges Rhodophycées"
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Les alginates (sels de l'acide alginique) proviennent des algues brunes Phéophycées. Polymères d'acides uroniques, ils retiennent 300 fois leur poids en eau (laxatifs de lest), filmogènes gastroprotecteurs, protecteurs cutanés, désintégrants et coupe-faim ; prudence : thyroïde (iode) et métaux lourds, usage déconseillé chez l'enfant et la femme enceinte."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel sel de l'acide alginique sert d'hémostatique ?",
+      "options": [
+        "L'alginate de sodium, soluble dans l'eau",
+        "L'alginate de potassium, édulcorant",
+        "L'alginate d'ammonium, colorant",
+        "L'alginate de calcium, insoluble dans l'eau et qui empêche l'écoulement du sang (COALGAN®)",
+        "L'alginate de zinc, filmogène digestif"
+      ],
+      "correctIndexes": [3],
+      "explanation": "Le sel de calcium (alginate de calcium) est insoluble dans l'eau et empêche l'écoulement du sang : c'est un hémostatique (ex. COALGAN®)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les polysaccharides des algues rouges, quelles sont les réponses justes ?",
+      "options": [
+        "Les carraghénanes (E407) proviennent de Rhodophycées, surtout la mousse d'Irlande Chondrus crispus, et sont des polymères de galactane sulfatés",
+        "Les carraghénanes servent aux pâtes dentifrices, au traitement de l'acidité gastrique (ACIDRINE®) et comme mucoprotecteur en proctologie (TITANOREINE®)",
+        "La carragénine est utilisée comme inducteur de la réponse inflammatoire en pharmacologie expérimentale animale",
+        "La gélose (agar-agar, E406) des Rhodophycées Gelidium et Gracilaria n'a plus d'emploi thérapeutique : support de culture bactérienne et de chromatographie/électrophorèse",
+        "La gélose reste prescrite aujourd'hui comme laxatif de lest"
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Carraghénanes = galactanes sulfatés des Rhodophycées (Chondrus crispus) : dentifrices, ACIDRINE®, TITANOREINE®, carragénine inductrice d'inflammation animale. La gélose (Gelidium, Gracilaria), galactane, a abandonné la thérapeutique pour la culture bactérienne et la chromatographie/électrophorèse."
+    },
+    {
+      "type": "multi",
+      "prompt": "Quelles sont les affirmations exactes sur les gommes vraies et la gomme arabique ?",
+      "options": [
+        "Les gommes vraies exsudent des organes végétaux après un traumatisme, se concrètent par dessiccation et sont insolubles dans les solvants organiques (contrairement aux résines)",
+        "La gomme arabique (E414) est l'exsudation gommeuse durcie à air d'Acacia senegal (Mimosaceae) : larmes inodores, translucides, blanches-jaunâtres, adhérentes à la langue, actives en lumière polarisée (lévogyre)",
+        "Elle se compose majoritairement d'acides glucuroniques accompagnés de galactose, arabinose et rhamnose, avec des tanins et oxydases à l'origine d'une coloration rosée",
+        "Elle est émolliente et béchique (pâtes pectorales), agent de dispersion des suspensions et liant des comprimés (~337 médicaments l'utilisent comme excipient)",
+        "La gomme arabique collore avec la solution d'iode en raison de la présence d'amidon"
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "La gomme arabique, exsudat d'Acacia senegal (Afrique subsaharienne, gomme 'Wady' ou 'tapping'), se présente en larmes translucides lévogyres composées d'acides glucuroniques, galactose, arabinose et rhamnose. Emolliente et béchique, elle est dispersante/liante, mais l'oxydase cause des incompatibilités et elle ne réagit PAS avec l'iode (pas d'amidon)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les gommes de Sterculia et l'adragante, quelles sont les réponses justes ?",
+      "options": [
+        "La gomme de Sterculia (g. Karaya, Sterculia urens, Malvaceae) : exsudat d'Afrique tropicale et d'Inde, fragments translucides et irréguliers rosés à brunâtres, à odeur acétique, très peu soluble dans l'eau",
+        "La gomme Karaya contient ~15% d'acide acétique ; elle est laxative à effet de lest (NORMACOL®, KARAYAL®), adjuvant amaigrissant, et son fort pouvoir adhésif fixe les prothèses dentaires",
+        "La gomme adragante (E413, Astragalus gummifer, Fabaceae) : exsudat naturel récolté après incision de la racine, en rubans cornés blancs translucides",
+        "La gomme adragante est pseudoplastique et stable en milieu acide et à la chaleur ; composée d'acide galacturonique et d'arabinogalactane, elle traite la constipation et est de plus en plus remplacée par la gomme guar",
+        "Ces deux gommes sont obtenues par broyage de l'albumen des graines"
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "La gomme Karaya (Sterculia urens) est un exsudat à odeur acétique, peu soluble, riche en acide galacturonique et rhamnose ; laxatif de lest et adhésif de prothèses dentaires. L'adragante (Astragalus gummifer) est un exsudat de racine en rubans cornés, pseudo-plastique, stable en acide et à la chaleur, en E413 de plus en plus remplacée par la gomme guar."
+    },
+    {
+      "type": "single",
+      "prompt": "Comment peut-on définir les mucilages dans les végétaux supérieurs ?",
+      "options": [
+        "Constituants cellulaires normaux des plantes (préexistants), obtenus par broyage de l'albumen ou des téguments des graines, agents de rétention hydrique qui préviennent la déshydratation des graines",
+        "Exsudats du tronc et des branches durcis à air après une plaie",
+        "Substances de réserve du xylème extraites par macération",
+        "Polymères de galactane sulfatés extraits des algues brunes Phéophycées",
+        "Résines dures insolubles dans l'eau"
+      ],
+      "correctIndexes": [0],
+      "explanation": "Les mucilages sont des constituants cellulaires normaux préexistants, obtenus par broyage de l'albumen ou des téguments des graines, des agents de rétention hydrique (ils préviennent la déshydratation des graines et conservent leurs facultés germinatives), à la différence des gommes qui exsudent du tronc."
+    },
+    {
+      "type": "multi",
+      "prompt": "Les mucilages acides : quelles sont les réponses justes ?",
+      "options": [
+        "Leurs caractères acides proviennent d'esters sulfuriques fixés sur la structure, comme dans les glycosaminoglycanes",
+        "Les mucilages existent en deux sortes, acides (acides uroniques) et neutres, et les mucilages acides se rencontrent chez les Plantaginaceae (psyllium, ispaghul) ainsi que chez la guimauve et le tilleul (Malvacées)",
+        "Leur hydrolyse libère du xylose, de l'arabinose, du rhamnose et de l'acide galacturonique (caractère acide faible), avec une unité de base disaccharidique d'acide galacturonique reliée soit au xylose (psyllium), soit au rhamnose (ispaghul)",
+        "Laxatifs doux de lest, ils gonflent en présence d'eau en utilisant celle de l'estomac et des intestins : chaque gramme de drogue végétale doit être pris avec au minimum 30 mL de liquide, sous peine de risque de déshydratation",
+        "Ils ralentissent la résorption digestive du glucose et du cholestérol alimentaires (intérêt en cas de diabète et d'hypercholestérolémie) et se retrouvent dans PARAPSYLLIUM®, PSYLIA®, TRANSILANE®, MUCIVITAL® ou SPAGULAX®"
+      ],
+      "correctIndexes": [1, 2, 3, 4],
+      "explanation": "Les mucilages acides (acides galacturoniques) des Plantaginaceae et des Malvacées (guimauve, tilleul) libèrent à l'hydrolyse xylose, arabinose, rhamnose et acide galacturonique (le caractère acide faible ne vient pas d'esters sulfuriques). Laxatifs de lest gonflant dans l'eau, à prendre avec au moins 30 mL de liquide par gramme, ils ralentissent la résorption digestive du glucose et du cholestérol alimentaires."
+    },
+    {
+      "type": "multi",
+      "prompt": "Polyosides hétérogènes d'origine animale : quelles propositions décrivent les GAG de structure (tissus conjonctifs) ?",
+      "options": [
+        "Les glycosaminoglycanes sont des polysaccharides linéaires à caractère acide fort grâce aux esters sulfuriques, présents dans pratiquement tous les tissus surtout conjonctifs ; rôles : lubrifier et consolider les articulations, gérer l'agrégation plaquettaire, combler les rides",
+        "La chondroïtine sulfate, constituant des cartilages, tendons, cornée et parois des vaisseaux, est obtenue à partir du cartilage de trachée de bovins, porcins, requins, poissons (chimie : acide D-glucuronique (1→3) N-acétyl-galactosamine 6 sulfate)",
+        "La chondroïtine sulfate (CHONDROSULF®, STRUCTUM® per os) a un effet lent, améliorant mobilité, souplesse et flexibilité des articulations en 1 à 2 mois dans l'arthrose du genou ou de la hanche, souvent associée à la glucosamine dans les compléments alimentaires",
+        "La chondroïtine sulfate est extraite de la muqueuse intestinale de porc et ses allégations santé sont expressément autorisées sur les compléments alimentaires",
+        "L'acide hyaluronique, constituant majeur de l'humeur vitrée et du liquide synovial, non sulfaté (acide D-glucuronique (1→3) N-acétyl-D-glucosamine), est extrait des crêtes de coq ou obtenu par fermentation bactérienne ; HYALGAN® dans l'arthrose du genou et comblement des rides en cosmétologie"
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "Les GAG sont des polysaccharides linéaires acides forts (esters sulfuriques) des tissus conjonctifs. Les GAG de structure sont la chondroïtine sulfate (cartilages, trachée de bovins/porcins/requins ; CHONDROSULF®, STRUCTUM®, effet lent, souvent liée à la glucosamine) et l'acide hyaluronique non sulfaté (humeur vitrée, synovie, crêtes de coq ou biotechnologie, HYALGAN®). Les allégations santé sont interdites sur les compléments alimentaires, et c'est le danaparoïde, non la chondroïtine, qui provient de la muqueuse intestinale de porc."
+    },
+    {
+      "type": "multi",
+      "prompt": "L'héparine, glycosaminoglycane de sécrétion : quelles sont les réponses justes ?",
+      "options": [
+        "C'est une substance anticoagulante produite par les mastocytes des mammifères, obtenue majoritairement à partir de l'intestin de porc et du poumon de bœuf",
+        "Sa chimie est celle d'un mélange complexe de glycosaminoglycanes : acide iduronique O-sulfate + D-glucosamine N-sulfate, O-sulfate ; la dépolymérisation de l'héparine non fractionnée (HNF) fournit les HBPM (Enoxaparine)",
+        "Elle prévient ou traite la maladie thromboembolique (CALCIPARINE®, LOVENOX®, FRAGMINE®), sous forme d'héparine calcique (sous-cutanée) ou sodique (intraveineuse)",
+        "Des spécialités par voie externe existent : ESBERIVEN® crème pour les troubles de la circulation veineuse, CIRKAN® suppositoire dans les hémorroïdes et FLECTOR TISSUGEL® emplâtre",
+        "En cas de thrombocytopénie induite par l'héparine (TIH) de type II, le traitement repose sur l'héparine calcique en sous-cutanée"
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "GAG de sécrétion (muqueuse intestinale ou le sang) produit par les mastocytes, l'héparine provient de l'intestin de porc et du poumon de bœuf ; mélange complexe (iduronique O-sulfate + glucosamine N/O-sulfate), l'HNF dépolymérisée donne les HBPM. Elle est antithrombotique (CALCIPARINE®, LOVENOX®, FRAGMINE®) et existe en voie externe ; en TIH de type II on utilisera plutôt le danaparoïde (ORGARAN®, anti-facteur Xa)."
+    }
+  ]
+}

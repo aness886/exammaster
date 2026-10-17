@@ -1,0 +1,497 @@
+{
+  "module": "Pharmacognosie",
+  "lecture": "Dérivés anthracéniques - anthracénosides (S1 - Cours 4 p1)",
+  "questions": [
+    {
+      "type": "multi",
+      "prompt": "Concernant les drogues à dérivés anthracéniques : Cochez les réponses justes.",
+      "options": [
+        "Elles renferment des composés phénoliques hétérosidiques dérivés de l'anthracène.",
+        "Elles renferment principalement des alcaloïdes doués de propriétés stimulantes.",
+        "Ces composés sont doués de propriétés purgatives.",
+        "La distribution botanique des espèces à hétérosides anthracéniques est très restreinte.",
+        "Ces composés sont essentiellement des lipides cireux."
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Les drogues de ce groupe sont caractérisées par des composés phénoliques, hétérosidiques, dérivés de l'anthracène, purgatifs, avec une distribution botanique très restreinte ; elles ne renferment ni alcaloïdes stimulants ni lipides."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel est le stade ultime d'oxydation des dérivés anthracéniques ?",
+      "options": [
+        "L'anthracène",
+        "L'anthraquinone",
+        "L'anthranol",
+        "L'anthrone",
+        "L'anthracénoside"
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "Les dérivés phénoliques de l'anthracène existent à divers stades d'oxydation : anthrone et anthranol d'une part, jusqu'à l'anthraquinone qui est le stade ultime d'oxydation."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les formes combinées (hétérosides ou anthracénosides) : Cochez les réponses justes.",
+      "options": [
+        "Les génines sont liées en 6 ou en 8, très rarement en 1, à un ou plusieurs oses.",
+        "Les génines se combinent exclusivement en position 1.",
+        "Les oses rencontrés sont le glucose ou le rhamnose.",
+        "Les sennosides sont des C-hétérosides.",
+        "L'aloïne est un exemple de C-hétéroside."
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Les génines se lient en 6 ou en 8 (très rarement en 1) à des oses (glucose, rhamnose) formant des O-hétérosides (sennosides), des C-hétérosides (aloïne) ou des hétérosides mixtes."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les espèces d'Aloès : Cochez les réponses justes.",
+      "options": [
+        "On distingue l'Aloès du Cap, Aloe ferox Miller, originaire du sud de l'Afrique.",
+        "L'Aloès des Barbades correspond à Aloe vera (L.) Burm, originaire d'Afrique du nord.",
+        "L'Aloès du Cap est originaire d'Afrique du nord.",
+        "L'Aloès appartient à la famille des Liliaceae.",
+        "L'Aloès appartient à la famille des Apiaceae."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Aloès du Cap = Aloe ferox (sud de l'Afrique) ; Aloès des Barbades = Aloe vera (Afrique du nord) ; famille Liliaceae. Les origines inversées et la famille Apiaceae sont fausses."
+    },
+    {
+      "type": "single",
+      "prompt": "Quelle génine anthraquinonique porte un substituant R2 = OCH3 dans le tableau du cours ?",
+      "options": [
+        "Le chrysophanol",
+        "L'aloe-émodol",
+        "La rhéine",
+        "La physcion",
+        "L'émodine"
+      ],
+      "correctIndexes": [
+        3
+      ],
+      "explanation": "Physcion : R2 = OCH3 et R1 = CH3 ; chrysophanol H/CH3 ; aloe-émodol H/CH2OH ; rhéine H/COOH ; émodine OH/CH3."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les propriétés physico-chimiques des dérivés anthracéniques : Cochez les réponses justes.",
+      "options": [
+        "Les anthraquinones libres sont très peu solubles dans l'eau froide.",
+        "Les génines sont très solubles dans l'eau froide.",
+        "Les anthraquinones libres sont solubles dans les solvants organiques et les alcools.",
+        "Les hétérosides sont solubles dans l'eau et les solutions hydro-alcooliques.",
+        "Les hétérosides sont insolubles dans les solutions hydro-alcooliques."
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Anthraquinones : colorées, très peu solubles dans l'eau froide, solubles dans les solvants organiques et alcools ; hétérosides solubles dans l'eau et les solutions hydro-alcooliques."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la structure chimique des dérivés anthracéniques : Cochez les réponses justes.",
+      "options": [
+        "Ce sont des dérivés phénoliques de l'anthracène à divers stades d'oxydation.",
+        "Ils existent dans la plante sous forme libre (génines) ou, le plus souvent, sous forme combinée (hétérosides).",
+        "L'anthrone et l'anthranol sont des formes complètement oxydées.",
+        "Les formes libres sont les plus fréquentes dans la plante.",
+        "L'anthraquinone est le stade le plus réduit."
+      ],
+      "correctIndexes": [
+        0,
+        1
+      ],
+      "explanation": "La série est : anthrone et anthranol (couples réversibles) jusqu'à l'anthraquinone, stade ultime d'oxydation ; les formes existent libres (génines) et surtout combinées (hétérosides)."
+    },
+    {
+      "type": "single",
+      "prompt": "Les anthraquinones libres sont colorées en :",
+      "options": [
+        "Bleu indigo",
+        "Vert olive",
+        "Orangé rouge",
+        "Rouge carmin",
+        "Incolore"
+      ],
+      "correctIndexes": [
+        2
+      ],
+      "explanation": "Les anthraquinones sont des composés colorés en orangé rouge, très peu solubles dans l'eau froide."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la distribution botanique des hétérosides anthracéniques : Cochez les réponses justes.",
+      "options": [
+        "Les Liliaceae fournissent l'Aloès.",
+        "Les Polygonaceae fournissent la Bourdaine.",
+        "Les Rhamnaceae fournissent la Bourdaine, le Cascara et le Nerprun.",
+        "Les Fabaceae fournissent le Cascara.",
+        "Les Fabaceae fournissent les Sénés."
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Distribution restreinte : Liliaceae (Aloès), Polygonaceae (Rhubarbes), Rhamnaceae (Bourdaine, Cascara, Nerprun), Fabaceae (Sénés)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant l'utilisation des sénés : Cochez les réponses justes.",
+      "options": [
+        "Ils sont actuellement les purgatifs anthracéniques les plus utilisés.",
+        "Ils sont réservés exclusivement à la dermocosmétique.",
+        "La forme de poudre se prescrit à raison de 0,5 à 1 g/24 h.",
+        "L'infusé se prescrit à raison de 5 à 20 g/24 h.",
+        "Les préparations ne comportent jamais d'association avec d'autres drogues purgatives."
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Les sénés sont les purgatifs anthracéniques les plus utilisés : poudre 0,5 à 1 g/24 h, infusé 5 à 20 g/24 h, sirop, poudre composée, lavement, seuls ou associés."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les hétérosides anthracéniques dimères : Cochez les réponses justes.",
+      "options": [
+        "Les sennosides A et B sont des glucosides de l'homodirhéine anthrone, dimères symétriques.",
+        "La palmidine B est un glucoside d'hétérodianthrone d'aloéémodol et de chrysophanol, dimère dissymétrique.",
+        "Tous les hétérosides anthracéniques sont des monomères.",
+        "Le franguloside est un dimère dissymétrique.",
+        "Les sennosides A et B sont des hétérosides mixtes de C-hétérosides."
+      ],
+      "correctIndexes": [
+        0,
+        1
+      ],
+      "explanation": "Dimères symétriques : sennosides A et B (glucosides de l'homodirhéine anthrone) ; dissymétriques : palmidine B. Le franguloside est un monomère (rhamnoside de l'émodol)."
+    },
+    {
+      "type": "single",
+      "prompt": "Le traitement des O-hétérosides anthracéniques en milieu acide provoque :",
+      "options": [
+        "Leur oxydation",
+        "Leur chélation",
+        "Leur déshydratation",
+        "Leur saponification",
+        "Leur hydrolyse"
+      ],
+      "correctIndexes": [
+        4
+      ],
+      "explanation": "Le traitement des O-hétérosides en milieu acide provoque leur hydrolyse."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la caractérisation des drogues à dérivés anthracéniques : Cochez les réponses justes.",
+      "options": [
+        "Elle se fait le plus souvent à l'aide de réactions colorées.",
+        "La réaction de Borntraeger est la plus utilisée.",
+        "Les anthrones et anthranols sont caractérisés par la réaction de Schouteten.",
+        "Une autre réaction colorée utilise l'acétate de magnésium en milieu aqueux.",
+        "Les réactions colorées sont toujours complétées par une chromatographie en phase gazeuse."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Caractérisation par réactions colorées : Borntraeger (la plus utilisée), acétate de magnésium en milieu méthanolique, Schouteten pour anthrones/anthranols ; complétées par une CCM de silice."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la chimie et les essais du Séné : Cochez les réponses justes.",
+      "options": [
+        "La drogue renferme 2 à 4 % de dérivés anthracéniques.",
+        "Les hétérosides caractéristiques sont les sennosides A, B, C et D.",
+        "La teneur en dérivés anthracéniques est de 8 %.",
+        "L'essai physicochimique associe la recherche des dérivés anthracéniques (Borntraeger) et l'identification des sennosides par CCM.",
+        "Le dosage des hétérosides anthracéniques est réalisé par chromatographie en phase gazeuse."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Séné : 2 à 4 % de dérivés anthracéniques (sennosides A, B, C, D) ; essai physicochimique Borntraeger + CCM ; dosage spectrophotométrique."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la Bourdaine (Frangula alnus Miller) : Cochez les réponses justes.",
+      "options": [
+        "La drogue est constituée de suc concentré et séché.",
+        "La drogue est constituée d'écorces des tiges et des branches.",
+        "La surface externe de l'écorce est brunâtre avec des lenticelles grisâtres étirées transversalement.",
+        "La surface interne est brun orangé, lisse et pourvue de stries longitudinales.",
+        "La poudre se caractérise par la présence de grosses cellules scléreuses."
+      ],
+      "correctIndexes": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "Bourdaine : écorces des tiges et branches ; surface externe brunâtre à lenticelles grisâtres transversales, surface interne brun orangé lisse striée ; poudre sans cellules scléreuses mais à fibres cristalligènes. Le suc concentré caractérise l'Aloès."
+    },
+    {
+      "type": "single",
+      "prompt": "La Bourdaine (Frangula alnus Miller) et le Cascara (Rhamnus purshianus DC) appartiennent à la famille des :",
+      "options": [
+        "Fabaceae",
+        "Polygonaceae",
+        "Rhamnaceae",
+        "Liliaceae",
+        "Apiaceae"
+      ],
+      "correctIndexes": [
+        2
+      ],
+      "explanation": "Bourdaine et Cascara sont deux Rhamnaceae, comme le Nerprun."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant le Cascara (Rhamnus purshianus DC) : Cochez les réponses justes.",
+      "options": [
+        "Les écorces sont plus épaisses que celles de la Bourdaine.",
+        "La poudre est dépourvue de cellules scléreuses.",
+        "La surface externe est grisâtre, munie de lenticelles plus claires.",
+        "La drogue est constituée de graines.",
+        "La poudre se caractérise par la présence de grosses cellules scléreuses et de fibres cristalligènes."
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Cascara : écorces séchées plus épaisses que la Bourdaine, surface externe grisâtre à lenticelles plus claires, surface interne brun jaunâtre ; poudre à grosses cellules scléreuses et fibres cristalligènes."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la chimie du Cascara : Cochez les réponses justes.",
+      "options": [
+        "La drogue renferme 8 % de dérivés anthracéniques.",
+        "La drogue renferme 2 à 4 % de dérivés anthracéniques.",
+        "Les cascarosides A, B, C et D sont des O-hétérosides de C-hétérosides.",
+        "La barbaloine est un C-hétéroside.",
+        "Les préparations utilisées sont titrées en frangulosides."
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Cascara : 8 % de dérivés anthracéniques, cascarosides A, B, C, D (O-hétérosides de C-hétérosides) et barbaloine (C-hétéroside) ; préparations titrées en cascarosides, non en frangulosides."
+    },
+    {
+      "type": "single",
+      "prompt": "Les folioles du séné de Tinnevelly (Cassia angustifolia) sont de couleur :",
+      "options": [
+        "Vert jaunâtre",
+        "Gris verdâtre",
+        "Brun orangé",
+        "Brun jaunâtre",
+        "Jaune vif"
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "Cassia angustifolia : folioles gris verdâtre ; Cassia acutifolia : vert jaunâtre ; brun orangé et brun jaunâtre concernent les écorces de Bourdaine et de Cascara."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant l'Aloès : Cochez les réponses justes.",
+      "options": [
+        "La drogue est constituée de suc concentré et séché.",
+        "L'extrait obtenu à partir des feuilles coupées est concentré le plus souvent par chauffage à l'ébullition.",
+        "Le suc obtenu se présente sous forme de poudre blanche inodore.",
+        "Le suc obtenu est formé de masses brun foncé à reflets verdâtres et à cassure brillante.",
+        "On utilise des préparations titrées en Aloines pour la même indication que le Séné."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "Aloès : suc concentré et séché, concentré par chauffage à l'ébullition, masse brun foncé à reflets verdâtres à cassure brillante, préparations titrées en aloïnes. La poudre blanche est un distracteur."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la Rhubarbe (Rheum officinale = R. palmatum) : Cochez les réponses justes.",
+      "options": [
+        "La drogue est le rhizome.",
+        "Le rhizome renferme 2 à 4 % de dérivés anthracéniques.",
+        "Le rhizome renferme 1 à 3 % de dérivés anthracéniques.",
+        "Les dérivés sont répartis en glucosides anthraquinoniques, anthraquinones libres, glucosides d'homodianthrones et d'hétéro-anthrones.",
+        "L'essence des fruits renferme du bergaptène et de l'impératorine."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Rhubarbe (Polygonaceae) : rhizome avec 2 à 4 % de dérivés anthracéniques sous quatre formes ; le bergaptène et l'impératorine relèvent des coumarines (angélique)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les caractères macroscopiques des folioles de sénés : Cochez les réponses justes.",
+      "options": [
+        "Chez Cassia angustifolia, les folioles sont assez grandes et allongées, de 3 à 5 cm de long sur 7 à 8 mm de large.",
+        "Chez Cassia angustifolia, les folioles sont plus petites, de 2 à 4 cm de long sur 7 à 8 mm de large.",
+        "Chez Cassia acutifolia, les folioles sont plus petites, de 2 à 4 cm de long sur 7 à 8 mm de large.",
+        "Chez Cassia acutifolia, les folioles mesurent 5 à 6 cm de long sur 15 à 17 mm de large.",
+        "Chez les deux espèces, les folioles sont asymétriques à la base."
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "C. angustifolia : folioles assez grandes (3-5 cm sur 7-8 mm) ; C. acutifolia : plus petites (2-4 cm sur 7-8 mm) ; asymétriques à la base dans les deux cas. Les valeurs 5-6 cm sur 15-17 mm concernent les gousses."
+    },
+    {
+      "type": "single",
+      "prompt": "La dose maximale journalière chez l'adulte en sennoside B est de :",
+      "options": [
+        "50 mg",
+        "25 mg",
+        "75 mg",
+        "10 mg",
+        "5 mg"
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "Dose maximale journalière en hétérosides anthracéniques chez l'adulte : 25 mg pour barbaloine, glucofranguline A, cascaroside A et sennoside B ; 50 mg pour la rhéine."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les gousses de sénés : Cochez les réponses justes.",
+      "options": [
+        "Chez Cassia angustifolia, les gousses sont les plus grandes : 5 à 6 cm de long sur 15 à 17 mm de large.",
+        "Chez Cassia angustifolia, la face externe est arquée et la face interne concave.",
+        "Chez Cassia acutifolia, les gousses mesurent 5 à 6 cm de long sur 15 à 17 mm de large.",
+        "Chez Cassia acutifolia, les gousses sont peu arquées et la face interne est sensiblement rectiligne.",
+        "Les gousses des deux espèces présentent des caractères identiques."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Angustifolia : gousses les plus grandes (5-6 cm sur 15-17 mm), externe arquée, interne concave ; acutifolia : plus petites (4-5 cm sur 20 mm), peu arquées, interne rectiligne."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la posologie et les précautions d'emploi des dérivés anthracéniques : Cochez les réponses justes.",
+      "options": [
+        "L'effet laxatif est plus ou moins violent en fonction du dosage.",
+        "L'effet laxatif dépend de la forme (structure) sous laquelle se trouve le principe actif.",
+        "La dose maximale journalière en rhéine est de 50 mg.",
+        "La dose maximale journalière en rhéine est de 10 mg.",
+        "La dose maximale journalière chez l'adulte en hétérosides anthracéniques est illimitée."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les drogues à 1,8-dihydroxyanthracéniques donnent un effet laxatif dépendant de la dose et de la forme ; limites : 25 mg (barbaloine, glucofranguline A, cascaroside A, sennoside B) et 50 mg (rhéine)."
+    },
+    {
+      "type": "single",
+      "prompt": "Les hétérosides caractéristiques de la Bourdaine sont :",
+      "options": [
+        "Les glucofrangulosides A et B et les frangulosides",
+        "Les sennosides A, B, C et D",
+        "Les cascarosides A, B, C et D et la barbaloine",
+        "Les aloinosides et la rhéine",
+        "La palmidine B et le chrysophanol libre"
+      ],
+      "correctIndexes": [
+        0
+      ],
+      "explanation": "Bourdaine : hétérosides anthraquinoniques glucofrangulosides A et B et frangulosides ; sennosides = séné ; cascarosides/barbaloine = cascara."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la poudre des folioles de séné : Cochez les réponses justes.",
+      "options": [
+        "Elle montre des cellules épidermiques polygonales.",
+        "Elle renferme des stomates de type paracytique.",
+        "Elle renferme de longs poils tecteurs unicellulaires, à paroi épaisse et verruqueuse, recourbés vers la base.",
+        "Elle renferme de longs poils pluricellulaires à paroi mince et lisse.",
+        "Elle renferme des poils tecteurs recourbés vers le sommet."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Poudre de séné : cellules épidermiques polygonales, stomates paracytiques, longs poils tecteurs unicellulaires à paroi épaisse verruqueuse recourbés vers la base."
+    },
+    {
+      "type": "multi",
+      "prompt": "Le dosage des formes combinées totales des dérivés anthracéniques : Cochez les réponses justes.",
+      "options": [
+        "Il comprend une extraction.",
+        "Il comprend une hydrolyse en milieu neutre.",
+        "Il comprend une hydrolyse oxydante.",
+        "Il comprend une réaction de coloration puis une détermination spectrophotométrique.",
+        "Il se limite à une chromatographie sur couche mince."
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Dosage des formes combinées totales : extraction, hydrolyse oxydante, réaction de coloration et détermination spectrophotométrique ; la CCM sert à l'identification, pas au dosage."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant le dosage des dérivés anthracéniques : Cochez les réponses justes.",
+      "options": [
+        "Le dosage est spectrophotométrique.",
+        "Il met à profit la coloration obtenue avec l'acétate de magnésium.",
+        "Il met à profit, éventuellement, la coloration obtenue avec l'hydroxyde de potassium.",
+        "Il est réalisé par chromatographie en phase gazeuse.",
+        "Il ne nécessite aucune réaction de coloration."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le dosage est spectrophotométrique et met à profit la coloration obtenue avec l'acétate de magnésium ou, éventuellement, avec l'hydroxyde de potassium."
+    },
+    {
+      "type": "single",
+      "prompt": "La Rhubarbe (Rheum officinale = R. palmatum) appartient à la famille des :",
+      "options": [
+        "Polygonaceae",
+        "Fabaceae",
+        "Rhamnaceae",
+        "Apiaceae",
+        "Liliaceae"
+      ],
+      "correctIndexes": [
+        0
+      ],
+      "explanation": "La rhubarbe est une Polygonaceae ; Fabaceae = sénés, Rhamnaceae = bourdaine/cascara/nerprun, Liliaceae = aloès."
+    }
+  ]
+}

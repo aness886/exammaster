@@ -1,0 +1,502 @@
+{
+  "module": "Pharmacognosie",
+  "lecture": "Coumarines et anthocyanosides (S1 - Cours 4 p2)",
+  "questions": [
+    {
+      "type": "multi",
+      "prompt": "Concernant les coumarines : Cochez les réponses justes.",
+      "options": [
+        "Ce sont des dérivés de la benzo gamma-pyrone.",
+        "Ils tirent leur nom du coumarou, nom vernaculaire de la fève tonka, d'où fut isolée la coumarine.",
+        "Ce sont des dérivés du noyau flavylium.",
+        "Ils possèdent un ou plusieurs phénols, éthérifiés ou non.",
+        "Ils ne possèdent jamais de fonction phénol."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Les coumarines sont des dérivés de la benzo gamma-pyrone, nommées d'après le coumarou (fève tonka), rattachées aux polyphénols avec des phénols libre ou éthérifié ; le flavylium caractérise les anthocyanosides."
+    },
+    {
+      "type": "single",
+      "prompt": "La coumarine correspond à :",
+      "options": [
+        "L'amide de l'acide cinnamique",
+        "L'ester de l'acide o-hydroxybenzoïque",
+        "Le glucoside de l'acide glucurono-cinnamique",
+        "La lactone de l'acide o-hydroxycinnamique",
+        "La lactone de l'acide o-hydroxybenzoïque"
+      ],
+      "correctIndexes": [
+        3
+      ],
+      "explanation": "La coumarine est la lactone de l'acide o-hydroxycinnamique."
+    },
+    {
+      "type": "multi",
+      "prompt": "À propos de la répartition des coumarines dans le règne végétal : Cochez les réponses justes.",
+      "options": [
+        "Elles sont surtout présentes chez les dicotylédones.",
+        "Elles sont surtout présentes chez les monocotylédones.",
+        "Elles sont abondantes en Rutaceae, Apiaceae, Fabaceae, Astéraceae, Oléaceae et Solanaceae.",
+        "Elles sont formées dans les racines.",
+        "Elles s'accumulent surtout dans les racines, les écorces et les tissus âgés ou lésés."
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Les coumarines sont surtout présentes chez les dicotylédones (Rutaceae, Apiaceae, Fabaceae, Astéraceae, Oléaceae, Solanaceae), formées dans les feuilles et accumulées dans racines, écorces et tissus âgés ou lésés."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les coumarines simples : Cochez les réponses justes.",
+      "options": [
+        "Les coumarines les plus répandues possèdent des substitutions OH ou OCH3 en 6 et 7.",
+        "L'ombelliférone est caractéristique des Hippocastaneae.",
+        "L'esculétol et l'esculoside se rencontrent chez les Hippocastaneae.",
+        "Le scopolétol et le scopoloside sont caractéristiques des Solanaceae.",
+        "L'ombelliférone se rencontre chez les Apiaceae."
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Coumarines simples : substitutions OH/OCH3 en 6 et 7 ; ombelliférone (Apiaceae), esculétol/esculoside (Hippocastaneae), scopolétol/scopoloside (Solanaceae), cichorioside (Astéraceae) ; l'ombelliférone n'est pas une Hippocastanée."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les coumarines complexes : Cochez les réponses justes.",
+      "options": [
+        "Elles comportent un noyau furanne ou pyranne associé au noyau benzo gamma-pyrone.",
+        "Les furocoumarines se rencontrent surtout chez les Rutaceae et les Apiaceae.",
+        "Les furocoumarines ne se rencontrent que chez les Fabaceae.",
+        "Les furocoumarines existent en deux types : 6,7-furocoumarines et 7,8-furocoumarines.",
+        "Les furocoumarines n'existent qu'en type 6,7."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Coumarines complexes : famille des furocoumarines (Rutaceae, Apiaceae) en deux types (6,7 et 7,8) comme les pyrannocoumarines, avec furanne ou pyranne associés au noyau benzo gamma-pyrone."
+    },
+    {
+      "type": "multi",
+      "prompt": "À propos des furocoumarines naturelles (psoralène, xanthotoxine, bergaptène, impératorine, pimpinelline) : Cochez les réponses justes.",
+      "options": [
+        "Le psoralène porte R = R' = H.",
+        "La xanthotoxine porte R = OCH3.",
+        "L'impératorine porte R = OCH3.",
+        "Le bergaptène porte R = H et R' = OCH3.",
+        "La pimpinelline est une pyrannocoumarine."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Psoralène R=R'=H ; xanthotoxine R=OCH3, R'=H ; bergaptène R=H, R'=OCH3 ; impératorine R=OCH2-CH=C(CH3)2 ; pimpinelline est une 7,8-furocoumarine (R=R'=OCH3), non une pyrannocoumarine."
+    },
+    {
+      "type": "single",
+      "prompt": "La graine de fève tonka (Coumarouna odorata) contient :",
+      "options": [
+        "De 2 à 4 % de coumarine",
+        "De 5 % de coumarine",
+        "De 0,5 % de coumarine",
+        "De 8 % de coumarine",
+        "De 1 à 3 % de coumarine"
+      ],
+      "correctIndexes": [
+        4
+      ],
+      "explanation": "La graine de fève tonka contient de 1 à 3 % de coumarine."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la Fève Tonka (Coumarouna odorata) : Cochez les réponses justes.",
+      "options": [
+        "La drogue est constituée par la graine.",
+        "L'arbre, cultivé en Amérique du Sud, est utilisé pour sa graine qui sert à l'aromatisation des tabacs.",
+        "La coumarine du coumarouna est dépourvue de toute activité pharmacologique.",
+        "La coumarine a été utilisée pour ses propriétés anti-œdémateuses, anti-inflammatoires et immunostimulantes.",
+        "La coumarine développerait une activité cytotoxique pouvant provoquer un hépatonécrose sévère."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "Fève tonka : graine (1-3 % de coumarine), utilisée pour l'aromatisation des tabacs ; coumarine anti-œdémateuse, anti-inflammatoire et immunostimulante, avec une activité cytotoxique probable (hépatonécrose sévère)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant le Mélilot (Melilotus officinalis) : Cochez les réponses justes.",
+      "options": [
+        "Les sommités fleuries contiennent un hétéroside donnant par hydrolyse la coumarine.",
+        "Le mélilot renferme la coumarine à l'état libre préformé.",
+        "La coumarine du mélilot, au cours d'une dessiccation mal menée, se transforme en dicoumarol.",
+        "Le dicoumarol est un anticoagulant utilisé directement en thérapeutique à l'état naturel.",
+        "Le dicoumarol est le chef de file des molécules anticoagulantes aujourd'hui préparées par synthèse (antivitamines K)."
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Mélilot : hétéroside de coumarine laissant par hydrolyse la coumarine ; en dessiccation mal menées la coumarine se transforme en dicoumarol, chef de file des antivitamines K préparés par synthèse."
+    },
+    {
+      "type": "multi",
+      "prompt": "À propos du Bergamotier (Citrus bergamia) : Cochez les réponses justes.",
+      "options": [
+        "Le bergamotier appartient à la famille des Rutaceae.",
+        "La drogue est l'écorce de fruit.",
+        "La drogue est constituée par les graines.",
+        "L'essence de bergamote ne renferme pas de bergaptène.",
+        "Le bergaptène est responsable de l'action photosensibilisante de l'essence."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        4
+      ],
+      "explanation": "Bergamotier (Rutaceae), drogue = écorce du fruit ; l'essence contient 5 % de bergaptène responsable de son action photosensibilisante."
+    },
+    {
+      "type": "single",
+      "prompt": "La drogue de Mélilot (Melilotus officinalis) est constituée par :",
+      "options": [
+        "La feuille",
+        "La sommité fleurie",
+        "La graine",
+        "Le rhizome",
+        "L'écorce"
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "La drogue du mélilot est la sommité fleurie ; graines = fève tonka, rhizome = rhubarbe, écorces = bourdaine/cascara."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les propriétés physicochimiques et chimiques des coumarines : Cochez les réponses justes.",
+      "options": [
+        "Ce sont des solides cristallisés blancs ou jaunes, de saveur généralement amère.",
+        "Les coumarines hydroxylées possèdent une fluorescence bleue intense en lumière ultraviolette.",
+        "Ce sont des liquides sirupeux, de saveur sucrée caractéristique.",
+        "L'anneau lactonique insaturé peut s'ouvrir en milieu alcalin.",
+        "Les coumarines forment avec les sels de plomb des combinaisons solubles."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Coumarines = solides cristallisés blancs ou jaunes, saveur généralement amère ; fluorescence bleue intense en UV des coumarines hydroxylées ; ouverture du lactone en milieu alcalin ; les sels de plomb donnent des combinaisons insolubles."
+    },
+    {
+      "type": "multi",
+      "prompt": "À propos de l'extraction, de la caractérisation et du dosage des coumarines : Cochez les réponses justes.",
+      "options": [
+        "L'extraction se fait par l'alcool ou les solvants organiques.",
+        "L'extraction se fait uniquement à l'eau bouillie.",
+        "On peut isoler les coumarines à l'état de complexes plombiques.",
+        "En CCM, la révélation se fait en lumière ultraviolette et par les alcalis.",
+        "Le dosage s'effectue exclusivement par gravimétrie."
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Extraction par l'alcool ou les solvants organiques, isolement possible en complexes plombiques ; CCM avec révélation en lumière UV et par les alcalis ; dosage par spectrophotométrie ou HPLC."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant l'action physiologique des coumarines : Cochez les réponses justes.",
+      "options": [
+        "Elles augmentent la résistance des petites veines et des capillaires.",
+        "Elles diminuent la perméabilité des petites veines et des capillaires (propriété vitaminique P).",
+        "Elles augmentent la perméabilité capillaire.",
+        "Les coumarines complexes sont surtout responsables d'accidents photosensibilisants.",
+        "La photosensibilisation ne peut jamais provoquer d'hyperpigmentation cutanée."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Coumarines : augmentation de la résistance et diminution de la perméabilité des petites veines et capillaires (propriété vitaminique P) ; les coumarines complexes causent des accidents photosensibilisants, parfois avec hyperpigmentation de la peau."
+    },
+    {
+      "type": "single",
+      "prompt": "La teneur de l'essence de bergamote en bergaptène est de :",
+      "options": [
+        "0,5 %",
+        "1 à 3 %",
+        "5 %",
+        "2 à 4 %",
+        "10 %"
+      ],
+      "correctIndexes": [
+        2
+      ],
+      "explanation": "L'essence de bergamote contient 5 % de bergaptène, responsable de son action photosensibilisante."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant l'Angélique officinale (Angelica archangelica L) : Cochez les réponses justes.",
+      "options": [
+        "Elle appartient à la famille des Apiaceae.",
+        "Les drogues sont la feuille, la souche radicante et le fruit.",
+        "L'essence des fruits renferme du bergaptène et de l'impératorine.",
+        "La drogue est le suc concentré et séché.",
+        "L'essence des fruits renferme de la samidine et de la visnadine."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Angélique (Apiaceae) : drogues feuille, souche radicante, fruit ; l'essence des fruits renferme bergaptène et impératorine ; samidine et visnadine relèvent du Khella."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant l'Ammi (Ammi majus) : Cochez les réponses justes.",
+      "options": [
+        "C'est une plante d'Égypte.",
+        "Le fruit contient des furocoumarines représentées par la xanthotoxine, l'impératorine et le bergaptène.",
+        "Les extraits de fruits, à propriétés photosensibilisantes, sont utilisés dans le vitiligo (dyschromie cutanée).",
+        "Les extraits de fruits sont utilisés dans le traitement de l'insuffisance veineuse.",
+        "La drogue est constituée par le fruit."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "Ammi majus : plante d'Égypte, fruit riches en furocoumarines (xanthotoxine, impératorine, bergaptène) ; les extraits photosensibilisants servent au vitiligo."
+    },
+    {
+      "type": "single",
+      "prompt": "L'Ammi visnaga est encore appelée « herbe aux cure-dents » parce que :",
+      "options": [
+        "Sa tige est employée comme cure-dents.",
+        "Ses feuilles sont utilisées comme cure-dents.",
+        "Le suc de ses fleurs sert de cure-dents.",
+        "Ses akènes servent de cure-dents.",
+        "Les rayons de l'ombelle sont utilisés comme cure-dents."
+      ],
+      "correctIndexes": [
+        4
+      ],
+      "explanation": "Ammi visnaga est appelée herbe aux cure-dents en raison de l'utilisation des rayons de l'ombelle comme cure-dents."
+    },
+    {
+      "type": "multi",
+      "prompt": "À propos du Khella (Ammi visnaga) : Cochez les réponses justes.",
+      "options": [
+        "C'est une Ombellifère de la région méditerranéenne (Égypte, Maroc).",
+        "C'est une herbe vivace à tige couchée et à feuilles entières.",
+        "À la fructification, tous les rayons de l'ombelle se redressent et se courbent.",
+        "Les fruits sont des baies globuleuses et noires.",
+        "Le fruit renferme des pyrannocoumarines (samidine, visnadine) et des furannochromones (khelline, visnagine, khellol-glucoside)."
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Khella (Ammi visnaga) : Ombellifère méditerranéenne (Égypte, Maroc), grande herbe annuelle à tige dressée et feuilles très découpées, fleurs blanches en ombelles composées, rayons se redressant à la fructification ; akènes ovoïdes très petits contenant pyrannocoumarines et furannochromones."
+    },
+    {
+      "type": "multi",
+      "prompt": "Les hétérosides anthocyaniques (anthocyanosides) sont : Cochez les réponses justes.",
+      "options": [
+        "Des composés hydrosolubles, de teinte rouge, violette ou bleue.",
+        "Des composés insolubles dans l'eau.",
+        "Des colorants généralement des fleurs, des fruits et parfois des feuilles.",
+        "Des hétérosides dont les génines, appelées anthocyanes, dérivent du noyau phényl-2-benzopyrylium ou flavylium.",
+        "Des composés dont les génines dérivent du noyau benzo gamma-pyrone."
+      ],
+      "correctIndexes": [
+        0,
+        3
+      ],
+      "explanation": "Anthocyanosides : composés hydrosolubles rouge/violet/bleu colorant fleurs, fruits et parfois feuilles ; génines (anthocyanes) dérivant du flavylium ; le benzo gamma-pyrone caractérise les coumarines."
+    },
+    {
+      "type": "single",
+      "prompt": "En milieu acide, les hétérosides anthocyaniques sont stables et donnent une coloration :",
+      "options": [
+        "Bleue",
+        "Verte",
+        "Rouge",
+        "Jaune",
+        "Incolore"
+      ],
+      "correctIndexes": [
+        2
+      ],
+      "explanation": "Hétérosides anthocyaniques : stables et rouges en milieu acide, instables (bleus) en milieu neutre ou alcalin, dénaturés à pH très alcalin."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la constitution chimique des anthocyanosides : Cochez les réponses justes.",
+      "options": [
+        "Les génines sont des dérivés polyhydroxylés, parfois méthoxylés, du flavylium.",
+        "Les hydroxyles en 3, 5, 7 et 4' sont communs à la plupart des molécules.",
+        "Les hydroxyles en 2, 4' et 6' sont communs à la plupart des molécules.",
+        "Les sucres sont le plus souvent le glucose ou le rhamnose, parfois le xylose ou le galactose.",
+        "Dans les biosides, le deuxième ose est toujours lié en 7."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Génines = dérivés polyhydroxylés/méthoxylés du flavylium avec OH en 3, 5, 7 et 4' ; sucres glucose/rhamnose (parfois xylose/galactose) ; biosides : 2e ose en 5, exceptionnellement en 7."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les propriétés physicochimiques des génines et des hétérosides anthocyaniques : Cochez les réponses justes.",
+      "options": [
+        "Les génines sont insolubles dans l'eau, solubles dans les solvants organiques (éther, acétate d'éthyle).",
+        "Les génines sont très solubles dans l'eau.",
+        "Les hétérosides sont solubles dans l'eau, insolubles dans les solvants organiques apolaires.",
+        "Les hétérosides sont stables en milieu neutre ou alcalin.",
+        "Les hétérosides sont dénaturés à pH très alcalin."
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Génines insolubles dans l'eau (solubles éther/acétate d'éthyle) ; hétérosides solubles dans l'eau, insolubles dans les solvants apolaires ; instables en milieu neutre/alcalin et dénaturés à pH très alcalin."
+    },
+    {
+      "type": "single",
+      "prompt": "L'ose est fixé en position 3 dans les :",
+      "options": [
+        "Monosides",
+        "Biosides",
+        "Trisides",
+        "Rutinosides exclusivement",
+        "Génines libres"
+      ],
+      "correctIndexes": [
+        0
+      ],
+      "explanation": "Dans les monosides, l'ose est fixé en 3 ; dans les biosides, le deuxième ose est lié en 5, exceptionnellement en 7."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la caractérisation et le dosage des anthocyanosides : Cochez les réponses justes.",
+      "options": [
+        "La mise en évidence des anthocyanes se fait sur un extrait aqueux ou alcoolique, en observant les changements de coloration selon le pH.",
+        "L'identification par CCM utilise des éluants acides (acétate d'éthyle/ac. acétique/ac. formique/eau : 100/11/11/26).",
+        "La détection en CCM exige un traitement chimique aux sels de plomb.",
+        "La spectrophotométrie permet une évaluation quantitative des anthocyanosides.",
+        "Le dosage ne peut être réalisé qu'en HPLC."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Caractérisation par changements de coloration selon le pH ; CCM en éluants acides (100/11/11/26) avec détection dans le visible sans traitement chimique ; dosage spectrophotométrique, également possible en HPLC."
+    },
+    {
+      "type": "multi",
+      "prompt": "À propos des propriétés pharmacologiques et des emplois des anthocyanosides : Cochez les réponses justes.",
+      "options": [
+        "Ils diminuent la perméabilité des capillaires et augmentent leur résistance.",
+        "Ce sont des composés dépourvus de propriété vitaminique P.",
+        "Ils sont préconisés dans le traitement de certaines maladies vasculaires comme la fragilité capillaire ou l'insuffisance veineuse.",
+        "Ils sont susceptibles d'augmenter l'acuité visuelle en favorisant la régénération du pourpre rétinien.",
+        "Certains sont utilisés comme colorants pharmaceutiques et alimentaires (E163)."
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Anthocyanosides : propriété vitaminique P (↓ perméabilité, ↑ résistance capillaires), indication fragilité capillaire/insuffisance veineuse, action sur l'acuité visuelle via la régénération du pourpre rétinien, usage antioxydant en complément alimentaire et colorant E163."
+    },
+    {
+      "type": "single",
+      "prompt": "Le principal anthocyanoside du fruit de myrtille est :",
+      "options": [
+        "Le delphinidol",
+        "Le cyanidol",
+        "La visnagine",
+        "La myrtilline",
+        "Le psoralène"
+      ],
+      "correctIndexes": [
+        3
+      ],
+      "explanation": "La myrtille contient des anthocyanosides dont le principal est la myrtilline ; cyanidol/delphinidol concernent le cassis."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la Myrtille (Vaccinium myrtillus, Ericacées) : Cochez les réponses justes.",
+      "options": [
+        "La drogue est constituée par le fruit.",
+        "C'est un sous-arbrisseau des régions montagneuses, à feuilles ovales dentées et à fleurs blanches ou rosées.",
+        "C'est un arbrisseau indigène à fruits globuleux et noirs.",
+        "Le fruit est une petite baie violet noir à maturité.",
+        "Les anthocyanosides sont employés dans des spécialités à action veinotrope et, très utilisés en association avec le béta-carotène, prescrits dans les troubles de la vision crépusculaire."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "Myrtille (Ericacées) : fruit = petite baie violet noir ; sous-arbrisseau de montagne à feuilles ovales dentées et fleurs blanches/rosées ; usages veinotrope et vision crépusculaire avec béta-carotène ; l'arbrisseau à baies noires décrit le cassis."
+    },
+    {
+      "type": "multi",
+      "prompt": "À propos du Cassis (Ribes nigrum, Saxifragacées) : Cochez les réponses justes.",
+      "options": [
+        "Le cassis appartient à la famille des Saxifragacées.",
+        "Les fruits renferment une huile essentielle et des anthocyanosides (glucoside et rutinoside du cyanidol et du delphinidol).",
+        "Les fruits renferment uniquement des sennosides.",
+        "Les fruits sont de plus riches en vitamine C.",
+        "Les anthocyanosides du cassis sont des génines libres, dépourvues d'ose."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Cassis (Saxifragacées) : fruits à huile essentielle et anthocyanosides (glucoside et rutinoside du cyanidol et du delphinidol), riches en vitamine C ; les sennosides et les génines libres relèvent d'autres drogues."
+    },
+    {
+      "type": "single",
+      "prompt": "Les fruits de cassis sont de plus particulièrement riches en :",
+      "options": [
+        "Saponosides",
+        "Vitamine C",
+        "Coumarines simples",
+        "Sennosides",
+        "Alcaloïdes"
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "Les fruits de cassis, connus pour leur action vitaminique P, sont également riches en vitamine C."
+    }
+  ]
+}

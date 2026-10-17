@@ -1,0 +1,396 @@
+{
+  "module": "Pharmacognosie",
+  "lecture": "Drogues à lipides (S1 - Cours 7)",
+  "questions": [
+    {
+      "type": "multi",
+      "prompt": "Concernant la définition des lipides : Cochez les réponses justes.",
+      "options": [
+        "Toute molécule lipidique est un ester d'acide gras et d'un alcool ou d'un polyol.",
+        "Le terme vient du grec « lipos » qui désigne la graisse.",
+        "Les lipides sont solubles dans l'eau et très volatils à température ambiante.",
+        "Ils sont hydrophobes, parfois amphiphiles, et non volatils.",
+        "Les termes huile, beurre, graisse et cire désignent l'état physique à température ambiante."
+      ],
+      "correctIndexes": [0, 1, 3, 4],
+      "explanation": "Lipides : du grec lipos (graisse) ; esters d'acide gras et d'un alcool ou polyol ; hydrophobes, parfois amphiphiles, non volatils ; huile, beurre, graisse et cire ne désignent l'état physique à température ambiante, non une famille chimique."
+    },
+    {
+      "type": "single",
+      "prompt": "Dans les céphalines, la choline est remplacée par : Cochez la réponse juste.",
+      "options": [
+        "L'inositol.",
+        "La sérine libre.",
+        "L'éthanolamine.",
+        "Le glycérol supplémentaire.",
+        "L'acide palmitique."
+      ],
+      "correctIndexes": [2],
+      "explanation": "Les céphalines sont de structure voisine des lécithines, la choline étant remplacée par l'éthanolamine ; elles sont moins répandues chez les plantes."
+    },
+    {
+      "type": "multi",
+      "prompt": "À propos des lipides simples : Cochez les réponses justes.",
+      "options": [
+        "Les cérides sont des esters de glycérol et d'acide phosphorique obtenus exclusivement chez les graines de soja.",
+        "Les glycérides, les cérides et les stérides appartiennent aux lipides simples.",
+        "Les cérides, principaux constituants des cires, sont des monoesters d'acides gras et d'alcools à longue chaîne.",
+        "Les stérides sont des phospholipides largement répandus chez les légumineuses.",
+        "Les stérides sont des esters d'acides gras par des stérols, très rares dans le règne végétal."
+      ],
+      "correctIndexes": [1, 2, 4],
+      "explanation": "Les lipides simples regroupent glycérides, cérides et stérides ; les cérides (cires) sont des monoesters d'acides gras et d'alcools à longue chaîne, et les stérides des esters d'acides gras par des stérols, très rares chez les végétaux (ergostérol)."
+    },
+    {
+      "type": "single",
+      "prompt": "L'acide ricinoléique, principal acide gras de l'huile de ricin, se distingue des acides hydnocarpique et chaulmogrique par : Cochez la réponse juste.",
+      "options": [
+        "Un noyau cyclopenténique pour le ricinoléique, une fonction alcool pour les deux autres.",
+        "Une fonction azotée pour le ricinoléique, une fonction alcool primaire pour les deux autres.",
+        "Un noyau cyclopenténique pour le ricinoléique, un noyau benzénique pour les deux autres.",
+        "Une fonction alcool secondaire pour le ricinoléique, un noyau cyclopenténique pour les deux autres.",
+        "Une fonction alcool primaire pour le ricinoléique, un noyau cyclopenténique pour les deux autres."
+      ],
+      "correctIndexes": [3],
+      "explanation": "L'acide ricinoléique est un AG hydroxylé (fonction alcool secondaire, 90 % des AG de l'huile de ricin) ; les acides hydnocarpique et chaulmogrique sont des AG cycliques à noyau cyclopenténique."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les composés à caractère lipidique : Cochez les réponses justes.",
+      "options": [
+        "Ce sont des composés naturels dépourvus d'acides gras mais pourvus des propriétés physiques des lipides, en particulier leur solubilité.",
+        "Ils renferment obligatoirement du glycérol pour exister.",
+        "Les icosanoïdes en font partie et dérivent de l'acide gras polyinsaturé arachidonique.",
+        "Les isoprénoïdes en font partie et dérivent de l'isoprène, avec les terpènes et les dérivés du stérol.",
+        "Il ne s'agit que de produits de synthèse pure, sans origine naturelle."
+      ],
+      "correctIndexes": [0, 2, 3],
+      "explanation": "Les composés à caractère lipidique sont dépourvus d'acides gras mais ont les propriétés physiques des lipides ; on y distingue les icosanoïdes (dérivés arachidoniques) et les isoprénoïdes (dérivés de l'isoprène : terpènes, dérivés du stérol)."
+    },
+    {
+      "type": "multi",
+      "prompt": "À propos des lipides complexes (hétérolipides) : Cochez les réponses justes.",
+      "options": [
+        "Dans les céphalines, l'éthanolamine est remplacée par la choline.",
+        "Ils contiennent des groupes phosphate, sulfate ou glucidique, rassemblent phospholipides et glycolipides et sont constitutifs des membranes vivantes.",
+        "Dans les lécithines, les deux fonctions alcool sont estérifiées par des acides gras et la troisième par l'acide phosphorique, qui estérifie lui-même la choline.",
+        "Les céphalines sont plus répandues chez les plantes que les lécithines.",
+        "Les lécithines sont abondantes dans les graines des légumineuses, à hauteur de 1 à 2 % dans les graines de soja."
+      ],
+      "correctIndexes": [1, 2, 4],
+      "explanation": "Les hétérolipides contiennent des groupes phosphate, sulfate ou glucidique (phospholipides, glycolipides) ; dans les lécithines, deux fonctions alcool portent des AG et la troisième l'acide phosphorique estérifiant la choline (1-2 % des graines de soja) ; dans les céphalines, c'est la choline qui est remplacée par l'éthanolamine, moins répandues chez les plantes."
+    },
+    {
+      "type": "single",
+      "prompt": "Les acides gras les plus communs comptent : Cochez la réponse juste.",
+      "options": [
+        "De 2 à 10 carbones, en prédominance exclusive chez les cires des plantes.",
+        "De 14 à 20 carbones, avec une nette prédominance de ceux à 16 ou 18 carbones.",
+        "Au-delà de 24 carbones, retrouvés dans tous les corps gras.",
+        "Exactement 30 carbones, chez toutes les huiles végétales.",
+        "Un nombre impair de carbones, de 11 à 23."
+      ],
+      "correctIndexes": [1],
+      "explanation": "Les AG communs ont 14 à 20 carbones avec prédominance C16/C18 ; C<12 : lait et beurre ; C>24 : cires des plantes, bactéries et insectes."
+    },
+    {
+      "type": "multi",
+      "prompt": "À propos des propriétés des acides gras : Cochez les réponses justes.",
+      "options": [
+        "À température ordinaire, les acides gras à moins de 10 carbones sont liquides et ceux au-delà de 10 carbones sont solides.",
+        "Tous les acides gras sont volatils à température ambiante.",
+        "La formation de leurs sels est mise à profit par les industries des savons et détergents.",
+        "La volatilité de leurs esters étant inférieure à celle des acides, l'analyse par CPG est impossible.",
+        "Les acides gras insaturés absorbent dans l'UV et leurs esters, plus volatils que les acides, permettent l'analyse par CPG."
+      ],
+      "correctIndexes": [0, 2, 4],
+      "explanation": "À température ordinaire : C<10 liquides, C>10 solides ; les AG insaturés absorbent dans l'UV ; leurs sels servent aux savons/détergents et leurs esters, plus volatils, se dosent par CPG."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant l'état naturel et la localisation des lipides dans le végétal : Cochez les réponses justes.",
+      "options": [
+        "Les oléosomes proviennent directement du noyau cellulaire.",
+        "Ils apparaissent sous forme de fines granulations, de complexes lipoprotéiques et de gouttelettes dans le cytoplasme.",
+        "Ils se stockent sous forme d'inclusions huileuses appelées oléosomes, issus du réticulum endoplasmique.",
+        "Certains fruits, comme l'olive, l'avocat et la baie du laurier, concentrent les triacylglycérols dans leur péricarpe.",
+        "Les triacylglycérols se concentrent exclusivement dans les racines."
+      ],
+      "correctIndexes": [1, 2, 3],
+      "explanation": "Localisation : fines granulations, complexes lipoprotéiques, gouttelettes cytoplasmiques ; stockage en inclusions huileuses (oléosomes issus du réticulum endoplasmique) ; olive, avocat et baie du laurier concentrent les triacylglycérols dans le péricarpe."
+    },
+    {
+      "type": "multi",
+      "prompt": "Le rancissement et les propriétés des triglycérides se caractérisent par : Cochez les réponses justes.",
+      "options": [
+        "Une formation de peroxydes et d'aldéhydes avec une mauvaise odeur du corps gras.",
+        "Une auto-oxydation à l'air libre et une oxydation biologique (UV, radicaux libres).",
+        "Aucun signe perceptible d'altération du corps gras.",
+        "La formation d'émulsions huileuses instables à partir des triglycérides.",
+        "Une stabilité systématique du corps gras vis-à-vis de l'oxydation."
+      ],
+      "correctIndexes": [0, 1, 3],
+      "explanation": "Le rancissement donne peroxydes puis aldéhydes avec mauvaise odeur ; l'auto-oxydation à l'air libre et l'oxydation biologique (UV, radicaux libres) y participent ; les émulsions des TG sont instables."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant le raffinage de l'huile brute : Cochez les réponses justes.",
+      "options": [
+        "Le décirage vise à extraire le carotène de l'huile brute.",
+        "La démucilagination (dégommage) élimine les lécithines, les protéines et les constituants de la dispersion colloïdale.",
+        "La décoloration s'effectue par passage sur terres adsorbantes ou sur charbon actif.",
+        "La désodorisation élimine les aldéhydes et les cétones par injection de vapeurs d'eau dans l'huile portée à 200 °C.",
+        "Les huiles brutes ne subissent aucun traitement supplémentaire après extraction."
+      ],
+      "correctIndexes": [1, 2, 3],
+      "explanation": "Raffinage : démucilagination (lécithines, protéines), neutralisation, décoloration (terres adsorbantes, charbon actif), décirage (cires du tournesol, maïs, coton) et désodorisation (aldéhydes, cétones ; vapeur d'eau à 200 °C)."
+    },
+    {
+      "type": "multi",
+      "prompt": "L'obtention des huiles végétales passe par : Cochez les réponses justes.",
+      "options": [
+        "Un contrôle de la matière première suivi d'opérations préliminaires.",
+        "Une farine déshuilée issue de l'extraction par pression.",
+        "Une extraction par pression après cuisson des graines oléagineuses, avec des presses à vis.",
+        "Une extraction par solvants fournissant une miscella et une farine déshuilée.",
+        "Des huiles brutes exemptes de tout raffinage."
+      ],
+      "correctIndexes": [0, 2, 3],
+      "explanation": "Après contrôle de la matière première et opérations préliminaires : extraction par pression (cuisson des graines, presses à vis) ou par solvants (miscella, farine déshuilée) ; la farine déshuilée appartient à la voie solvants."
+    },
+    {
+      "type": "single",
+      "prompt": "L'huile d'olive vierge est obtenue : Cochez la réponse juste.",
+      "options": [
+        "Par extraction aux solvants, à partir de graines décortiquées.",
+        "Par hydrogénation catalytique de l'huile raffinée.",
+        "Par saponification alcaline du copra.",
+        "Par distillation sèche des olives fraîches.",
+        "Par pression à froid, à partir des drupes mûres."
+      ],
+      "correctIndexes": [4],
+      "explanation": "Huile d'olive vierge d'Olea europaea L. (Oleaceae) : huile grasse de drupes mûres obtenue par pression à froid (Espagne, Grèce, Turquie, Portugal, Maroc, Syrie, Algérie…)."
+    },
+    {
+      "type": "single",
+      "prompt": "L'indice de peroxyde d'un corps gras est défini comme : Cochez la réponse juste.",
+      "options": [
+        "Le nombre de grammes d'iode fixé sur les doubles liaisons de 100 g de corps gras.",
+        "Le nombre de milligrammes de KOH neutralisant l'acidité libre de 1 g de matière grasse.",
+        "Le nombre de microgrammes d'oxygène fixé par 1 g de corps gras.",
+        "Le nombre de milligrammes de KOH transformant en savon 1 g de corps gras.",
+        "Le pourcentage d'insaponifiable de l'huile examinée."
+      ],
+      "correctIndexes": [2],
+      "explanation": "Indice de peroxyde : microgrammes d'oxygène fixé par 1 g de corps gras ; il permet de déceler très tôt le rancissement."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les indices analytiques des huiles fixes : Cochez les réponses justes.",
+      "options": [
+        "L'indice d'acide est le nombre de milligrammes de KOH nécessaire pour neutraliser l'acidité libre de un gramme de matière grasse séchée et purifiée.",
+        "L'indice de saponification exprime le degré d'insaturation de l'huile.",
+        "L'indice d'iode s'exprime en millilitres d'eau fixés pour 100 g de corps gras.",
+        "L'indice de saponification permet de déterminer la teneur pour cent en acides gras totaux et la longueur des chaînes.",
+        "L'indice d'iode traduit le degré d'insaturation des acides gras."
+      ],
+      "correctIndexes": [0, 3, 4],
+      "explanation": "Indice d'acide : mg KOH pour l'acidité libre de 1 g (titrage avec phénol-phtaléine) ; indice de saponification : mg KOH pour savonner 1 g (teneur % AG totaux, longueur des chaînes) ; indice d'iode : g d'iode fixés sur les doubles liaisons de 100 g (degré d'insaturation)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Selon l'indice d'iode, les huiles se répartissent en trois grandes catégories : Cochez les réponses justes.",
+      "options": [
+        "Les huiles siccatives ont un indice d'iode compris entre 150 et 190.",
+        "Les huiles demi-siccatives ont un indice d'iode compris entre 100 et 150.",
+        "Les huiles non siccatives ont un indice d'iode compris entre 100 et 150.",
+        "Les huiles non siccatives ont un indice d'iode compris entre 75 et 100.",
+        "L'indice d'iode exprime la teneur en insaponifiable de chaque huile."
+      ],
+      "correctIndexes": [0, 1, 3],
+      "explanation": "L'indice d'iode (g d'iode fixés sur les doubles liaisons de 100 g de corps gras) traduit le degré d'insaturation ; huiles siccatives 150-190, demi-siccatives 100-150, non siccatives 75-100."
+    },
+    {
+      "type": "multi",
+      "prompt": "L'essai de détermination de l'insaponifiable : Cochez les réponses justes.",
+      "options": [
+        "L'insaponifiable regroupe des substances non volatiles à 100-105 °C.",
+        "Il est obtenu par extraction avec un solvant organique, d'une solution de la substance à examiner après saponification.",
+        "Le protocole débute par l'extraction directe de l'huile brute, avant toute saponification.",
+        "La fraction est extraite par un solvant non miscible à l'eau, puis le solvant est évaporé et le résidu pesé.",
+        "On vérifie en fin d'essai l'absence de quantité significative d'acides gras."
+      ],
+      "correctIndexes": [0, 1, 3, 4],
+      "explanation": "Insaponifiable : substances non volatiles à 100-105 °C obtenues par extraction avec un solvant organique après saponification ; protocole : saponification, extraction par solvant non miscible à l'eau, évaporation, pesée du résidu, vérification de l'absence d'AG significatifs."
+    },
+    {
+      "type": "single",
+      "prompt": "Sur le papier buvard, la tache grasse caractéristique d'une huile fixe : Cochez la réponse juste.",
+      "options": [
+        "disparaît lors du passage de la feuille à l'étuve à 105 °C.",
+        "ne peut être observée que sur des coupes microscopiques.",
+        "s'efface spontanément en quelques minutes à température ambiante.",
+        "résiste au passage de la feuille à l'étuve à 105 °C.",
+        "n'existe que pour les huiles essentielles."
+      ],
+      "correctIndexes": [3],
+      "explanation": "Sur les drogues à huiles végétales, la tache grasse du papier buvard résiste à l'étuve à 105 °C ; les coupes microscopiques sont colorées au rouge soudan III et le dosage reste gravimétrique (extraction puis pesée)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Chez l'huile d'olive : Cochez les réponses justes.",
+      "options": [
+        "L'acide oléique en est l'acide gras majoritaire, de 56 à 85 %.",
+        "Les emplois traditionnels sont cholérétiques et cholagogues.",
+        "Son insaponifiable, inférieur à 1,5 %, renferme stérols, tocophérols, triterpènes, carotènes et chlorophylles.",
+        "Son usage traditionnel est hémostatique et antidiarrhéique.",
+        "Raffinée, elle constitue un solvant pour préparations injectables."
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "Huile d'olive vierge d'Olea europaea L. (Oleaceae), de drupes mûres par pression à froid : oléique 56-85 %, palmitique 7,5-20 %, linoléique 3,5-20 %, insaponifiable < 1,5 % (stérols, tocophérols, triterpènes, carotènes, chlorophylles) ; traditionnellement cholérétique et cholagogue ; raffinée, solvant pour préparations injectables."
+    },
+    {
+      "type": "multi",
+      "prompt": "Pour l'huile d'arachide, les affirmations exactes sont : Cochez les réponses justes.",
+      "options": [
+        "L'huile grasse raffinée est obtenue à partir de graines décortiquées d'Arachis hypogaea L. (Fabaceae), une herbacée annuelle originaire de la zone tropicale sud-américaine.",
+        "La plante est une herbacée vivace grimpante, originaire d'Asie centrale.",
+        "L'huile d'arachide hydrogénée est utilisée en pharmacotechnie.",
+        "65 % de son insaponifiable est représenté par l'alpha-tocophérol.",
+        "Elle sert d'excipient dans des médicaments à base de mébéverine et d'allopurinol."
+      ],
+      "correctIndexes": [0, 2, 3, 4],
+      "explanation": "Arachis hypogaea L. (Fabaceae) : huile grasse raffinée de graines décortiquées, herbacée annuelle d'origine tropicale sud-américaine ; 65 % de l'insaponifiable = α-tocophérol ; l'huile hydrogénée sert en pharmacotechnie et l'huile est excipient de médicaments (mébéverine, allopurinol)."
+    },
+    {
+      "type": "multi",
+      "prompt": "À propos de l'huile de ricin, on peut affirmer que : Cochez les réponses justes.",
+      "options": [
+        "90 % de ses acides gras sont représentés par l'acide ricinoléique, acide gras hydroxylé.",
+        "Sa toxicité par voie injectable est négligeable, les accidents étant essentiellement cutanés.",
+        "En pharmacotechnie, l'huile polyoxyéthylénée et l'huile hydrogénée polyoxyéthylénée servent de véhicules pour préparations injectables.",
+        "Son emploi purgatif drastique traditionnel est à proscrire formellement.",
+        "La graine est récoltée sur Ricinus communis L. (Fabaceae)."
+      ],
+      "correctIndexes": [0, 2, 3],
+      "explanation": "Huile de ricin de Ricinus communis L. (Euphorbiaceae), pression à froid : 90 % d'acide ricinoléique ; les dérivés polyoxyéthylénés sont des véhicules pour PI ; usage purgatif drastique proscrit ; toxique violent bloquant la synthèse protéique, très toxique par voie injectable."
+    },
+    {
+      "type": "single",
+      "prompt": "Par voie injectable, la DL50 de l'huile de ricin chez la souris est de l'ordre de : Cochez la réponse juste.",
+      "options": [
+        "0,1 g.",
+        "10 mg.",
+        "0,1 mg.",
+        "0,1 µg.",
+        "1 g."
+      ],
+      "correctIndexes": [3],
+      "explanation": "Toxique violent bloqueur de la synthèse protéique : DL50 souris = 0,1 µg par voie injectable ; per os, simplement des troubles gastro-intestinaux."
+    },
+    {
+      "type": "multi",
+      "prompt": "L'huile de soja (Glycine) se caractérise par : Cochez les réponses justes.",
+      "options": [
+        "L'huile grasse raffinée provient des graines de Glycine soja Sieb. & Zucc. et de Glycine max (L.) Merr. (Fabaceae).",
+        "C'est la principale source de lécithines, utilisées notamment pour la préparation des liposomes.",
+        "En alimentation parentérale, sa forme d'emploi est une émulsion huile/eau à 10 ou 20 % (Intralipide).",
+        "L'insaponifiable renferme des stérols dont des tocophérols, prédominamment l'isomère gamma (44-60 %).",
+        "Elle est la principale des huiles siccatives, avec un indice d'iode supérieur à 150."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Huile grasse raffinée de graines de Glycine soja et Glycine max (Fabaceae) : principale source de lécithines (liposomes) ; alimentation parentérale en émulsion H/E à 10 ou 20 % (Intralipide) ; insaponifiable à tocophérols γ (44-60 %), δ (30-43 %), α (5-10 %), β (2-3 %) ; graines à 15-20 % de lipides et 35-40 % de protéines."
+    },
+    {
+      "type": "multi",
+      "prompt": "Chez la bourrache (Borago officinalis) : Cochez les réponses justes.",
+      "options": [
+        "La plante (Boraginaceae) est inscrite depuis longtemps dans les pharmacopées occidentales pour ses fleurs et ses sommités fleuries.",
+        "L'huile des graines renferme 18 à 25 % d'acide gamma-linolénique.",
+        "Sa teneur en huile varie de 13 à 33 % selon le mode d'extraction et le degré de maturité.",
+        "Les essais ont déjà démontré son efficacité contre l'eczéma atopique et l'arthrite rhumatoïde.",
+        "Ses graines sont pauvres en acides gras insaturés, d'où une excellente conservation."
+      ],
+      "correctIndexes": [0, 1, 2],
+      "explanation": "Bourrache (Borago officinalis, Boraginaceae) : fleurs et sommités fleuries d'usage traditionnel bronchique (alcaloïdes pyrrolizidiniques) ; graines à 13-33 % d'huile riche en insaturés (linoléique 30-40 %, γ-linolénique 18-25 %) qui se conserve difficilement ; essais en cours sur l'eczéma atopique et l'arthrite rhumatoïde."
+    },
+    {
+      "type": "single",
+      "prompt": "Oenothera biennis L., plante donnant l'huile d'onagre riche en acides gras essentiels, appartient à la famille des : Cochez la réponse juste.",
+      "options": [
+        "Fabaceae.",
+        "Boraginaceae.",
+        "Onagraceae.",
+        "Lauraceae.",
+        "Sterculiaceae."
+      ],
+      "correctIndexes": [2],
+      "explanation": "Oenothera biennis L. (Onagraceae), originaire d'Amérique du Nord ; graines très riches en acides gras insaturés se conservant très mal ; l'huile entre dans des produits cosmétiques pour l'élasticité de l'épiderme et la prévention des rides."
+    },
+    {
+      "type": "multi",
+      "prompt": "À propos de l'insaponifiable d'avocat et des composés apparentés : Cochez les réponses justes.",
+      "options": [
+        "Persea americana Miller (Lauraceae), originaire d'Amérique du Sud, donne par son mésocarpe une huile visqueuse, vert brunâtre, à odeur fruitée.",
+        "La teneur en insaponifiable de l'huile d'avocat atteint 1 %, avec des emplois en stomatologie (parodontopathies) et en rhumatologie (douleurs arthrosiques).",
+        "L'alpha-tocophérol, antioxydant liposoluble naturel, stabilise in vitro les acides gras insaturés et les protège du rancissement en présence d'oxygène.",
+        "Les tocophérols sont des dérivés prénylés du benzocyclooctane, dont le plus actif biologiquement est le delta-tocophérol.",
+        "Le palmier de Floride, Serenoa repens, fournit l'extrait hexanique lipido-stérolique commercial PERMIXON, indiqué dans les troubles mictionnels modérés de l'hypertrophie bénigne de la prostate."
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "Avocatier (Persea americana, Lauraceae) : insaponifiable 1 %, employé en stomatologie et en rhumatologie ; tocophérols dérivés prénylés du benzodihydropyrane, l'alpha-tocophérol étant le plus actif (antioxydant liposoluble naturel) ; Serenoa repens donne l'extrait hexanique lipido-stérolique PERMIXON (troubles mictionnels de l'HBP)."
+    },
+    {
+      "type": "single",
+      "prompt": "L'activité anti-inflammatoire du complexe lipido-stérolique du prunier d'Afrique (TADENAN) repose sur : Cochez la réponse juste.",
+      "options": [
+        "L'inhibition de la 5-lipoxygénase des polynucléaires infiltrant le tissu prostatique.",
+        "L'inhibition des cyclo-oxygénases gastriques.",
+        "L'activation de la 5-lipoxygénase du tissu prostatique.",
+        "La stimulation de la synthèse protéique des polynucléaires.",
+        "Un effet sédatif central purement anxiolytique."
+      ],
+      "correctIndexes": [0],
+      "explanation": "Prunus africana Kalkman (Rosaceae) : écorce à faible odeur d'acide cyanhydrique ; le complexe lipido-stérolique inhibe la 5-lipoxygénase des polynucléaires infiltrant le tissu prostatique (extrait anti-inflammatoire) ; commercialisé sous le nom de TADENAN pour les troubles mictionnels modérés de l'HBP."
+    },
+    {
+      "type": "multi",
+      "prompt": "Pour le beurre de cacao et l'huile de coco raffinée : Cochez les réponses justes.",
+      "options": [
+        "Le beurre de cacao, corps gras des graines de Theobroma cacao (Sterculiaceae), sert d'excipient suppositoire, bien qu'on lui préfère aujourd'hui les glycérides semi-synthétiques.",
+        "L'huile de coco raffinée est obtenue à partir de la partie solide et desséchée de l'albumen du cocotier.",
+        "Le coprah renferme 65 % de lipides.",
+        "L'albumen de la graine de cocotier est entièrement liquide, ce qui explique le nom de « lait de coco ».",
+        "En pharmacie, l'huile de coco est utilisée pour l'obtention de glycérides semi-synthétiques."
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "Beurre de cacao (Theobroma cacao, Sterculiaceae) : excipient suppositoire auquel on préfère les glycérides semi-synthétiques ; cocotier (Arecacées) : albumen en partie liquide (lait de coco) et en partie solide (coprah, 65 % de lipides) ; au-dessous de 25 °C, l'huile forme une masse blanche insipide et inodore ; employée pour les glycérides semi-synthétiques."
+    },
+    {
+      "type": "multi",
+      "prompt": "À propos de l'huile d'amande, on peut affirmer que : Cochez les réponses justes.",
+      "options": [
+        "L'huile grasse est obtenue par pression à froid à partir de graines mûres de Prunus dulcis (Mill.) D.A. Webb var. dulcis ou var. amara (Rosaceae).",
+        "Les graines des deux variétés ne renferment que 20 à 30 % d'huile.",
+        "La variété amara contient l'amygdaloside, gentiobioside du mandélonitrile, hétéroside cyanogène.",
+        "L'essence d'amande amère, extraite des amandes amères, sert à l'aromatisation, principalement dans l'industrie agroalimentaire.",
+        "La fraction protéique associée aux glucides aggrave l'irritation cutanée, d'où son éviction des formulations d'après-rasage."
+      ],
+      "correctIndexes": [0, 2, 3],
+      "explanation": "Graines des variétés dulcis et amara de Prunus dulcis (Rosaceae), riches en huile (50-60 %) ; l'amygdaloside de la variété amara, hydrolysé, libère deux molécules de glucose, l'aldéhyde benzoïque et l'acide cyanhydrique ; la fraction protéico-glucidique diminue l'irritation cutanée (après-soleil, après-rasage, démaquillants) ; les amandes amères donnent l'essence d'amande amère."
+    },
+    {
+      "type": "multi",
+      "prompt": "L'huile d'argan se distingue par : Cochez les réponses justes.",
+      "options": [
+        "Argania spinosa (L.) Skeels est une espèce du sud-ouest marocain.",
+        "Le fruit charnu est traditionnellement utilisé pour l'alimentation du bétail.",
+        "L'huile est nettement insaturée : acide oléique 45 %, acide linoléique 35 %.",
+        "Son indice d'iode inférieur à 75 la classe parmi les huiles siccatives.",
+        "Elle assouplit et protège la peau, nourrit les cheveux, aide à la cicatrisation des boutons de varicelle et est appliquée chez la femme enceinte pour éviter les vergetures."
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "Arganier (Argania spinosa, sud-ouest marocain) : fruit charnu destiné au bétail ; huile nettement insaturée (oléique 45 %, linoléique 35 %) ; elle assouplit et protège la peau, nourrit les cheveux, contribue à la cicatrisation des boutons de varicelle et prévient les vergetures chez la femme enceinte."
+    }
+  ]
+}
