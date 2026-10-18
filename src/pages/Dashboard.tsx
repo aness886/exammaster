@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from "convex/react";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router";
 import { toast } from "sonner";
 import { api } from "@/convex/_generated/api";
@@ -17,18 +17,24 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { AppShell, PageTitle } from "@/components/AppShell";
-import { AnswerSheetArt, EmptyShelfArt, EmptyState } from "@/components/Illustrations";
+import { EmptyShelfArt, EmptyState, HeroArt } from "@/components/Illustrations";
 import { useI18n, interpolate } from "@/i18n/i18n";
 import { useAuth } from "@/hooks/use-auth";
 import { useAccess } from "@/hooks/use-access";
 import {
   ArrowRight,
+  Bookmark,
   CheckCircle2,
   ChevronRight,
   CircleX,
+  Clock,
+  FlaskConical,
   GraduationCap,
   Lock,
   Plus,
+  Sparkles,
+  Target,
+  Trophy,
 } from "lucide-react";
 import {
   BookmarkIcon,
@@ -36,10 +42,62 @@ import {
   TargetIcon,
 } from "@/components/icons";
 
+/** Animate numbers counting up for dashboard stats. */
+function AnimatedNumber({ value, duration = 800 }: { value: number; duration?: number }) {
+  const [display, setDisplay] = useState(0);
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    let start: number;
+    let raf: number;
+    const step = (ts: number) => {
+      if (!start) start = ts;
+      const progress = Math.min((ts - start) / duration, 1);
+      setDisplay(Math.floor(progress * value));
+      if (progress < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [value, duration]);
+  return <span ref={ref}>{display}</span>;
+}
+
+/** A premium glass stat card with icon, value, and label. */
+function StatCard({
+  icon: Icon,
+  value,
+  label,
+  accent = "primary",
+}: {
+  icon: typeof BookOpen;
+  value: number;
+  label: string;
+  accent?: string;
+}) {
+  const colorMap: Record<string, string> = {
+    primary: "from-primary/20 to-primary/5 text-primary",
+    teal: "from-teal-400/20 to-cyan-400/5 text-teal-500",
+    amber: "from-amber-400/20 to-orange-400/5 text-amber-500",
+    rose: "from-rose-400/20 to-pink-400/5 text-rose-500",
+  };
+  return (
+    <div className={`relative overflow-hidden rounded-2xl border border-border/60 bg-card/80 p-4 backdrop-blur-sm`}>
+      {/* gradient orb background */}
+      <div className="absolute -right-4 -top-4 size-16 rounded-full blur-xl opacity-30 bg-gradient-to-br from-primary to-violet-500" />
+      <div className="relative">
+        <div className={`mb-2 inline-flex size-9 items-center justify-center rounded-xl ${colorMap[accent] || colorMap.primary}`}>
+          <Icon className="size-5" />
+        </div>
+        <div className="text-2xl font-bold tabular-nums">{value}</div>
+        <div className="text-xs text-muted-foreground">{label}</div>
+      </div>
+    </div>
+  );
+}
+
 /**
- * The signed-in home screen: every university year with its lock state, each
- * leading into /year/:yearId and from there into /module/:moduleId.
- */
+  * The signed-in home screen: every university year with its lock state, each
+  * leading into /year/:yearId and from there into /module/:moduleId.
+  */
 export default function Dashboard() {
   const { t, locale } = useI18n();
   const { isAdmin } = useAccess();
@@ -68,7 +126,7 @@ export default function Dashboard() {
   };
 
   const addYearButton = (
-    <Button size="sm" className="gap-2" onClick={() => setAddOpen(true)}>
+    <Button size="sm" className="gap-2 bg-gradient-primary text-white shadow-glow-sm hover:opacity-90">
       <Plus className="size-4" />
       {t.addYear}
     </Button>
@@ -84,44 +142,70 @@ export default function Dashboard() {
         : null
     : null;
 
-  const quickActions = [
-    { to: "/flashcards", label: t.flashcards, icon: CardsIcon, tone: "text-primary" },
-    { to: "/missed", label: t.missedNav, icon: TargetIcon, tone: "text-chart-3" },
-    { to: "/bookmarks", label: t.bookmarks, icon: BookmarkIcon, tone: "text-chart-4" },
-  ];
+  // Derived stats
+  const totalAttempts = attempts?.length ?? 0;
+  const completedAttempts = attempts?.filter((a) => a.submittedAt)?.length ?? 0;
+  const avgScore = completedAttempts > 0
+    ? Math.round((attempts!.filter((a) => a.submittedAt).reduce((s, a) => s + (a.score ?? 0), 0) / completedAttempts) * 10) / 10
+    : 0;
+  const streak = 0; // would need backend stat — placeholder
 
   return (
     <AppShell width="max-w-5xl" crumbs={[{ label: t.dashboardShort }]}>
-      {/* personalized welcome + continue learning */}
-      <section className="surface-premium flex items-center gap-5 p-5 sm:p-6">
-        <AnswerSheetArt className="hidden w-24 shrink-0 sm:block" />
-        <div className="min-w-0 flex-1">
-          <h1 className="font-display text-2xl font-semibold tracking-tight">
-            {interpolate(t.dashboardWelcome, { name: firstName })}
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">{t.dashboardMotivation}</p>
-          {continueTo && (
-            <Button asChild className="mt-4 gap-2">
-              <Link to={continueTo}>
-                {t.continueLearning}
-                <ArrowRight className="size-4 rtl:rotate-180" />
-              </Link>
-            </Button>
-          )}
+      {/* Animated gradient background orbs */}
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div className="orb orb-1" />
+        <div className="orb orb-2" />
+      </div>
+
+      {/* Premium welcome section */}
+      <section className="relative mt-2 mb-6 overflow-hidden rounded-3xl border border-border/40 bg-gradient-premium bg-cover p-6 sm:p-8">
+        <div className="absolute inset-0 bg-gradient-to-br from-background/80 via-background/60 to-transparent" />
+        <div className="relative flex items-end justify-between gap-4">
+          <div>
+            <div className="mb-2 flex items-center gap-2">
+              <Sparkles className="size-4 text-amber-400" />
+              <span className="text-xs font-semibold uppercase tracking-widest text-primary/80">{t.welcomeBack}</span>
+            </div>
+            <h1 className="font-display text-3xl font-bold leading-tight sm:text-4xl">
+              {interpolate(t.dashboardWelcome, { name: firstName })}
+            </h1>
+            <p className="mt-2 max-w-md text-sm text-muted-foreground">{t.dashboardMotivation}</p>
+            {continueTo && (
+              <Button asChild className="mt-5 gap-2 bg-white text-primary shadow-lg hover:bg-white/90">
+                <Link to={continueTo}>
+                  {t.continueLearning}
+                  <ArrowRight className="size-4 rtl:rotate-180" />
+                </Link>
+              </Button>
+            )}
+          </div>
+          <HeroArt className="hidden w-40 shrink-0 sm:block" />
         </div>
       </section>
 
+      {/* Stats row */}
+      {totalAttempts > 0 && (
+        <div className="mt-4 mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <StatCard icon={FlaskConical} value={totalAttempts} label={t.questionsAnswered} accent="primary" />
+          <StatCard icon={Target} value={avgScore} label={t.avgAccuracy} accent="teal" />
+          <StatCard icon={Trophy} value={completedAttempts} label={t.examsCompleted} accent="amber" />
+          <StatCard icon={Clock} value={streak} label={t.studyStreak} accent="rose" />
+        </div>
+      )}
+
+      {/* Years grid with premium cards */}
       <PageTitle
-        icon={<GraduationCap className="size-5" />}
+        icon={<GraduationCap className="size-5 text-primary" />}
         title={t.yearsTitle}
         subtitle={t.pickYear}
         actions={isAdmin ? addYearButton : null}
       />
 
       {years === undefined ? (
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label={t.loading}>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[0, 1, 2].map((i) => (
-            <Skeleton key={i} className="h-32 w-full" />
+            <Skeleton key={i} className="h-32 w-full rounded-2xl" />
           ))}
         </div>
       ) : !years || years.length === 0 ? (
@@ -139,7 +223,9 @@ export default function Dashboard() {
             const locked = y.locked && !isAdmin;
             return (
               <Link key={y._id} to={`/year/${y._id}`} className="group block h-full">
-                <Card className="card-lift h-full">
+                <div className="card-lift relative h-full overflow-hidden rounded-2xl border border-border/60 bg-card/80 backdrop-blur-sm transition-all hover:border-primary/30 hover:shadow-glow">
+                  {/* gradient accent bar */}
+                  <div className="absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-primary to-violet-500 opacity-0 transition-opacity group-hover:opacity-100" />
                   <CardContent className="flex h-full flex-col gap-3 p-5">
                     <div className="flex items-start justify-between gap-3">
                       <h2 className="text-base font-semibold leading-snug transition-colors group-hover:text-primary">
@@ -160,82 +246,91 @@ export default function Dashboard() {
                       </Badge>
                     )}
                   </CardContent>
-                </Card>
+                </div>
               </Link>
             );
           })}
         </div>
       )}
 
-      {/* quick actions */}
+      {/* Quick actions with premium styling */}
       <section aria-label={t.quickActions} className="mt-8">
-        <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+        <h2 className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-muted-foreground">
           {t.quickActions}
         </h2>
-        <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {quickActions.map((a) => (
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {[
+            { to: "/flashcards", label: t.flashcards, icon: CardsIcon, accent: "from-primary/20 to-violet-500/10" },
+            { to: "/missed", label: t.missedNav, icon: TargetIcon, accent: "from-chart-3/20 to-orange-500/10" },
+            { to: "/bookmarks", label: t.bookmarks, icon: BookmarkIcon, accent: "from-chart-4/20 to-pink-500/10" },
+            { to: "/stats", label: t.myStats, icon: GraduationCap, accent: "from-teal-400/20 to-cyan-500/10" },
+          ].map((a) => (
             <Link key={a.to} to={a.to} className="group block">
-              <div className="card-lift flex items-center gap-3 p-4">
-                <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl border border-foreground/10 bg-muted/50 ${a.tone}`}>
-                  <a.icon className="size-5" />
-                </span>
-                <span className="truncate text-sm font-semibold transition-colors group-hover:text-primary">
-                  {a.label}
-                </span>
+              <div className={`card-lift relative overflow-hidden rounded-2xl border border-border/60 bg-card/80 p-4 backdrop-blur-sm transition-all hover:border-primary/30 hover:shadow-glow`}>
+                <div className={`absolute inset-0 bg-gradient-to-br ${a.accent} opacity-0 transition-opacity group-hover:opacity-100`} />
+                <div className="relative flex items-center gap-3">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-foreground/10 bg-muted/50 text-primary">
+                    <a.icon className="size-5" />
+                  </span>
+                  <span className="truncate text-sm font-semibold transition-colors group-hover:text-primary">
+                    {a.label}
+                  </span>
+                </div>
               </div>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* recent activity */}
+      {/* Recent activity */}
       <section aria-label={t.recentActivity} className="mt-8">
-        <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+        <h2 className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-muted-foreground">
           {t.recentActivity}
         </h2>
         {attempts === undefined ? (
-          <div className="mt-3 space-y-2" aria-label={t.loading}>
+          <div className="mt-3 space-y-2">
             {[0, 1].map((i) => (
-              <Skeleton key={i} className="h-14 w-full" />
+              <Skeleton key={i} className="h-14 w-full rounded-xl" />
             ))}
           </div>
         ) : attempts.length === 0 ? (
           <p className="mt-3 text-sm text-muted-foreground">{t.noRecentActivity}</p>
         ) : (
-          <ol className="mt-3 space-y-2">
+          <div className="mt-3 space-y-2">
             {attempts.slice(0, 5).map((a) => {
               const score = a.score ?? 0;
-              const passed = score >= 10; // scores are on the /20 scale
+              const passed = score >= 10;
               return (
-                <li key={a._id}>
-                  <Link
-                    to={`/result/${a._id}`}
-                    aria-label={t.viewResult}
-                    className="group flex items-center gap-3 rounded-xl border border-border/60 bg-card/60 p-3 transition-colors hover:border-primary/40"
-                  >
+                <Link
+                  key={a._id}
+                  to={`/result/${a._id}`}
+                  aria-label={t.viewResult}
+                  className="group flex items-center gap-3 rounded-xl border border-border/60 bg-card/60 p-3 transition-all hover:border-primary/40 hover:bg-card/80 hover:shadow-sm"
+                >
+                  <div className={`flex size-9 shrink-0 items-center justify-center rounded-xl ${passed ? "bg-chart-2/10" : "bg-destructive/10"}`}>
                     {passed ? (
-                      <CheckCircle2 className="size-5 shrink-0 text-chart-2" />
+                      <CheckCircle2 className="size-5 text-chart-2" />
                     ) : (
-                      <CircleX className="size-5 shrink-0 text-destructive" />
+                      <CircleX className="size-5 text-destructive" />
                     )}
-                    <span className="font-display text-lg font-semibold tabular-nums">
-                      {score}
-                      <span className="text-sm text-muted-foreground">/20</span>
-                    </span>
-                    <span className="ms-auto text-xs text-muted-foreground">
-                      {a.submittedAt
-                        ? new Date(a.submittedAt).toLocaleDateString(locale, {
-                            day: "numeric",
-                            month: "short",
-                          })
-                        : ""}
-                    </span>
-                    <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
-                  </Link>
-                </li>
+                  </div>
+                  <span className="font-display text-lg font-semibold tabular-nums">
+                    {score}
+                    <span className="text-sm text-muted-foreground">/20</span>
+                  </span>
+                  <span className="ms-auto text-xs text-muted-foreground">
+                    {a.submittedAt
+                      ? new Date(a.submittedAt).toLocaleDateString(locale, {
+                          day: "numeric",
+                          month: "short",
+                        })
+                      : ""}
+                  </span>
+                  <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
+                </Link>
               );
             })}
-          </ol>
+          </div>
         )}
       </section>
 
