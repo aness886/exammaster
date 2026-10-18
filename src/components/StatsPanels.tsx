@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+﻿import type { ReactNode } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { StatTile } from "@/components/AppShell";
@@ -71,7 +71,7 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <Card className="card-soft mt-5 py-0">
+    <Card className="surface-premium mt-5 rounded-2xl border-border/60 py-0">
       <CardContent className="py-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-sm font-bold">{title}</p>
@@ -293,7 +293,7 @@ export function StudentStatsView({ data }: { data: StudentShape | undefined }) {
 
       {/* topics + difficulty + confidence */}
       <div className="mt-5 grid gap-5 lg:grid-cols-2">
-        <Card className="card-soft py-0">
+        <Card className="surface-premium rounded-2xl border-border/60 py-0">
           <CardContent className="py-5">
             <p className="text-sm font-bold">{t.statsByTopic}</p>
             {data.byTopic.length === 0 ? (
@@ -319,7 +319,7 @@ export function StudentStatsView({ data }: { data: StudentShape | undefined }) {
         </Card>
 
         <div className="space-y-5">
-          <Card className="card-soft py-0">
+          <Card className="surface-premium rounded-2xl border-border/60 py-0">
             <CardContent className="py-5">
               <p className="text-sm font-bold">{t.statsByDifficulty}</p>
               <div className="mt-4 space-y-2.5">
@@ -343,7 +343,7 @@ export function StudentStatsView({ data }: { data: StudentShape | undefined }) {
             </CardContent>
           </Card>
 
-          <Card className="card-soft py-0">
+          <Card className="surface-premium rounded-2xl border-border/60 py-0">
             <CardContent className="py-5">
               <p className="text-sm font-bold">{t.statsConfidence}</p>
               <div className="mt-4 grid grid-cols-2 gap-3">
@@ -446,7 +446,7 @@ export function CohortStatsView({
 
   if (data.totals.attempts === 0) {
     return (
-      <p className="card-soft mt-6 p-6 text-center text-sm text-muted-foreground">
+      <p className="surface-premium mt-6 rounded-2xl border-border/60 p-6 text-center text-sm text-muted-foreground">
         {t.statsCohortNoData}
       </p>
     );
@@ -522,7 +522,7 @@ export function CohortStatsView({
       )}
 
       <div className="mt-5 grid gap-5 lg:grid-cols-2">
-        <Card className="card-soft py-0">
+        <Card className="surface-premium rounded-2xl border-border/60 py-0">
           <CardContent className="py-5">
             <p className="text-sm font-bold">{t.statsDistribution}</p>
             <div className="mt-4 h-52 w-full">
@@ -555,7 +555,7 @@ export function CohortStatsView({
           </CardContent>
         </Card>
 
-        <Card className="card-soft py-0">
+        <Card className="surface-premium rounded-2xl border-border/60 py-0">
           <CardContent className="py-5">
             <p className="text-sm font-bold">{t.statsDailyActivity}</p>
             <div className="mt-4 h-52 w-full">
@@ -636,7 +636,7 @@ export function CohortStatsView({
       </Section>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-2">
-        <Card className="card-soft py-0">
+        <Card className="surface-premium rounded-2xl border-border/60 py-0">
           <CardContent className="py-5">
             <p className="text-sm font-bold">{t.accuracyByModule}</p>
             <div className="mt-4 space-y-2.5">
@@ -657,7 +657,7 @@ export function CohortStatsView({
           </CardContent>
         </Card>
 
-        <Card className="card-soft py-0">
+        <Card className="surface-premium rounded-2xl border-border/60 py-0">
           <CardContent className="py-5">
             <p className="text-sm font-bold">{t.statsHardestQuestions}</p>
             <div className="mt-4 space-y-2.5">
