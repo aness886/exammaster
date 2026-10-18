@@ -569,6 +569,13 @@ export default function QuestionEditor() {
         </Button>
       }
     >
+      {/* Animated gradient orbs */}
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div className="orb orb-1" />
+        <div className="orb orb-2" />
+        <div className="orb orb-3" />
+      </div>
+
       <PageTitle
         icon={<FileText className="size-5" />}
         title={exam.title}
@@ -667,7 +674,7 @@ export default function QuestionEditor() {
 
       {/* Sticky save bar — always reachable, also for a brand-new paper. */}
       <div className="sticky bottom-4 z-30 mt-5">
-        <div className="card-soft flex items-center justify-between gap-3 px-5 py-3.5">
+        <div className="surface-premium flex items-center justify-between gap-3 rounded-2xl border border-border/60 px-5 py-3.5">
           <div className="min-w-0">
             <p className="truncate text-sm font-bold text-foreground">
               {interpolate(t.questionsCount, { n: questions.length })}
