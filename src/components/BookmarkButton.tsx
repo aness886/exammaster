@@ -4,6 +4,7 @@ import { api } from "@/convex/_generated/api";
 import { Star } from "lucide-react";
 import { motion } from "framer-motion";
 import { useI18n } from "@/i18n/i18n";
+import { toast } from "sonner";
 
 /**
  * Star toggle for a question. Reads the caller's bookmark list reactively so
@@ -30,7 +31,9 @@ export function BookmarkButton({
       disabled={!examId}
       onClick={() => {
         if (!examId) return;
-        void toggle({ questionId: questionId as Id<"questions">, examId: examId as Id<"exams"> });
+        toggle({ questionId: questionId as Id<"questions">, examId: examId as Id<"exams"> }).catch((err) =>
+          toast.error(err instanceof Error ? err.message : String(err)),
+        );
       }}
       title={active ? t.bookmarked : t.bookmark}
       aria-label={active ? t.bookmarked : t.bookmark}
