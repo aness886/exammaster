@@ -1,76 +1,90 @@
 # Design System
 
-Tokens live in `src/index.css`. Colour/spacing/radius tokens are defined in `:root`
-(`@theme inline` maps them to Tailwind utilities); the fluid type scale is a second
-`@theme inline` block. Dark mode overrides live under `.dark`.
+Tokens live in `src/index.css`. Colour/spacing/radius tokens are defined in
+`:root` (`@theme inline` maps them to Tailwind utilities); the fluid type scale
+is a second `@theme inline` block. Dark mode overrides live under `.dark`.
 
 ## Colour
 
-Semantic tokens (OKLCH), each with a `.dark` override where relevant:
+**Vercel-style: pure near-black background, violet accent, subtle white borders.**
 
 | Token | Use |
 | --- | --- |
-| `--background` / `--foreground` | Page background and default text |
-| `--card` / `--card-foreground` | Raised surfaces |
-| `--popover` / `--popover-foreground` | Menus, dialogs |
-| `--primary` / `--primary-foreground` | Primary actions |
-| `--secondary`, `--muted`, `--accent` | Subtle fills and hover states |
+| `--background` / `--foreground` | Page background (near-black) and default text (white) |
+| `--card` / `--card-foreground` | Elevated card surfaces (slightly lighter than bg) |
+| `--primary` / `--primary-foreground` | Violet CTA (`oklch(0.65 0.20 295)`) and white text on it |
+| `--secondary`, `--muted`, `--accent` | Subtle fills for inactive/secondary elements |
 | `--destructive` | Errors and destructive actions |
-| `--border`, `--input`, `--ring` | Borders, inputs, focus ring |
-| `--chart-1..5` | Data visualisation |
-| `--sidebar*` | Sidebar surface |
+| `--border` / `--input` / `--ring` | Subtle white borders (`oklch(1 0 0 / 8%)`), focus ring |
+| `--chart-1..5` | Data visualisation (violet, cyan, amber, blue, rose) |
 
-Brand ramp: `--brand-navy`, `--brand-teal`, `--brand-cyan`, `--brand-green`,
-`--brand-amber`, `--brand-violet`. Gradients: `--brand-gradient`,
-`--brand-gradient-bg`, `--brand-gradient-soft`.
+Brand accents: `--brand-violet` (primary), `--brand-blue`, `--brand-indigo`,
+`--brand-slate`, `--brand-white`.
 
-Utilities: `.grad-text`, `.grad-bg`, `.grad-bg-soft`, `.glow-primary`, `.glass`.
+Gradients:
+- `--gradient-hero` — violet→blue→cyan diagonal (landing hero backdrop)
+- `--gradient-primary` — violet→blue (CTA buttons, primary actions)
+- `--gradient-premium` — dark vertical fade (hero overlays)
+- `--gradient-mesh` — dual radial blurs (decorative backgrounds)
+
+Text gradients: `.text-gradient` (white→gray), `.text-gradient-violet` (violet→blue), `.text-gradient-alt` (gray→violet).
 
 ## Typography
 
-Fonts: Inter (LTR), Cairo (`html[lang="ar"]`).
+Fonts: Inter (primary). Headers use `font-weight: 700`, `letter-spacing: -0.02em`.
 
 Fluid scale — every step interpolates `clamp(min, preferred, max)` between mobile
 and desktop, so headings need no `sm:` size overrides:
 
 | Utility | Range | Line height |
 | --- | --- | --- |
+| `text-mega` | 44 → 100 px | 0.9 |
 | `text-hero` | 36 → 60 px | 1.05 |
 | `text-display` | 30 → 48 px | 1.1 |
 | `text-title` | 24 → 36 px | 1.2 |
 | `text-heading` | 20 → 28 px | 1.3 |
 
-Body copy keeps Tailwind's default `text-sm`/`text-base`/`text-lg`.
+Arabic: Cairo (`html[lang="ar"]`).
 
 ## Spacing & radius
 
 - Spacing: Tailwind's 4px scale (`gap-*`, `p-*`). Section rhythm uses
   `py-20 sm:py-24`; keep new sections on that cadence.
-- Radius: `--radius: 1rem`; `rounded-sm/md/lg/xl` derive from it. Surfaces use
-  `rounded-2xl`, pills and controls use `rounded-md`/`rounded-full`.
+- Radius: `--radius: 0.75rem`; derived tokens `--radius-sm/md/lg/xl/2xl/3xl`.
+  Surfaces use `rounded-[var(--radius-lg)]` or `rounded-[var(--radius-xl)]`.
 
 ## Elevation
 
-Cards use the shared shadows in `.card-soft` / `.card-lift`; `.card-lift` adds a
-hover lift (`-translate-y-0.5`, border tint) and a reduced-motion-guarded
-`:active` press. Prefer these over ad-hoc shadows.
+Cards use `--shadow-sm` / `--shadow-md` / `--shadow-lg`. `.card-lift` adds a
+hover lift (`-translate-y-0.5`, border tint, shadow upgrade). No glow on cards
+by default — use `.glow-primary` only for hero CTAs.
+
+Decorative orbs: `.orb`, `.orb-1`, `.orb-2`, `.orb-3` — large blurred radial
+gradients (violet/blue/cyan) positioned at corners, drifting slowly. Use only
+on the landing page hero, not inside content panels.
+
+Grid background: `.bg-grid` — subtle 24px white-dot grid at low opacity.
+
+## Glass / surfaces
+
+- `.surface-premium` / `.card-soft` — flat card with border + subtle shadow.
+- `.card-lift` — same + hover lift animation.
+- `.glass` — semi-transparent card with `backdrop-blur-md` and white border.
+- `.glass-dark` — darker glass panel (hero overlays, nav).
+- `.frosted` — frosted glass for floating panels/dialogs.
 
 ## Motion
 
-- Micro-interactions: 150ms `ease-out`, transform/opacity only
-  (`button.tsx` uses `motion-safe:active:scale-[0.97]`).
-- Cards: 200ms `ease-out` on transform/box-shadow/border-color.
-- Entrance: `.fade-up-start` — 600ms `cubic-bezier(0.21, 0.47, 0.32, 0.98)`
-  fade + 16px rise, staggered with `.fade-up-delay-1..6` (70ms steps). Initial
-  state via `@starting-style`, with a `.js-fallback` / `.is-visible`
-  IntersectionObserver path (`EntranceObserver`) for older Safari.
-- Ambient: `.animate-float`, `.animate-drift`, `.animate-pulse-ring`,
-  `.animate-shimmer`.
+- Micro-interactions: 80–120ms `ease-smooth` (cubic-bezier 0.4, 0, 0.2, 1).
+- Card lifts: 120ms `ease-smooth` on transform/box-shadow/border-color.
+- Entrance: `.fade-up` — 500ms `cubic-bezier(0.16, 1, 0.3, 1)` fade + 12px rise,
+  staggered with `.fade-up-delay-1..4` (70ms steps).
+- Orb drift: 12–18s slow ease-in-out infinite alternate.
 - All structural motion is disabled under `@media (prefers-reduced-motion: reduce)`.
 
 ## Accessibility
 
-- `.skip-link` (visually hidden until focused) targets `#main` on the landing page.
-- Focus uses `:focus-visible` with `--ring`; do not remove outlines without a
-  replacement.
-- Contrast: tokens target WCAG AA in both light and dark themes.
+- `.skip-link` (visually hidden until focused) targets `#main`.
+- Focus uses `:focus-visible` with `--ring`.
+- Contrast: dark-theme tokens target WCAG AA (white on near-black, violet on
+  near-black passes 4.5:1).
