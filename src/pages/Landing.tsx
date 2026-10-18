@@ -306,6 +306,10 @@ export default function Landing() {
         <main id="main">
           {/* ---- hero ---- */}
           <section className="relative mx-auto w-full max-w-6xl px-4 pb-14 pt-14 sm:px-6 sm:pt-20">
+            <span
+              aria-hidden
+              className="hero-gradient pointer-events-none absolute -top-24 end-0 h-96 w-96 rounded-full opacity-20 blur-3xl"
+            />
             <div className="relative grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
               <div>
                 <span className="fade-up-start inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
@@ -390,10 +394,12 @@ export default function Landing() {
                 <motion.li
                   key={f.title}
                   variants={fadeUp}
-                  className="group relative overflow-hidden rounded-[var(--radius-2xl)] border border-border bg-card p-6 transition-colors hover:border-primary/30"
+                  className="group relative overflow-hidden rounded-2xl border border-border/60 bg-card/80 p-6 backdrop-blur-sm transition-all hover:border-primary/30 hover:shadow-glow"
                 >
+                  {/* gradient accent on hover */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
                   <div className="relative flex items-start gap-4">
-                    <div className="flex size-12 shrink-0 items-center justify-center rounded-[var(--radius-lg)] border border-primary/25 bg-primary/10 text-primary transition-transform duration-150 ease-linear group-hover:scale-105">
+                    <div className="flex size-12 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary transition-transform group-hover:scale-110 group-hover:-rotate-3">
                       <f.icon className="size-6" />
                     </div>
                     <div>
@@ -406,8 +412,11 @@ export default function Landing() {
             </motion.ol>
 
             <Reveal className="mt-10">
-              <div className="relative overflow-hidden rounded-[var(--radius-2xl)] border border-primary/30">
-                <div className="relative grid gap-6 bg-primary p-8 text-white sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
+              <div className="relative overflow-hidden rounded-3xl border border-white/20">
+                <div className="relative grid gap-6 bg-gradient-to-br from-primary via-violet-600 to-cyan-500 p-8 text-white shadow-[var(--shadow-lift)] sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
+                  {/* decorative orbs */}
+                  <div className="pointer-events-none absolute -right-12 -top-12 size-48 rounded-full bg-white/10 blur-2xl" />
+                  <div className="pointer-events-none absolute -left-8 -bottom-8 size-32 rounded-full bg-cyan-400/20 blur-xl" />
                   <div className="relative">
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em]">
                       <Sparkles className="size-3 text-amber-300" />
@@ -462,8 +471,11 @@ export default function Landing() {
           {/* ---- cta ---- */}
           <section className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
             <Reveal>
-              <div className="relative overflow-hidden rounded-[var(--radius-2xl)] border border-primary/30">
-                <div className="relative grid gap-8 bg-primary p-10 text-white sm:p-12 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
+              <div className="relative overflow-hidden rounded-3xl border border-white/20">
+                <div className="relative grid gap-8 bg-gradient-to-br from-violet-700 via-primary to-cyan-600 p-10 text-white shadow-[var(--shadow-lift)] sm:p-12 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
+                  {/* floating orbs */}
+                  <div className="pointer-events-none absolute right-12 top-8 size-24 rounded-full bg-white/10 blur-2xl" />
+                  <div className="pointer-events-none absolute left-8 bottom-4 size-20 rounded-full bg-cyan-400/20 blur-xl" />
                   <div className="relative">
                     <h2 className="text-poster font-semibold tracking-[-0.03em]">{t.landingCtaTitle}</h2>
                     <p className="mt-4 max-w-xl text-pretty text-white/80">{t.landingCtaBody}</p>
@@ -473,7 +485,7 @@ export default function Landing() {
                       asChild
                       size="lg"
                       variant="secondary"
-                      className="group relative overflow-hidden bg-white text-primary"
+                      className="group relative overflow-hidden shadow-[var(--shadow-lift)] bg-white text-primary"
                     >
                       <a href="/auth">
                         <span
