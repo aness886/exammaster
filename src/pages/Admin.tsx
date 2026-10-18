@@ -215,6 +215,13 @@ export default function Admin() {
 
   return (
     <AppShell width="max-w-5xl" crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: t.adminConsole }]}>
+      {/* Animated gradient orbs */}
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div className="orb orb-1" />
+        <div className="orb orb-2" />
+        <div className="orb orb-3" />
+      </div>
+
       <PageTitle
         icon={<MonitorCog className="size-5" />}
         title={t.adminConsole}
@@ -222,7 +229,7 @@ export default function Admin() {
       />
 
       {/* ----------------------------------------------------------- tabs */}
-      <div className="mt-6 flex gap-1 overflow-x-auto rounded-lg border border-border/70 bg-muted/40 p-1">
+      <div className="surface-premium mt-6 flex gap-1 overflow-x-auto rounded-2xl border border-border/60 p-1">
         {(
           [
             ["students", t.studentProgress, Users],
@@ -329,7 +336,7 @@ export default function Admin() {
             />
           </div>
 
-          <Card className="card-soft mt-5 py-0">
+          <Card className="surface-premium mt-5 rounded-2xl border border-border/60 py-0">
             <CardContent className="py-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-sm font-bold">{t.revenueDaily}</p>
