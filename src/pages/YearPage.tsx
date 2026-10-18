@@ -88,12 +88,6 @@ export default function YearPage() {
         { label: data.year.title },
       ]}
     >
-      {/* Animated gradient orbs */}
-      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
-        <div className="orb orb-1" />
-        <div className="orb orb-2" />
-        <div className="orb orb-3" />
-      </div>
 
       <PageTitle
         icon={<BookOpen className="size-5" />}

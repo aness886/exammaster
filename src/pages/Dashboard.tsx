@@ -80,11 +80,9 @@ function StatCard({
     rose: "from-rose-400/20 to-pink-400/5 text-rose-500",
   };
   return (
-    <div className={`relative overflow-hidden rounded-2xl border border-border/60 bg-card/80 p-4 backdrop-blur-sm`}>
-      {/* gradient orb background */}
-      <div className="absolute -right-4 -top-4 size-16 rounded-full blur-xl opacity-30 bg-gradient-to-br from-primary to-violet-500" />
+    <div className={`rounded-[var(--radius-xl)] border border-border bg-card p-4`}>
       <div className="relative">
-        <div className={`mb-2 inline-flex size-9 items-center justify-center rounded-xl ${colorMap[accent] || colorMap.primary}`}>
+        <div className={`mb-2 inline-flex size-9 items-center justify-center rounded-lg ${colorMap[accent] || colorMap.primary}`}>
           <Icon className="size-5" />
         </div>
         <div className="text-2xl font-bold tabular-nums">{value}</div>
@@ -126,7 +124,7 @@ export default function Dashboard() {
   };
 
   const addYearButton = (
-    <Button size="sm" className="gap-2 bg-gradient-primary text-white shadow-glow-sm hover:opacity-90">
+    <Button size="sm" className="gap-2 bg-primary text-primary-foreground hover:opacity-90">
       <Plus className="size-4" />
       {t.addYear}
     </Button>
@@ -152,15 +150,8 @@ export default function Dashboard() {
 
   return (
     <AppShell width="max-w-5xl" crumbs={[{ label: t.dashboardShort }]}>
-      {/* Animated gradient background orbs */}
-      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
-        <div className="orb orb-1" />
-        <div className="orb orb-2" />
-      </div>
-
       {/* Premium welcome section */}
-      <section className="relative mt-2 mb-6 overflow-hidden rounded-3xl border border-border/40 bg-gradient-premium bg-cover p-6 sm:p-8">
-        <div className="absolute inset-0 bg-gradient-to-br from-background/80 via-background/60 to-transparent" />
+      <section className="relative mt-2 mb-6 rounded-[var(--radius-2xl)] border border-border bg-card p-6 sm:p-8">
         <div className="relative flex items-end justify-between gap-4">
           <div>
             <div className="mb-2 flex items-center gap-2">
@@ -223,10 +214,8 @@ export default function Dashboard() {
             const locked = y.locked && !isAdmin;
             return (
               <Link key={y._id} to={`/year/${y._id}`} className="group block h-full">
-                <div className="card-lift relative h-full overflow-hidden rounded-2xl border border-border/60 bg-card/80 backdrop-blur-sm transition-all hover:border-primary/30 hover:shadow-glow">
-                  {/* gradient accent bar */}
-                  <div className="absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-primary to-violet-500 opacity-0 transition-opacity group-hover:opacity-100" />
-                  <CardContent className="flex h-full flex-col gap-3 p-5">
+                <div className="card-lift relative h-full rounded-[var(--radius-xl)] border border-border bg-card transition-all hover:border-primary/40">
+                  <CardContent className="flex h/full flex-col gap-3 p-5">
                     <div className="flex items-start justify-between gap-3">
                       <h2 className="text-base font-semibold leading-snug transition-colors group-hover:text-primary">
                         {y.title}
@@ -266,10 +255,9 @@ export default function Dashboard() {
             { to: "/stats", label: t.myStats, icon: GraduationCap, accent: "from-teal-400/20 to-cyan-500/10" },
           ].map((a) => (
             <Link key={a.to} to={a.to} className="group block">
-              <div className={`card-lift relative overflow-hidden rounded-2xl border border-border/60 bg-card/80 p-4 backdrop-blur-sm transition-all hover:border-primary/30 hover:shadow-glow`}>
-                <div className={`absolute inset-0 bg-gradient-to-br ${a.accent} opacity-0 transition-opacity group-hover:opacity-100`} />
+              <div className={`card-lift relative rounded-[var(--radius-xl)] border border-border bg-card p-4 transition-all hover:border-primary/40`}>
                 <div className="relative flex items-center gap-3">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-foreground/10 bg-muted/50 text-primary">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-foreground/10 bg-muted/50 text-primary">
                     <a.icon className="size-5" />
                   </span>
                   <span className="truncate text-sm font-semibold transition-colors group-hover:text-primary">
