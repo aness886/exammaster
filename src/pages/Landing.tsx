@@ -258,21 +258,21 @@ export default function Landing() {
         </a>
 
         <header
-          className={`sticky top-0 z-40 border-b border-white/10 bg-background/80 backdrop-blur-md transition-[box-shadow] duration-120 ${scrolled ? "shadow-[0_1px_0_0_oklch(1_0_0/0.08)]" : ""}`}
+          className="sticky top-0 z-40 border-b border-[rgba(255,255,255,0.08)] bg-[#000000] backdrop-blur-xl transition-[box-shadow] duration-100"
         >
-          <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-            <div className="flex min-w-0 items-center gap-1">
+          <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-3 px-6">
+            <div className="flex min-w-0 items-center gap-2">
               <NavDrawer />
               <Brand />
             </div>
-            <nav className="hidden items-center gap-7 text-sm font-semibold md:flex">
-              <a className="transition-colors hover:text-primary" href="/dashboard">
+            <nav className="hidden items-center gap-8 text-sm font-medium text-[#A1A1AA] md:flex">
+              <a className="transition-colors duration-100 hover:text-white" href="/dashboard">
                 {t.navPractice}
               </a>
-              <a className="transition-colors hover:text-primary" href="#features">
+              <a className="transition-colors duration-100 hover:text-white" href="#features">
                 {t.landingFeatures}
               </a>
-              <a className="transition-colors hover:text-primary" href="#how">
+              <a className="transition-colors duration-100 hover:text-white" href="#how">
                 {t.landingHowNav}
               </a>
             </nav>
@@ -303,50 +303,49 @@ export default function Landing() {
         </header>
 
         <main id="main">
-          {/* ---- hero ---- */}
-          <section className="relative mx-auto w-full max-w-6xl px-4 pb-20 pt-24 sm:px-6 sm:pt-32 lg:pb-28">
-            <div className="glow-blob glow-blob-violet absolute -top-20 right-0 w-[36rem] h-[36rem] opacity-12 blur-[100px]" aria-hidden="true" />
-            <div className="relative grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
-              <div>
-                <span className="fade-up-start inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                  {t.landingBadge}
+          {/* ---- hero - Vercel Exact ---- */}
+          <section className="relative flex flex-col items-center justify-center px-6 py-32 sm:py-40 lg:py-48">
+            <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+              <div className="glow-blob glow-blob-violet absolute -top-40 -right-40 h-[500px] w-[500px] opacity-6" />
+              <div className="glow-blob glow-blob-blue absolute -bottom-32 -left-32 h-[400px] w-[400px] opacity-5" />
+            </div>
+
+            <div className="mx-auto max-w-4xl text-center">
+              <span className="fade-up-start inline-flex items-center rounded-full border border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.05)] px-4 py-1.5 text-xs font-medium text-[#A1A1AA]">
+                {t.landingBadge}
+              </span>
+
+              <h1 className="fade-up-start mt-8 text-balance font-bold leading-none tracking-[-0.04em] text-mega text-white sm:text-[clamp(3rem,10vw,5rem)]">
+                {t.landingHeroTitle1}{" "}
+                <span className="bg-gradient-to-b from-white to-[#A1A1AA] bg-clip-text text-transparent">
+                  {t.landingHeroTitle2}
                 </span>
+              </h1>
 
-                <h1 className="fade-up-start fade-up-delay-1 mt-8 text-balance font-semibold leading-[0.95] text-mega tracking-[-0.035em]">
-                  <span className="text-gradient">{t.landingHeroTitle1}</span>{" "}
-                  <br className="hidden sm:block" />
-                  <span className="text-white/90">{t.landingHeroTitle2}</span>
-                </h1>
+              <p className="fade-up-start mt-6 max-w-2xl mx-auto text-lg text-[#A1A1AA] sm:text-xl leading-relaxed">
+                {t.landingHeroBody}
+              </p>
 
-                <p className="fade-up-start fade-up-delay-2 mt-7 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
-                  {t.landingHeroBody}
-                </p>
-
-                <div className="fade-up-start fade-up-delay-3 mt-9 flex flex-wrap items-center gap-4">
-                  <Button asChild size="lg" variant="premium" className="rounded-md px-7 text-base">
-                    <a href="/dashboard">
-                      {t.heroPrimary}
-                      <ArrowRight className="rtl:-scale-x-100" />
-                    </a>
-                  </Button>
-                  <Button asChild size="lg" variant="outline" className="rounded-md border-white/15 bg-transparent px-7 text-base text-foreground hover:border-white/30 hover:bg-white/5">
-                    <a href="/dashboard">{t.heroSecondary}</a>
-                  </Button>
-                </div>
-
-                <ul className="fade-up-start fade-up-delay-4 mt-10 grid gap-3 border-t border-white/8 pt-6 sm:grid-cols-3">
-                  {[t.heroBullet1, t.heroBullet2, t.heroBullet3].map((label) => (
-                    <li key={label} className="flex items-start gap-2 text-sm font-medium text-muted-foreground">
-                      <Check className="mt-0.5 size-4 shrink-0 text-white/50" />
-                      <span>{label}</span>
-                    </li>
-                  ))}
-                </ul>
+              <div className="fade-up-start mt-10 flex flex-wrap items-center justify-center gap-4">
+                <Button asChild size="lg" variant="premium" className="h-11 rounded-[4px] px-8 text-sm font-medium">
+                  <a href="/dashboard">
+                    {t.heroPrimary}
+                    <ArrowRight className="ml-2 rtl:-scale-x-100" />
+                  </a>
+                </Button>
+                <Button asChild size="lg" variant="outline" className="h-11 rounded-[4px] px-8 text-sm font-medium border-[rgba(255,255,255,0.2)] text-white hover:bg-[rgba(255,255,255,0.1)] hover:border-[rgba(255,255,255,0.3)]">
+                  <a href="/dashboard">{t.heroSecondary}</a>
+                </Button>
               </div>
 
-              <div className="fade-up-start fade-up-delay-2">
-                <HeroArt className="mx-auto w-full max-w-md" />
-              </div>
+              <ul className="fade-up-start mt-12 grid gap-4 border-t border-white/10 pt-8 sm:grid-cols-3 text-sm text-zinc-400">
+                {[t.heroBullet1, t.heroBullet2, t.heroBullet3].map((label) => (
+                  <li key={label} className="flex items-center gap-2 justify-center">
+                    <Check className="size-4 shrink-0 text-zinc-500" />
+                    <span>{label}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </section>
 
