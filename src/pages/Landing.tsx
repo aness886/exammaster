@@ -246,12 +246,11 @@ export default function Landing() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-background text-foreground overflow-hidden">
-        {/* Animated gradient orbs */}
+      <div className="relative min-h-screen bg-background text-foreground overflow-x-hidden">
+        {/* Static gradient glows — Vercel-style, no animation */}
         <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
-          <div className="orb orb-1" />
-          <div className="orb orb-2" />
-          <div className="orb orb-3" />
+          <div className="glow-blob glow-blob-violet w-[60rem] h-[60rem] -top-32 -right-32 opacity-15" />
+          <div className="glow-blob glow-blob-blue w-[48rem] h-[48rem] -bottom-24 -left-24 opacity-10" />
         </div>
         <EntranceObserver />
         <a className="skip-link" href="#main">
@@ -259,7 +258,7 @@ export default function Landing() {
         </a>
 
         <header
-          className={`sticky top-0 z-40 glass border-b border-foreground/10 transition-shadow duration-300 ${scrolled ? "shadow-[var(--shadow-soft)]" : ""}`}
+          className={`sticky top-0 z-40 border-b border-white/10 bg-background/80 backdrop-blur-md transition-[box-shadow] duration-120 ${scrolled ? "shadow-[0_1px_0_0_oklch(1_0_0/0.08)]" : ""}`}
         >
           <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
             <div className="flex min-w-0 items-center gap-1">
@@ -305,50 +304,40 @@ export default function Landing() {
 
         <main id="main">
           {/* ---- hero ---- */}
-          <section className="relative mx-auto w-full max-w-6xl px-4 pb-14 pt-14 sm:px-6 sm:pt-20">
-            <span
-              aria-hidden
-              className="hero-gradient pointer-events-none absolute -top-24 end-0 h-96 w-96 rounded-full opacity-20 blur-3xl"
-            />
-            <div className="relative grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          <section className="relative mx-auto w-full max-w-6xl px-4 pb-20 pt-24 sm:px-6 sm:pt-32 lg:pb-28">
+            <div className="glow-blob glow-blob-violet absolute -top-20 right-0 w-[36rem] h-[36rem] opacity-12 blur-[100px]" aria-hidden="true" />
+            <div className="relative grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
               <div>
-                <span className="fade-up-start inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
+                <span className="fade-up-start inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                   {t.landingBadge}
                 </span>
 
-                <h1 className="fade-up-start fade-up-delay-1 mt-6 text-balance font-semibold text-mega tracking-[-0.035em]">
-                  {t.landingHeroTitle1}{" "}
-                  <span className="text-gradient">{t.landingHeroTitle2}</span>
+                <h1 className="fade-up-start fade-up-delay-1 mt-8 text-balance font-semibold leading-[0.95] text-mega tracking-[-0.035em]">
+                  <span className="text-gradient">{t.landingHeroTitle1}</span>{" "}
+                  <br className="hidden sm:block" />
+                  <span className="text-white/90">{t.landingHeroTitle2}</span>
                 </h1>
-                <motion.span
-                  aria-hidden
-                  initial={{ scaleX: 0 }}
-                  whileInView={{ scaleX: 1 }}
-                  viewport={viewport}
-                  transition={{ duration: 0.7, ease: EASE, delay: 0.5 }}
-                  className="mt-6 block h-1.5 w-40 origin-left rounded-full bg-[image:var(--gradient-primary)] rtl:origin-right"
-                />
 
-                <p className="fade-up-start fade-up-delay-2 mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+                <p className="fade-up-start fade-up-delay-2 mt-7 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
                   {t.landingHeroBody}
                 </p>
 
-                <div className="fade-up-start fade-up-delay-3 mt-8 flex flex-wrap items-center gap-4">
-                  <Button asChild size="lg" variant="premium">
+                <div className="fade-up-start fade-up-delay-3 mt-9 flex flex-wrap items-center gap-4">
+                  <Button asChild size="lg" variant="premium" className="rounded-md px-7 text-base">
                     <a href="/dashboard">
                       {t.heroPrimary}
                       <ArrowRight className="rtl:-scale-x-100" />
                     </a>
                   </Button>
-                  <Button asChild size="lg" variant="secondary">
+                  <Button asChild size="lg" variant="outline" className="rounded-md border-white/15 bg-transparent px-7 text-base text-foreground hover:border-white/30 hover:bg-white/5">
                     <a href="/dashboard">{t.heroSecondary}</a>
                   </Button>
                 </div>
 
-                <ul className="fade-up-start fade-up-delay-4 mt-9 grid gap-3 border-t border-foreground/10 pt-6 sm:grid-cols-3">
+                <ul className="fade-up-start fade-up-delay-4 mt-10 grid gap-3 border-t border-white/8 pt-6 sm:grid-cols-3">
                   {[t.heroBullet1, t.heroBullet2, t.heroBullet3].map((label) => (
-                    <li key={label} className="flex items-start gap-2 text-sm font-semibold">
-                      <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                    <li key={label} className="flex items-start gap-2 text-sm font-medium text-muted-foreground">
+                      <Check className="mt-0.5 size-4 shrink-0 text-white/50" />
                       <span>{label}</span>
                     </li>
                   ))}
@@ -394,16 +383,14 @@ export default function Landing() {
                 <motion.li
                   key={f.title}
                   variants={fadeUp}
-                  className="group relative overflow-hidden rounded-2xl border border-border/60 bg-card/80 p-6 backdrop-blur-sm transition-all hover:border-primary/30 hover:shadow-glow"
+                  className="group relative overflow-hidden rounded-[var(--radius)] border border-white/8 bg-card p-6 transition-all duration-120 hover:border-white/15 hover:shadow-[var(--shadow-md)]"
                 >
-                  {/* gradient accent on hover */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
                   <div className="relative flex items-start gap-4">
-                    <div className="flex size-12 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary transition-transform group-hover:scale-110 group-hover:-rotate-3">
-                      <f.icon className="size-6" />
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-muted-foreground transition-colors group-hover:border-white/20 group-hover:text-foreground">
+                      <f.icon className="size-5" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-semibold tracking-tight">{f.title}</h3>
+                      <h3 className="text-base font-semibold tracking-tight text-foreground">{f.title}</h3>
                       <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{f.body}</p>
                     </div>
                   </div>
@@ -412,20 +399,17 @@ export default function Landing() {
             </motion.ol>
 
             <Reveal className="mt-10">
-              <div className="relative overflow-hidden rounded-3xl border border-white/20">
-                <div className="relative grid gap-6 bg-gradient-to-br from-primary via-violet-600 to-cyan-500 p-8 text-white shadow-[var(--shadow-lift)] sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
-                  {/* decorative orbs */}
-                  <div className="pointer-events-none absolute -right-12 -top-12 size-48 rounded-full bg-white/10 blur-2xl" />
-                  <div className="pointer-events-none absolute -left-8 -bottom-8 size-32 rounded-full bg-cyan-400/20 blur-xl" />
-                  <div className="relative">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em]">
-                      <Sparkles className="size-3 text-amber-300" />
+              <div className="relative overflow-hidden rounded-[var(--radius)] border border-white/8 bg-card">
+                <div className="relative grid gap-8 p-8 text-foreground shadow-[var(--shadow-sm)] sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
+                  <div>
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                      <Sparkles className="size-3 text-muted-foreground" />
                       Premium
                     </span>
                     <h3 className="mt-4 text-title font-semibold tracking-tight">{t.landingPassCardTitle}</h3>
-                    <p className="mt-2 max-w-xl text-sm text-white/80">{t.landingPassCardBody}</p>
+                    <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">{t.landingPassCardBody}</p>
                   </div>
-                  <Button asChild size="lg" className="relative z-10 bg-white text-primary shadow-lg hover:bg-white/90 hover:shadow-xl">
+                  <Button asChild size="lg" className="relative z-10 rounded-md bg-white px-7 text-base text-black shadow-[var(--shadow-md)] hover:bg-white/90 hover:shadow-[var(--shadow-lg)]">
                     <a href="/auth">
                       {t.landingGetPass}
                       <ArrowRight className="rtl:-scale-x-100" />
@@ -437,7 +421,7 @@ export default function Landing() {
           </section>
 
           {/* ---- how ---- */}
-          <section id="how" className="border-y border-foreground/10 bg-secondary/40">
+          <section id="how" className="border-y border-white/8 bg-card/50">
             <div className="mx-auto w-full max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6">
               <Reveal>
                 <h2 className="text-poster font-semibold tracking-[-0.03em]">{t.howTitle}</h2>
@@ -469,41 +453,32 @@ export default function Landing() {
           </section>
 
           {/* ---- cta ---- */}
-          <section className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
+          <section className="mx-auto w-full max-w-6xl px-4 pb-20 sm:px-6">
             <Reveal>
-              <div className="relative overflow-hidden rounded-3xl border border-white/20">
-                <div className="relative grid gap-8 bg-gradient-to-br from-violet-700 via-primary to-cyan-600 p-10 text-white shadow-[var(--shadow-lift)] sm:p-12 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
-                  {/* floating orbs */}
-                  <div className="pointer-events-none absolute right-12 top-8 size-24 rounded-full bg-white/10 blur-2xl" />
-                  <div className="pointer-events-none absolute left-8 bottom-4 size-20 rounded-full bg-cyan-400/20 blur-xl" />
-                  <div className="relative">
-                    <h2 className="text-poster font-semibold tracking-[-0.03em]">{t.landingCtaTitle}</h2>
-                    <p className="mt-4 max-w-xl text-pretty text-white/80">{t.landingCtaBody}</p>
-                  </div>
-                  <div className="flex flex-wrap gap-3 lg:justify-end">
-                    <Button
-                      asChild
-                      size="lg"
-                      variant="secondary"
-                      className="group relative overflow-hidden shadow-[var(--shadow-lift)] bg-white text-primary"
-                    >
-                      <a href="/auth">
-                        <span
-                          aria-hidden
-                          className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 -skew-x-12 bg-primary/10 transition-transform duration-700 ease-out group-hover:translate-x-[420%] motion-reduce:hidden"
-                        />
-                        {t.landingCta}
-                        <ArrowRight className="rtl:-scale-x-100" />
-                      </a>
-                    </Button>
-                  </div>
+              <div className="relative overflow-hidden rounded-[var(--radius)] border border-white/8 bg-card p-10 text-foreground shadow-[var(--shadow-sm)] sm:p-12 lg:grid-cols-[1.3fr_0.7fr] lg:items-center lg:gap-8">
+                <div className="relative">
+                  <h2 className="text-poster font-semibold tracking-[-0.03em]">{t.landingCtaTitle}</h2>
+                  <p className="mt-4 max-w-xl text-pretty text-muted-foreground">{t.landingCtaBody}</p>
+                </div>
+                <div className="flex flex-wrap gap-3 lg:justify-end">
+                  <Button
+                    asChild
+                    size="lg"
+                    variant="premium"
+                    className="rounded-md px-7 text-base"
+                  >
+                    <a href="/auth">
+                      {t.landingCta}
+                      <ArrowRight className="rtl:-scale-x-100" />
+                    </a>
+                  </Button>
                 </div>
               </div>
             </Reveal>
           </section>
         </main>
 
-        <footer className="border-t border-foreground/10 py-8">
+        <footer className="border-t border-white/8 py-8">
           <div className="mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-5 px-4 sm:flex-row sm:items-center sm:px-6">
             <div>
               <Brand size="sm" />

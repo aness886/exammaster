@@ -64,7 +64,7 @@ export function AppShell({
 
   return (
     <div className="relative min-h-screen">
-      <header className="sticky top-0 z-40 border-b-2 border-foreground/20 bg-background">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-background/90 backdrop-blur-md">
         <div className={`mx-auto flex h-16 w-full ${width} items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6`}>
           <div className="flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2">
             <NavDrawer />
