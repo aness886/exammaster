@@ -1,0 +1,215 @@
+{
+  "lecture": "Systèmes à libération contrôlée (S2 - Cours 10)",
+  "questions": [
+    {
+      "type": "single",
+      "prompt": "Le devenir in vivo d'un principe actif administré par voie extravasculaire est schématisé par un modèle décrivant combien d'étapes successives ?",
+      "options": ["Deux", "Trois", "Quatre", "Cinq", "Six"],
+      "correctIndexes": [1],
+      "explanation": "Le cours décrit trois étapes successives : l'absorption, la distribution et l'élimination."
+    },
+    {
+      "type": "multi",
+      "prompt": "Le devenir in vivo d'un principe actif administré par voie extravasculaire comporte, selon le modèle, plusieurs étapes. Lesquelles ? (plusieurs réponses possibles)",
+      "options": ["L'absorption", "La distribution", "L'élimination", "La flottation gastrique", "La génération de gaz"],
+      "correctIndexes": [0, 1, 2],
+      "explanation": "Le modèle décrit trois étapes successives : absorption, distribution puis élimination."
+    },
+    {
+      "type": "multi",
+      "prompt": "Moduler le devenir in vivo d'un principe actif implique d'intervenir sur au moins une des trois étapes. Quelles interventions sont citées ? (plusieurs réponses possibles)",
+      "options": ["Moduler l'absorption grâce aux formes à libération contrôlée", "Moduler la distribution grâce à la vectorisation", "Agir sur l'élimination", "Modifier la masse moléculaire du PA obligatoirement", "Supprimer la voie extravasculaire"],
+      "correctIndexes": [0, 1, 2],
+      "explanation": "On peut moduler l'absorption par les formes à libération contrôlée, la distribution par la vectorisation, et l'élimination."
+    },
+    {
+      "type": "multi",
+      "prompt": "Pour les formes pharmaceutiques orales (comprimés, gélules), on peut ralentir l'absorption d'un principe actif en diminuant : (plusieurs réponses possibles)",
+      "options": ["La vitesse de dissolution par modification de l'état physique du PA", "La vitesse de libération du PA à partir de la forme galénique", "Le volume de distribution du PA", "La dose de principe actif administrée", "La fréquence des prises"],
+      "correctIndexes": [0, 1],
+      "explanation": "On ralentit l'absorption soit en diminuant la vitesse de dissolution (modification de l'état physique du PA), soit en diminuant la vitesse de libération (formes à libération modifiée ou contrôlée)."
+    },
+    {
+      "type": "multi",
+      "prompt": "La modification de l'état physique du principe actif, qui ralentit sa dissolution, peut porter sur : (plusieurs réponses possibles)",
+      "options": ["La taille", "La forme cristalline", "Le pKa", "La radioactivité", "Le goût"],
+      "correctIndexes": [0, 1],
+      "explanation": "Le cours cite la modification de l'état physique du PA par sa taille et sa forme cristalline."
+    },
+    {
+      "type": "multi",
+      "prompt": "Parmi les formes galéniques orales solides, plusieurs types de libération sont distingués. Lesquels ? (plusieurs réponses possibles)",
+      "options": ["La libération conventionnelle (immédiate)", "La libération ralentie", "La libération accélérée", "La libération différée", "La libération à destination parentérale"],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Le cours distingue les formes à libération conventionnelle (immédiate) et modifiée, dont les variantes ralentie, accélérée, différée et prolongée."
+    },
+    {
+      "type": "single",
+      "prompt": "Les formes classiques à libération prolongée correspondent à :",
+      "options": ["Les systèmes à libération séquentielle", "Les systèmes superporeux", "Les systèmes dépliables", "Les systèmes matriciels et les systèmes réservoirs", "Les pompes osmotiques uniquement"],
+      "correctIndexes": [3],
+      "explanation": "Les formes classiques à libération prolongée regroupent les systèmes matriciels et les systèmes réservoirs."
+    },
+    {
+      "type": "single",
+      "prompt": "Moduler la distribution in vivo d'un principe actif fait appel à :",
+      "options": ["Les formes à libération contrôlée orales", "La vectorisation", "La modification de la forme cristalline", "La compression directe", "La lyophilisation"],
+      "correctIndexes": [1],
+      "explanation": "Intervenir sur la distribution correspond à la vectorisation, tandis que l'absorption est modulée par les formes à libération contrôlée."
+    },
+    {
+      "type": "single",
+      "prompt": "Une forme pharmaceutique à libération contrôlée ou programmée peut être définie comme un système capable de :",
+      "options": ["Accélérer l'élimination du principe actif", "Multiplier par 1000 le volume du comprimé", "Délivrer une substance active au niveau d'une cible fixée, à une vitesse et pendant une durée prévues pour obtenir l'effet thérapeutique désiré", "Remplacer la voie extravasculaire par la voie intraveineuse", "Supprimer totalement la distribution du principe actif"],
+      "correctIndexes": [2],
+      "explanation": "La définition du cours porte sur la délivrance d'une substance active au niveau d'une cible fixée, à une vitesse et pendant une durée prévues."
+    },
+    {
+      "type": "multi",
+      "prompt": "Quels sont les avantages des systèmes thérapeutiques à libération contrôlée ? (plusieurs réponses possibles)",
+      "options": ["Améliorer la compliance du patient", "Réduire la fréquence d'administration", "Réduire ou même supprimer les effets secondaires relatifs aux concentrations élevées de PA", "Assurer une régularité de la libération avec une réponse pharmacologique continue sans interruption nocturne", "Accélérer la distribution du principe actif aux récepteurs"],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Les avantages cités sont la compliance, la réduction de la fréquence d'administration, la réduction des effets secondaires et la régularité de la libération (réponse continue, sans interruption nocturne)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Le polymère utilisé dans les formes à libération contrôlée doit répondre à quelles exigences ? (plusieurs réponses possibles)",
+      "options": ["Une résistance mécanique convenable", "La biocompatibilité et l'innocuité", "La possibilité d'incorporer une grande quantité de principe actif", "La capacité à contrôler la cinétique de libération du principe actif de manière reproductible", "Une biodégradation obligatoire en moins de 24 heures"],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Les quatre exigences citées sont la résistance mécanique, la biocompatibilité/innocuité, la capacité d'incorporer beaucoup de PA et le contrôle reproductible de la cinétique de libération."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant le rôle du polymère selon le type de système, quelles affirmations sont exactes ? (plusieurs réponses possibles)",
+      "options": ["Dans un système réservoir, le polymère agit comme une barrière à la diffusion", "Dans un système matriciel, le polymère constitue le support de la forme", "Dans un système matriciel, le PA est directement mélangé au polymère", "Dans un système matriciel, la libération se fait par diffusion dans l'excipient ou dans les pores", "Dans un système réservoir, le PA est mélangé uniformément à la matrice"],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Dans le système réservoir, le polymère est une barrière à la diffusion ; dans le système matriciel, il est le support de la forme, le PA y est mélangé et diffuse dans l'excipient ou les pores."
+    },
+    {
+      "type": "multi",
+      "prompt": "Les polymères hydrophobes possèdent quelles caractéristiques ? (plusieurs réponses possibles)",
+      "options": ["Une mauvaise mouillabilité", "Une grande inertie chimique", "Un caractère lipophile permettant la solubilisation de certaines classes de PA", "Un gonflement important en milieu aqueux", "Une dégradation enzymatique immédiate"],
+      "correctIndexes": [0, 1, 2],
+      "explanation": "Les polymères hydrophobes sont caractérisés par une mauvaise mouillabilité, une grande inertie chimique et un caractère lipophile."
+    },
+    {
+      "type": "multi",
+      "prompt": "Quels polymères sont cités comme polymères hydrophobes ? (plusieurs réponses possibles)",
+      "options": ["Le polyacrylamide", "Le PHEMA réticulé", "Le polydiméthylsiloxane", "Le copolymère d'éthylène et d'acétate de vinyle (EVAC)", "L'acétate de cellulose secondaire"],
+      "correctIndexes": [2, 3, 4],
+      "explanation": "Les polymères hydrophobes cités sont le polydiméthylsiloxane, l'EVAC et l'acétate de cellulose secondaire ; le polyacrylamide et le PHEMA sont hydrophiles."
+    },
+    {
+      "type": "multi",
+      "prompt": "Les polymères hydrophiles : (plusieurs réponses possibles)",
+      "options": ["Se gonflent en milieu aqueux", "Créent une barrière gélifiée qui contrôle la diffusion du principe actif", "Incluent des polymères comme le polyacrylamide, le poly(alcool de vinyle) et le PHEMA", "Sont tous obligatoirement biodégradables", "Ne gonflent jamais en milieu aqueux"],
+      "correctIndexes": [0, 1, 2],
+      "explanation": "Les polymères hydrophiles se gonflent en milieu aqueux et forment une barrière gélifiée contrôlant la diffusion du PA ; le polyacrylamide, le PVA et le PHEMA en sont des exemples."
+    },
+    {
+      "type": "multi",
+      "prompt": "Associez les polymères hydrophiles à leurs applications citées. Quelles associations sont exactes ? (plusieurs réponses possibles)",
+      "options": ["Polyacrylamide : implants sous-cutanés", "Poly(alcool de vinyle) : inserts", "PHEMA réticulé : lentilles de contact", "PHEMA réticulé : implants", "Polyacrylamide : comprimés effervescents"],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Le polyacrylamide sert aux implants sous-cutanés, le PVA aux inserts, et le PHEMA réticulé aux lentilles de contact et aux implants."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les polymères biodégradables, quelles affirmations sont exactes ? (plusieurs réponses possibles)",
+      "options": ["Ils ne gonflent pas forcément, surtout les polyesters hydrophobes", "Leur libération repose d'abord sur une diffusion limitée", "Puis la libération repose sur la dégradation chimique ou enzymatique qui ouvre la matrice", "Ils se gonflent toujours comme le HPMC et le PVA", "Ils sont tous lipophiles et inertes"],
+      "correctIndexes": [0, 1, 2],
+      "explanation": "Contrairement aux polymères hydrophiles (HPMC, PVA), les biodégradables ne gonflent pas forcément ; leur libération repose d'abord sur une diffusion limitée puis sur la dégradation chimique ou enzymatique."
+    },
+    {
+      "type": "multi",
+      "prompt": "Quels polymères sont cités comme biodégradables ? (plusieurs réponses possibles)",
+      "options": ["L'acétate de cellulose secondaire", "Le polydiméthylsiloxane", "La polycaprolactone et ses copolymères", "Les acides polylactiques et leurs copolymères", "Les polypeptides"],
+      "correctIndexes": [2, 3, 4],
+      "explanation": "Les polymères biodégradables cités sont la polycaprolactone et ses copolymères, les acides polylactiques et leurs copolymères, et les polypeptides."
+    },
+    {
+      "type": "multi",
+      "prompt": "Pour un comprimé de PLGA contenant un médicament soluble, quelles affirmations décrivent correctement son comportement ? (plusieurs réponses possibles)",
+      "options": ["Au contact de l'eau, il y a une diffusion lente du médicament", "Après quelques jours ou semaines, le PLGA s'hydrolyse", "Il se forme des pores dans la matrice", "La libération du reste du médicament devient plus rapide", "Le comprimé flotte immédiatement dans l'estomac"],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Au contact de l'eau la diffusion est lente ; après quelques jours ou semaines l'hydrolyse du PLGA forme des pores et accélère la libération du reste du médicament."
+    },
+    {
+      "type": "multi",
+      "prompt": "La classification des systèmes à libération contrôlée selon la cinétique et le mécanisme de libération à partir des systèmes polymériques comprend les systèmes contrôlés : (plusieurs réponses possibles)",
+      "options": ["Par diffusion", "Par pénétration de solvant", "Chimiquement", "Par aimantation externe", "Par électrophorèse"],
+      "correctIndexes": [0, 1, 2],
+      "explanation": "Le cours classe les systèmes en trois catégories : contrôlés par diffusion, par pénétration de solvant et contrôlés chimiquement."
+    },
+    {
+      "type": "multi",
+      "prompt": "Dans les systèmes contrôlés par diffusion, quelles conceptions sont essentiellement retenues ? (plusieurs réponses possibles)",
+      "options": ["Les systèmes réservoirs", "Les systèmes matriciels", "Les systèmes gonflants", "Les systèmes biodégradables", "Les systèmes magnétiques"],
+      "correctIndexes": [0, 1],
+      "explanation": "Les systèmes dont la libération est contrôlée par la diffusion reposent sur deux conceptions : les systèmes réservoirs et les systèmes matriciels."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant le système réservoir, quelles affirmations sont exactes ? (plusieurs réponses possibles)",
+      "options": ["Il contient un réservoir de PA à l'état solide, en solution ou en suspension", "Le réservoir est entouré par une membrane polymérique", "La membrane règle la diffusion du principe actif", "Le PA est réparti uniformément dans tout le polymère", "Le système fonctionne par érosion progressive"],
+      "correctIndexes": [0, 1, 2],
+      "explanation": "Dans le système réservoir, le PA (solide, solution ou suspension) est entouré d'une membrane polymérique qui règle la diffusion."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant le système matriciel, quelles affirmations sont exactes ? (plusieurs réponses possibles)",
+      "options": ["Le PA est réparti uniformément dans un polymère solide", "Le polymère contrôle la libération", "La libération se fait par diffusion dans l'excipient ou dans les pores", "Le PA est séparé du milieu extérieur par une membrane imperméable", "Un agent osmotique solide est obligatoire"],
+      "correctIndexes": [0, 1, 2],
+      "explanation": "Dans le système matriciel, le PA est réparti uniformément dans un polymère solide qui contrôle la libération, celle-ci se faisant par diffusion dans l'excipient ou dans les pores."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les systèmes gonflants (contrôlés par pénétration de solvant), quelles affirmations sont exactes ? (plusieurs réponses possibles)",
+      "options": ["Le PA est dissous ou dispersé dans une matrice de polymère", "Au contact de l'eau, le polymère gonfle", "Le gonflement rend possible la diffusion du PA", "La vitesse de libération du PA est contrôlée par la vitesse de gonflement du polymère", "La libération dépend directement de la pression osmotique du noyau"],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Dans les systèmes gonflants, le PA est dissous ou dispersé dans une matrice qui gonfle au contact de l'eau ; la vitesse de libération est contrôlée par la vitesse de gonflement."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les systèmes contrôlés par la pression osmotique, quelles affirmations sont exactes ? (plusieurs réponses possibles)",
+      "options": ["Ils sont destinés à délivrer un médicament à vitesse constante", "Ils font appel à la pression osmotique", "Ils relèvent de la classe des systèmes contrôlés par pénétration de solvant", "Ils libèrent le PA uniquement par érosion du polymère", "Ils exigent un aimant extra-corporel"],
+      "correctIndexes": [0, 1, 2],
+      "explanation": "Ces systèmes délivrent le médicament à vitesse constante en faisant appel à la pression osmotique, et appartiennent aux systèmes contrôlés par pénétration de solvant."
+    },
+    {
+      "type": "single",
+      "prompt": "L'hydrolyse du PLGA dans un comprimé matriciel entraîne principalement :",
+      "options": ["Une réticulation du réseau polymérique", "La flottation du comprimé", "La formation de pores et une libération plus rapide du médicament", "Une augmentation de la densité du comprimé", "La suppression de la diffusion"],
+      "correctIndexes": [2],
+      "explanation": "L'hydrolyse du PLGA forme des pores dans la matrice, ce qui rend la libération du reste du médicament plus rapide."
+    },
+    {
+      "type": "single",
+      "prompt": "Dans un système gonflant, la vitesse de libération du principe actif est contrôlée par :",
+      "options": ["La pression osmotique du noyau", "La densité du comprimé", "L'aimant extra-corporel", "La dégradation enzymatique de la matrice", "La vitesse de gonflement du polymère"],
+      "correctIndexes": [4],
+      "explanation": "Dans les systèmes gonflants, la vitesse de libération du PA est contrôlée par la vitesse de gonflement du polymère."
+    },
+    {
+      "type": "single",
+      "prompt": "Le mécanisme de libération des systèmes biodégradables (systèmes contrôlés chimiquement) repose sur :",
+      "options": ["La flottation gastrique", "La pression osmotique", "Le gonflement seul de la matrice", "L'érosion du polymère au cours du temps, libérant le PA au fur et à mesure", "L'aimantation du noyau"],
+      "correctIndexes": [3],
+      "explanation": "Les systèmes biodégradables s'érodent au cours du temps en libérant au fur et à mesure la substance médicamenteuse qu'ils renferment."
+    },
+    {
+      "type": "single",
+      "prompt": "Un polymère hydrophobe typique, très inerte chimiquement et lipophile, parmi les suivants est :",
+      "options": ["Le PHEMA réticulé", "Le poly(acrylate de sodium)", "Le polydiméthylsiloxane", "L'alginate", "La gélatine"],
+      "correctIndexes": [2],
+      "explanation": "Le polydiméthylsiloxane est cité parmi les polymères hydrophobes, inertes chimiquement et lipophiles."
+    },
+    {
+      "type": "single",
+      "prompt": "Les formes à libération modifiée et contrôlée orales ralentissent l'absorption du PA en agissant principalement sur :",
+      "options": ["La vitesse de libération du PA à partir de la forme galénique", "La liaison aux protéines plasmatiques", "La clairance rénale", "Le métabolisme de premier passage", "La sécrétion biliaire"],
+      "correctIndexes": [0],
+      "explanation": "Outre la modification de la dissolution, on ralentit l'absorption en diminuant la vitesse de libération du PA à partir de la forme galénique (formes à libération modifiée ou contrôlée)."
+    }
+  ]
+}
