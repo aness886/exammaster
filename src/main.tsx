@@ -8,7 +8,7 @@ import { ConvexReactClient } from "convex/react";
 import { AnimatePresence, motion } from "framer-motion";
 import React, { StrictMode, useEffect, lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router";
 import type { ReactNode } from "react";
 import "./index.css";
 import { initAnalytics, track } from "@/lib/analytics";
@@ -31,7 +31,6 @@ const Bookmarks = lazy(() => import("./pages/Bookmarks.tsx"));
 const Flashcards = lazy(() => import("./pages/Flashcards.tsx"));
 const Missed = lazy(() => import("./pages/Missed.tsx"));
 const SearchPage = lazy(() => import("./pages/Search.tsx"));
-const Concours = lazy(() => import("./pages/Concours.tsx"));
 const Admin = lazy(() => import("./pages/Admin.tsx"));
 const Stats = lazy(() => import("./pages/Stats.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
@@ -307,14 +306,8 @@ bootDone(() => createRoot(document.getElementById("root")!).render(
                   </RequireAuth>
                 }
               />
-              <Route
-                path="/concours"
-                element={
-                  <RequireAuth>
-                    <Concours />
-                  </RequireAuth>
-                }
-              />
+              {/* Concours blanc now lives inside each module page. */}
+              <Route path="/concours" element={<Navigate to="/dashboard" replace />} />
               {/* A concours run is addressed by its attempt id. */}
               <Route
                 path="/take/mock/:mock"

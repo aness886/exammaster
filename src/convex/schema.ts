@@ -269,6 +269,7 @@ const schema = defineSchema(
       // Concours blanc: the drawn paper and its answer key. The key is stripped
       // from every student-facing read (see getAttempt), so it stays server-side.
       mockTitle: v.optional(v.string()),
+      mockModuleId: v.optional(v.id("modules")),
       mockKeys: v.optional(v.array(v.array(v.number()))),
     })
       .index("by_exam_user", ["examId", "userId"])

@@ -293,8 +293,8 @@ const en = {
     "Questions are drawn at random from every published paper in these modules.",
   concoursNoModules: "No published questions in any module yet.",
   concoursAvailable: "{n} available",
-  concoursPerModule: "Questions per module",
-  concoursSummary: "{modules} modules · {questions} questions · {minutes} min",
+  concoursPerModule: "Questions per lecture",
+  concoursSummary: "{lectures} lectures · {questions} questions · {minutes} min",
   concoursPickFirst: "Pick at least one module.",
   concoursStart: "Start the concours",
   concoursFootnote:
@@ -1401,8 +1401,8 @@ const fr: Dict = {
     "Les questions sont tirées au hasard dans tous les sujets publiés de ces modules.",
   concoursNoModules: "Aucune question publiée dans ces modules pour l'instant.",
   concoursAvailable: "{n} disponibles",
-  concoursPerModule: "Questions par module",
-  concoursSummary: "{modules} modules · {questions} questions · {minutes} min",
+  concoursPerModule: "Questions par cours",
+  concoursSummary: "{lectures} lectures · {questions} questions · {minutes} min",
   concoursPickFirst: "Choisissez au moins un module.",
   concoursStart: "Lancer le concours",
   concoursFootnote:
@@ -2509,8 +2509,8 @@ const ar: Dict = {
   concoursModulesHint: "تُسحب الأسئلة عشوائيًا من كل المواضيع المنشورة في هذه المواد.",
   concoursNoModules: "لا توجد أسئلة منشورة في أي مادة بعد.",
   concoursAvailable: "{n} متاحة",
-  concoursPerModule: "أسئلة لكل مادة",
-  concoursSummary: "{modules} مواد · {questions} أسئلة · {minutes} دقيقة",
+  concoursPerModule: "أسئلة لكل محاضرة",
+  concoursSummary: "{lectures} محاضرات · {questions} أسئلة · {minutes} دقيقة",
   concoursPickFirst: "اختر مادة واحدة على الأقل.",
   concoursStart: "ابدأ الامتحان التجريبي",
   concoursFootnote:

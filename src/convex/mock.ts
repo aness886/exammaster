@@ -5,8 +5,8 @@ import type { Doc, Id } from "./_generated/dataModel";
 import { canAccessYear, hasAnyPass } from "./access";
 
 /**
- * Concours blanc: a generated mock paper that draws questions from several
- * modules at once and is graded exactly like a real one (20 points, the
+ * Concours blanc: a generated mock paper that draws questions from the lectures
+ * a student picks inside one module and is graded exactly like a real one (20 points, the
  * wrong-cancels-right rule, the same countdown / stopwatch).
  *
  * The drawn questions are real question docs, so nothing is copied; the attempt
@@ -39,72 +39,36 @@ function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
-/** What the generator page needs: the modules the student can draw from. */
-export const listMockSources = query({
-  args: { yearId: v.optional(v.id("years")) },
-  handler: async (ctx, { yearId }) => {
-    const userId = await requireUser(ctx);
-    const user = await ctx.db.get(userId);
-    if (!user || !hasAnyPass(user)) return [];
-    // A mock may only be built from years the student holds a pass for.
-    if (yearId && !canAccessYear(user, yearId)) return [];
-
-    const modules = await ctx.db.query("modules").collect();
-    const scope = new Set(
-      modules
-        .filter((m) => (yearId ? m.yearId === yearId : canAccessYear(user, m.yearId)))
-        .map((m) => m._id as string),
-    );
-    const exams = await ctx.db.query("exams").collect();
-    const counts = new Map<string, number>();
-    for (const e of exams) {
-      if (e.published === false || e.deletedAt !== undefined) continue;
-      if (!e.moduleId || !scope.has(e.moduleId)) continue;
-      counts.set(e.moduleId, (counts.get(e.moduleId) ?? 0) + (e.questionCount || 0));
-    }
-
-    return modules
-      .filter((m) => scope.has(m._id) && (counts.get(m._id) ?? 0) > 0)
-      .map((m) => ({
-        moduleId: m._id,
-        title: m.title,
-        available: counts.get(m._id) ?? 0,
-      }));
-  },
-});
-
-/** Build the mock: N questions per selected module, timed, graded like a paper. */
+/** Build the mock: N questions per selected lecture, timed, graded like a paper. */
 export const startMockAttempt = mutation({
   args: {
-    moduleIds: v.array(v.id("modules")),
-    perModule: v.optional(v.number()),
+    examIds: v.array(v.id("exams")),
+    perLecture: v.optional(v.number()),
     totalMinutes: v.optional(v.number()),
     viewMode: v.optional(v.union(v.literal("slide"), v.literal("list"))),
     timeMode: v.optional(v.union(v.literal("countdown"), v.literal("stopwatch"))),
   },
-  handler: async (ctx, { moduleIds, perModule, totalMinutes, viewMode, timeMode }) => {
+  handler: async (ctx, { examIds, perLecture, totalMinutes, viewMode, timeMode }) => {
     const userId = await requireUser(ctx);
     const user = await ctx.db.get(userId);
     if (!user || !hasAnyPass(user)) {
       throw new Error("Your year pass has expired or hasn't been purchased yet.");
     }
-    if (moduleIds.length === 0) throw new Error("Pick at least one module.");
+    if (examIds.length === 0) throw new Error("Pick at least one lecture.");
 
-    const wanted = Math.max(1, Math.min(20, Math.round(perModule ?? 5)));
-    const allModules = await ctx.db.query("modules").collect();
-    // Reject modules from years this student hasn't paid for, even if the id
+    const wanted = Math.max(1, Math.min(20, Math.round(perLecture ?? 5)));
+    const exams = await ctx.db.query("exams").collect();
+    const allowed = new Set(examIds as unknown as string[]);
+    const pool = exams.filter(
+      (e) => e.published !== false && e.deletedAt === undefined && allowed.has(e._id),
+    );
+    // Reject lectures from years this student hasn't paid for, even if the id
     // was passed in by hand.
-    for (const id of moduleIds) {
-      const mod = allModules.find((m) => m._id === id);
-      if (mod && !canAccessYear(user, mod.yearId)) {
-        throw new Error("That module belongs to a year you don't have a pass for.");
+    for (const e of pool) {
+      if (!canAccessYear(user, e.yearId)) {
+        throw new Error("That lecture belongs to a year you don't have a pass for.");
       }
     }
-    const exams = await ctx.db.query("exams").collect();
-    const allowed = new Set(moduleIds as unknown as string[]);
-    const pool = exams.filter(
-      (e) => e.published !== false && e.deletedAt === undefined && e.moduleId && allowed.has(e.moduleId),
-    );
 
     const picked: { id: Id<"questions">; key: number[] }[] = [];
     for (const exam of pool) {
@@ -123,9 +87,12 @@ export const startMockAttempt = mutation({
     const endsAt =
       clock === "countdown" ? now + minutes * 60_000 : now + 24 * 60 * 60 * 1000;
 
-    const modules = allModules;
-    const names = moduleIds
-      .map((id) => modules.find((m) => m._id === id)?.title)
+    const allModules = await ctx.db.query("modules").collect();
+    const modIds = [
+      ...new Set(pool.map((e) => e.moduleId).filter((id): id is Id<"modules"> => !!id)),
+    ];
+    const names = modIds
+      .map((id) => allModules.find((m) => m._id === id)?.title)
       .filter(Boolean)
       .join(" · ");
 
@@ -152,6 +119,7 @@ export const startMockAttempt = mutation({
       timeMode: clock,
       limitMinutes: clock === "countdown" ? minutes : undefined,
       mockTitle: `Concours blanc — ${names}`,
+      mockModuleId: modIds[0],
       mockKeys: picked.map((p) => p.key),
     });
   },

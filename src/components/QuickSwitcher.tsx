@@ -3,7 +3,6 @@ import { useNavigate } from "react-router";
 import {
   ChartNoAxesCombined,
   Bookmark,
-  Flame,
   GraduationCap,
   LayoutDashboard,
   MonitorCog,
@@ -51,7 +50,6 @@ export function QuickSwitcher() {
       { to: "/stats", label: t.myStats, icon: ChartNoAxesCombined },
       { to: "/missed", label: t.missedNav, icon: NotebookPen },
       { to: "/search", label: t.searchNav, icon: Search },
-      { to: "/concours", label: t.concoursNav, icon: Flame },
       { to: "/flashcards", label: t.flashcards, icon: GraduationCap },
       { to: "/bookmarks", label: t.bookmarks, icon: Bookmark },
       { to: "/create", label: t.createExamBtn, icon: Plus },

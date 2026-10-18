@@ -90,6 +90,7 @@ export default function ModulePage() {
   const removeTerm = useMutation(api.quality.removeTerm);
   const setExamTerm = useMutation(api.quality.setExamTerm);
   const renameExamMutation = useMutation(api.quality.renameExam);
+  const startMock = useMutation(api.mock.startMockAttempt);
 
   const [createOpen, setCreateOpen] = useState<null | "lecture" | "exam">(null);
   const [title, setTitle] = useState("");
@@ -102,6 +103,10 @@ export default function ModulePage() {
   const [renameTermId, setRenameTermId] = useState<string | null>(null);
   const [renameLectureId, setRenameLectureId] = useState<string | null>(null);
   const [renameTitle, setRenameTitle] = useState("");
+  const [mockPicked, setMockPicked] = useState<string[]>([]);
+  const [mockPerLecture, setMockPerLecture] = useState(5);
+  const [mockMinutes, setMockMinutes] = useState(30);
+  const [mockBusy, setMockBusy] = useState(false);
 
 
   const runDuplicateExam = async (exam: Exam) => {
@@ -111,6 +116,24 @@ export default function ModulePage() {
       navigate(`/edit/${id}`);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  // Concours blanc: a paper drawn from the lectures of this module.
+  const runMock = async () => {
+    if (mockPicked.length === 0) return;
+    setMockBusy(true);
+    try {
+      const id = await startMock({
+        examIds: mockPicked as Id<"exams">[],
+        perLecture: mockPerLecture,
+        totalMinutes: mockMinutes,
+        timeMode: "countdown",
+      });
+      navigate(`/take/mock/${id}`);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+      setMockBusy(false);
     }
   };
 
@@ -213,6 +236,7 @@ export default function ModulePage() {
 
   const examList = data.exams;
   const lectureList = data.lectures;
+  const mockLectures = lectureList.filter((l) => (l.questionCount || 0) > 0);
   const terms: Term[] = data.terms ?? [];
   const termById = new Map(terms.map((term) => [term._id as string, term]));
 
@@ -444,6 +468,78 @@ export default function ModulePage() {
             </div>
           )}
         </section>
+
+      {mockLectures.length > 0 && (
+        <section className="mt-8 rounded-xl border border-border/70 p-4">
+          <h2 className="text-sm font-bold">{t.concoursTitle}</h2>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            {mockLectures.map((lec) => {
+              const on = mockPicked.includes(lec._id);
+              return (
+                <button
+                  key={lec._id}
+                  type="button"
+                  onClick={() =>
+                    setMockPicked((prev) =>
+                      prev.includes(lec._id)
+                        ? prev.filter((x) => x !== lec._id)
+                        : [...prev, lec._id],
+                    )
+                  }
+                  className={
+                    on
+                      ? "flex items-center gap-2.5 rounded-xl is-selected px-3 py-2.5 text-start text-sm font-semibold text-primary"
+                      : "flex items-center gap-2.5 rounded-xl border border-border px-3 py-2.5 text-start text-sm transition-colors hover:bg-muted/50"
+                  }
+                >
+                  <span className="min-w-0 flex-1 truncate">{lec.title}</span>
+                  <span className="shrink-0 text-xs text-muted-foreground">
+                    {interpolate(t.concoursAvailable, { n: lec.questionCount || 0 })}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <div className="mt-4 flex flex-wrap items-end gap-4">
+            <label className="min-w-48 flex-1 text-sm font-semibold">
+              {t.concoursPerModule}
+              <span className="mt-1.5 flex items-center gap-3">
+                <input
+                  type="range"
+                  min={1}
+                  max={20}
+                  value={mockPerLecture}
+                  onChange={(e) => setMockPerLecture(Number(e.target.value))}
+                  className="h-2 w-full accent-[var(--primary)]"
+                />
+                <span className="w-8 shrink-0 text-center font-mono text-sm font-bold tabular-nums">
+                  {mockPerLecture}
+                </span>
+              </span>
+            </label>
+            <label className="w-32 text-sm font-semibold">
+              {t.setupMinutes}
+              <Input
+                type="number"
+                min={1}
+                max={600}
+                value={mockMinutes}
+                onChange={(e) =>
+                  setMockMinutes(Math.max(1, Math.min(600, Number(e.target.value) || 1)))
+                }
+                className="mt-1.5"
+              />
+            </label>
+            <Button
+              onClick={() => void runMock()}
+              disabled={mockPicked.length === 0 || mockBusy}
+              className="gap-2"
+            >
+              {t.concoursStart}
+            </Button>
+          </div>
+        </section>
+      )}
 
       </div>
       <Dialog open={createOpen !== null} onOpenChange={(open) => { if (!open) setCreateOpen(null); }}>

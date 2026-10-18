@@ -34,7 +34,6 @@ import {
   BookmarkIcon,
   CardsIcon,
   TargetIcon,
-  TrophyIcon,
 } from "@/components/icons";
 
 /**
@@ -80,14 +79,15 @@ export default function Dashboard() {
   const continueTo = lastAttempt
     ? lastAttempt.examId
       ? `/exam/${lastAttempt.examId}`
-      : "/concours"
+      : lastAttempt.status === "in_progress"
+        ? `/take/mock/${lastAttempt._id}`
+        : null
     : null;
 
   const quickActions = [
     { to: "/flashcards", label: t.flashcards, icon: CardsIcon, tone: "text-primary" },
     { to: "/missed", label: t.missedNav, icon: TargetIcon, tone: "text-chart-3" },
     { to: "/bookmarks", label: t.bookmarks, icon: BookmarkIcon, tone: "text-chart-4" },
-    { to: "/concours", label: t.concoursNav, icon: TrophyIcon, tone: "text-chart-2" },
   ];
 
   return (

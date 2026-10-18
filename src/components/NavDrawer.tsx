@@ -24,7 +24,6 @@ import {
   HomeIcon,
   StatsIcon,
   TargetIcon,
-  TrophyIcon,
 } from "@/components/icons";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Brand } from "@/components/Brand";
@@ -70,7 +69,6 @@ const SECTIONS: {
   {
     titleKey: "navPractise",
     items: [
-      { to: "/concours", icon: TrophyIcon, labelKey: "concoursNav" },
       { to: "/pricing", icon: Ticket, labelKey: "buySemesterPass", always: true },
       { to: "/billing", icon: History, labelKey: "paymentHistory" },
     ],
