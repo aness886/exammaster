@@ -259,6 +259,12 @@ export default function ModulePage() {
         { label: data.module.title },
       ]}
     >
+      {/* Animated gradient orbs */}
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div className="orb orb-1" />
+        <div className="orb orb-2" />
+      </div>
+
       <PageTitle
         icon={<BookOpen className="size-5" />}
         title={data.module.title}
@@ -273,7 +279,7 @@ export default function ModulePage() {
                 variant="outline"
                 size="sm"
                 onClick={() => openCreate("lecture")}
-                className="gap-2"
+                className="gap-2 bg-card/80 backdrop-blur-sm"
               >
                 <Plus className="size-4" />
                 {t.newLecture}
@@ -282,7 +288,7 @@ export default function ModulePage() {
                 variant="outline"
                 size="sm"
                 onClick={() => openCreate("exam")}
-                className="gap-2"
+                className="gap-2 bg-card/80 backdrop-blur-sm"
               >
                 <Plus className="size-4" />
                 {t.newExam}
@@ -295,9 +301,9 @@ export default function ModulePage() {
       {/* Content goes here */}
       <div className="mt-6 space-y-8">
         {/* Terms section */}
-        <section aria-labelledby="terms-heading">
+        <section aria-labelledby="terms-heading" className="surface-premium rounded-2xl border border-border/60 p-5">
           <div className="flex items-center justify-between">
-            <h2 id="terms-heading" className="text-lg font-semibold">
+            <h2 id="terms-heading" className="text-base font-semibold">
               {t.termsTitle}
             </h2>
             {isAdmin && (
@@ -308,7 +314,7 @@ export default function ModulePage() {
                   setTermDraft({ title: "", kind: "semester" });
                   setTermsOpen(true);
                 }}
-                className="gap-2"
+                className="gap-2 bg-card/80 backdrop-blur-sm"
               >
                 <Plus className="size-4" />
                 {t.termsAdd}
@@ -317,21 +323,21 @@ export default function ModulePage() {
           </div>
 
           {terms.length === 0 ? (
-            <p className="text-sm text-muted-foreground">{t.termsNoTerms}</p>
+            <p className="mt-4 text-sm text-muted-foreground">{t.termsNoTerms}</p>
           ) : (
-            <div className="mt-4 space-y-3">
+            <div className="mt-4 space-y-2">
               {terms.map((term) => (
                 <div
                   key={term._id}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-border/70 px-4 py-3"
+                  className="group flex items-center justify-between gap-3 rounded-xl border border-border/60 bg-card/60 px-4 py-3 transition-all hover:border-primary/30 hover:bg-card/90 hover:shadow-sm"
                 >
                   <div className="flex items-center gap-3">
                     <span className="text-sm font-medium">{term.title}</span>
-                    <span className="text-xs text-muted-foreground">
+                    <span className="rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-primary">
                       {termKindLabel(term.kind)}
                     </span>
                   </div>
-                  <div className="flex shrink-0 gap-1.5">
+                  <div className="flex shrink-0 gap-1.5 opacity-0 transition-opacity group-hover:opacity-100">
                     {isAdmin && (
                       <>
                         <Button
