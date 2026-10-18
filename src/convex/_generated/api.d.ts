@@ -12,6 +12,7 @@ import type * as access from "../access.js";
 import type * as admin from "../admin.js";
 import type * as auth from "../auth.js";
 import type * as auth_emailOtp from "../auth/emailOtp.js";
+import type * as cohortAnalytics from "../cohortAnalytics.js";
 import type * as content from "../content.js";
 import type * as crons from "../crons.js";
 import type * as exams from "../exams.js";
@@ -19,6 +20,7 @@ import type * as gamification from "../gamification.js";
 import type * as http from "../http.js";
 import type * as mock from "../mock.js";
 import type * as notifications from "../notifications.js";
+import type * as paymentMatch from "../paymentMatch.js";
 import type * as payments from "../payments.js";
 import type * as permissions from "../permissions.js";
 import type * as quality from "../quality.js";
@@ -26,6 +28,8 @@ import type * as reminders from "../reminders.js";
 import type * as review from "../review.js";
 import type * as stats from "../stats.js";
 import type * as study from "../study.js";
+import type * as studyAnalytics from "../studyAnalytics.js";
+import type * as userUpsert from "../userUpsert.js";
 import type * as users from "../users.js";
 
 import type {
@@ -39,6 +43,7 @@ declare const fullApi: ApiFromModules<{
   admin: typeof admin;
   auth: typeof auth;
   "auth/emailOtp": typeof auth_emailOtp;
+  cohortAnalytics: typeof cohortAnalytics;
   content: typeof content;
   crons: typeof crons;
   exams: typeof exams;
@@ -46,6 +51,7 @@ declare const fullApi: ApiFromModules<{
   http: typeof http;
   mock: typeof mock;
   notifications: typeof notifications;
+  paymentMatch: typeof paymentMatch;
   payments: typeof payments;
   permissions: typeof permissions;
   quality: typeof quality;
@@ -53,6 +59,8 @@ declare const fullApi: ApiFromModules<{
   review: typeof review;
   stats: typeof stats;
   study: typeof study;
+  studyAnalytics: typeof studyAnalytics;
+  userUpsert: typeof userUpsert;
   users: typeof users;
 }>;
 
