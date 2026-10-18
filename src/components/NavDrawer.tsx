@@ -109,27 +109,27 @@ export function NavDrawer() {
 
       <SheetContent
         side={side}
-        className="w-[min(19rem,85vw)] gap-0 overflow-y-auto border-border/70 p-0"
+        className="w-[min(19rem,85vw)] gap-0 overflow-y-auto bg-background p-0"
       >
         <SheetTitle className="sr-only">{t.navMenu}</SheetTitle>
 
-        <div className="flex items-center gap-2 px-5 pb-3 pt-6">
+        <div className="flex items-center gap-3 px-6 pb-4 pt-6">
           <Brand size="sm" />
         </div>
 
         {!isAuthenticated && (
-          <div className="mx-4 mb-2 flex items-center gap-2.5 rounded-lg border border-foreground/10 bg-secondary p-3.5">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-              <GraduationCap className="size-5" />
+          <div className="mx-4 mb-4 flex items-center gap-3 rounded-lg border border-white/20 bg-white/5 p-4">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-white">
+              <GraduationCap className="size-4" />
             </span>
             <div className="min-w-0">
-              <p className="text-sm font-bold leading-tight">{t.appName}</p>
+              <p className="text-base font-semibold leading-tight">{t.appName}</p>
               <Link
                 to="/auth"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-primary underline-offset-2 hover:underline"
+                className="flex items-center gap-2 text-xs font-semibold text-white underline-offset-2 hover:underline/75"
               >
                 {t.signIn}
-                <ArrowRight className="size-3.5" />
+                <ArrowRight className="size-3" />
               </Link>
             </div>
           </div>
@@ -154,7 +154,7 @@ export function NavDrawer() {
                         key={item.to}
                         to={item.to}
                         className={cn(
-                          "group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors",
+                          "group flex items-center gap-3 px-3 py-2 text-sm font-medium transition-colors",
                           active
                             ? "text-primary"
                             : "text-foreground/80 hover:bg-accent/60 hover:text-foreground",
