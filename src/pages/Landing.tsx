@@ -304,7 +304,7 @@ export default function Landing() {
 
         <main id="main">
           {/* ---- hero - Vercel Exact ---- */}
-          <section className="relative flex flex-col items-center justify-center px-6 py-32 sm:py-40 lg:py-48">
+          <section className="relative flex flex-col items-center justify-center px-4 pt-24 pb-20 sm:pt-28 sm:pb-24 lg:pt-36 lg:pb-28">
             <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
               <div className="glow-blob glow-blob-violet absolute -top-40 -right-40 h-[500px] w-[500px] opacity-6" />
               <div className="glow-blob glow-blob-blue absolute -bottom-32 -left-32 h-[400px] w-[400px] opacity-5" />
@@ -315,18 +315,18 @@ export default function Landing() {
                 {t.landingBadge}
               </span>
 
-              <h1 className="fade-up-start mt-8 text-balance font-bold leading-none tracking-[-0.04em] text-mega text-white sm:text-[clamp(3rem,10vw,5rem)]">
+              <h1 className="fade-up-start mt-7 text-balance font-bold leading-[1.02] tracking-[-0.04em] text-mega text-white sm:text-[clamp(2.5rem,8vw,4.5rem)]">
                 {t.landingHeroTitle1}{" "}
                 <span className="bg-gradient-to-b from-white to-[#A1A1AA] bg-clip-text text-transparent">
                   {t.landingHeroTitle2}
                 </span>
               </h1>
 
-              <p className="fade-up-start mt-6 max-w-2xl mx-auto text-lg text-[#A1A1AA] sm:text-xl leading-relaxed">
+              <p className="fade-up-start mt-5 max-w-xl mx-auto text-base text-[#A1A1AA] sm:text-lg leading-relaxed">
                 {t.landingHeroBody}
               </p>
 
-              <div className="fade-up-start mt-10 flex flex-wrap items-center justify-center gap-4">
+              <div className="fade-up-start mt-8 flex flex-wrap items-center justify-center gap-3">
                 <Button asChild size="lg" variant="premium" className="h-11 rounded-[4px] px-8 text-sm font-medium">
                   <a href="/dashboard">
                     {t.heroPrimary}
@@ -338,7 +338,7 @@ export default function Landing() {
                 </Button>
               </div>
 
-              <ul className="fade-up-start mt-12 grid gap-4 border-t border-white/10 pt-8 sm:grid-cols-3 text-sm text-zinc-400">
+              <ul className="fade-up-start mt-10 grid gap-3 border-t border-white/8 pt-7 sm:grid-cols-3 text-sm text-zinc-400">
                 {[t.heroBullet1, t.heroBullet2, t.heroBullet3].map((label) => (
                   <li key={label} className="flex items-center gap-2 justify-center">
                     <Check className="size-4 shrink-0 text-zinc-500" />
@@ -360,19 +360,19 @@ export default function Landing() {
           <Ticker items={stats} />
 
           {/* ---- stats ---- */}
-          <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
+          <section className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-6">
             <RevealGroupRow stats={stats} />
           </section>
 
           {/* ---- features ---- */}
-          <section id="features" className="mx-auto w-full max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6">
+          <section id="features" className="mx-auto w-full max-w-5xl scroll-mt-20 px-4 py-14 sm:px-6">
             <Reveal>
               <h2 className="text-poster font-semibold tracking-[-0.03em]">{t.landingFeaturesTitle}</h2>
-              <p className="mt-4 max-w-2xl text-pretty text-muted-foreground">{t.landingFeaturesBody}</p>
+              <p className="mt-3 max-w-xl text-pretty text-sm text-muted-foreground sm:text-base">{t.landingFeaturesBody}</p>
             </Reveal>
 
             <motion.ol
-              className="mt-12 grid gap-4 sm:grid-cols-2"
+              className="mt-10 grid gap-3 sm:grid-cols-2"
               initial="hidden"
               whileInView="show"
               viewport={viewport}
@@ -382,15 +382,15 @@ export default function Landing() {
                 <motion.li
                   key={f.title}
                   variants={fadeUp}
-                  className="group relative overflow-hidden rounded-[var(--radius)] border border-white/8 bg-card p-6 transition-all duration-120 hover:border-white/15 hover:shadow-[var(--shadow-md)]"
+                  className="group relative overflow-hidden rounded-[var(--radius)] border border-white/7 bg-card p-5 transition-all duration-120 hover:border-white/12"
                 >
-                  <div className="relative flex items-start gap-4">
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-muted-foreground transition-colors group-hover:border-white/20 group-hover:text-foreground">
-                      <f.icon className="size-5" />
+                  <div className="relative flex items-start gap-3.5">
+                    <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-muted-foreground transition-colors group-hover:border-white/15 group-hover:text-foreground">
+                      <f.icon className="size-4" />
                     </div>
                     <div>
-                      <h3 className="text-base font-semibold tracking-tight text-foreground">{f.title}</h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{f.body}</p>
+                      <h3 className="text-sm font-semibold tracking-tight text-foreground">{f.title}</h3>
+                      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{f.body}</p>
                     </div>
                   </div>
                 </motion.li>
@@ -420,15 +420,15 @@ export default function Landing() {
           </section>
 
           {/* ---- how ---- */}
-          <section id="how" className="border-y border-white/8 bg-card/50">
-            <div className="mx-auto w-full max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6">
+          <section id="how" className="border-y border-white/7 bg-card/30">
+            <div className="mx-auto w-full max-w-5xl scroll-mt-20 px-4 py-14 sm:px-6">
               <Reveal>
                 <h2 className="text-poster font-semibold tracking-[-0.03em]">{t.howTitle}</h2>
-                <p className="mt-4 max-w-2xl text-pretty text-muted-foreground">{t.howBody}</p>
+                <p className="mt-3 max-w-xl text-pretty text-sm text-muted-foreground sm:text-base">{t.howBody}</p>
               </Reveal>
 
               <motion.ol
-                className="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-8"
+                className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-6"
                 initial="hidden"
                 whileInView="show"
                 viewport={viewport}
@@ -438,13 +438,13 @@ export default function Landing() {
                   <motion.li key={s.title} variants={fadeUp} className="group">
                     <span
                       aria-hidden
-                      className="block font-display text-6xl font-bold leading-none text-primary/25 transition-colors duration-300 group-hover:text-primary/50"
+                      className="block font-display text-5xl font-bold leading-none text-primary/30 transition-colors duration-200 group-hover:text-primary/60"
                     >
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <s.icon className="mt-4 size-6 text-primary transition-colors duration-100 ease-smooth group-hover:text-primary/80 icon-bold" />
-                    <h3 className="mt-3 text-lg font-semibold tracking-tight">{s.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
+                    <s.icon className="mt-3 size-5 text-primary transition-colors duration-100 ease-smooth group-hover:text-primary/80 icon-bold" />
+                    <h3 className="mt-2.5 text-base font-semibold tracking-tight">{s.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
                   </motion.li>
                 ))}
               </motion.ol>
@@ -452,14 +452,14 @@ export default function Landing() {
           </section>
 
           {/* ---- cta ---- */}
-          <section className="mx-auto w-full max-w-6xl px-4 pb-20 sm:px-6">
+          <section className="mx-auto w-full max-w-5xl px-4 pb-16 sm:px-6">
             <Reveal>
-              <div className="relative overflow-hidden rounded-[var(--radius)] border border-white/8 bg-card p-10 text-foreground shadow-[var(--shadow-sm)] sm:p-12 lg:grid-cols-[1.3fr_0.7fr] lg:items-center lg:gap-8">
+              <div className="relative overflow-hidden rounded-[var(--radius)] border border-white/8 bg-card p-8 text-foreground sm:p-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-center lg:gap-8">
                 <div className="relative">
                   <h2 className="text-poster font-semibold tracking-[-0.03em]">{t.landingCtaTitle}</h2>
-                  <p className="mt-4 max-w-xl text-pretty text-muted-foreground">{t.landingCtaBody}</p>
+                  <p className="mt-3 max-w-lg text-pretty text-sm text-muted-foreground">{t.landingCtaBody}</p>
                 </div>
-                <div className="flex flex-wrap gap-3 lg:justify-end">
+                <div className="flex flex-wrap gap-3 lg:justify-end mt-6 lg:mt-0">
                   <Button
                     asChild
                     size="lg"
@@ -477,35 +477,35 @@ export default function Landing() {
           </section>
         </main>
 
-        <footer className="border-t border-white/8 py-8">
-          <div className="mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-5 px-4 sm:flex-row sm:items-center sm:px-6">
+        <footer className="border-t border-white/7 py-6">
+          <div className="mx-auto flex w-full max-w-5xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6">
             <div>
               <Brand size="sm" />
-              <p className="mt-2 text-sm text-muted-foreground">{t.landingFooterTag}</p>
+              <p className="mt-1.5 text-xs text-muted-foreground">{t.landingFooterTag}</p>
             </div>
             <div className="flex gap-2">
               <a
                 aria-label="Email"
-                className="grid size-9 place-items-center rounded-lg border border-foreground/10 transition-colors hover:border-primary hover:bg-secondary hover:text-primary"
+                className="grid size-8 place-items-center rounded-md border border-white/10 transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
                 href="mailto:anessme6@gmail.com"
               >
-                <Mail className="size-4" />
+                <Mail className="size-3.5" />
               </a>
               <a
                 aria-label="Phone"
-                className="grid size-9 place-items-center rounded-lg border border-foreground/10 transition-colors hover:border-primary hover:bg-secondary hover:text-primary"
+                className="grid size-8 place-items-center rounded-md border border-white/10 transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
                 href="tel:+213798798022"
               >
-                <Phone className="size-4 rtl:-scale-x-100" />
+                <Phone className="size-3.5 rtl:-scale-x-100" />
               </a>
               <a
                 aria-label="WhatsApp"
-                className="grid size-9 place-items-center rounded-lg border border-foreground/10 transition-colors hover:border-primary hover:bg-secondary hover:text-primary"
+                className="grid size-8 place-items-center rounded-md border border-white/10 transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
                 href="https://wa.me/213798798022"
                 rel="noreferrer"
                 target="_blank"
               >
-                <MessageCircle className="size-4" />
+                <MessageCircle className="size-3.5" />
               </a>
             </div>
           </div>

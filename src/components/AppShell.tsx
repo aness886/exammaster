@@ -64,9 +64,9 @@ export function AppShell({
 
   return (
     <div className="relative min-h-screen">
-      {/* Vercel Exact Header */}
-      <header className="sticky top-0 z-40 border-b border-[rgba(255,255,255,0.08)] bg-[#000000] backdrop-blur-xl">
-        <div className={`mx-auto flex h-14 w-full ${width} items-center justify-between gap-3 px-6`}>
+      {/* Vercel Exact Header — floating card style */}
+      <header className="sticky top-0 z-40 border-b border-[rgba(255,255,255,0.08)] bg-[#000000]/95 backdrop-blur-xl">
+        <div className={`mx-auto flex h-12 w-full ${width} items-center justify-between gap-3 px-5`}>
           <div className="flex min-w-0 shrink-0 items-center gap-2">
             <NavDrawer />
             {showBack && (
@@ -76,28 +76,28 @@ export function AppShell({
                 onClick={goBack}
                 aria-label={t.goBack}
                 title={t.goBack}
-                className="size-8 text-zinc-400 hover:text-white transition-colors duration-100"
+                className="size-7 text-zinc-400 hover:text-white transition-colors duration-100"
               >
-                <ArrowLeft className="size-4 rtl:-scale-x-100" />
+                <ArrowLeft className="size-3.5 rtl:-scale-x-100" />
               </Button>
             )}
             <Brand />
           </div>
-          
+
           {/* Desktop nav links - Vercel exact style */}
-          <nav className="hidden items-center gap-8 text-sm font-medium text-[#A1A1AA] md:flex">
+          <nav className="hidden items-center gap-7 text-xs font-medium text-[#A1A1AA] md:flex">
             <a href="/dashboard" className="text-white transition-colors duration-100 hover:text-white">
               Dashboard
             </a>
-            <a href="#features" className="text-[#A1A1AA] transition-colors duration-100 hover:text-white">
+            <a href="#features" className="transition-colors duration-100 hover:text-white">
               Features
             </a>
-            <a href="#how" className="text-[#A1A1AA] transition-colors duration-100 hover:text-white">
+            <a href="#how" className="transition-colors duration-100 hover:text-white">
               How it works
             </a>
           </nav>
-          
-          <div className="flex items-center gap-2">
+
+          <div className="flex items-center gap-1.5">
             <QuickSwitcher />
             <LanguageSwitcher compact />
             <ThemeToggle />
@@ -107,15 +107,15 @@ export function AppShell({
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="size-8 text-zinc-400 hover:text-white"
+                    className="size-7 text-zinc-400 hover:text-white"
                     aria-label={t.account}
                   >
-                    <span className="flex size-6 items-center justify-center rounded-[4px] bg-zinc-800 text-[11px] font-bold text-white">
+                    <span className="flex size-5 items-center justify-center rounded-[3px] bg-zinc-800 text-[10px] font-bold text-white">
                       {(user?.name ?? user?.email ?? "?").slice(0, 1).toUpperCase()}
                     </span>
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-56 border border-[oklch(1_0_0/0.1)] bg-black/90 p-1 backdrop-blur-xl">
+                <DropdownMenuContent align="end" className="w-52 border border-[oklch(1_0_0/0.1)] bg-black/95 p-1 backdrop-blur-xl">
                   <div className="px-2 py-1.5 text-xs text-zinc-500">
                     {user?.email}
                   </div>
@@ -149,11 +149,11 @@ export function AppShell({
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <div className="flex items-center gap-2">
-                <Button asChild size="sm" variant="ghost" className="hidden sm:inline-flex text-zinc-400 hover:text-white">
+              <div className="flex items-center gap-1.5">
+                <Button asChild size="sm" variant="ghost" className="hidden sm:inline-flex text-zinc-400 hover:text-white px-3 h-8">
                   <Link to="/auth">{t.signIn}</Link>
                 </Button>
-                <Button asChild size="sm" variant="premium">
+                <Button asChild size="sm" variant="premium" className="h-8 px-4 text-xs font-semibold">
                   <Link to="/auth">{t.getStarted}</Link>
                 </Button>
               </div>
@@ -161,7 +161,7 @@ export function AppShell({
           </div>
         </div>
         {crumbs && crumbs.length > 0 && (
-          <div className={`mx-auto w-full ${width} border-t border-[rgba(255,255,255,0.06)] px-6 py-2`}>
+          <div className={`mx-auto w-full ${width} border-t border-[rgba(255,255,255,0.05)] px-5 py-1.5`}>
             <Breadcrumbs items={crumbs} />
           </div>
         )}

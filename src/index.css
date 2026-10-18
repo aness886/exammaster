@@ -175,9 +175,9 @@
   --popover-foreground: #FFFFFF;
   --primary: #8B5CF6;
   --primary-foreground: #FFFFFF;
-  --secondary: oklch(0.95 0 0);
-  --secondary-foreground: #000000;
-  --muted: oklch(0.85 0 0);
+  --secondary: oklch(0.14 0 0);
+  --secondary-foreground: #FFFFFF;
+  --muted: oklch(0.18 0 0);
   --muted-foreground: #A1A1AA;
   --accent: #8B5CF6;
   --accent-foreground: #FFFFFF;
@@ -360,19 +360,20 @@
     background-image: radial-gradient(oklch(1 0 0 / 0.04) 1px, transparent 1px);
   }
    
-  /* Vercel Fade-up - Exact timings */
-  .fade-up {
+  /* Vercel Fade-up — fade-up-start class used by Landing hero */
+  .fade-up-start {
     opacity: 0;
-    transform: translateY(8px);
-    animation: fade-up-in 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+    transform: translateY(10px);
+    transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   }
-  @keyframes fade-up-in {
-    to { opacity: 1; transform: translateY(0); }
+  .fade-up-start.is-visible {
+    opacity: 1;
+    transform: translateY(0);
   }
-  .fade-up-delay-1 { animation-delay: 0.05s; }
-  .fade-up-delay-2 { animation-delay: 0.1s; }
-  .fade-up-delay-3 { animation-delay: 0.15s; }
-  .fade-up-delay-4 { animation-delay: 0.2s; }
+  .fade-up-delay-1 { transition-delay: 0.05s; }
+  .fade-up-delay-2 { transition-delay: 0.1s; }
+  .fade-up-delay-3 { transition-delay: 0.15s; }
+  .fade-up-delay-4 { transition-delay: 0.2s; }
    
   /* Selected state */
   .is-selected,
@@ -396,7 +397,7 @@
   /* Reduced motion support */
   @media (prefers-reduced-motion: reduce) {
     .glow-blob { animation: none !important; }
-    .fade-up { animation: none !important; opacity: 1; transform: none; }
+    .fade-up, .fade-up-start { transition: none !important; opacity: 1 !important; transform: none !important; }
     .card-lift { transition: none; transform: none; }
     .hover-lift { transition: none; }
   }
