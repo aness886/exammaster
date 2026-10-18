@@ -32,6 +32,7 @@ import { FeedbackTab } from "@/components/FeedbackTab";
 import { NavDrawer } from "@/components/NavDrawer";
 import { EASE, fadeUp, stagger, viewport } from "@/lib/motion";
 import { Reveal } from "@/components/Reveal";
+import { CountUp } from "@/components/CountUp";
 
 /* Small IntersectionObserver fallback for @starting-style (Safari < 17.5) */
 function EntranceObserver() {
@@ -245,7 +246,13 @@ export default function Landing() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-background text-foreground">
+      <div className="relative min-h-screen bg-background text-foreground overflow-hidden">
+        {/* Animated gradient orbs */}
+        <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+          <div className="orb orb-1" />
+          <div className="orb orb-2" />
+          <div className="orb orb-3" />
+        </div>
         <EntranceObserver />
         <a className="skip-link" href="#main">
           {t.skipToContent}
@@ -262,9 +269,6 @@ export default function Landing() {
             <nav className="hidden items-center gap-7 text-sm font-semibold md:flex">
               <a className="transition-colors hover:text-primary" href="/dashboard">
                 {t.navPractice}
-              </a>
-              <a className="transition-colors hover:text-primary" href="/concours">
-                {t.navSimulations}
               </a>
               <a className="transition-colors hover:text-primary" href="#features">
                 {t.landingFeatures}
@@ -337,7 +341,7 @@ export default function Landing() {
                     </a>
                   </Button>
                   <Button asChild size="lg" variant="secondary">
-                    <a href="/concours">{t.heroSecondary}</a>
+                    <a href="/dashboard">{t.heroSecondary}</a>
                   </Button>
                 </div>
 
@@ -380,7 +384,7 @@ export default function Landing() {
             </Reveal>
 
             <motion.ol
-              className="mt-12 overflow-hidden rounded-[var(--radius-lg)] border border-foreground/10"
+              className="mt-12 grid gap-4 sm:grid-cols-2"
               initial="hidden"
               whileInView="show"
               viewport={viewport}
@@ -390,31 +394,38 @@ export default function Landing() {
                 <motion.li
                   key={f.title}
                   variants={fadeUp}
-                  className="group grid gap-4 border-b border-foreground/8 bg-card px-6 py-6 transition-colors last:border-0 hover:bg-accent/50 sm:grid-cols-[4.5rem_2.5rem_1fr] sm:items-baseline sm:gap-6"
+                  className="group relative overflow-hidden rounded-2xl border border-border/60 bg-card/80 p-6 backdrop-blur-sm transition-all hover:border-primary/30 hover:shadow-glow"
                 >
-                  <span className="font-mono text-sm font-bold tabular-nums text-muted-foreground">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <f.icon className="hidden size-6 text-primary transition-transform duration-300 ease-out group-hover:-rotate-6 group-hover:scale-110 sm:block icon-bold" />
-                  <div>
-                    <h3 className="text-heading font-semibold tracking-tight">{f.title}</h3>
-                    <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted-foreground">{f.body}</p>
+                  {/* gradient accent on hover */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+                  <div className="relative flex items-start gap-4">
+                    <div className="flex size-12 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary transition-transform group-hover:scale-110 group-hover:-rotate-3">
+                      <f.icon className="size-6" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-semibold tracking-tight">{f.title}</h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{f.body}</p>
+                    </div>
                   </div>
                 </motion.li>
               ))}
             </motion.ol>
 
             <Reveal className="mt-10">
-              <div className="relative overflow-hidden rounded-[var(--radius-lg)]">
-                <div className="relative grid gap-6 bg-[image:var(--gradient-premium)] p-7 text-white shadow-[var(--shadow-lift)] lg:grid-cols-[1fr_auto] lg:items-center">
-                  <div>
-                    <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-white/70">
-                      350 DZD
+              <div className="relative overflow-hidden rounded-3xl border border-white/20">
+                <div className="relative grid gap-6 bg-gradient-to-br from-primary via-violet-600 to-cyan-500 p-8 text-white shadow-[var(--shadow-lift)] sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
+                  {/* decorative orbs */}
+                  <div className="pointer-events-none absolute -right-12 -top-12 size-48 rounded-full bg-white/10 blur-2xl" />
+                  <div className="pointer-events-none absolute -left-8 -bottom-8 size-32 rounded-full bg-cyan-400/20 blur-xl" />
+                  <div className="relative">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em]">
+                      <Sparkles className="size-3 text-amber-300" />
+                      Premium
                     </span>
-                    <h3 className="mt-2 text-title font-semibold tracking-tight">{t.landingPassCardTitle}</h3>
-                    <p className="mt-2 max-w-xl text-sm text-white/75">{t.landingPassCardBody}</p>
+                    <h3 className="mt-4 text-title font-semibold tracking-tight">{t.landingPassCardTitle}</h3>
+                    <p className="mt-2 max-w-xl text-sm text-white/80">{t.landingPassCardBody}</p>
                   </div>
-                  <Button asChild size="lg" className="bg-background text-foreground">
+                  <Button asChild size="lg" className="relative z-10 bg-white text-primary shadow-lg hover:bg-white/90 hover:shadow-xl">
                     <a href="/auth">
                       {t.landingGetPass}
                       <ArrowRight className="rtl:-scale-x-100" />
@@ -460,27 +471,32 @@ export default function Landing() {
           {/* ---- cta ---- */}
           <section className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
             <Reveal>
-              <div className="grid gap-8 rounded-[var(--radius-lg)] bg-[image:var(--gradient-premium)] p-9 text-white shadow-[var(--shadow-lift)] sm:p-12 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
-                <div>
-                  <h2 className="text-poster font-semibold tracking-[-0.03em]">{t.landingCtaTitle}</h2>
-                  <p className="mt-4 max-w-xl text-pretty text-white/75">{t.landingCtaBody}</p>
-                </div>
-                <div className="flex flex-wrap gap-3 lg:justify-end">
-                  <Button
-                    asChild
-                    size="lg"
-                    variant="secondary"
-                    className="group relative overflow-hidden shadow-[var(--shadow-lift)]"
-                  >
-                    <a href="/auth">
-                      <span
-                        aria-hidden
-                        className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 -skew-x-12 bg-foreground/10 transition-transform duration-700 ease-out group-hover:translate-x-[420%] motion-reduce:hidden"
-                      />
-                      {t.landingCta}
-                      <ArrowRight className="rtl:-scale-x-100" />
-                    </a>
-                  </Button>
+              <div className="relative overflow-hidden rounded-3xl border border-white/20">
+                <div className="relative grid gap-8 bg-gradient-to-br from-violet-700 via-primary to-cyan-600 p-10 text-white shadow-[var(--shadow-lift)] sm:p-12 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
+                  {/* floating orbs */}
+                  <div className="pointer-events-none absolute right-12 top-8 size-24 rounded-full bg-white/10 blur-2xl" />
+                  <div className="pointer-events-none absolute left-8 bottom-4 size-20 rounded-full bg-cyan-400/20 blur-xl" />
+                  <div className="relative">
+                    <h2 className="text-poster font-semibold tracking-[-0.03em]">{t.landingCtaTitle}</h2>
+                    <p className="mt-4 max-w-xl text-pretty text-white/80">{t.landingCtaBody}</p>
+                  </div>
+                  <div className="flex flex-wrap gap-3 lg:justify-end">
+                    <Button
+                      asChild
+                      size="lg"
+                      variant="secondary"
+                      className="group relative overflow-hidden shadow-[var(--shadow-lift)] bg-white text-primary"
+                    >
+                      <a href="/auth">
+                        <span
+                          aria-hidden
+                          className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 -skew-x-12 bg-primary/10 transition-transform duration-700 ease-out group-hover:translate-x-[420%] motion-reduce:hidden"
+                        />
+                        {t.landingCta}
+                        <ArrowRight className="rtl:-scale-x-100" />
+                      </a>
+                    </Button>
+                  </div>
                 </div>
               </div>
             </Reveal>
@@ -526,8 +542,6 @@ export default function Landing() {
     </MotionConfig>
   );
 }
-
-import { CountUp } from "@/components/CountUp";
 
 /** Ruled stat row, kept as its own component so the map stays readable. */
 function RevealGroupRow({ stats }: { stats: { label: string; value: string }[] }) {
