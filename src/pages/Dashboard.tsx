@@ -68,7 +68,7 @@ function StatCard({
   label,
   accent = "primary",
 }: {
-  icon: typeof BookOpen;
+  icon: React.ComponentType<{ className?: string }>;
   value: number;
   label: string;
   accent?: string;
@@ -165,7 +165,7 @@ export default function Dashboard() {
           <div>
             <div className="mb-2 flex items-center gap-2">
               <Sparkles className="size-4 text-amber-400" />
-              <span className="text-xs font-semibold uppercase tracking-widest text-primary/80">{t.welcomeBack}</span>
+              <span className="text-xs font-semibold uppercase tracking-widest text-primary/80">Welcome back</span>
             </div>
             <h1 className="font-display text-3xl font-bold leading-tight sm:text-4xl">
               {interpolate(t.dashboardWelcome, { name: firstName })}
@@ -187,10 +187,10 @@ export default function Dashboard() {
       {/* Stats row */}
       {totalAttempts > 0 && (
         <div className="mt-4 mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <StatCard icon={FlaskConical} value={totalAttempts} label={t.questionsAnswered} accent="primary" />
-          <StatCard icon={Target} value={avgScore} label={t.avgAccuracy} accent="teal" />
-          <StatCard icon={Trophy} value={completedAttempts} label={t.examsCompleted} accent="amber" />
-          <StatCard icon={Clock} value={streak} label={t.studyStreak} accent="rose" />
+          <StatCard icon={FlaskConical} value={totalAttempts} label={t.statAttempts} accent="primary" />
+          <StatCard icon={Target} value={avgScore} label={t.accuracy} accent="teal" />
+          <StatCard icon={Trophy} value={completedAttempts} label="Completed" accent="amber" />
+          <StatCard icon={Clock} value={streak} label={t.dayStreak.replace("{n}", String(streak))} accent="rose" />
         </div>
       )}
 
