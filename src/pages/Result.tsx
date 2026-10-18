@@ -231,8 +231,15 @@ export default function Result() {
         { label: t.answerReview },
       ]}
     >
+      {/* Animated gradient orbs */}
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div className="orb orb-1" />
+        <div className="orb orb-2" />
+        <div className="orb orb-3" />
+      </div>
+
       {/* --------------------------------------------------------- score hero */}
-      <section className="card-lift relative overflow-hidden p-6 sm:p-10">
+      <section className="surface-premium relative overflow-hidden rounded-3xl border border-border/60 p-6 sm:p-10">
         <div className="relative flex flex-col items-center gap-8 text-center md:flex-row md:gap-10 md:text-start">
           <motion.div
             initial={{ opacity: 0, scale: 0.85 }}
@@ -346,7 +353,7 @@ export default function Result() {
 
       {/* ------------------------------------------- knowledge vs. luck */}
       {rated.length > 0 && (
-        <section className="card-lift mt-6 p-5">
+        <section className="surface-premium mt-6 rounded-2xl border border-border/60 p-5">
           <p className="flex items-center gap-1.5 text-sm font-bold">
             <Brain className="size-4 text-chart-4" />
             {t.luckLabel}
@@ -409,7 +416,7 @@ export default function Result() {
             <TrendingUp className="size-5 text-primary" />
             {t.answerReview}
           </h2>
-          <div className="flex rounded-lg border border-border/70 bg-card p-1">
+          <div className="flex rounded-lg border border-border/70 bg-card/80 p-1 backdrop-blur-sm">
             {(["all", "wrong"] as const).map((f) => (
               <button
                 key={f}
