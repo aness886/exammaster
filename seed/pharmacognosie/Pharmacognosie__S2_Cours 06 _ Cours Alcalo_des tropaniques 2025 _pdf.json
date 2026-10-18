@@ -1,0 +1,395 @@
+{
+  "lecture": "Alcaloïdes tropaniques (S2 - Cours 06)",
+  "questions": [
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes concernant le noyau tropane.",
+      "options": [
+        "Sa nomenclature correspond à la 8-méthyl-8-azabicyclo[3.2.1]octane.",
+        "Il résulte de la jonction d'une N-méthylpyrrolidine (5 C) et d'une N-méthylpipéridine (6 C) partageant un azote et deux carbones.",
+        "Plus de 200 alcaloïdes tropaniques ont été décrits.",
+        "Il s'agit d'un cycle aromatique à noyaux benzéniques condensés.",
+        "Les deux cycles qui le composent ne partagent aucun atome commun."
+      ],
+      "correctIndexes": [0, 1, 2],
+      "explanation": "Le noyau tropane est un hétérocycle azoté bicyclique issu de la fusion d'une N-méthylpyrrolidine et d'une N-méthylpipéridine partageant N et deux carbones, avec plus de 200 composés décrits."
+    },
+    {
+      "type": "single",
+      "prompt": "Le 3β-hydroxy tropane, isomère cis rencontré chez les Erythroxylaceae, est également appelé :",
+      "options": [
+        "tropanol vrai",
+        "scopanol",
+        "pseudo-tropanol",
+        "tropine",
+        "écgonine"
+      ],
+      "correctIndexes": [2],
+      "explanation": "Le 3β-hydroxy tropane est le pseudo-tropanol, isomère cis propre aux Erythroxylaceae ; le 3α-hydroxy tropane (trans) est le tropanol vrai des Solanacées."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes sur les alcools tropaniques.",
+      "options": [
+        "Le scopanol est un alcool tropanique époxydé en C6-C7.",
+        "Le pseudo-tropanol (3β, cis) se rencontre quasi exclusivement chez les Solanacées mydriatiques.",
+        "L'écgonine correspond à un pseudo-tropanol substitué par un COOH en C2β.",
+        "Le tropanol vrai (3α, trans) est caractéristique des Solanacées.",
+        "La position 3α est celle qui confère l'activité pharmacologique."
+      ],
+      "correctIndexes": [0, 2, 3, 4],
+      "explanation": "Scopanol (époxyde C6-C7), écgonine (COOH en C2β) et tropanol vrai (3α trans, actif) sont exacts ; le pseudo-tropanol est propre aux Erythroxylaceae, non aux Solanacées."
+    },
+    {
+      "type": "single",
+      "prompt": "Un simple reflux de la drogue dans du chloroforme provoque, par racémisation, la transformation :",
+      "options": [
+        "de l'atropine en hyoscyamine",
+        "de la scopolamine en tropine",
+        "du tropanol en acide atropique",
+        "de la cocaïne en écgonine",
+        "de l'hyoscyamine en atropine"
+      ],
+      "correctIndexes": [4],
+      "explanation": "L'hyoscyamine lévogyre se racémise en atropine (inactive optiquement) par reflux dans le chloroforme ; la scopolamine résiste à cette racémisation."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes sur la fragilité des esters tropaniques.",
+      "options": [
+        "Ces esters sont sensibles à l'hydrolyse, à la racémisation et à la déshydratation.",
+        "La scopolamine résiste à la racémisation.",
+        "La déshydratation de l'acide tropique conduit à l'acide atropique.",
+        "L'hyoscyamine est le principal alcaloïde des plantes fraîches.",
+        "L'atropine est la forme lévogyre naturelle prédominante."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Les esters tropaniques subissent hydrolyse, racémisation et déshydratation ; seule la scopolamine résiste à la racémisation et l'hyoscyamine, lévogyre, domine dans les plantes fraîches."
+    },
+    {
+      "type": "single",
+      "prompt": "Quelle répartition familiale des alcaloïdes tropaniques est exacte ?",
+      "options": [
+        "Ils se limitent strictement aux Solanacées.",
+        "Les Erythroxylaceae fournissent surtout des anticholinergiques majeurs.",
+        "Convolvulaceae, Euphorbiaceae, Proteaceae, Dioscoreaceae et Brassicaceae peuvent renfermer ce type de composés.",
+        "Ils sont absents de toutes les autres familles que les Solanacées et les Erythroxylaceae.",
+        "Les Erythroxylaceae (cocaïer) n'ont aucune importance pharmacognosique."
+      ],
+      "correctIndexes": [2],
+      "explanation": "Une vingtaine de genres de Solanacées (Atropa, Datura, Hyoscyamus, Mandragora, Scopolia, Duboisia) renferment ces alcaloïdes anticholinergiques ; les Erythroxylaceae (cocaïer) donnent des anesthésiques locaux (pseudotropanol), et d'autres familles contiennent accessoirement ce motif."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes concernant l'extraction des alcaloïdes tropaniques.",
+      "options": [
+        "Elle repose sur les propriétés de solubilité des sels et des bases selon le pH.",
+        "La méthode de Stas-Otto utilise un solvant organique apolaire en milieu alcalin.",
+        "L'agent alcalin peut être l'ammoniaque (NH4OH) ou la soude (NaOH).",
+        "Un solvant polaire en milieu fortement basique est la voie normale d'extraction.",
+        "Les bases extraites par éther et chloroforme sont ensuite transférées en phase aqueuse sous forme de sulfates par l'acide sulfurique."
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "Le protocole type (drogue pulvérisée, NH4OH/NaOH, éther + chloroforme) suit Stas-Otto ; l'extraction polaire se fait en milieu acide, et les bases sont finalement salifiées en sulfates par H2SO4."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes sur les réactifs généraux de précipitation des alcaloïdes.",
+      "options": [
+        "Le réactif de Mayer (mercuri-iodure de potassium) donne un précipité blanc jaunâtre.",
+        "Le réactif de Bouchardat (iodo-iodure de potassium) donne un précipité brun foncé.",
+        "Le réactif de Dragendorff (tétra-iodo-bismuthate de potassium) donne un précipité orangé.",
+        "Ces réactions sont réalisées sur l'extrait aqueux acide de la drogue.",
+        "Le précipité du réactif de Mayer est orangé."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Mayer → blanc jaunâtre, Bouchardat → brun foncé, Dragendorff → orangé, sur l'extrait aqueux acide de la drogue."
+    },
+    {
+      "type": "single",
+      "prompt": "La réaction de Vitali-Morin, spécifique des tropaniques à acide tropique, aboutit à une :",
+      "options": [
+        "coloration rouge persistante",
+        "coloration violette fugace",
+        "coloration bleu-vert",
+        "coloration orangéestable",
+        "coloration brune durable"
+      ],
+      "correctIndexes": [1],
+      "explanation": "Après nitration du noyau benzénique de l'acide tropique par HNO3 fumant, la reprise du résidu par l'acétone en présence de KOH en solution éthanolique développe une coloration violette fugace."
+    },
+    {
+      "type": "single",
+      "prompt": "Le dosage officinal des alcaloïdes tropaniques totaux est réalisé par :",
+      "options": [
+        "colorimétrie de Vitali-Morin directe sur la drogue",
+        "densitométrie sans séparation préalable",
+        "spectrophotométrie UV sans extraction",
+        "volumétrie (acidimétrie) en retour",
+        "titration argentométrique"
+      ],
+      "correctIndexes": [3],
+      "explanation": "Le dosage des alcaloïdes tropaniques est un dosage acidimétrique en retour, après élimination des bases volatiles (chauffage 15 min à 105°C avec H2SO4 en excès connu)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes sur la caractérisation par CCM des alcaloïdes tropaniques.",
+      "options": [
+        "La plaque est observée sous lumière UV à 254 et 365 nm.",
+        "La révélation se fait par pulvérisation d'acide sulfurique suivie du réactif de Dragendorff, donnant des taches orangées.",
+        "Une solution de nitrite de sodium permet de distinguer l'atropine de l'hyoscyamine.",
+        "La chromatographie pratiquée est ascendante.",
+        "La révélation s'effectue uniquement par le réactif de Bouchardat, donnant des taches bleu-noir."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "CCM ascendante : observation UV (254/365 nm), révélation H2SO4 puis Dragendorff (taches orangées) ; le nitrite de Na distingue atropine et hyoscyamine."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes sur la pharmacologie des alcaloïdes tropaniques au niveau du système nerveux autonome.",
+      "options": [
+        "Action parasympatholytique par inhibition compétitive des récepteurs muscariniques vis-à-vis de l'acétylcholine.",
+        "Effets : accélération du rythme cardiaque, bronchodilatation, vasoconstriction, ralentissement du péristaltisme, diminution des sécrétions salivaires, mydriase, antispasmodie.",
+        "L'activité anticholinergique décroît dans l'ordre : hyoscyamine > atropine > scopolamine.",
+        "La scopolamine présente une action plus rapide mais plus faible que l'atropine.",
+        "Ces alcaloïdes sont des agonistes muscariniques directs."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Les tropaniques sont des antimuscariniques (anticholinergiques) compétitifs ; l'ordre d'activité SNA est hyoscyamine > atropine > scopolamine, la scopolamine étant plus rapide mais plus faible."
+    },
+    {
+      "type": "single",
+      "prompt": "L'antidote des intoxications par alcaloïdes tropaniques est la :",
+      "options": [
+        "naloxone",
+        "atropine",
+        "physostigmine (ésérine)",
+        "pilocarpine associée au charbon seul",
+        "flumazénil"
+      ],
+      "correctIndexes": [2],
+      "explanation": "L'antidote est la physostigmine (ésérine), parasympathicomimétique inhibiteur des cholinestérases ; le traitement associe aussi charbon et sédatifs, avec récupération en 1-3 jours."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes sur l'action des tropaniques sur le système nerveux central.",
+      "options": [
+        "Aux doses toxiques, hyoscyamine et atropine provoquent excitation, désorientation, hallucinations, agitation, insomnie et confusion : le « délire atropinique ».",
+        "La scopolamine agit comme hypnotique, sédatif, tranquillisant, légèrement analgésique, avec des hallucinations.",
+        "À dose thérapeutique la scopolamine est un puissant sédatif nerveux ; à forte dose elle provoque une narcose.",
+        "Ces alcaloïdes sont peu actifs sur le SNC aux doses usuelles.",
+        "La scopolamine est plus active que l'hyoscyamine sur le système nerveux autonome."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Les effets centraux apparaissent surtout aux doses toxiques (délire atropinique pour l'atropine/hyoscyamine) ; la scopolamine est sédative puis narcotique, et reste moins active que l'hyoscyamine sur le SNA."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes sur la toxicité des drogues tropaniques.",
+      "options": [
+        "La belladone peut être confondue avec les myrtilles ou les cerises.",
+        "Le datura et la jusquiame provoquent des accidents lors d'utilisations hallucinogènes ; 4-5 g de feuilles de datura peuvent provoquer la mort d'un enfant.",
+        "Les symptômes associent rougeur de la face, sécheresse buccale et des muqueuses, mydriase, tachycardie et hyperthermie.",
+        "La récupération survient en 1-3 jours, avec traitement par charbon, sédatifs et physostigmine.",
+        "L'antidote recommandé est l'atropine à forte dose."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "L'intoxication anticholinergique (rougeur, sécheresse, mydriase, tachycardie, hyperthermie puis signes centraux) se traite par charbon, sédatifs et physostigmine, jamais par l'atropine."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les contre-indications de l'atropine.",
+      "options": [
+        "Risque de glaucome aigu par fermeture de l'angle.",
+        "Risque de rétention urinaire (hypertrophie prostatique).",
+        "Enfant de moins de 15 ans.",
+        "Reflux gastro-œsophagien et atonie intestinale chez le sujet âgé.",
+        "Insuffisance rénale isolée."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "L'atropine est contre-indiquée dans le glaucome aigu à angle fermé, le risque de rétention urinaire (HBP), chez l'enfant de moins de 15 ans, en cas de RGO et d'atonie intestinale du sujet âgé."
+    },
+    {
+      "type": "single",
+      "prompt": "Outre les mêmes contre-indications que l'atropine, la scopolamine ajoute spécifiquement :",
+      "options": [
+        "le diabète",
+        "l'insuffisance rénale",
+        "la prise d'alcool et le risque confusionnel",
+        "l'hypothyroïdie",
+        "l'asthme allergique"
+      ],
+      "correctIndexes": [2],
+      "explanation": "La scopolamine cumule les contre-indications de l'atropine avec la prise d'alcool et le risque confusionnel."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes sur les emplois du sulfate d'atropine.",
+      "options": [
+        "En injectable : protection des manifestations vagales en pré-anesthésie.",
+        "En injectable : prévention de la bradycardie.",
+        "En injectable : antidote des intoxications aiguës par anticholinestérases (organophosphorés, pesticides).",
+        "En injectable : antispasmodique et antalgique des voies urinaires, du tube digestif et des voies biliaires, avec un emploi dans la maladie de Parkinson.",
+        "En collyre : mydriatique d'action brève, aux concentrations de 0,5% et 1%."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Le sulfate d'atropine injectable couvre la pré-anesthésie (vagales, bradycardie), l'intoxication organophosphorée et les douleurs viscérales ; le collyre (0,5% et 1%) est un mydriatique d'action prolongée, de même que dans certaines inflammations oculaires."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes sur les indications de la scopolamine (bromhydrate) et de l'hyoscyamine.",
+      "options": [
+        "La scopolamine en patch prévient les symptômes du mal des transports.",
+        "La scopolamine injectable est indiquée dans les râles liés à l'accumulation des sécrétions dans le pharynx et la trachée.",
+        "La scopolamine a des effets hypnotique, sédatif et légèrement analgésique sur le SNC.",
+        "L'hyoscyamine per os traite les troubles gastro-intestinaux, l'hypermotilité urinaire, l'ulcère gastro-duodénal et le syndrome du côlon irritable.",
+        "L'hyoscyamine est le mydriatique de référence en ophtalmologie."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Scopolamine : patch (mal des transports) et injectable (râles) ; hyoscyamine per os pour les troubles digestifs et urinaires ; le mydriatique de référence est l'atropine, non l'hyoscyamine."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes sur les formes galéniques officinales de la belladone.",
+      "options": [
+        "La poudre titrée renferme 0,28-0,32% d'alcaloïdes totaux (tableau A) et s'administre à 0,1-0,2 g.",
+        "La teinture de belladone (tableau C, dangereuse) s'utilise aux doses de 0,5-2 g.",
+        "L'extrait de belladone titré à 2,5% d'alcaloïdes totaux (tableau A) s'administre à 15-30 mg.",
+        "La teinture de belladone est classée stupéfiant.",
+        "L'extrait de belladone est titré à 10% d'alcaloïdes totaux."
+      ],
+      "correctIndexes": [0, 1, 2],
+      "explanation": "Poudre titrée 0,28-0,32% (tab. A) ; teinture 0,5-2 g (tab. C) ; extrait 2,5% (tab. A) à 15-30 mg."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes sur la composition chimique des trois Solanacées mydriatiques officinales.",
+      "options": [
+        "La belladone renferme 0,3-0,6% d'alcaloïdes tropaniques dans les feuilles (0,4-0,8% dans les racines), avec environ 90% d'hyoscyamine et 10% de scopolamine.",
+        "Le datura renferme 0,2-0,5% d'alcaloïdes, avec environ 65% d'hyoscyamine et 35% de scopolamine.",
+        "La jusquiame noire renferme 0,04-0,15% d'alcaloïdes, en proportions équimoléculaires d'hyoscyamine et de scopolamine.",
+        "La jusquiame noire possède la teneur alcaloïdique la plus élevée des trois drogues.",
+        "La belladone contient aussi des minéraux (12-15%), des amines volatiles (N-méthylpyrrolidine/pyrroline) et la coumarine scopolétol (0,01%)."
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "Belladone (0,3-0,6%, 90/10), datura (0,2-0,5%, 65/35), jusquiame (0,04-0,15%, 50/50) ; c'est la jusquiame, riche en minéraux et tétraméthylputrescine, qui a la teneur la plus faible."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes sur la botanique des Solanacées mydriatiques (Atropa belladonna, Datura stramonium, Hyoscyamus niger).",
+      "options": [
+        "Les trois plantes sont inscrites à la liste I (plantes toxiques).",
+        "Elles partagent des fleurs pentamères, gamopétales et gamosépales.",
+        "La belladone est une herbe vivace de 1-1,5 m au fruit en baie noire brillante entourée d'un calice persistant en étoile.",
+        "Le datura est une annuelle à odeur fétide aux feuilles lobées, à fleur blanche en entonnoir et à capsule ovoïde épineuse.",
+        "La jusquiame noire possède un fruit charnu de type baie."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Le fruit de la jusquiame noire est une pyxide renfermant de nombreuses petites graines ; la plante est bisannuelle, velue, à saveur âcre et amère."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes sur l'anatomie et la poudre des Solanacées mydriatiques.",
+      "options": [
+        "Les caractères communs de la coupe incluent un liber permédullaire et des poils tecteurs et sécréteurs.",
+        "Des cellules à sable d'oxalate de calcium sont présentes dans les feuilles.",
+        "La poudre de belladone montre un épiderme à paroi sinueuse, à cuticule striée et à stomates anisocytiques.",
+        "La poudre de datura est caractérisée par de très abondantes mâcles d'oxalate de calcium et des poils tecteurs ponctués.",
+        "La poudre de jusquiame est dépourvue de prismes d'oxalate de calcium."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "La jusquiame noire contient précisément des prismes d'oxalate de calcium irréguliers provenant du limbe, des cellules à sable, des stomates anomo/anisocytiques et des poils unisériés lisses, souvent brisés."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes sur les essais et le dosage des drogues mydriatiques.",
+      "options": [
+        "Les alcaloïdes totaux sont dosés par volumétrie (acidimétrie) en retour, les teneurs minimales étant calculées en hyoscyamine.",
+        "Les teneurs minimales exigées sont de 0,3% pour la belladone, 0,25% pour le datura officinal et 0,05% pour la jusquiame noire.",
+        "Après séparation par CCM, le groupe atropine-hyoscyamine et la scopolamine peuvent être dosés par densitométrie, spectrophotométrie ou colorimétrie (réaction de Vitali-Morin).",
+        "Les essais physiologiques reposent sur l'antagonisme avec l'acétylcholine sur l'intestin isolé du rat, l'action mydriatique sur l'œil de lapin et l'antagonisme pilocarpine-atropine.",
+        "Les teneurs minimales sont exprimées en scopolamine."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Le dosage acidimétrique en retour se rapporte à l'hyoscyamine ; les teneurs minimales pharmaceutiques sont 0,3% (belladone), 0,25% (datura) et 0,05% (jusquiame noire)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes sur les sources industrielles d'alcaloïdes tropaniques et les jusquiames d'Algérie.",
+      "options": [
+        "La jusquiame d'Égypte (Hyoscyamus muticus) fournit des feuilles à environ 1% d'alcaloïdes totaux, source d'hyoscyamine et d'atropine.",
+        "Duboisia leichhardtii, arbuste australien, donne des feuilles à 3-4% d'alcaloïdes totaux.",
+        "Datura metel (0,5% AT) et Duboisia myoporoides (0,6-3% AT) sont des sources de scopolamine.",
+        "La jusquiame saharienne (Hyoscyamus falezlez) est très riche (5,2%) mais à éviter car très toxique, poison chez les Touaregs.",
+        "La jusquiame blanche (Hyoscyamus albus) contient moins d'alcaloïdes que la jusquiame noire."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Duboisia myoporoides, Brugmansia sanguinea (0,8% de scopolamine) et le datura metel fournissent la scopolamine ; la jusquiame blanche, vivace du littoral algérien, a une teneur supérieure à celle de la jusquiame noire."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes sur le cocaïer (Erythroxylum coca) et sa feuille.",
+      "options": [
+        "C'est un arbuste cultivé en Amérique du Sud (Pérou, Bolivie), au fruit en drupe rouge.",
+        "La feuille montre un limbe légèrement acuminé, marqué de deux lignes courbes de part et d'autre de la nervure centrale (traces de préfoliation).",
+        "Son goût amer entraîne une anesthésie de la langue, avec une odeur faible et aromatique.",
+        "La coupe révèle un épiderme inférieur à papilles, des stomates paracytiques et des fibres péricycliques cristalligènes.",
+        "Le fruit est une baie noire à calice persistant en étoile."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "La drogue (feuilles, stupéfiant tableau B) est décrite à la Ph. Française 9e édition ; le fruit est une drupe rouge, la baie noire étant celle de la belladone."
+    },
+    {
+      "type": "single",
+      "prompt": "Les alcaloïdes dérivés du pseudotropanol de l'Erythroxylaceae (cocaïne, écgonine) sont par essence des :",
+      "options": [
+        "anticholinergiques centraux",
+        "anesthésiques locaux par blocage des canaux sodiques membranaires",
+        "mydriatiques anticholinergiques",
+        "hypotenseurs vasodilatateurs",
+        "sédatifs hypnotiques"
+      ],
+      "correctIndexes": [1],
+      "explanation": "La propriété fondamentale des dérivés ecgoniques (3β-OH) est l'anesthésie locale par blocage des canaux sodiques de la membrane neuronale."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes sur la pharmacologie et la toxicité de la cocaïne.",
+      "options": [
+        "Elle bloque la recapture présynaptique de la dopamine et de la noradrénaline, induisant euphorie, stimulation intellectuelle et désinhibition.",
+        "Ses effets sympathomimétiques associent mydriase, hyperthermie, vasoconstriction, hypertension et tachycardie.",
+        "L'usage chronique entraîne illusions, hallucinations, psychose paranoïde, complications cardiovasculaires avec risque d'AVC et parfois perforation nasale.",
+        "Elle induit une dépendance psychique importante, avec insomnie, anorexie, irritabilité, céphalées et épuisement dépressif.",
+        "Elle est un anesthésique central puissant."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "La stimulation dopaminergique/noradrénergique est suivie d'une phase dépressive (diminution des récepteurs de la dopamine) avec asthénie, dépression respiratoire et vasomotrice, et dépendance en usage chronique."
+    },
+    {
+      "type": "single",
+      "prompt": "La teneur en alcaloïdes des feuilles de coca est de :",
+      "options": [
+        "3-4%, dont 90% de cocaïne",
+        "0,5-1,5%, dont 30-50% de cocaïne",
+        "10-20%, dont 65% de cocaïne",
+        "0,04-0,15%, dont 50% de cocaïne",
+        "0,2-0,5%, uniquement de la cocaïne"
+      ],
+      "correctIndexes": [1],
+      "explanation": "Les feuilles renferment 0,5-1,5% d'alcaloïdes dont 30-50% de cocaïne (méthyl-benzoyl-écgonine), plus truxilline, tropacaine, méthyl-cinnamyl-écgonine et hygrine, en plus d'HE, flavonoïdes et tanins."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes sur les usages et l'histoire de la coca.",
+      "options": [
+        "La feuille est traditionnellement mâchée après addition d'un agent alcalin (chaux, cendres), qui favorise l'absorption buccale de l'alcaloïde.",
+        "L'infusion de feuilles (« mate de coca ») est utilisée contre le mal d'altitude ; une partie infime des alcaloïdes passe dans l'infusion.",
+        "Les usages illicites incluent le chlorhydrate sniffé ou injecté, le « crack » (cocaïne + bicarbonate de soude) et le « freebasing » (base pure à l'ammoniaque).",
+        "La cocaïne (« erythroxyline ») a été isolée en 1859, retirée du Coca-Colga en 1903, et classée stupéfiant par la convention de l'ONU de 1961.",
+        "La cocaïne conserve aujourd'hui une indication thérapeutique majeure."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Sans intérêt thérapeutique actuellement, la cocaïne relève d'usages illicites ; l'IV associe parfois la cocaïne à l'héroïne (« speed-ball ») ; aucune thérapie de la dépendance n'est approuvée (essais : N-acétylcystéine, topiramate, modafinil, aripiprazole, baclofène, TMS, vaccin)."
+    }
+  ]
+}

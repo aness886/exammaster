@@ -1,0 +1,395 @@
+{
+  "lecture": "Les hétérosides cardiotoniques (S2 - Cours 04)",
+  "questions": [
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes relatives à la règle des « 3 R », qui résume l'action des hétérosides cardiotoniques sur le cœur :",
+      "options": [
+        "Renforcer (action sur la force de contraction)",
+        "Réguler l'élimination rénale du sodium",
+        "Ralentir (action sur la fréquence cardiaque)",
+        "Régulariser (conduction et excitabilité myocardique)",
+        "Retirer le calcium du myocarde"
+      ],
+      "correctIndexes": [0, 2, 3],
+      "explanation": "Les hétérosides cardiotoniques agissent spécifiquement sur le cœur selon la règle des 3R : Renforcer, Ralentir et Régulariser. Aucun effet d'excrétion rénale du sodium ni de retrait du calcium myocardique n'y est associé."
+    },
+    {
+      "type": "single",
+      "prompt": "Sélectionnez l'unique réponse exacte : la génine des hétérosides cardiotoniques dérive d'un noyau :",
+      "options": [
+        "quinoléique.",
+        "stéroïdique.",
+        "flavonique.",
+        "tropanique.",
+        "anthracénique."
+      ],
+      "correctIndexes": [1],
+      "explanation": "Les hétérosides cardiotoniques sont des composés naturels à génine stéroïdique, associés à une partie osidique, homogènes sur les plans structural et pharmacologique."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes concernant les jonctions de cycles de la génine stéroïdique des hétérosides cardiotoniques :",
+      "options": [
+        "La jonction A/B est de type cis.",
+        "La jonction A/B est de type trans.",
+        "La jonction B/C est de type trans.",
+        "La jonction B/C est de type cis.",
+        "La jonction C/D est de type cis."
+      ],
+      "correctIndexes": [0, 2, 4],
+      "explanation": "La génine cardiotonique se caractérise par des jonctions spécifiques : A/B cis, B/C trans et C/D cis. Les isomères naturels en A/B trans, comme l'uzarigénine, sont dix fois moins actifs."
+    },
+    {
+      "type": "single",
+      "prompt": "Sélectionnez l'unique réponse exacte : chez la génine, une lactone α,β-insaturée en C17 à 5 chaînons correspond aux :",
+      "options": [
+        "cardénolides à C23, majoritaires.",
+        "bufadiénolides à C24.",
+        "cardénolides à C24.",
+        "bufadiénolides à C23.",
+        "hétérosides primaires à C23."
+      ],
+      "correctIndexes": [0],
+      "explanation": "La chaîne latérale en C17 est une lactone α,β-insaturée en β : 5 chaînons donnent les cardénolides à C23 (majoritaires), 6 chaînons les bufadiénolides à C24 (plus rares)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes relatives à la relation structure–activité des hétérosides cardiotoniques :",
+      "options": [
+        "La partie osidique est sans influence sur l'activité pharmacologique.",
+        "Le cycle lactonique en C17, orienté en β, est obligatoire.",
+        "Les isomères naturels en A/B trans (uzarigénine) sont dix fois moins actifs.",
+        "L'insaturation partielle en 4-5, comme chez la scille, n'altère pas l'activité.",
+        "Les substituants en sont surtout localisés en C3 et C14, en position β."
+      ],
+      "correctIndexes": [1, 2, 3, 4],
+      "explanation": "La partie osidique module l'activité en faisant varier la polarité de la molécule. Le cycle lactonique en β est obligatoire, les isomères A/B trans sont dix fois moins actifs, et l'insaturation 4-5 de la scille n'altère pas l'activité."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes concernant les oses spécifiques de la partie osidique des hétérosides cardiotoniques :",
+      "options": [
+        "Le digitoxose (2,6-didesoxyhexose).",
+        "Le glucose, ose non spécifique.",
+        "Le cymarose (2,6-didesoxy-3-méthylhexose).",
+        "Le rhamnose, ose spécifique.",
+        "L'oléandrose (2,6-didesoxy-3-méthylhexose)."
+      ],
+      "correctIndexes": [0, 2, 4],
+      "explanation": "Les oses spécifiques, majoritaires, sont les 2,6-didesoxyhexoses (digitoxose), les 6-désoxy-3-méthylhexoses (digitalose, thévétose) et les 2,6-didesoxy-3-méthylhexoses (cymarose, oléandrose). Le glucose et le rhamnose sont des oses non spécifiques."
+    },
+    {
+      "type": "single",
+      "prompt": "Sélectionnez l'unique réponse exacte : les hétérosides cardiotoniques secondaires sont",
+      "options": [
+        "les hétérosides les plus riches en oses de la plante fraîche.",
+        "issus d'une hydrolyse enzymatique partielle lors du séchage ou du stockage.",
+        "toujours porteurs d'un glucose terminal.",
+        "liés à la génine par une liaison C-glycosidique.",
+        "des hétérosides dépourvus de partie osidique."
+      ],
+      "correctIndexes": [1],
+      "explanation": "Les hétérosides primaires, riches en oses, existent dans la plante fraîche ; les hétérosides secondaires apparaissent par hydrolyse enzymatique partielle lors du séchage ou du stockage. La liaison à la génine est une liaison O-glycosidique en C3."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes concernant les propriétés physicochimiques des hétérosides cardiotoniques :",
+      "options": [
+        "Ce sont des substances liquides et incolores.",
+        "Ils présentent une saveur amère.",
+        "Ils sont très stables en milieu alcalin.",
+        "Ils sont fragiles en milieu alcalin, avec ouverture du cycle lactonique.",
+        "Leur solubilité dans l'eau augmente avec le nombre de groupes OH."
+      ],
+      "correctIndexes": [1, 3, 4],
+      "explanation": "Les hétérosides cardiotoniques sont des solides incolores de saveur amère, fragiles en milieu alcalin (ouverture du cycle lactonique). Plus le nombre de groupes OH augmente, plus la polarité et la solubilité aqueuse augmentent, et plus la solubilité dans le chloroforme diminue."
+    },
+    {
+      "type": "single",
+      "prompt": "Sélectionnez l'unique réponse exacte : comparer la digoxine et la digitoxine revient à dire que",
+      "options": [
+        "la digoxine est moins hydrosoluble et plus soluble dans le chloroforme.",
+        "la digoxine est plus lipophile que la digitoxine.",
+        "la digoxine est plus hydrosoluble et moins soluble dans le chloroforme que la digitoxine.",
+        "les deux molécules ont exactement la même solubilité.",
+        "la digitoxine, plus polaire, est la plus soluble dans l'eau."
+      ],
+      "correctIndexes": [2],
+      "explanation": "La digoxine porte davantage de groupes OH que la digitoxine : elle est donc plus hydrosoluble et moins soluble dans le chloroforme. La solubilité suit la polarité de la molécule et la taille de la partie osidique."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes concernant l'extraction des hétérosides cardiotoniques :",
+      "options": [
+        "La drogue pulvérisée est soumise à une extraction hydroalcoolique.",
+        "La défécation plombique utilise un mélange éthanol 50 % + acétate de plomb.",
+        "Les H.C. du surnageant sont réextraits par un solvant organique miscible à l'eau.",
+        "La purification peut se faire par chromatographie sur colonne.",
+        "La cristallisation des H.C. est facile et jamais protégée par brevets."
+      ],
+      "correctIndexes": [0, 1, 3],
+      "explanation": "L'extraction hydroalcoolique comprend une défécation plombique (éthanol 50 % + acétate de plomb), une réextraction par un solvant non miscible (chloroforme) et une purification par chromatographie sur colonne. La cristallisation reste difficile et souvent protégée par brevets."
+    },
+    {
+      "type": "single",
+      "prompt": "Sélectionnez l'unique réponse exacte : la réaction de Keller-Kiliani met en évidence",
+      "options": [
+        "le noyau stéroïdique par un virage violet-bleu-vert.",
+        "les génines par une coloration orange.",
+        "les didésoxyhexoses uniquement par fluorescence.",
+        "les 2,6-didesoxyhexoses : anneau brun-rouge et phase acétique bleu-vert.",
+        "les bufadiénolides par une fluorescence en UV 365 nm."
+      ],
+      "correctIndexes": [3],
+      "explanation": "La réaction de Keller-Kiliani est spécifique des sucres 2,6-didesoxyhexoses, avec un anneau brun-rouge et une phase acétique bleu-vert. La réaction de Pesez (xanthydrol) donne une coloration rouge sur les mêmes sucres."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes concernant les réactions colorées des génines des hétérosides cardiotoniques :",
+      "options": [
+        "Baljet (picrate) : coloration orange.",
+        "Kedde (acide dinitrobenzoïque) : coloration rouge violacé.",
+        "Liebermann-Burchard (noyau stéroïdique) : virage violet → bleu → vert.",
+        "Raymond-Marthoud : coloration jaune persistante.",
+        "Pesez (xanthydrol) : coloration bleu-vert persistante."
+      ],
+      "correctIndexes": [0, 1, 2],
+      "explanation": "Pour les génines : Liebermann-Burchard donne un virage violet-bleu-vert, Baljet (picrate) une coloration orange et Kedde (dinitrobenzoïque) un rouge violacé. Raymond-Marthoud donne un violet fugace ; la réaction de Pesez sert aux sucres didésoxy et donne du rouge."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes concernant les méthodes de dosage des hétérosides cardiotoniques :",
+      "options": [
+        "Le dosage pondéral est une méthode biologique d'exploration.",
+        "La colorimétrie (hydrolyse acide, puis Kedde ou Baljet) estime les hétérosides totaux.",
+        "La HPLC quantifie les hétérosides individuels et le total, avec évaluation du profil chimique.",
+        "Les méthodes biologiques (DL50, DMM chez le cobaye) sont longues et peu précises mais reflètent l'activité globale.",
+        "Les méthodes radioimmunologiques manquent de sensibilité pour le suivi thérapeutique."
+      ],
+      "correctIndexes": [1, 2, 3],
+      "explanation": "Le dosage pondéral est la méthode industrielle de référence basée sur l'isolement et la pesée des fractions actives. Les méthodes radioimmunologiques, modernes et sensibles, permettent le dosage et le suivi thérapeutique ; les méthodes biologiques sont longues et peu précises mais globales."
+    },
+    {
+      "type": "single",
+      "prompt": "Sélectionnez l'unique réponse exacte : le mécanisme moléculaire de l'effet inotrope positif des hétérosides cardiotoniques est",
+      "options": [
+        "l'inhibition de la Na+/K+-ATPase, qui augmente le Na+ intracellulaire puis le Ca2+ et la force de contraction.",
+        "l'ouverture directe des canaux calciques voltage-dépendants.",
+        "l'activation des récepteurs bêta-adrénergiques myocardiques.",
+        "l'inhibition de la phosphodiestérase cardiaque.",
+        "l'augmentation de la perméabilité membranaire au potassium."
+      ],
+      "correctIndexes": [0],
+      "explanation": "L'effet inotrope positif résulte de l'inhibition de la Na+/K+-ATPase, ce qui augmente le Na+ intracellulaire, donc le Ca2+ cytosolique, d'où une contraction myocardique renforcée."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes concernant les actions pharmacologiques cardiaques des hétérosides cardiotoniques :",
+      "options": [
+        "Effet inotrope positif : augmentation de la force de contraction myocardique.",
+        "Effet dromotrope positif : accélération de la conduction auriculo-ventriculaire.",
+        "Effet chronotrope négatif : baisse de la fréquence cardiaque de 20 à 40 %.",
+        "Effet bathmotrope positif : augmentation de l'excitabilité myocardique.",
+        "Effet dromotrope négatif : ralentissement de la conduction auriculo-ventriculaire."
+      ],
+      "correctIndexes": [0, 2, 4],
+      "explanation": "Les actions cardiaques sont : inotrope positif, chronotrope négatif (baisse de la fréquence de 20-40 %), dromotrope négatif (ralentissement de la conduction AV) et bathmotrope négatif (diminution de l'excitabilité myocardique)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes concernant la toxicité des hétérosides cardiotoniques :",
+      "options": [
+        "La marge thérapeutique est étroite, avec une toxicité augmentée par l'hypokaliémie et l'hypercalcémie.",
+        "L'hypokaliémie protège des effets cardiotoxiques.",
+        "Les nausées et vomissements sont des signes précoces, pouvant apparaître même aux doses thérapeutiques.",
+        "L'évolution grave peut aller jusqu'à la fibrillation ventriculaire ou l'arrêt cardiaque.",
+        "Les anomalies cardiaques se limitent à une simple bradycardie sans extrasystoles."
+      ],
+      "correctIndexes": [0, 2, 3],
+      "explanation": "La marge thérapeutique étroite est augmentée par l'hypokaliémie, l'hypercalcémie et l'ischémie myocardique. Les troubles digestifs et visuels sont précoces ; les signes cardiaques incluent bradycardie, extrasystoles, tachycardie ventriculaire et bloc AV."
+    },
+    {
+      "type": "single",
+      "prompt": "Sélectionnez l'unique réponse exacte : le digitalique le plus utilisé actuellement en pratique clinique est",
+      "options": [
+        "la digitoxine extraite de Digitalis purpurea.",
+        "la proscillaridine A extraite de la scille.",
+        "l'ouabaïne issue des Strophanthus.",
+        "la digoxine extraite de la digitale laineuse (Digitalis lanata).",
+        "le deslanoside (acétyldigoxine)."
+      ],
+      "correctIndexes": [3],
+      "explanation": "La digoxine, extraite de la digitale laineuse, est le digitalique le plus utilisé actuellement. La digitoxine ou la proscillaridine A peuvent encore être employées dans certains pays, tandis que l'ouabaïne n'est plus commercialisée."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes concernant la digitale pourpre (Digitalis purpurea) :",
+      "options": [
+        "Plante bisannuelle, européenne, des sols siliceux.",
+        "Source principale de digoxine.",
+        "Feuilles séchées à moins de 50 °C en raison de la fragilité des principes actifs.",
+        "Odeur nulle et goût peu amer.",
+        "Cardénolides 0,1–0,4 % avec les séries A (digitoxine), B (gitoxine) et E (gitaloxine)."
+      ],
+      "correctIndexes": [0, 2, 4],
+      "explanation": "Digitalis purpurea est une bisannuelle des sols siliceux dont les feuilles sont séchées à < 50 °C ; elle contient 0,1–0,4 % de cardénolides en trois séries : digitoxine, gitoxine et gitaloxine. Elle est source de digitoxine, la digoxine provenant de D. lanata."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes concernant la digitale laineuse (Digitalis lanata) :",
+      "options": [
+        "Plante annuelle originaire d'Afrique du Nord.",
+        "Plante vivace d'Europe centrale, calcicole.",
+        "Teneur en cardénolides inférieure à celle de D. purpurea.",
+        "La série C, majeure, conduit au lanatoside C puis à la digoxine.",
+        "Elle fournit la digoxine et le deslanoside (acétyldigoxine)."
+      ],
+      "correctIndexes": [1, 3, 4],
+      "explanation": "Digitalis lanata est une vivace calcicole d'Europe centrale, principale source industrielle moderne des digitaliques. Elle contient 0,5–1 % de cardénolides ; la série C (lanatoside C) conduit à la digoxine, et l'on en extrait aussi le deslanoside."
+    },
+    {
+      "type": "single",
+      "prompt": "Sélectionnez l'unique réponse exacte : la drogue de la scille (Drimia maritima / Urginea maritima) est constituée",
+      "options": [
+        "du rhizome récolté au printemps.",
+        "des feuilles séchées de deuxième année.",
+        "des écailles du bulbe récoltées en fin d'été.",
+        "des graines issues des follicules à aigrette.",
+        "de la plante fleurie récoltée en mai."
+      ],
+      "correctIndexes": [2],
+      "explanation": "La drogue de la scille est constituée des écailles du bulbe, récoltées en fin d'été. La plante présente deux variétés : la scille blanche, la plus répandue, et la scille rouge (Algérie)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes concernant la scille et ses hétérosides :",
+      "options": [
+        "La scille appartient aux Asparagaceae (monocotylédones).",
+        "Ses hétérosides, environ 0,4 %, sont de type bufadiénolide.",
+        "Le scillarène A est un hétéroside primaire.",
+        "Le scilliroside, propre à la scille rouge, est très toxique pour les rongeurs (convulsivant).",
+        "La proscillaridine A est un composé rare dépourvu de valeur médicamenteuse."
+      ],
+      "correctIndexes": [0, 1, 3],
+      "explanation": "La scille renferme des bufadiénolides (~0,4 %) : glucoscillarène A (primaire), scillarène A (secondaire majoritaire) et proscillaridine A (médicament actif). Le scilliroside, présent uniquement dans la scille rouge, est émétique chez l'homme et très toxique convulsivant pour les rongeurs."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes concernant les Strophanthus :",
+      "options": [
+        "S. gratus et S. kombe sont des Apocynaceae, grandes lianes des forêts tropicales africaines.",
+        "La drogue provient des feuilles de plantes cultivées.",
+        "S. gratus contient 3–7 % de cardénolides dont principalement l'ouabaïne (g-strophanthine).",
+        "S. kombe renferme 5–10 % de cardénolides, mélange de K-strophanthosides.",
+        "L'usage thérapeutique des Strophanthus reste courant, notamment en urgence."
+      ],
+      "correctIndexes": [0, 2, 3],
+      "explanation": "Les Strophanthus sont de grandes lianes africaines (Apocynaceae) dont la drogue est constituée des graines de plantes sauvages. S. gratus (3–7 %) fournit l'ouabaïne, S. kombe (5–10 %) les K-strophanthosides ; l'usage thérapeutique est aujourd'hui abandonné."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes concernant la caractérisation des hétérosides cardiotoniques :",
+      "options": [
+        "Les tests doivent être effectués sur des extraits purifiés, généralement chloroformiques.",
+        "Les réactions de fluorescence se produisent en milieu alcalin, à 254 nm.",
+        "Pesez, Svendsen-Jensen et Fauconnet donnent des dérivés fluorescents en UV 365 nm en milieu acide.",
+        "La CCM peut être révélée par les réactifs Baljet, Kedde, Svendsen-Jensen ou Fauconnet.",
+        "La réaction de Keller-Kiliani met en évidence le noyau stéroïdique."
+      ],
+      "correctIndexes": [0, 2, 3],
+      "explanation": "La faible teneur des drogues impose l'usage d'extraits purifiés chloroformiques. Les réactions de fluorescence se déroulent en milieu acide sous UV 365 nm, et la CCM est révélée par des réactifs colorés ou fluorescents ; Keller-Kiliani détecte les didésoxyhexoses, pas le noyau stéroïdique."
+    },
+    {
+      "type": "single",
+      "prompt": "Sélectionnez l'unique réponse exacte : la scille rouge se distingue de la scille blanche par",
+      "options": [
+        "une teneur supérieure en mucilage.",
+        "une récolte de ses écailles au printemps uniquement.",
+        "la présence de scilliroside, très toxique pour les rongeurs (convulsivant).",
+        "une drogue sous forme de plante fleurie.",
+        "sa solubilité dans le benzène."
+      ],
+      "correctIndexes": [2],
+      "explanation": "La scille rouge, répandue en Algérie, contient le scilliroside, émétique chez l'homme et très toxique convulsivant pour les rongeurs."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes concernant la pharmacocinétique des hétérosides cardiotoniques :",
+      "options": [
+        "Les molécules peu hydroxylées comme la digoxine sont très polaires.",
+        "La digitoxine, peu hydroxylée et lipophile, a une absorption orale élevée.",
+        "La liaison aux protéines plasmatiques est faible pour les molécules lipophiles.",
+        "Pour les molécules lipophiles, l'élimination est lente.",
+        "La digoxine et l'ouabaïne, plus polaires, ont une élimination plus rapide."
+      ],
+      "correctIndexes": [1, 3, 4],
+      "explanation": "La pharmacocinétique dépend du degré d'hydroxylation : la digitoxine, peu hydroxylée, est lipophile, bien absorbée par voie orale, fortement liée aux protéines plasmatiques et lentement éliminée. Les molécules plus polaires comme la digoxine et l'ouabaïne s'éliminent plus vite."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes concernant les emplois des drogues à hétérosides cardiotoniques :",
+      "options": [
+        "Les formes végétales ont été abandonnées au profit des principes actifs purifiés d'origine industrielle.",
+        "Les digitaliques servent de traitement complémentaire de l'insuffisance cardiaque, en association avec les IEC et les diurétiques.",
+        "L'ouabaïne reste largement commercialisée pour les urgences.",
+        "La digitoxine ou la proscillaridine A peuvent encore être employées dans certains pays.",
+        "Les digitaliques constituent le traitement exclusif de l'insuffisance cardiaque."
+      ],
+      "correctIndexes": [0, 1, 3],
+      "explanation": "Les formes galéniques végétales ont cédé la place aux principes actifs purifiés ; les digitaliques sont un traitement complémentaire associé aux IEC et aux diurétiques. L'ouabaïne, autrefois utilisée en urgence, n'est plus commercialisée."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes concernant la distribution des hétérosides cardiotoniques :",
+      "options": [
+        "La distribution est limitée à une dizaine de familles.",
+        "Ces hétérosides concernent exclusivement les dicotylédones.",
+        "Les teneurs des drogues sont constamment supérieures à 10 %.",
+        "Les teneurs des drogues sont généralement faibles (0,1–1 %).",
+        "On les retrouve également dans le règne animal (papillon monarque, crapaud)."
+      ],
+      "correctIndexes": [0, 3, 4],
+      "explanation": "La distribution est limitée à une dizaine de familles, tant monocotylédones (Asparagaceae : scille, muguet) que dicotylédones (Apocynaceae, Ranunculaceae, Plantaginaceae, Fabaceae), à teneurs faibles de 0,1–1 %. On les retrouve aussi chez le papillon monarque et le crapaud."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes concernant les caractères microscopiques de la digitale pourpre :",
+      "options": [
+        "Un mésophylle composé d'une seule assise palissadique et d'un parenchyme lacuneux.",
+        "Des poils tecteurs pluricellulaires étranglés.",
+        "L'absence de cristaux d'oxalate de calcium et de sclérification.",
+        "De nombreux raphides d'oxalate de calcium.",
+        "Un faisceau libéro-ligneux unique."
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "La feuille de Digitalis purpurea montre un mésophylle à une assise palissadique et parenchyme lacuneux, des poils tecteurs pluricellulaires étranglés et un faisceau libéro-ligneux unique, sans cristaux d'oxalate ni sclérification. Les raphides d'oxalate caractérisent en revanche la scille."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes concernant les plantes toxiques à hétérosides cardiotoniques :",
+      "options": [
+        "Le muguet est une Apocynaceae des sous-bois.",
+        "La drogue de l'adonis vernalis est le rhizome.",
+        "La convallatoxine est le principal cardénolide du muguet.",
+        "L'hellébore (Helleborus niger), Ranunculaceae à drogue rhizome, contient des bufadiénolides.",
+        "L'oléandrine est le principal cardénolide du laurier-rose."
+      ],
+      "correctIndexes": [2, 3, 4],
+      "explanation": "Le muguet (Convallaria majalis, Asparagaceae) contient des saponosides et la convallatoxine, sa drogue étant la plante fleurie. L'adonis (Ranunculaceae) a pour drogue les parties aériennes, et le laurier-rose fournit l'oléandrine à partir de ses feuilles."
+    },
+    {
+      "type": "multi",
+      "prompt": "Cochez toutes les affirmations exactes concernant le laurier-rose et la thévétia :",
+      "options": [
+        "Le laurier-rose (Nerium oleander) est un arbuste méditerranéen des Apocynaceae, dont la drogue est la feuille.",
+        "Toute la plante du laurier-rose est toxique et renferme environ 1,5 % de cardénolides.",
+        "La thévétia (Thevetia neriifolia) est un arbuste méditerranéen originaire d'Algérie.",
+        "La graine de thévétia renferme environ 5 % de cardénolides, dont les thévétines A et B.",
+        "Le principal composé du laurier-rose est la digitoxine."
+      ],
+      "correctIndexes": [0, 1, 3],
+      "explanation": "Le laurier-rose, Apocynaceae méditerranéenne, a pour drogue les feuilles mais toute la plante est toxique (~1,5 % de cardénolides, oléandrine). La thévétia est un arbuste tropical américain dont les graines contiennent ~5 % de cardénolides (thévétines A et B)."
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "lecture": "Douleurs thoraciques aiguës",
+  "module": "Sémiologie",
+  "questions": [
+    {
+      "correctIndex": 1,
+      "explanation": "La douleur thoracique représente 30 % des motifs de consultation en cardiologie selon le cours.",
+      "options": [
+        "5 %",
+        "30 %",
+        "80 %",
+        "1 %"
+      ],
+      "prompt": "Quelle proportion des consultations en cardiologie la douleur thoracique représente-t-elle ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "Les douleurs thoraciques représentent 5 à 10 % des prises en charge des urgences (SAMU et SAU).",
+      "options": [
+        "Moins de 1 %",
+        "Plus de 50 %",
+        "Environ 25 %",
+        "5 à 10 % des prises en charge"
+      ],
+      "prompt": "Quelle part des prises en charge d'urgence représentent-elles ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "Les origines possibles sont cardiaque, pulmonaire, pleurale, ostéo-articulaire, cutanée, digestive voire psychogène.",
+      "options": [
+        "Cardiaque, pulmonaire, pleurale, ostéo-articulaire, cutanée, digestive ou psychogène",
+        "Uniquement cardiaque",
+        "Uniquement digestive",
+        "Uniquement psychogène"
+      ],
+      "prompt": "Quelles origines possibles d'une douleur thoracique sont citées ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Le mémo PIED regroupe Péricardite, Infarctus/Insuffisance coronaire, Embolie pulmonaire et Dissection aortique.",
+      "options": [
+        "Pneumothorax, infection, embolie, douleur",
+        "Péricardite, infarctus/insuffisance coronaire, embolie pulmonaire, dissection",
+        "Pancréatite, iléus, entérite, diverticule",
+        "Pleurésie, infection, emphysème, dilatation"
+      ],
+      "prompt": "Que signifie le mémo PIED pour les douleurs cardiaques ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "L'interrogatoire précise le type, le déclenchement, la durée, la fréquence, l'intensité, l'ancienneté, la sensibilité aux médicaments et la localisation.",
+      "options": [
+        "Uniquement l'âge",
+        "Le type, le déclenchement, la durée, l'intensité, la localisation, les irradiations et les signes associés",
+        "Uniquement la profession",
+        "Uniquement le poids"
+      ],
+      "prompt": "Que doit préciser l'interrogatoire d'une douleur thoracique ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "Les irradiations citées sont vers les membres supérieurs, la mâchoire et le dos.",
+      "options": [
+        "Vers les pieds",
+        "Vers l'abdomen seul",
+        "Vers les oreilles",
+        "Vers les membres supérieurs, la mâchoire et le dos"
+      ],
+      "prompt": "Quelles irradiations sont à rechercher ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "L'HTA, le diabète, le tabac, la dyslipidémie, l'obésité, l'âge, le sexe masculin et la coronaropathie familiale sont les facteurs de risque cités.",
+      "options": [
+        "HTA, diabète, tabac, dyslipidémie, obésité, âge, sexe masculin, coronaropathie familiale",
+        "Uniquement l'asthme",
+        "Uniquement l'anémie",
+        "Uniquement la migraine"
+      ],
+      "prompt": "Quels facteurs de risque coronarien sont cités ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "L'angor stable est une douleur rétrosternale constrictive irradiant vers mâchoires et bras, survenant à l'effort et cédant au repos ou à la trinitrine.",
+      "options": [
+        "Une douleur basithoracique dyspnéisante",
+        "Une déchirure irradiant dans le dos",
+        "Une douleur rétrosternale constrictive d'effort cédant au repos ou à la trinitrine",
+        "Une brûlure rythmée par les repas"
+      ],
+      "prompt": "Quel est le tableau de l'angine de poitrine stable ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "L'épreuve d'effort reproduit la douleur et induit un sous-décalage du segment ST.",
+      "options": [
+        "Une onde de Pardee",
+        "Un sous-décalage du segment ST à l'épreuve d'effort",
+        "Un élargissement du médiastin",
+        "Un cœur en carafe"
+      ],
+      "prompt": "Que montre l'épreuve d'effort dans l'angor ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "La douleur d'infarctus est plus marquée, atroce, torturante, persistante, résiste à la trinitrine et est soulagée par les opiacés, avec dyspnée, sueurs voire choc.",
+      "options": [
+        "Elle cède à la trinitrine",
+        "Elle est brève et bénigne",
+        "Elle est soulagée penché en avant",
+        "Elle est atroce, persistante, résiste à la trinitrine, soulagée par les opiacés"
+      ],
+      "prompt": "En quoi la douleur d'infarctus diffère-t-elle de l'angor ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "L'ECG de l'infarctus montre une onde de Pardee.",
+      "options": [
+        "Une onde de Pardee",
+        "Un microvoltage diffus",
+        "Un aspect S1Q3",
+        "Un cœur en carafe"
+      ],
+      "prompt": "Quel signe ECG est cité dans l'infarctus ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "La désobstruction coronaire urgente se fait par thrombolyse ou angioplastie.",
+      "options": [
+        "Par pansement gastrique",
+        "Par antibiotiques",
+        "Par thrombolyse ou angioplastie urgente",
+        "Par kinésithérapie"
+      ],
+      "prompt": "Quelle est la prise en charge de l'infarctus ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "L'embolie pulmonaire donne une douleur basithoracique brutale dyspnéisante (polypnée) augmentée par les mouvements respiratoires.",
+      "options": [
+        "Une douleur rétrosternale d'effort",
+        "Une douleur basithoracique brutale dyspnéisante augmentée par la respiration",
+        "Une brûlure post-prandiale",
+        "Une douleur en bretelle"
+      ],
+      "prompt": "Quel est le tableau de l'embolie pulmonaire ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "Le post-partum, le post-abortum, la chirurgie, l'alitement prolongé, les varices et les troubles de la coagulation sont les contextes cités.",
+      "options": [
+        "L'effort sportif isolé",
+        "Le repas copieux",
+        "Le stress seul",
+        "Post-partum, chirurgie, alitement prolongé, varices, troubles de la coagulation"
+      ],
+      "prompt": "Dans quels contextes suspecter une embolie pulmonaire ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "L'ECG peut montrer tachycardie, bloc de branche droit, aspect S1Q3 et troubles de la repolarisation droite.",
+      "options": [
+        "Tachycardie, bloc de branche droit, aspect S1Q3",
+        "Onde de Pardee",
+        "Cœur en carafe",
+        "Sous-décalage ST d'effort"
+      ],
+      "prompt": "Quels signes ECG sont cités dans l'embolie pulmonaire ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "L'angioscanner thoracique est l'exploration la plus performante si le contexte est évocateur.",
+      "options": [
+        "La radiographie standard",
+        "L'échographie abdominale",
+        "L'angioscanner thoracique",
+        "L'électroencéphalogramme"
+      ],
+      "prompt": "Quel est l'examen le plus performant devant une suspicion d'embolie ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "Les D-dimères ont une valeur prédictive négative selon le cours.",
+      "options": [
+        "Une valeur prédictive positive absolue",
+        "Une valeur prédictive négative",
+        "Aucune utilité",
+        "Un rôle thérapeutique"
+      ],
+      "prompt": "Quelle est la valeur des D-dimères ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "Le traitement associe repos strict, oxygénothérapie adaptée à la SaO2, héparinothérapie puis AVK, et thrombolyse si EP massive.",
+      "options": [
+        "Antibiotiques seuls",
+        "Chirurgie systématique",
+        "Pansements gastriques",
+        "Repos, oxygène, héparine puis AVK, thrombolyse si massive"
+      ],
+      "prompt": "Quel est le traitement de l'embolie pulmonaire ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "La dissection aortique donne une douleur précordiale très intense en déchirure, brutale, irradiant dans le dos et les lombes, sur terrain HTA.",
+      "options": [
+        "Une déchirure brutale irradiant dans le dos sur terrain HTA",
+        "Une brûlure post-prandiale",
+        "Une colique calmée par les selles",
+        "Une douleur de la fosse iliaque"
+      ],
+      "prompt": "Quel est le tableau de la dissection aortique ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "L'examen peut noter une asymétrie tensionnelle, un pouls absent ou diminué et un souffle d'insuffisance aortique.",
+      "options": [
+        "Une fièvre isolée",
+        "Un ictère",
+        "Une asymétrie tensionnelle, un pouls absent et un souffle d'insuffisance aortique",
+        "Un purpura"
+      ],
+      "prompt": "Quels signes d'examen accompagnent la dissection ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "Le télécardiaque (télé thorax) objective un élargissement du médiastin.",
+      "options": [
+        "Un cœur en carafe",
+        "Un élargissement du médiastin",
+        "Une onde de Pardee",
+        "Un épanchement pleural"
+      ],
+      "prompt": "Que montre le télé thorax dans la dissection aortique ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "La douleur péricardique est constrictive, augmentée par inspiration et toux, diminuée par l'antéflexion, avec dyspnée et polypnée.",
+      "options": [
+        "Calmée par l'effort",
+        "Irradiant vers les jambes",
+        "Cédant à la trinitrine",
+        "Constrictive augmentée par l'inspiration, diminuée par l'antéflexion"
+      ],
+      "prompt": "Quelles sont les caractéristiques de la douleur péricardique ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "La notion de syndrome grippal 1 à 2 semaines avant est citée dans la péricardite aiguë.",
+      "options": [
+        "Un syndrome grippal 1 à 2 semaines avant",
+        "Un traumatisme crânien",
+        "Une intoxication alimentaire",
+        "Une piqûre d'insecte"
+      ],
+      "prompt": "Quel antécédent oriente vers une péricardite aiguë ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "On retrouve un frottement péricardique si sèche et un assourdissement si épanchement.",
+      "options": [
+        "Un souffle systolique",
+        "Un frottement pleural",
+        "Un frottement si sèche, un assourdissement si épanchement",
+        "Un galop"
+      ],
+      "prompt": "Que retrouve l'examen dans la péricardite ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "L'ECG montre un bas voltage avec troubles de la repolarisation diffus, et la radio un cœur en carafe si épanchement.",
+      "options": [
+        "Une onde de Pardee",
+        "Un bas voltage diffus et un cœur en carafe si épanchement",
+        "Un S1Q3",
+        "Un sous-décalage ST"
+      ],
+      "prompt": "Quels examens caractérisent la péricardite avec épanchement ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "L'épanchement pleural donne une douleur latéralisée irradiant vers l'épaule, augmentée par la respiration, avec abolition du murmure vésiculaire et des vibrations vocales et matité.",
+      "options": [
+        "Un tympanisme",
+        "Un frottement péricardique",
+        "Des râles crépitants",
+        "Douleur latéralisée avec abolition du murmure et des vibrations, matité"
+      ],
+      "prompt": "Quel est le syndrome d'épanchement pleural liquidien ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "Le pneumothorax donne le même type de douleur brutale avec abolition du murmure et des vibrations mais un tympanisme à la percussion.",
+      "options": [
+        "Douleur brutale avec abolition du murmure et tympanisme",
+        "Douleur d'effort cédant à la trinitrine",
+        "Brûlure post-prandiale",
+        "Déchirure irradiant dans le dos"
+      ],
+      "prompt": "Comment se présente le pneumothorax ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Le reflux donne une brûlure rétrosternale accentuée penchée en avant et rythmée par les repas.",
+      "options": [
+        "Une déchirure dorsale",
+        "Une colique",
+        "Une brûlure rétrosternale penchée en avant rythmée par les repas",
+        "Une douleur de la fosse iliaque"
+      ],
+      "prompt": "Quel est le tableau du reflux gastro-œsophagien ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "Les devoirs cités sont calmer, soulager, position de sécurité, évaluer la clinique, mesurer la TA, faire un ECG, administrer antalgique ou dérivé nitré et appeler les secours.",
+      "options": [
+        "Prescrire seul sans évaluer",
+        "Calmer, sécuriser, mesurer la TA, ECG, antalgique ou nitré, appeler les secours",
+        "Opérer immédiatement",
+        "Rassurer sans rien faire"
+      ],
+      "prompt": "Quels sont les devoirs du pharmacien devant une douleur thoracique ?"
+    },
+    {
+      "prompt": "Une douleur constrictive rétrosternale irradiant au bras gauche avec sueurs évoque en premier :",
+      "options": [
+        "Un reflux gastro-œsophagien",
+        "Un pneumothorax",
+        "Un infarctus du myocarde",
+        "Une péricardite"
+      ],
+      "correctIndex": 2,
+      "explanation": "À la différence de l’angor stable, la douleur d’infarctus est prolongée, intense, avec signes neurovégétatifs."
+    }
+  ]
+}

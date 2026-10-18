@@ -1,0 +1,336 @@
+{
+  "lecture": "Sémiologie de l'hypertension artérielle",
+  "module": "Sémiologie",
+  "questions": [
+    {
+      "correctIndex": 0,
+      "explanation": "L'HTA est définie par toute élévation persistante des chiffres tensionnels au-delà des valeurs normales.",
+      "options": [
+        "Toute élévation persistante des chiffres tensionnels",
+        "Une hypotension orthostatique",
+        "Une bradycardie",
+        "Une tachycardie isolée"
+      ],
+      "prompt": "Comment est définie l'hypertension artérielle ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "L'HTA est la première maladie chronique dans le monde et un facteur majeur de morbidité et mortalité cardiovasculaire et rénale.",
+      "options": [
+        "Une maladie rare bénigne",
+        "Une maladie purement génétique",
+        "La première maladie chronique mondiale, facteur majeur de risque cardiovasculaire et rénal",
+        "Une maladie uniquement chirurgicale"
+      ],
+      "prompt": "Quelle est l'importance de l'HTA ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "On estime à 1,28 milliard le nombre d'hypertendus de 30 à 79 ans (25 % de la population mondiale, plus de 30 % au Maghreb).",
+      "options": [
+        "1 million",
+        "1,28 milliard (25 % mondial, plus de 30 % au Maghreb)",
+        "100 millions",
+        "10 millions"
+      ],
+      "prompt": "Quelle est l'épidémiologie mondiale de l'HTA (rapport OMS 2023) ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "46 % des hypertendus l'ignorent, 42 % sont diagnostiqués et traités, et 21 % sont contrôlés.",
+      "options": [
+        "100 % sont dépistés",
+        "80 % sont contrôlés",
+        "50 % l'ignorent sans traitement possible",
+        "46 % l'ignorent, 42 % sont traités, 21 % sont contrôlés"
+      ],
+      "prompt": "Que montre le rapport OMS 2023 sur le dépistage et le contrôle ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "La pression artérielle est la pression du sang sur la paroi interne des artères de la circulation générale, mesurée en mmHg.",
+      "options": [
+        "La pression du sang sur la paroi artérielle, en mmHg",
+        "Le débit cardiaque en L/min",
+        "La fréquence cardiaque",
+        "La saturation en oxygène"
+      ],
+      "prompt": "Qu'est-ce que la pression artérielle ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Elle dépend du débit cardiaque, du volume sanguin et des résistances vasculaires.",
+      "options": [
+        "Uniquement de l'âge",
+        "Uniquement du sexe",
+        "Du débit cardiaque, du volume sanguin et des résistances vasculaires",
+        "Uniquement de la taille"
+      ],
+      "prompt": "De quoi dépend la pression artérielle ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "La régulation fait intervenir le système nerveux, le système rénine-angiotensine et l'ADH (diurèse) et les facteurs vasodilatateurs.",
+      "options": [
+        "Le système digestif seul",
+        "Le système nerveux, le système rénine-angiotensine/ADH et les vasodilatateurs",
+        "Le système osseux",
+        "Le système cutané"
+      ],
+      "prompt": "Quels systèmes régulent la pression artérielle ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "La systolique (~120 mmHg) correspond à l'éjection ventriculaire, la diastolique (70-80 mmHg) au remplissage ventriculaire.",
+      "options": [
+        "120 et 120",
+        "80 et 120",
+        "200 et 100",
+        "Systolique ~120 à l'éjection, diastolique 70-80 au remplissage"
+      ],
+      "prompt": "Que sont la systolique et la diastolique ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "La variabilité impose des mesures répétées standardisées et une confirmation en ambulatoire avant d'étiqueter un hypertendu chronique.",
+      "options": [
+        "Des mesures répétées standardisées avec confirmation ambulatoire",
+        "Une mesure unique suffit",
+        "Aucune confirmation",
+        "Le diagnostic sur la seule plainte"
+      ],
+      "prompt": "Pourquoi répéter les mesures ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Il faut pièce calme, pas de tabac, caféine, repas ni exercice 30 min avant, repos assis 3 à 5 min, silence, brassard adapté et appareil validé.",
+      "options": [
+        "Après un effort intense",
+        "En parlant",
+        "Pièce calme, repos 3-5 min, sans caféine ni tabac, silence, brassard adapté",
+        "Debout les jambes croisées"
+      ],
+      "prompt": "Quelles sont les conditions de mesure ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "Assis, dos soutenu, jambes non croisées, pieds à plat, bras nu sur la table au niveau du cœur.",
+      "options": [
+        "Couché bras pendant",
+        "Assis dos soutenu, jambes non croisées, bras au niveau du cœur",
+        "Debout en marchant",
+        "Bras levé en l'air"
+      ],
+      "prompt": "Quelle est la posture correcte ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "Il faut prendre 3 mesures (2 si normales) à 1 minute d'intervalle et retenir la moyenne des 2 dernières.",
+      "options": [
+        "Une seule mesure",
+        "La plus élevée",
+        "La première",
+        "3 mesures et moyenne des 2 dernières"
+      ],
+      "prompt": "Combien de mesures et quel chiffre retenir ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "Un brassard trop petit surestime la PA et un trop grand la sous-estime.",
+      "options": [
+        "Petit brassard surestime, grand brassard sous-estime",
+        "La taille n'a pas d'importance",
+        "Petit brassard sous-estime",
+        "Grand brassard surestime"
+      ],
+      "prompt": "Quelle est l'influence de la taille du brassard ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "L'apparition des bruits de Korotkoff correspond à la systolique et leur disparition à la diastolique, avec déflation lente de 2 mmHg/s.",
+      "options": [
+        "L'inverse",
+        "Aucune correspondance",
+        "Apparition = systolique, disparition = diastolique",
+        "Les deux = moyenne"
+      ],
+      "prompt": "Comment lit-on les bruits de Korotkoff ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "La PAM vaut PAS + 2 PAD divisé par 3 (PAM = PAS + 2PAD/3).",
+      "options": [
+        "PAS + PAD",
+        "(PAS + 2PAD)/3 : PAM = PAS + 2PAD/3",
+        "PAS − PAD",
+        "2PAS + PAD"
+      ],
+      "prompt": "Quelle est la formule de la pression artérielle moyenne ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "L'HTA blouse blanche est élevée au cabinet seul, l'HTA masquée est normale au cabinet et élevée en ambulatoire.",
+      "options": [
+        "Elles sont identiques",
+        "Il n'existe qu'un type",
+        "La blouse blanche est grave",
+        "Blouse blanche : élevée au cabinet seul ; masquée : normale au cabinet, élevée en ambulatoire"
+      ],
+      "prompt": "Que sont l'HTA blouse blanche et l'HTA masquée ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "Il faut au moins 2 mesures lors de 2 visites différentes, avec mesure aux 2 bras à la première visite (retenir le côté le plus élevé).",
+      "options": [
+        "2 mesures à 2 visites, 2 bras à la première visite, retenir le plus élevé",
+        "Une seule visite",
+        "Un seul bras toujours",
+        "Sans appareil validé"
+      ],
+      "prompt": "Quelles règles pour le diagnostic au cabinet ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "La mesure debout après 1 et 3 minutes chez l'âgé et le diabétique recherche une hypotension orthostatique (chute de plus de 20 mmHg de systolique).",
+      "options": [
+        "Une hyperglycémie",
+        "Une anémie",
+        "Une hypotension orthostatique (chute > 20 mmHg)",
+        "Une insuffisance rénale"
+      ],
+      "prompt": "Pourquoi mesurer debout chez l'âgé et le diabétique ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "Pour le suivi : 3 jours, 2 mesures matin et soir ; pour la confirmation : 4 à 7 jours sans le 1er jour, moyenne de toutes les prises.",
+      "options": [
+        "Une seule mesure annuelle",
+        "3 jours pour le suivi et 4 à 7 jours sans J1 pour la confirmation",
+        "Uniquement la nuit",
+        "Uniquement aux urgences"
+      ],
+      "prompt": "Quel est le protocole d'automesure ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "La MAPA mesure toutes les 20 à 30 min jour et nuit, avec carnet (sommeil, médicaments, symptômes), et peut être réalisée en pharmacie.",
+      "options": [
+        "Une mesure unique",
+        "Uniquement le jour",
+        "Sans carnet",
+        "Toutes les 20-30 min jour et nuit avec carnet, réalisable en pharmacie"
+      ],
+      "prompt": "Comment se déroule la MAPA des 24 h ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "En pharmacie : chambre d'isolement, sans effet blouse blanche, moyenne de 2 ou 3 mesures ≥ 135/85 suggérant une HTA non contrôlée.",
+      "options": [
+        "Chambre d'isolement, moyenne ≥ 135/85 suggérant une HTA non contrôlée",
+        "Sans isolement avec un seul chiffre",
+        "Seuil à 180/110",
+        "Inutile"
+      ],
+      "prompt": "Que retenir de la mesure en pharmacie ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Les céphalées postérieures matinales, épistaxis, vertiges et bourdonnements sont cités comme signes d'appel.",
+      "options": [
+        "La toux",
+        "La diarrhée",
+        "Céphalées postérieures matinales, épistaxis, vertiges, bourdonnements",
+        "Le prurit"
+      ],
+      "prompt": "Quels signes spécifiques sont cités ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "L'interrogatoire recherche âge, tabac, obésité, antécédents, apnée du sommeil, stress, sédentarité, sel, CO, corticoïdes, AINS, réglisse et alcool.",
+      "options": [
+        "Uniquement l'âge",
+        "Âge, tabac, obésité, antécédents, sel, CO, corticoïdes, AINS, réglisse, alcool",
+        "Uniquement le sexe",
+        "Uniquement la taille"
+      ],
+      "prompt": "Que recherche l'interrogatoire ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "L'obésité est définie par un IMC ≥ 30 kg/m² et l'obésité abdominale par un tour de taille ≥ 102 cm chez l'homme et 88 cm chez la femme.",
+      "options": [
+        "IMC ≥ 25",
+        "Tour de taille ≥ 80",
+        "IMC ≥ 40",
+        "IMC ≥ 30 et tour de taille ≥ 102 (H) / 88 (F)"
+      ],
+      "prompt": "Quels seuils anthropométriques sont cités ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "Le retentissement touche l'œil (rétinopathie), les vaisseaux (coronaropathie, AVC, artériopathie), le cœur (HVG, insuffisance, rythme) et le rein (insuffisance, protéinurie).",
+      "options": [
+        "Œil, vaisseaux, cœur et rein",
+        "Uniquement le foie",
+        "Uniquement la peau",
+        "Uniquement les poumons"
+      ],
+      "prompt": "Quels organes cibles sont cités ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "L'HTA essentielle représente 95 % des cas, sans étiologie, après 40 ans ; la secondaire 5 % avec cause (médicaments, rénale, surrénale, thyroïde, vasculaire).",
+      "options": [
+        "50/50",
+        "Essentielle 5 %, secondaire 95 %",
+        "Essentielle 95 % sans cause, secondaire 5 % avec cause",
+        "Essentielle toujours curable"
+      ],
+      "prompt": "Que distingue l'orientation étiologique ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "Sel < 6 g/j, perte de poids, activité ≥ 30 min/j, fruits/légumes, peu de graisses saturées et arrêt du tabac sont cités.",
+      "options": [
+        "Sel libre et tabac",
+        "Sel < 6 g/j, activité, fruits/légumes, arrêt du tabac",
+        "Repos strict et sel",
+        "Alcool et graisses"
+      ],
+      "prompt": "Quelles mesures non médicamenteuses sont citées ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "L'objectif tensionnel cité est une TA inférieure à 130/80 mmHg.",
+      "options": [
+        "< 140/90",
+        "< 150/100",
+        "< 160/100",
+        "< 130/80 mmHg"
+      ],
+      "prompt": "Quel est l'objectif tensionnel cité ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "Le pharmacien dépiste, éduque, promeut les règles hygiéno-diététiques et l'automesure, optimise l'observance, vérifie tolérance et interactions et oriente vers le médecin.",
+      "options": [
+        "Dépistage, éducation, observance, interactions, automesure et orientation",
+        "Prescription initiale",
+        "Chirurgie",
+        "Dialyse"
+      ],
+      "prompt": "Quel est le rôle du pharmacien ?"
+    },
+    {
+      "prompt": "Chez un patient âgé ou diabétique, quelle mesure complémentaire faut-il faire au cabinet ?",
+      "options": [
+        "Mesurer allongé uniquement",
+        "Mesurer debout après 1 à 3 minutes",
+        "Doubler la taille du brassard",
+        "Mesurer après un effort"
+      ],
+      "correctIndex": 1,
+      "explanation": "La mesure debout dépiste l’hypotension orthostatique chez l’âgé et le diabétique."
+    }
+  ]
+}
