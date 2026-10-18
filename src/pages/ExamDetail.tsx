@@ -231,8 +231,15 @@ export default function ExamDetail() {
         { label: exam.title },
       ]}
     >
+      {/* Animated gradient orbs */}
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div className="orb orb-1" />
+        <div className="orb orb-2" />
+        <div className="orb orb-3" />
+      </div>
+
       {/* ---------------------------------------------------------- exam brief */}
-      <section className="card-lift relative overflow-hidden p-6 sm:p-8">
+      <section className="surface-premium relative overflow-hidden rounded-3xl border border-border/60 p-6 sm:p-8">
         <div className="relative flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
