@@ -89,6 +89,7 @@ export default function ModulePage() {
   const updateTerm = useMutation(api.quality.updateTerm);
   const removeTerm = useMutation(api.quality.removeTerm);
   const setExamTerm = useMutation(api.quality.setExamTerm);
+  const renameExamMutation = useMutation(api.quality.renameExam);
 
   const [createOpen, setCreateOpen] = useState<null | "lecture" | "exam">(null);
   const [title, setTitle] = useState("");
@@ -99,6 +100,8 @@ export default function ModulePage() {
     kind: "semester",
   });
   const [renameTermId, setRenameTermId] = useState<string | null>(null);
+  const [renameLectureId, setRenameLectureId] = useState<string | null>(null);
+  const [renameTitle, setRenameTitle] = useState("");
 
 
   const runDuplicateExam = async (exam: Exam) => {
@@ -148,6 +151,16 @@ export default function ModulePage() {
     }
   };
 
+
+  const submitRename = async () => {
+    if (!renameLectureId || !renameTitle.trim()) return;
+    try {
+      await renameExamMutation({ examId: renameLectureId as Id<"exams">, title: renameTitle.trim() });
+      setRenameLectureId(null);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+    }
+  };
 
   const runSetExamTerm = async (examId: string, termId: string | null) => {
     try {
@@ -404,6 +417,11 @@ export default function ModulePage() {
                 <div key={lec._id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border/70 px-4 py-3">
                   <span className="min-w-0 flex-1 font-medium">{lec.title}</span>
                   <div className="flex flex-wrap items-center gap-1.5">
+                    {isAdmin && (
+                      <Button variant="ghost" size="sm" className="h-7 px-2 text-xs" onClick={() => { setRenameLectureId(lec._id); setRenameTitle(lec.title); }}>
+                        {t.rename}
+                      </Button>
+                    )}
                     <Button variant="outline" size="sm" onClick={() => navigate(`/exam/${lec._id}`)}>
                       {t.openExam}
                     </Button>
@@ -457,6 +475,18 @@ export default function ModulePage() {
           <DialogFooter>
             <Button variant='outline' onClick={() => setTermsOpen(false)}>{t.cancel}</Button>
             <Button disabled={!termDraft.title.trim()} onClick={() => void submitTerm()}>{renameTermId ? t.rename : t.create}</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+      <Dialog open={renameLectureId !== null} onOpenChange={(open) => { if (!open) setRenameLectureId(null); }}>
+        <DialogContent className="sm:max-w-sm">
+          <DialogHeader>
+            <DialogTitle>{t.rename}</DialogTitle>
+          </DialogHeader>
+          <Input autoFocus value={renameTitle} onChange={(e) => setRenameTitle(e.target.value)} placeholder={t.itemNamePlaceholder} onKeyDown={(e) => { if (e.key === "Enter") void submitRename(); }} />
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setRenameLectureId(null)}>{t.cancel}</Button>
+            <Button disabled={!renameTitle.trim()} onClick={() => void submitRename()}>{t.rename}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

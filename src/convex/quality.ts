@@ -1024,6 +1024,15 @@ export const renameModule = mutation({
   },
 });
 
+export const renameExam = mutation({
+  args: { examId: v.id("exams"), title: v.string() },
+  handler: async (ctx, { examId, title }) => {
+    const me = await currentUserDoc(ctx);
+    if (!me || me.user.appRole !== "admin" || me.user.adminTier === "viewer") throw new Error("Only the admin can rename exams.");
+    await ctx.db.patch(examId, { title: title.trim() });
+  },
+});
+
 /** Delete a module and every lecture/exam under it (admin only). */
 export const removeModule = mutation({
   args: { moduleId: v.id("modules") },
