@@ -292,7 +292,7 @@ const en = {
   concoursModulesHint:
     "Questions are drawn at random from every published paper in these modules.",
   concoursNoModules: "No published questions in any module yet.",
-  concoursAvailable: "{n} available",
+  concoursAvailable: "{n} questions",
   concoursPerModule: "Questions per lecture",
   concoursSummary: "{lectures} lectures · {questions} questions · {minutes} min",
   concoursPickFirst: "Pick at least one module.",
@@ -1400,7 +1400,7 @@ const fr: Dict = {
   concoursModulesHint:
     "Les questions sont tirées au hasard dans tous les sujets publiés de ces modules.",
   concoursNoModules: "Aucune question publiée dans ces modules pour l'instant.",
-  concoursAvailable: "{n} disponibles",
+  concoursAvailable: "{n} questions",
   concoursPerModule: "Questions par cours",
   concoursSummary: "{lectures} lectures · {questions} questions · {minutes} min",
   concoursPickFirst: "Choisissez au moins un module.",
@@ -2508,7 +2508,7 @@ const ar: Dict = {
   concoursModules: "المواد التي يُسحب منها",
   concoursModulesHint: "تُسحب الأسئلة عشوائيًا من كل المواضيع المنشورة في هذه المواد.",
   concoursNoModules: "لا توجد أسئلة منشورة في أي مادة بعد.",
-  concoursAvailable: "{n} متاحة",
+  concoursAvailable: "{n} سؤال",
   concoursPerModule: "أسئلة لكل محاضرة",
   concoursSummary: "{lectures} محاضرات · {questions} أسئلة · {minutes} دقيقة",
   concoursPickFirst: "اختر مادة واحدة على الأقل.",
