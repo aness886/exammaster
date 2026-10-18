@@ -12,6 +12,13 @@ export default function NotFound() {
   const reduce = useReducedMotion();
   return (
     <div className="flex min-h-screen flex-col">
+      {/* Animated gradient orbs */}
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div className="orb orb-1" />
+        <div className="orb orb-2" />
+        <div className="orb orb-3" />
+      </div>
+
       <header className="flex h-16 items-center border-b-2 border-foreground/20 px-4 sm:px-6">
         <Brand />
       </header>
