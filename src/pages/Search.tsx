@@ -56,14 +56,21 @@ export default function SearchPage() {
       width="max-w-4xl"
       crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: t.searchTitle }]}
     >
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div className="orb orb-1" />
+        <div className="orb orb-2" />
+        <div className="orb orb-3" />
+      </div>
+
       <PageTitle
         icon={<Search className="size-5" />}
         title={t.searchTitle}
         subtitle={t.searchBody}
       />
 
-      <div className="mt-6 grid gap-3 sm:grid-cols-[1fr_auto_auto]">
-        <Input
+      <div className="surface-premium mt-6 rounded-2xl border border-border/60 p-4">
+        <div className="grid gap-3 sm:grid-cols-[1fr_auto_auto]">
+          <Input
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder={t.searchPlaceholder}
@@ -93,6 +100,7 @@ export default function SearchPage() {
             <SelectItem value="hard">{t.diffHard}</SelectItem>
           </SelectContent>
         </Select>
+        </div>
       </div>
 
       <div className="mt-6 space-y-3">
