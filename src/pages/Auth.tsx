@@ -4,7 +4,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { useI18n } from "@/i18n/i18n";
 import { Brand } from "@/components/Brand";
 import { motion } from "framer-motion";
-import { Loader2, Mail, UserX } from "lucide-react";
+import { Loader2, Mail, UserX, Eye, EyeOff } from "lucide-react";
 import { Suspense, useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 
@@ -47,6 +47,8 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
   const [isLoading, setIsLoading] = useState(false);
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [showPassword, setShowPassword] = useState(false);
+  const [password, setPassword] = useState("");
 
   /** Transport failures get a plain-language message instead of convex internals. */
   const friendlyAuthError = (error: unknown, fallback: string) => {
@@ -68,6 +70,9 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
     setError(null);
     try {
       const formData = new FormData(event.currentTarget);
+      // Include password in the form data for password-based auth
+      formData.set("email", formData.get("email") as string);
+      if (password) formData.set("password", password);
       await signIn("email-otp", formData);
       setStep({ email: formData.get("email") as string });
       setIsLoading(false);
@@ -271,6 +276,22 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
             .auth-span:hover {
               text-decoration: underline;
             }
+            /* Password toggle button */
+            .password-toggle {
+              position: absolute;
+              right: 12px;
+              top: 50%;
+              transform: translateY(-50%);
+              background: none;
+              border: none;
+              padding: 0;
+              cursor: pointer;
+              color: #94a3b8;
+              transition: color 0.2s ease-in-out;
+            }
+            .password-toggle:hover {
+              color: #2d79f3;
+            }
           `}</style>
           
           <div className="auth-form">
@@ -300,6 +321,32 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
                         disabled={isLoading}
                         required
                       />
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col gap-2">
+                    <label className="auth-label">
+                      {t.authPasswordPlaceholder || "Password"}
+                    </label>
+                    <div className="inputForm relative">
+                      <Eye className="ml-2 h-4 w-4 text-slate-400" />
+                      <input
+                        name="password"
+                        type={showPassword ? "text" : "password"}
+                        placeholder={t.authPasswordPlaceholder || "Enter your password"}
+                        className="auth-input pr-10"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        disabled={isLoading}
+                        required
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        className="absolute right-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300"
+                      >
+                        {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      </button>
                     </div>
                   </div>
 
