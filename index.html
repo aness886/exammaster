@@ -118,7 +118,11 @@
       justify-content: center;
       gap: 1.25rem;
       font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: #f6f7fd;
+      background:
+        radial-gradient(42rem 42rem at 12% 8%, oklch(0.62 0.22 300 / 0.16), transparent 60%),
+        radial-gradient(38rem 38rem at 88% 18%, oklch(0.82 0.12 205 / 0.10), transparent 60%),
+        radial-gradient(46rem 46rem at 50% 108%, oklch(0.5 0.22 270 / 0.22), transparent 62%),
+        oklch(0.16 0.06 275);
     }
     .boot-mark {
       width: 56px;
@@ -130,7 +134,8 @@
       width: 148px;
       height: 6px;
       border-radius: 999px;
-      background: #e2e7fa;
+      background: oklch(1 0 0 / 0.10);
+      border: 1px solid oklch(1 0 0 / 0.08);
       overflow: hidden;
       position: relative;
     }
@@ -138,8 +143,8 @@
       width: 5%;
       height: 100%;
       border-radius: inherit;
-      background: linear-gradient(90deg, #4F46E5, #7C3AED);
-      transition: width 0.45s ease;
+      background: linear-gradient(90deg, oklch(0.5 0.22 270), oklch(0.62 0.22 300), oklch(0.82 0.12 205));
+      transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .boot p {
       margin: 0;
@@ -147,7 +152,7 @@
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #5b679c;
+      color: oklch(0.75 0.08 280);
     }
     @keyframes boot-pulse {
       0%, 100% { transform: scale(1); opacity: 1; }
@@ -161,10 +166,9 @@
       clip: rect(0 0 0 0);
       white-space: nowrap;
     }
-    @media (prefers-color-scheme: dark) {
-      .boot { background: #0a0e24; }
-      .boot-bar { background: #1a2450; }
-      .boot p { color: #93a0cf; }
+    @media (prefers-reduced-motion: reduce) {
+      .boot-mark { animation: none; }
+      .boot-fill { transition: none; }
     }
   </style>
 
