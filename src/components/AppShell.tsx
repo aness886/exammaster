@@ -158,7 +158,7 @@ export function AppShell({
         key={pathname}
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: EASE }}
+        transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
         className={`relative z-10 mx-auto w-full ${width} px-4 py-8 sm:px-6 sm:py-10 ${className}`}
       >
         {children}
@@ -214,7 +214,7 @@ export function PageTitle({
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="flex items-start gap-3.5">
         {icon && (
-          <span className="mt-0.5 flex size-11 shrink-0 items-center justify-center rounded-xl border border-foreground/10 bg-gradient-to-br from-primary/15 to-violet-500/10 text-primary shadow-[var(--shadow-soft)] icon-bold">
+          <span className="mt-0.5 flex size-11 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10">
             {icon}
           </span>
         )}
@@ -250,7 +250,7 @@ export function StatTile({
   return (
     <div className="card-lift group flex items-center gap-3.5 p-4">
       <span
-        className={`flex size-11 shrink-0 items-center justify-center rounded-xl border border-foreground/10 bg-gradient-to-br from-primary/12 to-violet-500/10 transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3 icon-bold ${tones[tone]}`}
+        className={`flex size-11 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 ${tones[tone]}`}
       >
         {icon}
       </span>
