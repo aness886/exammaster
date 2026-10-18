@@ -261,8 +261,8 @@ export default function ModulePage() {
     >
       {/* Animated gradient orbs */}
       <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
-        <div className="orb orb-1" />
-        <div className="orb orb-2" />
+        
+        
       </div>
 
       <PageTitle
@@ -279,7 +279,7 @@ export default function ModulePage() {
                 variant="outline"
                 size="sm"
                 onClick={() => openCreate("lecture")}
-                className="gap-2 bg-card/80 backdrop-blur-sm"
+                className="gap-2 bg-card/80 -sm"
               >
                 <Plus className="size-4" />
                 {t.newLecture}
@@ -288,7 +288,7 @@ export default function ModulePage() {
                 variant="outline"
                 size="sm"
                 onClick={() => openCreate("exam")}
-                className="gap-2 bg-card/80 backdrop-blur-sm"
+                className="gap-2 bg-card/80 -sm"
               >
                 <Plus className="size-4" />
                 {t.newExam}
@@ -314,7 +314,7 @@ export default function ModulePage() {
                   setTermDraft({ title: "", kind: "semester" });
                   setTermsOpen(true);
                 }}
-                className="gap-2 bg-card/80 backdrop-blur-sm"
+                className="gap-2 bg-card/80 -sm"
               >
                 <Plus className="size-4" />
                 {t.termsAdd}

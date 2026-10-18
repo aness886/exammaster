@@ -232,11 +232,7 @@ export default function Result() {
       ]}
     >
       {/* Animated gradient orbs */}
-      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
-        <div className="orb orb-1" />
-        <div className="orb orb-2" />
-        <div className="orb orb-3" />
-      </div>
+      
 
       {/* --------------------------------------------------------- score hero */}
       <section className="surface-premium relative overflow-hidden rounded-3xl border border-border/60 p-6 sm:p-10">
@@ -264,18 +260,18 @@ export default function Result() {
             </h1>
             <p className="mt-2 truncate text-sm text-muted-foreground">{paperTitle}</p>
             <div className="mt-5 flex flex-wrap justify-center gap-2.5 md:justify-start">
-              <span className="flex items-center gap-1.5 border border-border/70 bg-background/70 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur">
+              <span className="flex items-center gap-1.5 border border-border/70 bg-background/70 px-3 py-1.5 text-xs font-medium text-muted-foreground ">
                 <Target className="size-3.5" />
                 {interpolate(t.passMarkWas, { n: passMark })}
               </span>
-              <span className="flex items-center gap-1.5 border border-border/70 bg-background/70 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur">
+              <span className="flex items-center gap-1.5 border border-border/70 bg-background/70 px-3 py-1.5 text-xs font-medium text-muted-foreground ">
                 <ListChecks className="size-3.5" />
                 {interpolate(t.rawScore, {
                   earned: Math.round(earned * 100) / 100,
                   total: Math.round(total * 100) / 100,
                 })}
               </span>
-              <span className="flex items-center gap-1.5 border border-border/70 bg-background/70 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur">
+              <span className="flex items-center gap-1.5 border border-border/70 bg-background/70 px-3 py-1.5 text-xs font-medium text-muted-foreground ">
                 <Clock3 className="size-3.5" />
                 {interpolate(t.timeUsed, {
                   m: Math.floor(timeTakenSec / 60),
@@ -416,7 +412,7 @@ export default function Result() {
             <TrendingUp className="size-5 text-primary" />
             {t.answerReview}
           </h2>
-          <div className="flex rounded-lg border border-border/70 bg-card/80 p-1 backdrop-blur-sm">
+          <div className="flex rounded-lg border border-border/70 bg-card/80 p-1 -sm">
             {(["all", "wrong"] as const).map((f) => (
               <button
                 key={f}

@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { HeroArt } from "@/components/Illustrations";
+
 import { useAuth } from "@/hooks/use-auth";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -249,8 +249,8 @@ export default function Landing() {
       <div className="relative min-h-screen bg-background text-foreground overflow-x-hidden">
         {/* Static gradient glows — Vercel-style, no animation */}
         <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
-          <div className="glow-blob glow-blob-violet w-[60rem] h-[60rem] -top-32 -right-32 opacity-15" />
-          <div className="glow-blob glow-blob-blue w-[48rem] h-[48rem] -bottom-24 -left-24 opacity-10" />
+          <div className="glow-blob glow-blob-violet w-[60rem] h-[60rem] -top-32 -right-32 opacity-6" />
+          <div className="glow-blob glow-blob-blue w-[48rem] h-[48rem] -bottom-24 -left-24 opacity-4" />
         </div>
         <EntranceObserver />
         <a className="skip-link" href="#main">
@@ -258,7 +258,7 @@ export default function Landing() {
         </a>
 
         <header
-          className="sticky top-0 z-40 border-b border-[rgba(255,255,255,0.08)] bg-[#000000] backdrop-blur-xl transition-[box-shadow] duration-100"
+          className="sticky top-0 z-40 border-b border-[rgba(255,255,255,0.08)] bg-[#000000] -xl transition-[box-shadow] duration-100"
         >
           <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-3 px-6">
             <div className="flex min-w-0 items-center gap-2">
@@ -442,7 +442,7 @@ export default function Landing() {
                     >
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <s.icon className="mt-4 size-6 text-primary transition-transform duration-300 ease-out group-hover:-translate-y-0.5 icon-bold" />
+                    <s.icon className="mt-4 size-6 text-primary transition-colors duration-100 ease-smooth group-hover:text-primary/80 icon-bold" />
                     <h3 className="mt-3 text-lg font-semibold tracking-tight">{s.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
                   </motion.li>

@@ -739,14 +739,10 @@ export default function TakeExam() {
   return (
     <div className="relative min-h-screen bg-background text-foreground overflow-hidden">
       {/* Animated gradient orbs */}
-      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
-        <div className="orb orb-1" />
-        <div className="orb orb-2" />
-        <div className="orb orb-3" />
-      </div>
+      
 
       {/* Exam chrome */}
-      <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-[rgba(255,255,255,0.08)] bg-[#000000]">
         {tutorMode && (
           <div className="flex items-center justify-center gap-2 border-b border-chart-4/25 bg-chart-4/10 px-4 py-1.5 text-center text-xs font-semibold text-chart-4">
             <GraduationCap className="size-3.5" />
@@ -857,8 +853,8 @@ export default function TakeExam() {
                 exit={{ opacity: 0, x: -24 }}
                 transition={{ duration: 0.25, ease: [0.21, 0.47, 0.32, 0.98] }}
               >
-            <Card className="card-soft overflow-hidden py-0 border-2 border-primary/10 bg-card/90 backdrop-blur-sm">
-              <div className="flex items-center justify-between gap-3 border-b border-border/60 bg-gradient-to-r from-primary/10 to-transparent px-5 py-3">
+            <Card className="card-lift overflow-hidden py-0 border border-[rgba(255,255,255,0.08)] bg-card">
+              <div className="flex items-center justify-between gap-3 border-b border-[rgba(255,255,255,0.08)] px-5 py-3">
                 <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                   <Gauge className="size-3.5" />
                   {interpolate(t.questionOf, { i: current + 1, n: questions.length })}
@@ -889,7 +885,7 @@ export default function TakeExam() {
               </div>
               <CardContent className="py-6">
                 <div className="flex items-start gap-3">
-                  <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-violet-600 text-sm font-extrabold text-white shadow-glow">
+                  <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground text-sm font-extrabold">
                     {current + 1}
                   </span>
                   <div className="flex-1">
@@ -928,7 +924,7 @@ export default function TakeExam() {
                               ? "flex w-full cursor-pointer items-center gap-3 rounded-xl border-2 border-destructive bg-destructive/10 px-4 py-3 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                               : isSel
                                 ? "flex w-full cursor-pointer items-center gap-3 rounded-xl is-selected px-4 py-3 shadow-[var(--shadow-lift)] ring-1 ring-primary/30 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                                : "flex w-full cursor-pointer items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 transition-all hover:-translate-y-px hover:border-primary/40 hover:bg-accent/40 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                                : "flex w-full cursor-pointer items-center gap-3 rounded-[var(--radius)] border border-[rgba(255,255,255,0.08)] bg-card px-4 py-3 transition-all hover:border-[rgba(255,255,255,0.15)] hover:bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                         }
                         onClick={(e) => {
                           e.preventDefault();
@@ -943,7 +939,7 @@ export default function TakeExam() {
                           <span
                             className={
                               isSel
-                                ? "flex size-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-violet-600 text-xs font-bold text-white shadow-glow"
+                                ? "flex size-7 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground text-xs font-bold"
                                 : "flex size-7 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-card/80 text-xs font-semibold text-muted-foreground"
                             }
                           >
@@ -1110,8 +1106,8 @@ export default function TakeExam() {
                               }}
                               className={
                                 isSel
-                                  ? "flex w-full cursor-pointer items-center gap-3 rounded-xl is-selected px-4 py-3.5 shadow-[var(--shadow-lift)] ring-2 ring-primary/40 bg-primary/10 backdrop-blur-sm transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                                  : "flex w-full cursor-pointer items-center gap-3 rounded-xl border border-border/60 bg-card/80 backdrop-blur-sm px-4 py-3.5 transition-all hover:border-primary/40 hover:bg-primary/5 hover:shadow-md hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                                  ? "flex w-full cursor-pointer items-center gap-3 rounded-xl is-selected px-4 py-3.5 shadow-[var(--shadow-lift)] ring-2 ring-primary/40 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                                  : "flex w-full cursor-pointer items-center gap-3 rounded-xl border border-border/60 bg-card/80 -sm px-4 py-3.5 transition-all hover:border-primary/40 hover:bg-primary/5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                               }
                               onClick={(e) => {
                                 e.preventDefault();
