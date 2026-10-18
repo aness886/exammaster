@@ -1,0 +1,395 @@
+{
+  "lecture": "Absorption moléculaire dans UV visible et ultraviolet (S2 - Cours 2)",
+  "questions": [
+    {
+      "type": "multi",
+      "prompt": "Concernant la mise en évidence de l'absorption moléculaire, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Pour qu'une absorption ait lieu, l'énergie des photons hν doit être égale à la différence d'énergie d'une transition possible entre deux niveaux de la molécule.",
+        "Lorsqu'un faisceau traverse un milieu totalement transparent, son flux n'est pas modifié.",
+        "Dans un milieu opaque, le flux transmis I est nul à la sortie de la substance.",
+        "C'est sur l'absorption totale que reposent les techniques absorptiométriques.",
+        "Dans un milieu partiellement absorbant, le flux transmis I est inférieur au flux incident I0."
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "L'absorption partielle (I < I0) est le cas sur lequel reposent les techniques absorptiométriques, pas l'absorption totale. Les trois cas possibles sont : transparent (I = I0), opaque (I = 0), partiellement absorbant (I < I0)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la loi de Lambert-Beer, lesquelles des propositions sont exactes ?",
+      "options": [
+        "La densité optique Do est proportionnelle à l'épaisseur de la solution traversée l.",
+        "La densité optique Do est proportionnelle à la concentration C de la solution.",
+        "La relation s'écrit Do = ε·l·c.",
+        "La loi de Beer-Lambert n'est valable que pour des solutions concentrées.",
+        "La diminution du flux sur une épaisseur dl est proportionnelle au flux en ce point, à dl et à la concentration."
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "La loi de Beer-Lambert établit Do = ε·l·c (proportionnalité à l et C). Elle n'est vérifiée que pour des solutions diluées (C < 10⁻² mol/L), pas concentrées."
+    },
+    {
+      "type": "single",
+      "prompt": "Comment définit-on la transmittance T ?",
+      "options": [
+        "T = I0/I",
+        "T = I/I0",
+        "T = log(I0/I)",
+        "T = ε·l·c",
+        "T = ln(I0/I)"
+      ],
+      "correctIndexes": [1],
+      "explanation": "La transmittance T est le rapport du flux transmis I au flux incident I0 : T = I/I0. Pour T = 1 (100 %), le milieu est transparent ; pour T = 0, le milieu est opaque."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la densité optique (absorbance), lesquelles des propositions sont exactes ?",
+      "options": [
+        "Do = log(1/T) = log(I0/I).",
+        "Do est un nombre sans dimension.",
+        "Do est toujours positif.",
+        "Do peut être négatif si le milieu est parfaitement transparent.",
+        "Do = (1/2,3)·ln(I0/I)."
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "La densité optique Do est toujours positive et sans dimension. Pour un milieu parfaitement transparent, Do = 0 (pas négatif)."
+    },
+    {
+      "type": "single",
+      "prompt": "Quelle est l'expression correcte de la loi de Beer-Lambert ?",
+      "options": [
+        "Do = ε·l/c",
+        "Do = ε/(l·c)",
+        "Do = ε·l·c",
+        "Do = l·c/ε",
+        "Do = ε²·l·c"
+      ],
+      "correctIndexes": [2],
+      "explanation": "La loi de Beer-Lambert s'écrit Do = ε·l·c, où ε est le coefficient d'absorption, l l'épaisseur en cm et c la concentration molaire (mol/L)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant le coefficient d'absorption ε, lesquelles des propositions sont exactes ?",
+      "options": [
+        "ε est appelé coefficient d'absorption molaire si la concentration est exprimée en mol/L.",
+        "ε est appelé coefficient d'absorption massique si la concentration est exprimée en g/L.",
+        "ε dépend de la nature du corps absorbant.",
+        "ε dépend de la longueur d'onde et de la température.",
+        "ε est une constante universelle indépendante de toutes les conditions."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "ε dépend de la nature du corps absorbant, de la longueur d'onde λ et de la température. Il n'est pas universel : il est spécifique à chaque substance dans des conditions données."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant l'additivité des densités optiques, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Lorsqu'un faisceau traverse successivement deux solutions, Do totale = Do1 + Do2.",
+        "Do totale = ε1·c1·l + ε2·c2·l.",
+        "L'additivité permet le dosage de corps absorbants les uns en présence des autres.",
+        "Les densités optiques se multiplient lors du passage à travers plusieurs solutions.",
+        "L'additivité est une conséquence de Do = log(I0/I1) + log(I1/I2)."
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "Les densités optiques s'additionnent : Do totale = Do1 + Do2 = ε1·c1·l + ε2·c2·l. Cette propriété est fondamentale pour le dosage sélectif de mélanges."
+    },
+    {
+      "type": "multi",
+      "prompt": "Quelles sont les conditions de validité de la loi de Beer-Lambert ?",
+      "options": [
+        "La lumière doit être monochromatique.",
+        "Les solutions doivent être diluées (C < 10⁻² mol/L en pratique).",
+        "Le milieu ne doit pas être fluorescent.",
+        "Le milieu ne doit pas être une suspension ou trouble.",
+        "La température doit être maintenue à 25 °C exactement."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "La loi exige lumière monochromatique, solutions diluées, et l'absence de fluorescence ou de turbidité. La température influence ε mais n'est pas une condition de validité stricte à 25 °C."
+    },
+    {
+      "type": "single",
+      "prompt": "Pourquoi la loi de Beer-Lambert n'est-elle pas vérifiée pour un faisceau polychromatique ?",
+      "options": [
+        "Parce que l'intensité I0 varie avec le temps.",
+        "Parce que ελ ≠ ελ', le coefficient d'absorption dépend de la longueur d'onde.",
+        "Parce que la concentration devient trop élevée.",
+        "Parce que le solvant absorbe dans le visible.",
+        "Parce que la cuve est trop épaisse."
+      ],
+      "correctIndexes": [1],
+      "explanation": "La loi suppose une lumière monochromatique car ε varie avec λ (ελ ≠ ελ'). Un faisceau polychromatique contient plusieurs λ avec des ε différents, invalidant la relation Do = ε·l·c."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les solutions diluées comme condition de validité, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Le coefficient ε est fonction de l'indice de réfraction n.",
+        "L'indice de réfraction dépend de la concentration.",
+        "ε ne devient constant qu'aux dilutions infinies.",
+        "En pratique, la loi n'est vérifiée que pour C < 10⁻² mol/L.",
+        "La loi de Beer-Lambert est exacte pour toute concentration."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "ε dépend de n, qui dépend de la concentration. Seules les solutions très diluées (C < 10⁻² mol/L) respectent la linéarité Do = f(C)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les milieux troubles et les solutions fluorescentes, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Dans un milieu trouble, une partie de l'énergie est absorbée mais une autre est diffusée.",
+        "La diffusion de la lumière échappe à la mesure, faussant le résultat.",
+        "Il faut toujours filtrer ou centrifuger avant la mesure.",
+        "Les solutions fluorescentes respectent parfaitement la loi de Beer-Lambert.",
+        "La loi de Beer-Lambert n'est pas suivie dans ces milieux."
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "En milieu trouble, la diffusion de la lumière fausse la mesure d'absorbance. Les solutions fluorescentes et les suspensions ne respectent pas la loi de Beer-Lambert."
+    },
+    {
+      "type": "single",
+      "prompt": "Quelle technique permet d'obtenir les meilleures précisions parmi les méthodes de mesure d'absorbance ?",
+      "options": [
+        "La comparaison visuelle (±5 %)",
+        "La photocolorimétrie (±1 à 2 %)",
+        "La spectrophotométrie (±0,1 %)",
+        "La comparaison à l'œil nu",
+        "La dilution successive"
+      ],
+      "correctIndexes": [2],
+      "explanation": "La spectrophotométrie, utilisant un système dispersif (prisme ou réseau), offre une précision de ±0,1 %. La photocolorimétrie donne ±1-2 % et la comparaison visuelle ±5 %."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les méthodes de comparaison visuelle, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Elles ne demandent aucun appareillage particulier.",
+        "Elles consistent à réaliser l'égalité d'intensité de deux faisceaux lumineux.",
+        "La comparaison à une série d'étalons consiste à comparer la teinte de la solution inconnue à celle de solutions de concentrations connues.",
+        "La méthode par dilution utilise une burette pour ajouter une solution titrée jusqu'à égalité des teintes.",
+        "La précision de ces méthodes est de ±0,1 %."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Les méthodes visuelles sont simples mais peu précises (±5 %), pas ±0,1 %. Elles comparent visuellement deux faisceaux : par étalons ou par dilution."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les photocolorimètres, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Ils utilisent des filtres pour sélectionner une bande de spectre visible.",
+        "On distingue des appareils à compensation électrique et à compensation optique.",
+        "Ils peuvent être à un seul faisceau ou à double faisceaux.",
+        "Ils utilisent un système dispersif avec prismes ou réseaux.",
+        "La précision atteinte avec ces appareils peut atteindre ±0,1 %."
+      ],
+      "correctIndexes": [0, 1, 2],
+      "explanation": "Les photocolorimètres utilisent des filtres (pas un système dispersif). Les spectrophotomètres utilisent des prismes ou réseaux pour une bande étroite (±1 nm). La précision de ±0,1 % est plutôt associée aux spectrophotomètres."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les spectrophotomètres, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Ils utilisent un système dispersif (prismes ou réseaux) pour obtenir une bande de λ étroite (±1 nm).",
+        "On distingue des appareils à compensation électrique ou optique.",
+        "Ils peuvent être monofaisceau ou double faisceaux.",
+        "Ils utilisent des filtres colorés pour sélectionner la longueur d'onde.",
+        "Ils permettent des mesures hors du spectre visible (UV, IR)."
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "Les spectrophotomètres utilisent un système dispersif (prisme/réseau), pas des filtres. Ils permettent des mesures dans l'UV et l'invisible, contrairement aux photocolorimètres limités au visible."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant le titrage spectrophotométrique de la réaction A + B → C, quelles sont les formes possibles de la courbe Do = f(Vt) ?",
+      "options": [
+        "1er cas (A absorbe) : Do diminue linéairement de Do max à Vequi, puis reste nulle et constante.",
+        "2ème cas (B absorbe) : Do est nulle avant Vequi, puis augmente linéairement après Vequi.",
+        "3ème cas (C absorbe) : Do augmente linéairement de 0 à Vequi, puis reste constante (Do max).",
+        "Dans les trois cas, Do reste constante tout au long du titrage.",
+        "Selon l'aspect de la courbe, on peut utiliser la méthode des tangentes pour déterminer Vequi."
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "Trois cas de courbes Do = f(Vt) selon l'espèce qui absorbe. La méthode des tangentes ou la méthode directe permet de déterminer le volume équivalent Vequi."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant le premier cas de titrage spectrophotométrique (le composé A absorbe), lesquelles des propositions sont exactes ?",
+      "options": [
+        "À t = 0, [A] est maximale donc Do = ε·l·[A] = Do max.",
+        "Avant l'équivalence, [A] diminue, [C] augmente, [B] = 0, donc Do diminue.",
+        "À l'équivalence, [A] = 0, [C] = max, donc Do = 0.",
+        "Après l'équivalence, [B] augmente mais [A] = 0 et [C] est constante, donc Do reste nulle.",
+        "Après l'équivalence, Do augmente à cause de l'excès de B."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Quand A absorbe, Do décroît jusqu'à Vequi puis reste nulle : l'excès de B (qui n'absorbe pas) et le produit C (qui n'absorbe pas) ne contribuent pas à l'absorbance après Vequi."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant le deuxième cas de titrage spectrophotométrique (le composé B absorbe), lesquelles des propositions sont exactes ?",
+      "options": [
+        "Avant l'équivalence, Do = 0 car [B] = 0.",
+        "À l'équivalence, [B] = 0 donc Do = 0.",
+        "Après l'équivalence, [B] augmente donc Do augmente.",
+        "La courbe présente une branche constante nulle avant Vequi puis une branche montante linéaire.",
+        "Do diminue linéairement avant Vequi."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Quand B absorbe, Do reste nulle tant que B n'est pas en excès (avant Vequi), puis augmente linéairement avec la concentration de B ajoutée après Vequi."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant le troisième cas de titrage spectrophotométrique (le produit C absorbe), lesquelles des propositions sont exactes ?",
+      "options": [
+        "Avant l'équivalence, [C] augmente donc Do augmente linéairement.",
+        "À l'équivalence, [C] est maximale donc Do atteint Do max.",
+        "Après l'équivalence, [C] reste constante donc Do reste constant.",
+        "La courbe présente une branche montante puis un palier.",
+        "Do reste nulle avant l'équivalence."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Quand C absorbe, Do suit la formation du produit : augmentation linéaire jusqu'à Vequi puis palier constant (C ne peut plus augmenter car A est épuisé)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Quels moyens dispose-t-on pour éliminer l'influence des substances gênantes lors d'un dosage spectrophotométrique ?",
+      "options": [
+        "Choisir une longueur d'onde où les substances étrangères ont un ε faible.",
+        "Réaliser des essais à blanc pour soustraire l'absorbance des substances étrangères.",
+        "Agir sur le pH pour rendre les corps gênants transparents.",
+        "Agir sur le potentiel redox ou par formation de complexe.",
+        "Augmenter la concentration de la solution inconnue pour masquer les interférences."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Trois stratégies : choix de λ, essai à blanc (Do1 = DoT − Do2), élimination chimique (pH, redox, complexation). Augmenter la concentration ne supprime pas les interférences."
+    },
+    {
+      "type": "single",
+      "prompt": "Dans un essai à blanc, comment calcule-t-on la densité optique de la substance à doser seule ?",
+      "options": [
+        "Do1 = Do2 − DoT",
+        "Do1 = DoT − Do2",
+        "Do1 = DoT × Do2",
+        "Do1 = DoT / Do2",
+        "Do1 = DoT + Do2"
+      ],
+      "correctIndexes": [1],
+      "explanation": "L'essai à blanc consiste à mesurer DoT (solution complète) et Do2 (substances étrangères seules) puis à soustraire : Do1 = DoT − Do2."
+    },
+    {
+      "type": "single",
+      "prompt": "Quelles sont les précautions manipulatrices essentielles en spectrophotométrie UV-visible ?",
+      "options": [
+        "Utiliser des cuves sales pour augmenter la surface d'absorption.",
+        "Les cuves doivent être parfaitement propres et la solution parfaitement limpide.",
+        "Chauffer la solution à 100 °C avant la mesure.",
+        "Agiter vigoureusement la solution pendant la mesure.",
+        "Diluer la solution jusqu'à ce qu'elle soit opaque."
+      ],
+      "correctIndexes": [1],
+      "explanation": "Les cuves doivent être parfaitement propres et la solution limpide (filtrer au verre fritté si nécessaire). La turbidité provoque de la diffusion qui fausse la mesure."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les remarques importantes sur les facteurs influençant l'absorbance, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Pour de nombreux composés colorés, l'absorbance évolue en fonction du temps.",
+        "Il faut étudier Do = f(t) lors de la mise au point d'un dosage.",
+        "Les étalonnages ne sont valables qu'à une température donnée.",
+        "Les variations d'absorbance avec la température peuvent être considérables.",
+        "L'absorbance est toujours indépendante du temps et de la température."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Le temps et la température influencent significativement l'absorbance. Il faut étudier Do = f(t) et ne valider l'étalonnage qu'à une température donnée."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les méthodes de dosage volumétrique avec détection spectrophotométrique, lesquelles des propositions sont exactes ?",
+      "options": [
+        "On verse progressivement le réactif B dans la solution A tout en mesurant Do.",
+        "La courbe Do = f(Vt) permet de déterminer le volume équivalent Vequi.",
+        "La méthode des tangentes consiste à tracer les tangentes aux deux branches de la courbe.",
+        "La méthode directe consiste à lire Vequi directement sur l'intersection des deux branches.",
+        "Le titrage spectrophotométrique ne permet pas de déterminer Vequi."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Le titrage spectrophotométrique suit Do en fonction du volume titré ajouté. Vequi se détermine par la méthode des tangentes ou par la méthode directe (intersection des branches)."
+    },
+    {
+      "type": "single",
+      "prompt": "Dans le schéma d'un faisceau monochromatique traversant une solution, que signifie le coefficient k dans dI = −k·dl·c·I ?",
+      "options": [
+        "C'est le coefficient de transmission du solvant.",
+        "C'est un coefficient d'absorption qui dépend de la substance, de la température et de la longueur d'onde.",
+        "C'est la constante de Planck.",
+        "C'est le coefficient de réflexion de la cuve.",
+        "C'est la concentration molaire de la solution."
+      ],
+      "correctIndexes": [1],
+      "explanation": "Le coefficient k est un coefficient d'absorption spécifique à la substance, qui dépend aussi de la température et de la longueur d'onde du faisceau incident."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la relation entre la densité optique et la transmittance, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Do = log(1/T).",
+        "Do = log(I0/I).",
+        "Do = (1/2,3)·ln(I0/I).",
+        "Do = −log(T).",
+        "Do = T × 100."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Do = log(1/T) = log(I0/I) = (1/2,3)·ln(I0/I) = −log(T). La relation Do = T × 100 est incorrecte (c'est le pourcentage de transmission, pas la densité optique)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Quel est le rôle du monochromateur (système dispersif) dans un spectrophotomètre ?",
+      "options": [
+        "Séparer la lumière blanche en lumière monochromatique.",
+        "Permettre le choix d'une longueur d'onde spécifique λ.",
+        "Se rapprocher des conditions idéales de validité de la loi de Beer-Lambert.",
+        "Augmenter l'intensité du faisceau incident.",
+        "Mesurer directement la concentration de la solution."
+      ],
+      "correctIndexes": [0, 1, 2],
+      "explanation": "Le monochromateur (prisme ou réseau) sélectionne une bande étroite de λ, permettant de satisfaire la condition de monochromaticité de la loi de Beer-Lambert. Il n'augmente pas l'intensité ni ne mesure la concentration."
+    },
+    {
+      "type": "single",
+      "prompt": "Quelle est l'unité de l'épaisseur l dans la relation Do = ε·l·c ?",
+      "options": [
+        "mm",
+        "cm",
+        "µm",
+        "m",
+        "nm"
+      ],
+      "correctIndexes": [1],
+      "explanation": "L'épaisseur de la solution (largeur de la cuvette) est toujours exprimée en centimètres (cm) dans la relation Do = ε·l·c."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les applications analytiques de la spectrophotométrie UV-visible, lesquelles des propositions sont exactes ?",
+      "options": [
+        "L'analyse qualitative repose sur la détermination de λmax (longueur d'onde d'absorption maximale).",
+        "L'analyse quantitative utilise la relation Do = ε·l·c.",
+        "La courbe d'étalonnage Do = f(C) permet de déterminer une concentration inconnue.",
+        "L'UV-visible peut identifier de manière unique une molécule sans autre technique.",
+        "Le dosage colorimétrique est une application quantitative de l'absorption moléculaire."
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "L'UV-visible est puissante pour le dosage quantitatif mais limitée pour l'identification unique d'une molécule (λmax n'est pas toujours spécifique). D'autres techniques (IR, RMN, SM) complètent l'identification."
+    },
+    {
+      "type": "multi",
+      "prompt": "Quelles sont les différences principales entre photocolorimètres et spectrophotomètres ?",
+      "options": [
+        "Les photocolorimètres utilisent des filtres pour sélectionner une bande de λ.",
+        "Les spectrophotomètres utilisent un système dispersif (prismes ou réseaux) pour une bande étroite (±1 nm).",
+        "Les photocolorimètres sont limités au spectre visible.",
+        "Les spectrophotomètres permettent des mesures dans l'UV et l'invisible.",
+        "Les deux appareils fonctionnent exactement de la même manière."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Les photocolorimètres utilisent des filtres et sont limités au visible, tandis que les spectrophotomètres emploient un système dispersif offrant une meilleure résolution spectrale (±1 nm) et une portée UV-visible-IR."
+    }
+  ]
+}

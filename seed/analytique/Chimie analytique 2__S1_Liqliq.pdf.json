@@ -1,0 +1,498 @@
+{
+  "lecture": "Chromatographie liquide (S1)",
+  "questions": [
+    {
+      "type": "single",
+      "prompt": "Quel est le principe de base de la chromatographie en phase liquide (CPL) ?",
+      "options": [
+        "Séparation des composés selon leur point d'ébullition.",
+        "Séparation des composés entre une phase stationnaire liquide ou solide et une phase mobile liquide.",
+        "Séparation basée sur la masse des ions en solution.",
+        "Séparation par absorption sélective de la lumière UV.",
+        "Séparation par diffraction des rayons X."
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "La CPL sépare les composés selon leur affinité différentielle entre une phase mobile liquide et une phase stationnaire (liquide ou solide)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la chromato liquide à haute performance (HPLC), lesquelles des propositions suivantes sont exactes ?",
+      "options": [
+        "Elle utilise des colonnes remplies de particules fines (3-5 µm) sous haute pression.",
+        "Elle offre une résolution supérieure et une vitesse d'analyse plus élevée que la chromato liquide classique (colonne gravitaire).",
+        "La phase mobile est pompée par une pompe haute pression.",
+        "L'HPLC ne peut pas être utilisée pour des composés thermolabiles.",
+        "Les détecteurs courants incluent UV-Vis, indice de réfraction et spectrométrie de masse."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "L'HPLC fonctionne sous haute pression avec des particules fines, permet l'analyse de composés thermolabiles (contrairement à la CPG), et utilise divers détecteurs selon la nature de l'analyte."
+    },
+    {
+      "type": "single",
+      "prompt": "En chromatographie liquide en phase normale (NPC), quelle est la polarité relative de la phase stationnaire et de la phase mobile ?",
+      "options": [
+        "Phase stationnaire non polaire, phase mobile polaire.",
+        "Phase stationnaire polaire (silice), phase mobile non polaire ou de faible polarité.",
+        "Les deux phases sont non polaires.",
+        "Les deux phases sont polaires.",
+        "La phase stationnaire est liquéfiée sur support inerte sans polarité définie."
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "En phase normale, la phase stationnaire est polaire (silice, alumine) et la phase mobile est non polaire à polaire modérée ; les composés polaires sont retenus plus fortement."
+    },
+    {
+      "type": "single",
+      "prompt": "En chromatographie liquide en phase inverse (RPC), quelle est la configuration typique ?",
+      "options": [
+        "Phase stationnaire polaire (silice), phase mobile aqueuse.",
+        "Phase stationnaire non polaire (C18 greffée), phase mobile polaire (mélange eau/organique).",
+        "Phase stationnaire chargée positivement, phase mobile anionique.",
+        "Phase stationnaire de gel de silice, phase mobile gazeuse.",
+        "Phase stationnaire d'exclusion stérique, phase mobile saline."
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "En phase inverse, la phase stationnaire est non polaire (ex: C18) et la phase mobile est polaire (eau/acétonitrile/méthanol) ; les composés non polaires sont retenus plus longtemps."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant l'élution isocratique en HPLC, lesquelles des propositions sont exactes ?",
+      "options": [
+        "La composition de la phase mobile reste constante tout au long de l'analyse.",
+        "Elle convient aux mélanges dont les composés ont des polarités similaires.",
+        "Elle produit des temps de rétention courts pour tous les composés, même très retenus.",
+        "Les pics peuvent s'étaler (élargissement) pour les composés fortement retenus.",
+        "C'est la méthode la plus simple à mettre en œuvre."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "L'élution isocratique utilise une composition constante de phase mobile ; elle est simple mais peut donner des pics larges pour les composés fortement retenus."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant l'élution en gradient en HPLC, lesquelles des propositions sont exactes ?",
+      "options": [
+        "La composition de la phase mobile varie au cours du temps (généralement augmentation de la polarité en RPC).",
+        "Elle permet de séparer des mélanges complexes de composés de polarités très différentes.",
+        "Elle réduit les temps d'analyse et améliore la forme des pics pour les composés tardifs.",
+        "Elle ne peut pas être utilisée avec un détecteur UV-Vis.",
+        "Elle augmente la pression dans la colonne de manière constante tout au long de l'analyse."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le gradient améliore la séparation des mélanges complexes en augmentant progressivement la force éluante ; il est compatible avec la détection UV."
+    },
+    {
+      "type": "single",
+      "prompt": "Quelle est la formule du facteur de capacité k' (facteur de rétention) en chromatographie ?",
+      "options": [
+        "k' = (tR - tM) / tM, où tR est le temps de rétention et tM le temps mort.",
+        "k' = tR × tM.",
+        "k' = tM / (tR + tM).",
+        "k' = (tR + tM) / tR.",
+        "k' = tR / (tR - tM)."
+      ],
+      "correctIndexes": [
+        0
+      ],
+      "explanation": "Le facteur de capacité k' = (tR - tM)/tM mesure le temps relatif passé par l'analyte dans la phase stationnaire par rapport à la phase mobile."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les détecteurs en HPLC, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Le détecteur UV-Vis est le plus courant ; il nécessite que l'analyte absorbe dans l'UV ou le visible.",
+        "Le détecteur à indice de réfraction (RI) est universel mais moins sensible que l'UV.",
+        "Le détecteur électrochimique est spécifique aux composés oxydables ou réductibles.",
+        "La spectrométrie de masse (MS) couplée à l'HPLC fournit des informations structurales.",
+        "Aucun détecteur HPLC ne peut détecter les composés non chromophores."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "L'UV-Vis est le plus répandu ; le RI est universel mais peu sensible ; l'électrochimie cibler les espèces redox ; la SM donne l'information structurale. Les composés non chromophores sont détectables par RI ou MS."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel est l'effet d'une augmentation de la longueur de la colonne HPLC sur la résolution ?",
+      "options": [
+        "La résolution diminue car la pression augmente trop.",
+        "La résolution augmente proportionnellement à la racine carrée de la longueur (N ∝ L).",
+        "La résolution reste inchangée.",
+        "La résolution diminue car les pics s'élargissent.",
+        "La résolution est indépendante de la longueur de colonne."
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "La résolution R ∝ √N et N ∝ L ; doubler la longueur augmente la résolution d'un facteur √2, au prix d'une pression plus élevée et d'un temps d'analyse plus long."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la théorie des plateaux en chromatographie, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Le nombre de plateaux théoriques N = 16(tR/W)², où W est la largeur de base du pic.",
+        "Un N élevé indique une colonne efficace avec des pics étroits.",
+        "La hauteur équivalente à un plateau théorique (HETP ou H) est donnée par H = L/N.",
+        "Plus H est grand, plus la colonne est efficace.",
+        "N est indépendant de la vitesse linéaire de la phase mobile."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "N = 16(tR/W)² caractérise l'efficacité ; H = L/N ; plus H est petit, meilleure est l'efficacité. N dépend de la vitesse linéaire (courbe de van Deemter)."
+    },
+    {
+      "type": "single",
+      "prompt": "Que représente le temps mort tM en chromatographie liquide ?",
+      "options": [
+        "Le temps de rétention du premier pic du chromatogramme.",
+        "Le temps nécessaire à une substance non retenue (ex: nitrate de sodium) pour traverser la colonne.",
+        "Le temps total d'analyse de l'échantillon.",
+        "Le temps de résolution entre deux pics adjacents.",
+        "Le temps de vida de la colonne."
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "Le temps mort tM est le temps de séjour de la phase mobile dans la colonne ; il correspond au temps de rétention d'un composé non rétenu par la phase stationnaire."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la sélectivité α (factor de séparation) en HPLC, lesquelles des propositions sont exactes ?",
+      "options": [
+        "α = k'₂/k'₁, avec k'₂ > k'₁.",
+        "Une valeur de α proche de 1 indique une mauvaise séparation des deux pics.",
+        "La sélectivité dépend de la nature de la phase stationnaire, de la phase mobile et de la température.",
+        "Augmenter α améliore la résolution indépendamment de N.",
+        "α est toujours supérieur à 2 pour une bonne séparation."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "La sélectivité α = k'₂/k'₁ reflète la différence d'affinité des deux analytes ; α > 1 est requis pour une séparation, et α ≥ 1,5 est généralement visé."
+    },
+    {
+      "type": "single",
+      "prompt": "Quelle est la principale advantage de l'HPLC par rapport à la chromatographie liquide classique (gravitaire) ?",
+      "options": [
+        "L'HPLC ne nécessite pas de phase mobile.",
+        "L'HPLC offre une résolution supérieure, une vitesse d'analyse plus rapide et une meilleure reproductibilité grâce à la haute pression.",
+        "L'HPLC peut analyser des gaz sans préparation.",
+        "L'HPLC ne nécessite aucun détecteur.",
+        "L'HPLC utilise uniquement des colonnes à gel de perlée."
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "La haute pression permet l'utilisation de particules fines, améliorant l'efficacité (N élevé), la résolution et la rapidité d'analyse."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les phases mobiles en HPLC, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Elles doivent être de qualité HPLC (filtrées et dégazées) pour éviter les bulles et la contamination.",
+        "Le méthanol et l'acétonitrile sont les modificateurs organiques les plus courants en RPC.",
+        "L'eau désionisée et dégradée sert souvent de phase aqueuse en RPC.",
+        "Le choix du solvant n'a aucune influence sur la sélectivité de la séparation.",
+        "Les tampons (phosphate, acétate) peuvent être ajoutés pour contrôler le pH et améliorer la séparation des acides/bases faibles."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "La qualité de la phase mobile est critique ; le choix du solvant organique et du pH influence fortement la sélectivité, surtout pour les analytes ionisables."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel est l'effet d'une augmentation de la température de colonne en HPLC ?",
+      "options": [
+        "Elle augmente la viscosité de la phase mobile, ce qui augmente la pression.",
+        "Elle diminue la viscosité, améliore le transfert de masse et réduit les temps de rétention.",
+        "Elle n'a aucun effet sur la séparation.",
+        "Elle dégrade systématiquement la colonne.",
+        "Elle augmente la rétention de tous les composés."
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "Chauffer la colonne diminue la viscosité (pression plus basse), accélère le transfert de masse (pics plus étroits) et réduit les temps de rétention."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la chromatographie d'exclusion stérique (GPC/SEC), lesquelles des propositions sont exactes ?",
+      "options": [
+        "Elle sépare les molécules selon leur taille hydrodynamique (volume hydrodynamique).",
+        "Les grosses molécules sont éluées en premier car elles ne pénètrent pas dans les pores du gel.",
+        "Les petites molécules pénètrent dans tous les pores et sont éluées en dernier.",
+        "Elle est principalement utilisée pour la détermination des masses molaires des polymères.",
+        "Elle fonctionne en phase gazeuse uniquement."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "La GPC/SEC sépare par taille : les grosses molécules exclues des pores éluèrent les premières ; c'est une méthode courante pour les polymères en solution."
+    },
+    {
+      "type": "single",
+      "prompt": "Quelle est la fonction de la pompe dans un système HPLC ?",
+      "options": [
+        "Mélanger les échantillons avec le détecteur.",
+        "Assurer un débit constant et précis de la phase mobile à travers la colonne.",
+        "Détecter les composés séparés.",
+        "Injecter automatiquement l'échantillon sans intervention.",
+        "Chauffer la colonne à température constante."
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "La pompe haute pression assure un débit constant et reproductible de la phase mobile, essentiel pour la reproductibilité des temps de rétention."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant l'injection en HPLC, lesquelles des propositions sont exactes ?",
+      "options": [
+        "La valve d'injection à六巴 (loop) permet des volumes d'injection précis et reproductibles.",
+        "Le volume d'injection doit être adapté à la capacité de la colonne pour éviter le surcharge.",
+        "Une injection trop volumineuse peut élargir les pics et dégrader la résolution.",
+        "L'injection manuelle est interdite en HPLC ; seul l'injecteur automatique est autorisé.",
+        "Le solvant de l'échantillon doit avoir une polarité similaire ou inférieure à celle de la phase mobile pour éviter la précipitation."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "La valve à loop (6 voies) est standard ; le volume d'injection doit être optimisé ; les injecteurs automatiques améliorent la reproductibilité mais les injections manuelles sont possibles."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel paramètre est le plus直接影响 la résolution entre deux pics adjacents en HPLC ?",
+      "options": [
+        "Le volume mort du système.",
+        "Le produit de la sélectivité α, de l'efficacité N et du facteur de capacité k'.",
+        "La pression du système uniquement.",
+        "Le diamètre interne de la colonne uniquement.",
+        "La longueur d'onde du détecteur UV."
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "La résolution Rs = (√N/4)×(α-1/α)×(k'/(1+k')) ; elle dépend de N (efficacité), α (sélectivité) et k' (facteur de capacité)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les applications de l'HPLC, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Dosage quantitatif de principes actifs dans des formes pharmaceutiques.",
+        "Contrôle de pureté et séparation de mélanges complexes en chimie organique.",
+        "Analyse de composés thermolabiles impossibles à analyser par CPG.",
+        "Séparation d'espèces ioniques par chromatographie ionique.",
+        "Analyse directe de gaz sans préparation d'échantillon."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "L'HPLC est omniprésent en analyse pharmaceutique, chimie organique, biochimie et chromatographie ionique ; elle convient aux composés thermolabiles contrairement à la CPG."
+    },
+    {
+      "type": "single",
+      "prompt": "Quelle est la différence principale entre la chromatographie liquide (HPLC) et la chromatographie gazeuse (CPG) ?",
+      "options": [
+        "La HPLC utilise une phase mobile gazeuse.",
+        "La HPLC peut analyser des composés non volatils et thermolabiles, tandis que la CPG nécessite la volatilisation de l'analyte.",
+        "La CPG est toujours plus rapide que la HPLC.",
+        "La HPLC ne nécessite pas de détecteur.",
+        "Il n'y a aucune différence fondamentale entre les deux techniques."
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "La HPLC analyse des composés non volatils et thermolabiles ; la CPG exige que l'analyte soit volatil et stable thermiquement."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la validation d'une méthode HPLC, lesquelles des paramètres sont évalués ?",
+      "options": [
+        "La spécificité/sélectivité (capacité à distinguer l'analyte des interférences).",
+        "La linéarité et la gamme de concentration.",
+        "La justesse (exactitude) et la fidélité (précision).",
+        "Les limites de détection (LOD) et de quantification (LOQ).",
+        "La couleur de la phase mobile."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "La validation suit les directives ICH : spécificité, linéarité, justesse, précision, LOD, LOQ, robustesse ; la couleur n'est pas un critère de validation."
+    },
+    {
+      "type": "single",
+      "prompt": "Que signifie le sigle HPLC ?",
+      "options": [
+        "High Performance Liquid Chromatography.",
+        "High Pressure Liquid Condensation.",
+        "Hydrodynamic Particle Liquid Chromatography.",
+        "High Polar Liquid Collection.",
+        "Hydrophilic Partition Liquid Chromatography."
+      ],
+      "correctIndexes": [
+        0
+      ],
+      "explanation": "HPLC = High Performance (ou Pressure) Liquid Chromatography, une technique de séparation sous haute pression utilisant une phase liquide."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant l'entretien d'une colonne HPLC, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Il faut éviter les variations brutales de pression qui peuvent endommager la colonne.",
+        "Après une analyse, la colonne doit être rincée avec un solvant de stockage approprié (ex: acétonitrile pour RPC).",
+        "Les filtres et les précolonnes protègent la colonne des particules et de la contamination.",
+        "Il est recommandé de stocker la colonne dans la phase mobile utilisée pour éviter tout problème.",
+        "Une colonne HPLC peut durer indéfiniment sans aucune maintenance."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "La colonne nécessite des précautions : filtration des échantillons, rinçage post-analyse, stockage dans un solvant approprié ; sa durée de vie est limitée par l'usage."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la chromatographie d'échange d'ions, lesquelles des propositions sont exactes ?",
+      "options": [
+        "La phase stationnaire porte des groupes fonctionnels ionisés (sulfonate pour cations, ammonium pour anions).",
+        "Les ions multivalents sont généralement plus retenus que les ions monovalents.",
+        "Le pH de la phase mobile influence le degré d'ionisation des analytes.",
+        "Cette technique ne peut pas séparer des acides aminés.",
+        "Les résines échangeuses d'ions sont des polymères insolubles fonctionnalisés."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "La chromatographie d'échange d'ions sépare les espèces ionisées ; les ions multivalents sont plus retenus ; le pH contrôle l'ionisation."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel est l'avantage de la chromatographie d'exclusion stérique (GPC) par rapport à l'HPLC classique ?",
+      "options": [
+        "Elle sépare selon la polarité des composés.",
+        "Elle ne nécessite pas de phase mobile.",
+        "Elle sépare selon la taille hydrodynamique sans interaction chimique avec la stationnaire.",
+        "Elle ne fonctionne qu'avec des gaz.",
+        "Elle est moins rapide que l'HPLC."
+      ],
+      "correctIndexes": [
+        2
+      ],
+      "explanation": "La GPC/SEC sépare uniquement selon la taille des molécules (volume hydrodynamique), sans interaction chimique avec la phase stationnaire poreuse."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la qualité de la phase mobile en HPLC, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Elle doit être filtrée (0,45 µm) pour éviter les particules.",
+        "Le dégazage évite la formation de bulles dans le détecteur et la pompe.",
+        "L'eau utilisée doit être désionisée et distillée (eau Type I).",
+        "Le choix du solvant organique influence la sélectivité.",
+        "La phase mobile peut contenir des microbes sans conséquence."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "La qualité de la phase mobile est cruciale : filtration, dégazage, eau de haute pureté ; les microbes peuvent colmater la colonne."
+    },
+    {
+      "type": "single",
+      "prompt": "Que signifie le terme « ligne de base » (baseline) dans un chromatogramme HPLC ?",
+      "options": [
+        "La ligne horizontale correspondant au signal du détecteur quand aucun composé n'élute.",
+        "Le fond de la colonne.",
+        "La limite de détection.",
+        "La concentration minimale.",
+        "Le temps mort."
+      ],
+      "correctIndexes": [
+        0
+      ],
+      "explanation": "La ligne de base représente le signal du détecteur en l'absence d'analyte ; les pics s'élèvent au-dessus de cette ligne."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la quantification par HPLC, lesquelles des propositions sont exactes ?",
+      "options": [
+        "La surface du pic est proportionnelle à la quantité d'analyte (dans la plage linéaire).",
+        "L'étalonnage externe utilise des solutions de concentrations connues.",
+        "L'étalonnage interne ajoute un standard connu pour corriger les variations d'injection.",
+        "La hauteur du pic ne peut jamais être utilisée pour la quantification.",
+        "Un coefficient de détermination R² > 0,999 indique une bonne linéarité."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "La quantification utilise la surface (ou la hauteur) du pic ; l'étalonnage interne corrige les variations de volume d'injection."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel est le rôle de la précolonne (guard column) en HPLC ?",
+      "options": [
+        "Elle amplifie le signal du détecteur.",
+        "Elle protège la colonne analytique des particules et contaminants.",
+        "Elle augmente la pression du système.",
+        "Elle mélange la phase mobile et l'échantillon.",
+        "Elle refroidit la colonne."
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "La précolonne (guard column) contient le même matériau que la colonne analytique et piège les particules et contaminants pour protéger la colonne principale."
+    }
+  ]
+}

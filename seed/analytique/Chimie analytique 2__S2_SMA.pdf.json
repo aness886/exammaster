@@ -1,0 +1,395 @@
+{
+  "lecture": "Spectrométrie de masse (S2)",
+  "questions": [
+    {
+      "type": "multi",
+      "prompt": "Concernant la spectrométrie de masse (SM), lesquelles des propositions suivantes sont exactes ?",
+      "options": [
+        "La SM est une technique analytique qui mesure le rapport masse/charge (m/z) des ions.",
+        "Elle offre une sensibilité environ 1000 fois supérieure aux méthodes optiques classiques.",
+        "Les spectres de masse sont généralement simples et faciles à interpréter.",
+        "La SM ne peut pas distinguer les isotopes d'un même élément.",
+        "Elle est utilisée en chimie organique, inorganique, biochimie, clinique et environnementale."
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "La SM mesure le rapport m/z des ions ; sa sensibilité est très élevée (environ 1000x meilleure que les méthodes optiques) ; les spectres sont simples ; elle distingue les isotopes et s'applique à de nombreux domaines analytiques."
+    },
+    {
+      "type": "single",
+      "prompt": "Que représente le pic de l'ion moléculaire M+• dans un spectre de masse ?",
+      "options": [
+        "Le fragment le plus abondant du composé.",
+        "L'ion radical formé par perte d'un électron, donnant la masse moléculaire.",
+        "L'ion protoné [M+H]+ seul.",
+        "Le produit de fragmentation principal.",
+        "L'ion correspondant au solvant."
+      ],
+      "correctIndexes": [1],
+      "explanation": "L'ion moléculaire M+• est le radical cation formé par perte d'un électron ; son rapport m/z correspond à la masse moléculaire du composé."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la détermination de la formule brute par SM, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Les appareils à faible résolution peuvent discriminer des ions dont la masse diffère d'une unité.",
+        "La formule brute est déterminée à partir des rapports des hauteurs relatives des pics isotopiques (M+1)+ et (M+2)+.",
+        "L'expérience montre que M=120,070±0,005 permet d'exclure C5H4N4O (120,044) et C8H8O (120,058) au profit de C7H8N2 (120,069).",
+        "Seuls les composés contenant du carbone peuvent être analysés par cette méthode.",
+        "La haute résolution est indispensable pour distinguer des composés de masses nominales identiques."
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "Les rapports isotopiques (M+1)+/M+ et (M+2)+/M+ permettent de déterminer la formule brute ; la haute résolution (R↑) donne la masse exacte, suffisante pour distinguer des isobares."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant le dinitrobenzène C6H4N2O4 (M=168) et le dodécane C12H24 (M=168), lesquelles des propositions sont exactes ?",
+      "options": [
+        "Le dinitrobenzène contient 6 atomes de carbone, contribuant pour 6×1,08=6,48 % au pic (M+1)+.",
+        "Le dodécane contient 12 atomes de carbone, contribuant pour 12×1,08=12,96 % au pic (M+1)+.",
+        "Seuls les isotopes du carbone contribuent au pic (M+1)+.",
+        "Le rapport (M+1)+/M+ du dinitrobenzène est d'environ 7,44 %.",
+        "Le rapport (M+1)+/M+ du dodécane est d'environ 13,32 %, ce qui permet de les distinguer."
+      ],
+      "correctIndexes": [0, 1, 3, 4],
+      "explanation": "Le dinitrobenzène (6C) a un rapport (M+1)+/M+ ≈ 7,44 % ; le dodécane (12C) a ≈ 13,32 %. Le 13C est la principale contribution, mais le 2H, 15N et 17O contribuent aussi (négligeable). Ces rapports différencient deux composés de même masse moléculaire."
+    },
+    {
+      "type": "single",
+      "prompt": "Pour le dodécane C12H24, quel est le rapport (M+1)+/M+ théorique approximatif ?",
+      "options": [
+        "6,48 %",
+        "7,44 %",
+        "12,96 %",
+        "13,32 %",
+        "0,36 %"
+      ],
+      "correctIndexes": [3],
+      "explanation": "C12H24 : C → 12×1,08=12,96 % ; H → 24×0,015=0,36 % ; total ≈ 13,32 %."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant l'identification par comparaison avec une spectrolthèque, lesquelles des propositions sont exactes ?",
+      "options": [
+        "L'identification se fait par comparaison du spectre expérimental avec des spectres de produits de référence.",
+        "La recherche dans la spectrolthèque se fait en trois stades : réduction des données, pré-recherche et recherche principale.",
+        "Le spectre de fragmentation du composé est ramené à 16 pics maximum pour la réduction.",
+        "Les spectres de la bibliothèque sont réduits à 16 pics maximum.",
+        "La pré-recherche sélectionne les spectres ayant des pics aux mêmes positions que le spectre du composé, puis la recherche principale classe par similarité décroissante (intensité, masse, etc.)."
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "L'identification passe par comparaison spectrolthèque : réduction du spectre à 16 pics et de la bibliothèque à 8 pics, pré-recherche par positions de pics, puis recherche fine par similarité."
+    },
+    {
+      "type": "single",
+      "prompt": "Quelle est la formule calculant le nombre approximatif d'atomes de carbone à partir du rapport isotopique (M+1)+/M+ ?",
+      "options": [
+        "nC ≈ [(M+1)+/M+]% × 1,08",
+        "nC ≈ [(M+1)+/M+]% / 1,08",
+        "nC ≈ [(M+2)+/M+]% / 1,08",
+        "nC = [(M+1)+/M+]% − 1,08",
+        "nC n'a aucun lien avec le rapport isotopique."
+      ],
+      "correctIndexes": [1],
+      "explanation": "Chaque atome de carbone contribue à ~1,08 % au pic (M+1)+ ; ainsi, nC ≈ [(M+1)+/M+]% / 1,08 %."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les isotopes des autres éléments contribuant au pic (M+1)+, lesquelles des propositions sont exactes ?",
+      "options": [
+        "L'isotope 2H (deutérium) contribue avec une abondance naturelle d'environ 0,015 %.",
+        "L'isotope 15N contribue avec une abondance naturelle d'environ 0,37 %.",
+        "L'isotope 17O contribue avec une abondance naturelle d'environ 0,04 %.",
+        "Ces contributions sont négligeables devant celle du 13C, mais elles sont prises en compte pour un calcul précis.",
+        "Seul le 13C contribue au pic (M+1)+."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Le 2H, le 15N et le 17O contribuent chacun avec une faible abondance naturelle au pic (M+1)+ ; leur contribution totale reste faible comparée à celle du 13C mais doit être considérée pour un calcul précis."
+    },
+    {
+      "type": "single",
+      "prompt": "Pour le dinitrobenzène C6H4N2O4 (M=168), quel est le rapport (M+1)+/M+ calculé ?",
+      "options": [
+        "6,48 %",
+        "7,44 %",
+        "13,32 %",
+        "0,76 %",
+        "1,08 %"
+      ],
+      "correctIndexes": [1],
+      "explanation": "C6 → 6×1,08=6,48 % ; H4 → 4×0,015=0,060 % ; N2 → 2×0,37=0,74 % ; O4 → 4×0,04=0,16 % ; total ≈ 7,44 %."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la polyvalence de la spectrométrie de masse, lesquelles des propositions sont exactes ?",
+      "options": [
+        "La SM est utilisée en chimie organique pour l'identification de composés et la détermination de masse moléculaire.",
+        "La SM est utilisée en chimie inorganique pour l'analyse élémentaire et isotopique.",
+        "La SM est utilisée en biochimie pour la protéomique et le séquençage de peptides.",
+        "La SM ne peut pas être utilisée en analyse clinique.",
+        "La SM est utilisée en analyse environnementale pour détecter des polluants et pesticides."
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "La SM est polyvalente : chimie org/inorg/biochim, analyse clinique (médicaments, métabolites) et environnementale (polluants, pesticides)."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel est le rapport (M+1)+/M+ pour C12H24 si on néglige la contribution de 2H ?",
+      "options": [
+        "6,48 %",
+        "12,96 %",
+        "13,32 %",
+        "0,36 %",
+        "24,00 %"
+      ],
+      "correctIndexes": [1],
+      "explanation": "En négligeant H2 : C12 → 12×1,08 = 12,96 %. Avec H2 inclus : 12,96+0,36=13,32 %."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la distinction entre C6H4N2O4 et C12H24 (tous deux M=168), lesquelles des propositions sont exactes ?",
+      "options": [
+        "Leur masse moléculaire nominale est identique (168 u).",
+        "Leur rapport (M+1)+/M+ est différent (7,44 % vs 13,32 %).",
+        "La SM haute résolution seule ne permet pas de les distinguer.",
+        "Les rapports isotopiques permettent de les différencier sans ambiguïté.",
+        "Ces deux composés ont des formules brutes différentes mais la même masse molaire."
+      ],
+      "correctIndexes": [0, 1, 3, 4],
+      "explanation": "C6H4N2O4 et C12H24 sont isobares (même M nominal 168) mais leurs rapports isotopiques (M+1)+/M+ diffèrent notablement (7,44 % vs 13,32 %), permettant leur distinction."
+    },
+    {
+      "type": "single",
+      "prompt": "Pourquoi les appareils à faible résolution suffisent-ils parfois pour distinguer des ions de masses différant d'une unité ?",
+      "options": [
+        "Parce que les ions de même masse sont toujours confondus.",
+        "Parce que le rapport isotopique (M+1)+/M+ crée un décalage mesurable même sans haute résolution.",
+        "Parce que la résolution n'a aucune importance en SM.",
+        "Parce que les isotopes n'existent pas.",
+        "Parce que le détecteur ne voit que les ions M+."
+      ],
+      "correctIndexes": [1],
+      "explanation": "Même avec une faible résolution, le pic (M+1)+ est séparé du pic M+ par une unité de masse ; le rapport des hauteurs de ces pics permet d'estimer le nombre d'atomes de carbone et de distinguer des isobares."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les étapes de la recherche dans une spectrolthèque, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Réduction des données : le spectre expérimental est réduit à 16 pics, la bibliothèque à 8 pics.",
+        "Pré-recherche : sélection des spectres de la bibliothèque ayant des pics aux mêmes positions que le spectre réduit.",
+        "Recherche principale : classement des candidats par similarité décroissante (intensité, masse, etc.).",
+        "Chaque pic du spectre original est conservé intégralement sans réduction.",
+        "La comparaison finale utilise des critères de similarité incluant l'intensité relative et les masses des pics."
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "La recherche en trois stades (réduction, pré-recherche, recherche principale) optimise la vitesse et la pertinence de l'identification par spectrolthèque."
+    },
+    {
+      "type": "single",
+      "prompt": "Quelle est la contribution approximative du 13C au pic (M+1)+ pour un composé contenant 10 atomes de carbone ?",
+      "options": [
+        "1,08 %",
+        "10,80 %",
+        "100 %",
+        "0,108 %",
+        "1,08 × 10 = 10,80 % des ions M+ portent un 13C"
+      ],
+      "correctIndexes": [4],
+      "explanation": "Chaque atome de carbone a 1,08 % de chance d'être du 13C ; pour 10 carbones, la contribution est 10×1,08=10,80 % du pic M+."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant l'identification des substances pures par SM haute résolution, lesquelles des propositions sont exactes ?",
+      "options": [
+        "La mesure de la masse moléculaire exacte (à ±0,005 u près) permet d'éliminer des formules candidates de masses nominales identiques.",
+        "M=120,070±0,005 exclut C5H4N4O (M=120,044) et C8H8O (M=120,058) au profit de C7H8N2 (M=120,069).",
+        "La SM haute résolution ne distingue pas les isomères de structure.",
+        "La différence de masse entre C7H8N2 (120,069) et C9H12 (120,096) est de 0,027 u, facilement mesurable.",
+        "La précision de la masse mesurée est suffisante pour attribuer une formule brute unique."
+      ],
+      "correctIndexes": [0, 1, 3, 4],
+      "explanation": "La SM haute résolution donne la masse exacte à ±0,005 u, permettant d'exclure des formules candidates et d'attribuer une formule brute unique ; elle ne distingue pas les isomères de structure."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel est le principal avantage de la spectrométrie de masse par rapport aux méthodes optiques classiques ?",
+      "options": [
+        "Un coût d'achat inférieur.",
+        "Une sensibilité environ 1000 fois supérieure.",
+        "Une simplicité de manipulation supérieure.",
+        "Aucune préparation d'échantillon requise.",
+        "Un fonctionnement à pression atmosphérique."
+      ],
+      "correctIndexes": [1],
+      "explanation": "La SM offre une sensibilité environ 1000 fois supérieure aux méthodes optiques, permettant la détection de quantités infinitésimales d'analyte."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant l'ion moléculaire M+• et les ions fragments, lesquelles des propositions sont exactes ?",
+      "options": [
+        "L'ion moléculaire M+• est formé par perte d'un électron sans fragmentation.",
+        "Les ions fragments résultent de la rupture de liaisons au sein de l'ion moléculaire.",
+        "Le pic de base est le pic le plus intense du spectre, fixé à 100 %.",
+        "L'ion moléculaire est toujours le pic le plus intense du spectre.",
+        "L'intensité relative d'un pic fragment reflète la stabilité du fragment formé."
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "M+• est le radical cation parent ; les fragments proviennent de sa rupture ; le pic de base est le plus intense (100 %) mais n'est pas nécessairement M+•."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel est le rôle du vide dans un spectromètre de masse ?",
+      "options": [
+        "Il augmente la pression pour mieux détecter les ions.",
+        "Il évite les collisions des ions avec les molécules de gaz résiduelles, garantissant un trajet libre.",
+        "Il refroidit la source d'ionisation.",
+        "Il sert de phase mobile.",
+        "Il n'a aucune importance."
+      ],
+      "correctIndexes": [1],
+      "explanation": "Un vide excellent est indispensable pour éviter les collisions des ions avec les molécules de gaz résiduelles, ce qui dégraderait la résolution et la sensibilité."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les ions (M+2)+ et la présence de chlore ou brome, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Le chlore possède deux isotopes 35Cl et 37Cl en proportion environ 3:1.",
+        "Un composé mono-chloré montre un pic (M+2)+ d'environ 1/3 de l'intensité du pic M+.",
+        "Le brome possède deux isotopes 79Br et 81Br en proportion presque égale (1:1).",
+        "Un composé mono-bromé montre un pic (M+2)+ d'intensité voisine de celle du pic M+.",
+        "Le pic (M+2)+ n'a aucune signification chimique."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Le chlore (35Cl/37Cl ≈ 3:1) et le brome (79Br/81Br ≈ 1:1) donnent des motifs isotopiques caractéristiques ; le rapport M+2+/M+ permet d'identifier la présence de ces halogènes."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel rapport (M+2)+/M+ observe-t-on pour un composé contenant un atome de brome ?",
+      "options": [
+        "Environ 1/3 de l'intensité de M+.",
+        "Environ égal à l'intensité de M+ (rapport ≈ 1:1).",
+        "Négligeable, inférieur à 1 %.",
+        "Égal à 3 fois l'intensité de M+.",
+        "Le brome n'a pas d'isotopes."
+      ],
+      "correctIndexes": [1],
+      "explanation": "Le brome a deux isotopes 79Br et 81Br en proportions quasi égales (~1:1) ; un composé mono-bromé montre un pic (M+2)+ d'intensité voisine du pic M+."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les techniques d'ionisation en SM, lesquelles des propositions sont exactes ?",
+      "options": [
+        "L'ionisation électronique (EI, 70 eV) produit beaucoup de fragmentation et donne l'ion moléculaire M+•.",
+        "L'electrospray ionization (ESI) est une ionisation douce produisant des ions [M+H]+ ou [M-H]-.",
+        "La désorption/laser assistée par matrice (MALDI) est adaptée aux macromolécules (protéines, polymères).",
+        "L'ESI est incompatible avec la chromatographie liquide (LC-MS).",
+        "L'ionisation douce permet d'observer l'ion moléculaire sans fragmentation importante."
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "L'EI (70 eV) fragmente fortement ; l'ESI et le MALDI sont des ionisations douces produisant peu de fragmentation, idéales pour les macromolécules et le couplage LC-MS."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel est l'intérêt du couplage LC-MS (chromatographie liquide - spectrométrie de masse) ?",
+      "options": [
+        "Séparer les gaz volatils uniquement.",
+        "Séparer les composés par HPLC puis les identifier par leur masse et leur fragmentation.",
+        "Remplacer complètement la CCM.",
+        "Mesurer la viscosité des solutions.",
+        "Chaufeer l'échantillon avant injection."
+      ],
+      "correctIndexes": [1],
+      "explanation": "Le couplage LC-MS combine la séparation par HPLC (idéale pour les composés polaires et thermolabiles) avec l'identification par SM (masse, fragments, spectrolthèque)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les limites et précautions de la spectrométrie de masse, lesquelles des propositions sont exactes ?",
+      "options": [
+        "La SM nécessite un appareillage coûteux et un vide poussé.",
+        "Certains composés (ex: alcools primaires en EI) ne donnent pas d'ion moléculaire visible.",
+        "La spectrolthèque contient des millions de spectres de référence.",
+        "La SM ne peut pas être couplée à aucune technique de séparation.",
+        "L'interprétation des spectres nécessite une expérience et des connaissances en fragmentation."
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "La SM est coûteuse, certains composés ne donnent pas de pic moléculaire en EI, et l'interprétation des fragments demande de l'expérience ; les couplages LC-MS et GC-MS sont courants."
+    },
+    {
+      "type": "single",
+      "prompt": "Que permet de faire la haute résolution (R↑) d'un spectromètre de masse ?",
+      "options": [
+        "Augmenter la fragmentation des ions.",
+        "Distinguer des masses différant de quelques millimass unit (mDa), rendant la formule unique.",
+        "Réduire le temps d'analyse.",
+        "Supprimer la nécessité d'une calibration.",
+        "Mesurer la température de l'échantillon."
+      ],
+      "correctIndexes": [1],
+      "explanation": "Une haute résolution (R↑) permet de mesurer la masse avec une précision de l'ordre du mDa, suffisante pour assigner une formule moléculaire unique parmi plusieurs candidates de même masse nominale."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant l'interprétation d'un spectre de masse, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Le pic de base (base peak) est le pic le plus intense, fixé arbitrairement à 100 %.",
+        "Les fragments résultent de la rupture de liaisons au sein de l'ion moléculaire.",
+        "L'intensité relative d'un pic reflète la stabilité du fragment formé.",
+        "Le pic moléculaire est toujours le pic le plus intense du spectre.",
+        "La présence du pic (M+1)+ permet d'estimer le nombre d'atomes de carbone."
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "Le pic de base est le plus intense (100 %) ; les fragments donnent des informations structurales ; le pic moléculaire n'est pas toujours le plus intense (surtout en EI)."
+    },
+    {
+      "type": "single",
+      "prompt": "Quelle est la contribution approximative du 13C au pic (M+1)+ pour chaque atome de carbone ?",
+      "options": [
+        "0,015 %",
+        "0,37 %",
+        "1,08 %",
+        "10,80 %",
+        "100 %"
+      ],
+      "correctIndexes": [2],
+      "explanation": "L'abondance naturelle du 13C est d'environ 1,08 % par rapport au 12C ; chaque atome de carbone contribue donc à ~1,08 % du pic (M+1)+."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les systèmes d'introduction d'échantillon en SM, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Le système à réservoir convient aux gaz et aux liquides volatils (T ébullition < 500 °C).",
+        "La sonde d'introduction directe permet d'analyser des substances non volatiles.",
+        "Le couplage GC-MS est adapté aux mélanges de composés volatils.",
+        "Le couplage LC-MS est adapté aux composés polaires et thermolabiles.",
+        "Tous les échantillons doivent obligatoirement être gazeux avant introduction."
+      ],
+      "correctIndexes": [0, 1, 2, 3],
+      "explanation": "Trois systèmes d'introduction existent : réservoir (gaz/liquides volatils), sonde directe (non volatiles) et couplage chromatographique (GC-MS pour volatils, LC-MS pour polaires/thermolabiles)."
+    },
+    {
+      "type": "single",
+      "prompt": "Dans un spectre de masse, que signifie le pic de base (base peak) ?",
+      "options": [
+        "Le pic correspondant à l'ion moléculaire.",
+        "Le pic de plus faible intensité, fixé à 1 %.",
+        "Le pic le plus intense du spectre, fixé arbitrairement à 100 %.",
+        "Le pic correspondant au solvant utilisé.",
+        "Le pic du premier fragment formé."
+      ],
+      "correctIndexes": [2],
+      "explanation": "Le pic de base est le pic le plus intense du spectre ; son intensité relative est fixée arbitrairement à 100 % et tous les autres pics sont rapportés par rapport à lui."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant l'ionisation CI (chemical ionization), lesquelles des propositions sont exactes ?",
+      "options": [
+        "La CI est une technique d'ionisation douce.",
+        "Un gaz réactif (CH4, NH3) est utilisé pour produire des ions réactifs.",
+        "L'ion moléculaire est généralement observé sous forme de [M+H]+.",
+        "La CI produit la même fragmentation intense que l'EI à 70 eV.",
+        "La CI est particulièrement utile pour déterminer la masse moléculaire."
+      ],
+      "correctIndexes": [0, 1, 2, 4],
+      "explanation": "La CI est une ionisation douce : un gaz réactif (CH4, NH3) transfère une charge à l'analyte, donnant principalement [M+H]+ avec peu de fragmentation, ce qui facilite la détermination de la masse moléculaire."
+    }
+  ]
+}

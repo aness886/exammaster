@@ -1,0 +1,497 @@
+{
+  "lecture": "RMN du proton (S2 - Cours 1)",
+  "questions": [
+    {
+      "type": "multi",
+      "prompt": "Concernant le principe de la RMN du proton, lesquelles des propositions suivantes sont exactes ?",
+      "options": [
+        "La RMN exploite les propriétés magnétiques des noyaux possédant un spin nucléaire non nul.",
+        "Un champ magnétique extérieur B0 aligne les spins nucléaires selon deux états d'énergie distincts.",
+        "L'absorption d'un photon radiofréquence provoque une transition entre les niveaux d'énergie.",
+        "Tous les noyaux atomiques produisent un signal en RMN du proton.",
+        "La fréquence de Larmor est proportionnelle à l'intensité du champ magnétique appliqué."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "Seuls les noyaux avec un nombre de masse ou numéro atomique impair ont un spin non nul. La fréquence de Larmor ν = γB₀/2π dépend du noyau et du champ."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel noyau est le plus couramment étudié en RMN du proton ?",
+      "options": [
+        "Le deutérium ²H",
+        "Le carbone ¹³C",
+        "Le proton ¹H",
+        "L'azote ¹⁴N",
+        "Le phosphore ³¹P"
+      ],
+      "correctIndexes": [
+        2
+      ],
+      "explanation": "Le proton ¹H est l'isolement le plus abondant et le plus sensible en RMN, avec un rapport gyromagnétique élevé."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant le déplacement chimique δ, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Il s'exprime en ppm (parties par million) par rapport à un standard de référence.",
+        "Le TMS (tétraméthylsilane) est généralement pris comme référence à δ = 0 ppm.",
+        "Un proton plus déblindé apparaît à un déplacement chimique plus faible.",
+        "L'environnement électronique local influence la valeur du déplacement chimique.",
+        "Le déplacement chimique dépend de la concentration de l'échantillon."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Un proton déblindé (moins d'électrons autour) ressent un champ effectif plus fort et résonne à δ plus élevé (downfield). δ est indépendant de la fréquence et de la concentration."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel est l'ordre typique des déplacements chimiques des protons alkyles, aromatiques et aldéhydiques ?",
+      "options": [
+        "Aldéhydique < Aromatique < Alkyle",
+        "Alkyle < Aromatique < Aldéhydique",
+        "Aromatique < Alkyle < Aldéhydique",
+        "Alkyle < Aldéhydique < Aromatique",
+        "Tous dans la même région 0-2 ppm"
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "Les protons alkyles (0.5-2 ppm) sont plus blindés que les aromatiques (6.5-8 ppm) et les aldéhydiques (9-10 ppm), fortement déblindés par l'anisotropie du groupement C=O."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant le couplage spin-spin (multiplicité des signaux), lesquelles des affirmations sont exactes ?",
+      "options": [
+        "Le couplage se produit entre protons voisins portés par des carbones adjacents.",
+        "Les protons équivalents ne présentent pas de couplage observable entre eux.",
+        "La règle n+1 prévoit que n protons voisins équivalents divisent un signal en n+1 pics.",
+        "Le couplage dépend de la distance spatiale et non de la liaison chimique.",
+        "La constante de couplage J s'exprime en Hz et est indépendante du champ magnétique."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "Le couplage scalaire est transmis par les liaisons chimiques (couplage à travers 2-4 liaisons). Les protons équivalents ont le même δ et ne se couplent pas entre eux de façon observable."
+    },
+    {
+      "type": "single",
+      "prompt": "Combien de pics observe-t-on pour un groupe CH3 voisin d'un groupe CH2 dans un spectre RMN ¹H ?",
+      "options": [
+        "Un singulet",
+        "Un doublet",
+        "Un triplet",
+        "Un quadruplet",
+        "Un sextuplet"
+      ],
+      "correctIndexes": [
+        2
+      ],
+      "explanation": "Le groupe CH3 a 2 protons voisins sur le CH2 adjacent ; selon la règle n+1, on observe 2+1 = 3 pics (triplet)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant l'intégration des signaux RMN, lesquelles des propositions sont exactes ?",
+      "options": [
+        "L'aire sous chaque pic est proportionnelle au nombre de protons équivalents responsables du signal.",
+        "L'intégration permet de déterminer le rapport relatif des différents types de protons.",
+        "L'intégration est affectée par le temps de relaxation T1 des protons.",
+        "Un singulet intègre toujours pour 1 proton, quel que soit le molecule.",
+        "L'intégration ne peut pas distinguer les protons équivalents des protons non équivalents."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "L'intégration donne le rapport des nombres de protons. Un temps de relaxation T1 trop court par rapport au délai d'acquisition peut fausser l'intégration (saturation)."
+    },
+    {
+      "type": "single",
+      "prompt": "Dans le spectre RMN de l'ethanol CH3CH2OH, combien de signaux distincts observe-t-on pour les protons ?",
+      "options": [
+        "1 signal",
+        "2 signaux",
+        "3 signaux",
+        "4 signaux",
+        "5 signaux"
+      ],
+      "correctIndexes": [
+        3
+      ],
+      "explanation": "L'éthanol présente 3 types de protons : CH3 (triplet), CH2 (quadruplet) et OH (singulet), soit 3 signaux distincts. Cependant selon les conditions, le proton OH peut échanger et apparaître comme un singulet large séparé."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant l'échange protonique et son effet sur le spectre RMN, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Les protons liés à l'oxygène (OH) ou à l'azote (NH) peuvent échanger avec le solvant D2O.",
+        "L'ajout de D2O fait disparaître les signaux des protons échangeables.",
+        "L'échange protonique rapide conduit à l'élargissement ou la disparition du pic correspondant.",
+        "Les protons échangeables montrent toujours un couplage visible avec les protons voisins.",
+        "L'échange protonique dépend de la température et du pH de la solution."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "Les protons OH et NH échangent avec le deutérium du solvant D2O, faisant disparaître leur signal. Un échange rapide moyen les couplages avec les protons voisins."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel solvant de préférence utilise-t-on en RMN du proton pour éviter un signal intense du solvant ?",
+      "options": [
+        "L'eau H2O liquide",
+        "Le chloroforme CDCl3 deutéré",
+        "Le méthanol CH3OH",
+        "L'éthanol C2H5OH",
+        "L'acétone pure"
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "Le chloroforme deutéré CDCl3 est le solvant le plus courant en RMN ¹H car il ne contient pas de protons ¹H (le H est remplacé par Du deutérium ²H invisible en RMN ¹H)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant l'anisotropie magnétique et son influence sur les déplacements chimiques, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Les électrons π des doubles liaisons C=C et des cycles aromatiques créent un champ induit anisotrope.",
+        "L'anisotropie du cycle benzénique déshabille les protons aromatiques vers 7-8 ppm.",
+        "L'anisotropie du groupement C=O explique le déplacement très déblindé des protons aldéhydiques (9-10 ppm).",
+        "L'anisotropie magnétique n'affecte que les noyaux d'hydrogène en phase solide.",
+        "Les protons situés au-dessus du plan d'un cycle aromatique peuvent être blanchis (upfield)."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "L'anisotropie magnétique des systèmes π crée des régions de blindage et déblindage directionnelles, influençant fortement les δ observés."
+    },
+    {
+      "type": "single",
+      "prompt": "Quelle est la multiplicité attendue pour le signal des protons CH2 du groupement -OCH2CH3 dans l'éther éthylique ?",
+      "options": [
+        "Singulet",
+        "Doublet",
+        "Triplet",
+        "Quadruplet",
+        "Sextuplet"
+      ],
+      "correctIndexes": [
+        3
+      ],
+      "explanation": "Le CH2 est voisin du CH3 (3 protons) ; selon n+1, on observe 3+1 = 4 pics (quadruplet)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la résolution et la largeur des raies en RMN, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Un champ magnétique plus élevé améliore la résolution spectrale.",
+        "L'homogénéité du champ magnétique B₀ influence directement la largeur des raies.",
+        "Les protons équivalents magnétiquement donnent un signal plus large que les protons non équivalents.",
+        "Le temps de relaxation transversale T2 détermine la largeur de raie (Δν ≈ 1/πT2).",
+        "L'utilisation d'un solvant deutéré réduit les artefacts liés au solvant."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "La résolution améliore avec le champ B₀. La largeur de raie est inversement proportionnelle à T2. L'homogénéité du champ est cruciale pour des raies fines."
+    },
+    {
+      "type": "single",
+      "prompt": "Combien de pics forme le signal du groupe CH3 voisin d'un groupe CH2 dans le propane CH3-CH2-CH3 ?",
+      "options": [
+        "1 (singulet)",
+        "2 (doublet)",
+        "3 (triplet)",
+        "4 (quadruplet)",
+        "6 (sextuplet)"
+      ],
+      "correctIndexes": [
+        2
+      ],
+      "explanation": "Chaque CH3 est voisin du CH2 (2 protons) ; n+1 = 2+1 = 3 pics (triplet). Les deux CH3 sont équivalents et donnent le même signal."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les règles de sélection en RMN du proton, lesquelles des propositions sont exactes ?",
+      "options": [
+        "La transition RMN nécessite un photon dont l'énergie correspond à la différence ΔE entre niveaux de spin.",
+        "La condition de résonance est hν = γℏB₀.",
+        "Seuls les noyaux avec un nombre quantique de spin I ≠ 0 peuvent donner un signal RMN.",
+        "Toutes les transitions entre niveaux d'énergie sont autorisées quelle que soit la valeur de Δm.",
+        "La sélection Δm = ±1 régit les transitions permises entre niveaux de spin."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "La résonance se produit quand l'énergie du photon RF égale la différence d'énergie entre niveaux de spin. La règle de sélection Δm = ±1 s'applique aux transitions autorisées."
+    },
+    {
+      "type": "single",
+      "prompt": "Dans le spectre RMN du éthanal CH3CHO, quel est le déplacement chimique approximatif du proton aldéhydique ?",
+      "options": [
+        "1-2 ppm",
+        "3-4 ppm",
+        "5-6 ppm",
+        "9-10 ppm",
+        "11-12 ppm"
+      ],
+      "correctIndexes": [
+        4
+      ],
+      "explanation": "Le proton aldéhydique -CHO apparaît typiquement entre 9-10 ppm en raison du fort déblindage par l'anisotropie du groupement carbonyle C=O."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant le couplage dans le propylène CH3CH=CH2, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Les protons vinyliques présentent des constantes de couplage spécifiques (couplage cis, trans, gemmé).",
+        "Le couplage vicinal entre protons vinyliques peut atteindre 15-18 Hz pour la géométrie trans.",
+        "Le couplage gemmé (sur le même carbone) est généralement plus faible que le couplage vicinal.",
+        "Les protons CH3 et CH=vinylique ne peuvent pas être couplés car séparés par plus de 3 liaisons.",
+        "Le motif spectral des protons vinyliques est souvent complexe (multiplets non simples)."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "Les couplages vinyliques dépendent fortement de la géométrie (cis ~6-12 Hz, trans ~12-18 Hz, gemmé ~0-3 Hz). Le CH3 peut coupler avec le proton vinylique voisine sur 3 liaisons."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel type de signal observe-t-on pour les protons d'un groupe CH3 isolé (sans voisin couplant) ?",
+      "options": [
+        "Doublet",
+        "Triplet",
+        "Singulet",
+        "Quadruplet",
+        "Multiplet"
+      ],
+      "correctIndexes": [
+        2
+      ],
+      "explanation": "Un groupe CH3 sans proton voisin sur le carbone adjacent donne un singulet (n=0, n+1=1 pic)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les facteurs influençant la constante de couplage J, lesquelles des propositions sont exactes ?",
+      "options": [
+        "J dépend de l'angle dièdre entre les liaisons C-H des protons couplés (relation de Karplus).",
+        "J est indépendant de l'intensité du champ magnétique B₀.",
+        "La géométrie moléculaire (syn/anti, cis/trans) influence fortement la valeur de J.",
+        "J augmente toujours avec la température de l'échantillon.",
+        "Les protons séparés par 3 liaisons (couplage vicinal) présentent généralement les plus grandes valeurs de J."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "La relation de Karplus relie J à l'angle dièdre. J est une constante de couplage scalaire indépendante du champ B₀. Les couplages à 3 liaisons (³J) sont les plus courants et les plus importants."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel est le nombre de pics pour un proton voisin de 3 protons équivalents (règle n+1) ?",
+      "options": [
+        "2 pics",
+        "3 pics",
+        "4 pics",
+        "5 pics",
+        "6 pics"
+      ],
+      "correctIndexes": [
+        2
+      ],
+      "explanation": "Un proton voisin de 3 protons équivalents donne n+1 = 3+1 = 4 pics (quadruplet) selon la règle de multiplicité."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel est le nombre de pics pour un proton voisin de 3 protons equivalents (regle n+1) ?",
+      "options": [
+        "2 pics",
+        "3 pics",
+        "4 pics",
+        "5 pics",
+        "6 pics"
+      ],
+      "correctIndexes": [
+        2
+      ],
+      "explanation": "Un proton voisin de 3 protons équivalents donne n+1 = 3+1 = 4 pics (quadruplet) selon la regle de multiplicite."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les facteurs influencant la constante de couplage J, lesquelles des propositions sont exactes ?",
+      "options": [
+        "J depend de l'angle diedre entre les liaisons C-H des protons couples (relation de Karplus).",
+        "J est independant de l'intensite du champ magnetique B0.",
+        "La geometrie moleculaire (syn/anti, cis/trans) influence fortement la valeur de J.",
+        "J augmente toujours avec la temperature de l'echantillon.",
+        "Les protons separes par 3 liaisons (couplage vicinal) presentent generalement les plus grandes valeurs de J."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "La relation de Karplus relie J a l'angle diedre. J est une constante de couplage scalaire independante du champ B0. Les couplages a 3 liaisons (3J) sont les plus courants et les plus importants."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant l'interpretation du spectre RMN du propane CH3CH2CH3, lesquelles des propositions sont exactes ?",
+      "options": [
+        "On observe 2 signaux : un pour les 6 protons CH3 et un pour les 2 protons CH2.",
+        "Le signal du CH3 apparaît comme un triplet.",
+        "Le signal du CH2 apparaît comme un septuplet.",
+        "Les protons CH3 sont plus déblindés que les protons CH2.",
+        "Le rapport d'intégration CH3/CH2 est de 3:1."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le propane a 2 types de protons équivalents : CH3 (6H, triplet) et CH2 (2H, septuplet car voisin de 6H sur les deux CH3, mais en pratique ils sont équivalents → sextuplet si on considère tous les voisins, ou triplet simplifié). En réalité, le CH2 est voisin de 6H → septuplet (n+1=6+1=7)."
+    },
+    {
+      "type": "single",
+      "prompt": "Quelle est la principale limitation de la RMN du proton par rapport a la RMN du carbone 13 ?",
+      "options": [
+        "La RMN 1H est beaucoup moins sensible.",
+        "La RMN 1H ne peut etre utilisee qu en phase solide.",
+        "La RMN 1H presente un domaine chimique étroit (~12 ppm) compare au 13C (~200 ppm), limitant la resolution.",
+        "La RMN 1H ne detecte que les protons aromatiques.",
+        "La RMN 1H necessite un champ magnetique nul."
+      ],
+      "correctIndexes": [
+        2
+      ],
+      "explanation": "Le domaine chimique en RMN 1H est d environ 0-12 ppm, bien plus étroit que celui du 13C (0-220 ppm)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant l effet du solvant sur les deplacements chimiques en RMN, lesquelles sont exactes ?",
+      "options": [
+        "Le choix du solvant peut modifier les valeurs de deplacement chimique.",
+        "Les solvants aromatiques peuvent induire des deplacements anisotropes.",
+        "L eau H2O est le solvant ideal pour tous les echantillons organiques.",
+        "Le CDCl3 est un solvant apolaire qui convient a de nombreux composes.",
+        "Les interactions par liaisons hydrogene peuvent modifier les spectres RMN."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "Le solvant influence les d par effets d anisotropie, acidite/basicite, et liaisons H."
+    },
+    {
+      "type": "single",
+      "prompt": "Combien de signaux le propanone (acetone) CH3COCH3 donne-t-elle en RMN 1H ?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "6"
+      ],
+      "correctIndexes": [
+        0
+      ],
+      "explanation": "L acétone possède deux groupes CH3 équivalents, donnant un seul singulet (6H)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la relaxation en RMN, lesquelles sont exactes ?",
+      "options": [
+        "Le temps T1 (longitudinal) caracterise le retour a l equilibre thermodynamique.",
+        "Le temps T2 (transversal) determine la largeur de raie du signal.",
+        "Un T2 long correspond a des raies larges.",
+        "Les mecanismes de relaxation dependent des mouvements moleculaires.",
+        "L addition d un agent de contraste peut raccourcir T1."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "T1 controle la recuperation longitudinale, T2 la décroissance transversale (largeur de raie)."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel est le pattern attendu pour le groupe CH2 du bromoethane CH3CH2Br ?",
+      "options": [
+        "Singulet",
+        "Doublet",
+        "Triplet",
+        "Quadruplet",
+        "Quintuplet"
+      ],
+      "correctIndexes": [
+        3
+      ],
+      "explanation": "Le CH2 est voisin du CH3 (3H) ; n+1 = 3+1 = 4 pics (quadruplet)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les applications de la RMN du proton en controle qualitatif, lesquelles sont exactes ?",
+      "options": [
+        "La RMN 1H permet d identifier des groupes fonctionnels par leur deplacement chimique.",
+        "L integration permet de determiner le nombre relatif de protons.",
+        "Le couplage spin-spin fournit des informations sur la connectivite des atomes.",
+        "La RMN 1H peut determiner la configuration absolue d un centre chiral sans modeles.",
+        "La RMN 1H est insuffisante pour characteriser completement une molecule inconnue."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "La RMN 1H est complementaire avec IR, MS et RMN 13C. Elle ne determine pas directement la configuration absolue."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel deplacement chimique typique correspond aux protons d un groupe CH2 lie a un atome d oxygene ?",
+      "options": [
+        "0.5-1.5 ppm",
+        "2.0-3.0 ppm",
+        "3.0-4.5 ppm",
+        "5.0-6.5 ppm",
+        "7.0-8.5 ppm"
+      ],
+      "correctIndexes": [
+        2
+      ],
+      "explanation": "Les protons sur un carbone porteur d oxygène (R-O-CH2-R) apparaissent typiquement entre 3.0-4.5 ppm, déblindés par l électronégativité de l oxygène."
+    }
+  ]
+}

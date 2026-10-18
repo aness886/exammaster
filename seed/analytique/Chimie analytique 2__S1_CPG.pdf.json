@@ -1,0 +1,493 @@
+{
+  "lecture": "Chromatographie sur couche mince et en colonne (S1)",
+  "questions": [
+    {
+      "type": "single",
+      "prompt": "La chromatographie sur couche mince (CCM) repose principalement sur quel principe de séparation ?",
+      "options": [
+        "La différence de point d'ébullition des composés.",
+        "L'adsorption différentielle sur une phase stationnaire solide et la migration par une phase mobile.",
+        "La différence de masse moléculaire des composés.",
+        "La conductivité électrique des composés.",
+        "La fluorescence naturelle des composés."
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "La CCM sépare les composés selon leur affinité différentielle pour la phase stationnaire (silice ou alumine) et la phase mobile (solvant), par adsorption/élution."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la phase stationnaire en CCM, lesquelles des propositions suivantes sont exactes ?",
+      "options": [
+        "La silice gel est la phase stationnaire la plus courante, polaire, avec des groupes silanol -SiOH en surface.",
+        "L'alumine (Al₂O₃) est également utilisée comme phase stationnaire, particulièrement pour les composés non polaires.",
+        "La phase stationnaire doit être inerte et ne pas interagir avec les composés à séparer.",
+        "Les plaques de CCM sont souvent préparées sur support en aluminium, en verre ou en plastique.",
+        "La taille des particules de la phase stationnaire n'a aucune influence sur la résolution."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "La silice et l'alumine interagissent par adsorption avec les analytes ; les plaques peuvent être sur aluminium, verre ou plastique. La taille des particules influence la résolution."
+    },
+    {
+      "type": "single",
+      "prompt": "Comment calcule-t-on le facteur de rétention Rf en chromatographie sur couche mince ?",
+      "options": [
+        "Rf = distance parcourue par le solvant / distance parcourue par le composé.",
+        "Rf = distance parcourue par le composé / distance parcourue par le solvant.",
+        "Rf = distance parcourue par le composé × distance parcourue par le solvant.",
+        "Rf = (distance composé - distance solvant) / distance solvant.",
+        "Rf = distance solvant / (distance composé + distance solvant)."
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "Le facteur de rétention Rf est le rapport entre la distance parcourue par le composé et la distance parcourue par le front du solvant (0 ≤ Rf ≤ 1)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant l'élution en CCM, lesquelles des propositions suivantes sont exactes ?",
+      "options": [
+        "Un solvant peu polaire éluera plus rapidement les composés polaires que les composés non polaires.",
+        "Plus la phase mobile est polaire, plus les composés polaires migrent rapidement sur silice.",
+        "Le choix du solvant d'élution dépend de la polarité des composés à séparer.",
+        "Un mélange de solvants de polarités différentes permet de fine-tuner la séparation.",
+        "Le solvant doit toujours être plus polaire que les composés à analyser."
+      ],
+      "correctIndexes": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "Sur silice (phase stationnaire polaire), un solvant plus polaire éluera plus efficacement les composés polaires ; on utilise souvent des mélanges de solvants pour ajuster la sélectivité."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel révélateur est couramment utilisé en CCM pour visualiser les composés organiques sous UV ?",
+      "options": [
+        "Le réactif de Dragendorff.",
+        "La lampe UV à 254 nm ou 365 nm.",
+        "Le réactif de Tollens.",
+        "Le nitrate d'argent ammoniacal.",
+        "La liqueur de Fehling."
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "Les plaques fluorescence UV254 montrent des taches sombres sous UV 254 nm pour les composés absorlants, ou peuvent être révélées sous UV 365 nm pour les composés fluorescents."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la chromatographie en colonne, lesquelles des propositions suivantes sont exactes ?",
+      "options": [
+        "Elle permet de séparer et de récupérer des quantités préparatives de composés.",
+        "Le principe est similaire à la CCM mais à plus grande échelle avec un tube rempli de phase stationnaire.",
+        "L'élution se fait par gravité ou sous pression positive (charge).",
+        "Elle ne peut pas séparer des mélanges complexes en plusieurs fractions pures.",
+        "La vitesse d'élution n'a aucune influence sur la résolution des bands."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "La chromato en colonne est une méthode préparative ; on peut récupérer plusieurs fractions correspondant à différents composés. La vitesse d'élution influe sur la résolution (équation de van Deemter)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Quelles sont les méthodes de détection courantes en chromatographie sur couche mince ?",
+      "options": [
+        "Révélation UV (254 nm ou 365 nm).",
+        "Iode (vaporisation d'iode pour les composés organiques).",
+        "Révélateurs chimiques spécifiques (vaniline, anisaldéhyde, permanganate).",
+        "Spectrométrie de masse en ligne sur plaque de CCM.",
+        "Détecteur à ionisation de flamme (FID)."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les méthodes classiques sont UV, iode et révélateurs chimiques colorés ; la SM en ligne et le FID sont des détecteurs de chromatographie en phase gazeuse ou liquide, pas de CCM."
+    },
+    {
+      "type": "single",
+      "prompt": "Si un composé migre de 2,5 cm et le front du solvant de 10 cm, quel est son Rf ?",
+      "options": [
+        "0,25",
+        "0,50",
+        "0,75",
+        "2,5",
+        "10"
+      ],
+      "correctIndexes": [
+        0
+      ],
+      "explanation": "Rf = 2,5 / 10 = 0,25. Le Rf est toujours compris entre 0 et 1."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la résolution en CCM, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Deux taches bien séparées ont des Rf différents d'au moins 0,05 à 0,1.",
+        "Une phase stationnaire plus fine (particules plus petites) augmente la résolution.",
+        "Un temps de développement plus long améliore toujours la résolution sans limite.",
+        "La température peut influencer la reproduction des Rf.",
+        "Un solvant trop polaire peut provoquer un entraînement de tous les composés près du front."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "La résolution dépend de la finesse de la phase stationnaire, du choix du solvant et de la température ; un solvant trop polaire élue tout près du front (Rf ≈ 1), réduisant la séparation."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel est l'avantage principal de la CCM par rapport à la chromatographie en colonne ?",
+      "options": [
+        "La CCM permet de récupérer de grandes quantités de produit pur.",
+        "La CCM est plus rapide, nécessite moins de matériel et permet un contrôle simultané de plusieurs échantillons.",
+        "La CCM offre une résolution toujours supérieure à celle de la colonne.",
+        "La CCM ne nécessite aucun solvant.",
+        "La CCM peut séparer des composés non volatils sans dérivatisation."
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "La CCM est rapide, économique et permet de tester simultanément plusieurs conditions d'élution ou plusieurs échantillons sur une même plaque."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant l'influence de la polarité sur la migration en CCM sur silice, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Un composé très polaire aura un Rf faible car il est fortement retenu par la silice.",
+        "Un composé non polaire migrera plus haut (Rf plus élevé) sur silice avec un solvant non polaire.",
+        "La polarité du solvant n'affecte pas le Rf des composés.",
+        "Sur silice, l'ordre de rétention est : acides carboxyliques > phénols > cétones > aldéhydes > esters > hydrocarbures.",
+        "Tous les composés migrent à la même vitesse quel que soit leur Rf."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Sur silice polaire, les composés les plus polaires sont les plus retenus (Rf faible) ; les hydrocarbures non polaires migrent le plus haut. La polarité du solvant influence fortement le Rf."
+    },
+    {
+      "type": "single",
+      "prompt": "Quelle est la fonction principale du fondations (ligne de dépôt) sur une plaque de CCM ?",
+      "options": [
+        "Délimiter la zone de révélation.",
+        "Marquer la position initiale des dépôts avant immersion dans le solvant.",
+        "Servir de référence pour le calcul du Rf après développement.",
+        "Empêcher le solvant de monter trop haut.",
+        "Indiquer le temps de développement."
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "Le trait de fondations, tracé au crayon (pas au stylo), marque la position où les échantillons sont déposés avant immersion dans la cuve de développement."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant le développement d'une CCM, lesquelles des propositions sont exactes ?",
+      "options": [
+        "La cuve doit être saturée en vapeur de solvant pour éviter l'évaporation et obtenir des Rf reproductibles.",
+        "Le niveau du solvant dans la cuve doit être inférieur au niveau des dépôts sur la plaque.",
+        "Le temps de développement est généralement de 10 à 30 minutes selon le système.",
+        "Il est préférable d'agiter vigoureusement la cuve pendant le développement pour homogénéiser le solvant.",
+        "Le front du solvant doit être marqué dès sa montée avant séchage de la plaque."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "La saturation de la cuve est cruciale pour la reproductibilité ; le solvant doit monter par capillarité sans agitation (qui perturberait la migration)."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel type de composé serait le mieux séparé par CCM sur silice avec un solvant de polarité moyenne ?",
+      "options": [
+        "Des sels inorganiques purement ioniques.",
+        "Des composés organiques de polarités différentes (phénols, cétones, hydrocarbures).",
+        "Des gaz volatils.",
+        "Des métaux lourds en solution aqueuse.",
+        "Des polymères de haut poids moléculaire non solubles."
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "La CCM sur silice est idéale pour séparer des mélanges de composés organiques de polarités variées, couramment utilisés en synthèse organique."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les limites de la CCM, lesquelles des propositions sont exactes ?",
+      "options": [
+        "La CCM est principalement qualitative ; elle ne permet pas un dosage quantitatif précis sans instrumentation spécifique.",
+        "Deux composés ayant le même Rf dans un système donné peuvent co-éluér et ne pas être séparés.",
+        "La CCM ne peut pas être utilisée pour suivre l'avancement d'une réaction chimique.",
+        "Les composés non chromophores ne peuvent jamais être détectés par CCM.",
+        "La CCM est limitée à des quantités très faibles (mg) d'échantillon."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        4
+      ],
+      "explanation": "La CCM est qualitative par excellence ; des isomères de Rf identiques co-éluent ; elle nécessite peu d'échantillon mais peut détecter des composés non chromophores par révélation chimique."
+    },
+    {
+      "type": "single",
+      "prompt": "Pourquoi utilise-t-on du graphite ou du crayon pour tracer la ligne de fondations sur une plaque de CCM ?",
+      "options": [
+        "Parce que l'encre de stylo réagit avec le solvant et interfère avec les Rf.",
+        "Parce que le graphite est insoluble dans les solvants organiques et n'interfère pas avec la séparation.",
+        "Parce que le crayon colore les taches pour les rendre visibles.",
+        "Parce que l'encre de stylo est trop coûteuse pour un usage courant.",
+        "Parce que le graphite favorise l'adsorption des composés."
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "Le graphite du crayon est inerte et insoluble dans les solvants de développement, contrairement à l'encre qui pourrait migrer et interférer avec les taches."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la comparaison de Rf entre différents laboratoires, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Les valeurs de Rf sont reproductibles si les conditions (phase stationnaire, solvant, température, saturation) sont identiques.",
+        "Les Rf varient avec la qualité de la plaque et l'épaisseur de la couche de silice.",
+        "Un Rf est une constante physique intrinsèque du composé, indépendante des conditions expérimentales.",
+        "Il est préférable d'utiliser un composé témoin (standard) sur la même plaque pour comparer les Rf.",
+        "La hauteur du bain de solvant n'a aucune incidence sur les Rf."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Les Rf dépendent des conditions expérimentales ; l'utilisation d'un standard interne sur la même plaque permet des comparaisons fiables entre laboratoires."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel est l'ordre approximatif de Rf (du plus faible au plus élevé) pour un mélange phénol/cétone/alkane sur silice avec un solvant de polarité moyenne ?",
+      "options": [
+        "Alkane < cétone < phénol",
+        "Phénol < cétone < alkane",
+        "Cétone < phénol < alkane",
+        "Phénol < alkane < cétone",
+        "Alkane < phénol < cétone"
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "Sur silice polaire, le phénol (le plus polaire) est le plus retenu (Rf le plus bas), la cétone intermédiaire, et l'alkane (non polaire) migre le plus haut (Rf le plus élevé)."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la chromatographie en couche mince préparative, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Elle permet de récupérer des composés après grattage de la zone correspondante sur la plaque.",
+        "Elle utilise des plaques à couche épaisse (TPC) plutôt que des plaques analytiques fines.",
+        "Elle ne peut pas être utilisée pour purifier des produits de synthèse.",
+        "Le grattage doit être suivi d'une élution du composé de la silice par un solvant approprié.",
+        "La détection par UV ou iode est inutile avant le grattage."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "La CCM préparative (TPC) permet de récupérer des mg à g de produit par grattage et élution ; la détection UV/iode est essentielle pour localiser les zones à gratter."
+    },
+    {
+      "type": "single",
+      "prompt": "Si on augmente la polarité du solvant d'élution en CCM sur silice, que se passe-t-il généralement ?",
+      "options": [
+        "Tous les Rf diminuent car le solvant compétitif retient plus les composés.",
+        "Tous les Rf augmentent car le solvant compétitif désorbe les composés de la silice.",
+        "Les Rf restent inchangés car la silice domine toujours la séparation.",
+        "Seuls les composés polaires voient leur Rf augmenter.",
+        "Le solvant ne joue aucun rôle dans la migration."
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "Un solvant plus polaire compétitionne plus efficacement avec les composés polaires pour les sites actifs de la silice, augmentant ainsi les Rf de tous les composés."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les applications de la CCM en analyse, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Contrôle de pureté d'un composé synthétisé (une seule tache = probable pureté).",
+        "Suivi cinétique d'une réaction chimique (disparition du réactif, apparition du produit).",
+        "Identification comparative par comparaison de Rf avec un standard authentique.",
+        "Dosage quantitatif précis sans calibrage préalable.",
+        "Séparation préparative de grammes de produit en une seule run."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "La CCM est principalement qualitative : contrôle de pureté, suivi de réaction et identification par comparaison de Rf. Le dosage quantitatif et la séparation préparative nécessitent d'autres techniques."
+    },
+    {
+      "type": "single",
+      "prompt": "Quelle est la différence fondamentale entre la CCM et la chromatographie en colonne ?",
+      "options": [
+        "La CCM utilise une phase stationnaire liquide, la colonne une phase stationnaire solide.",
+        "La CCM est analytique et rapide ; la colonne est préparative et permet la récupération de fractions.",
+        "La CCM ne nécessite pas de solvant, contrairement à la colonne.",
+        "La colonne est toujours plus rapide que la CCM.",
+        "La CCM et la colonne utilisent exactement les mêmes principes sans aucune différence."
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "La CCM est une technique analytique rapide pour le contrôle ; la colonne est une technique préparative permettant de récupérer des quantités importantes de composés purifiés."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant l'optimisation d'une séparation par CCM, lesquelles des stratégies sont valides ?",
+      "options": [
+        "Changer le solvant ou le mélange de solvants pour modifier la sélectivité.",
+        "Utiliser une phase stationnaire différente (silice vs alumine).",
+        "Augmenter la température de la cuve de développement de manière contrôlée.",
+        "Augmenter la quantité d'échantillon déposée sans limite pour améliorer la détection.",
+        "Choisir un temps de développement adapté (ni trop court ni trop long)."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "L'optimisation passe par le choix du solvant, de la phase stationnaire, de la température et du temps de développement ; surcharger l'échantillon dégrade la résolution."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la chromatographie en phase gazeuse (CPG), lesquelles des propositions sont exactes ?",
+      "options": [
+        "La phase mobile est un gaz porteur inerte (He, N2, H2).",
+        "La colonne peut être capillaire (fused silica) ou remplie.",
+        "Le détecteur à ionisation de flamme (FID) est le plus courant pour les composés organiques.",
+        "La CPG ne peut analyser que des composés volatils et thermiquement stables.",
+        "La CPG nécessite une phase stationnaire liquide uniquement."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "La CPG utilise un gaz porteur inerte ; les colonnes peuvent être capillaires ou remplies ; le FID détecte la plupart des composés organiques."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel est le rôle du four de colonne en CPG ?",
+      "options": [
+        "Refroidir l'échantillon.",
+        "Contrôler la température pour optimiser la séparation.",
+        "Détecter les composés.",
+        "Injecter le volume exact.",
+        "Diluer la phase mobile."
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "Le four de colonne contrôle la température (isotherme ou gradient) pour optimiser la séparation des analytes."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant les détecteurs en CPG, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Le FID (ionisation de flamme) détruit l'analyte et est très sensible aux hydrocarbures.",
+        "Le TCD (conductivité thermique) est universel mais moins sensible que le FID.",
+        "La détection par capture d'électrons (ECD) est très sensible aux halogénures.",
+        "Le MS couplé à la CPG fournit des informations structurales par fragmentation.",
+        "Le pH-mètre est un détecteur courant en CPG."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le FID, TCD, ECD et MS sont des détecteurs CPG ; le pH-mètre n'est pas utilisé en CPG."
+    },
+    {
+      "type": "single",
+      "prompt": "En CPG, que représente le temps de rétention ajusté tR' ?",
+      "options": [
+        "Le temps total d'analyse.",
+        "tR' = tR - tM, où tR est le temps de rétention et tM le temps mort.",
+        "Le temps de vie de la colonne.",
+        "Le temps entre deux injections.",
+        "Le temps de détection."
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "Le temps de rétention ajusté tR' = tR - tM représente le temps passé par l'analyte dans la phase stationnaire."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant la séparation en CPG, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Les composés les plus volatils éluent généralement en premier.",
+        "L'augmentation de la température accélère l'élution de tous les composés.",
+        "Une colonne plus longue augmente le nombre de plateaux théoriques.",
+        "La sélectivité dépend du choix de la phase stationnaire.",
+        "Les composés polaires éluent toujours avant les non polaires quelle que soit la phase."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "En CPG, la volatilité et l'interaction avec la phase stationnaire déterminent l'ordre d'élution ; la température et la longueur de colonne influencent la résolution."
+    },
+    {
+      "type": "single",
+      "prompt": "Quel paramètre influence directement la pression dans une colonne capillaire CPG ?",
+      "options": [
+        "La couleur du solvant.",
+        "Le débit de la phase mobile et la longueur de la colonne.",
+        "La température ambiante du laboratoire.",
+        "Le type de détecteur.",
+        "La quantité d'échantillon injecté."
+      ],
+      "correctIndexes": [
+        1
+      ],
+      "explanation": "La pression d'entrée de la colonne dépend du débit de gaz, de la longueur et du diamètre interne de la colonne capillaire."
+    },
+    {
+      "type": "multi",
+      "prompt": "Concernant l'injection en CPG, lesquelles des propositions sont exactes ?",
+      "options": [
+        "Le diviseur (split) permet d'injecter de petites quantités pour éviter la surcharge.",
+        "Le mode sans diviseur (splitless) est utilisé pour les traces.",
+        "L'injecteur doit être chauffé au-dessus du point d'ébullition du composé le plus élevé.",
+        "Un volume d'injection trop élevé n'a aucun effet sur la forme des pics.",
+        "La vitesse de vaporisation de l'échantillon n'a pas d'importance."
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le split/splitless permet de contrôler la quantité introduite ; l'injecteur doit être assez chaud pour vaporiser instantanément l'échantillon."
+    }
+  ]
+}
