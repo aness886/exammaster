@@ -738,6 +738,12 @@ export default function TakeExam() {
 
   return (
     <div className="relative min-h-screen bg-background text-foreground overflow-hidden">
+      {/* Animated gradient orbs */}
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div className="orb orb-1" />
+        <div className="orb orb-2" />
+        <div className="orb orb-3" />
+      </div>
 
       {/* Exam chrome */}
       <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
@@ -883,7 +889,7 @@ export default function TakeExam() {
               </div>
               <CardContent className="py-6">
                 <div className="flex items-start gap-3">
-                  <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-sm font-extrabold text-primary-foreground">
+                  <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-violet-600 text-sm font-extrabold text-white shadow-glow">
                     {current + 1}
                   </span>
                   <div className="flex-1">
@@ -937,7 +943,7 @@ export default function TakeExam() {
                           <span
                             className={
                               isSel
-                                ? "flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground"
+                                ? "flex size-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-violet-600 text-xs font-bold text-white shadow-glow"
                                 : "flex size-7 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-card/80 text-xs font-semibold text-muted-foreground"
                             }
                           >

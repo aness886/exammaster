@@ -246,7 +246,13 @@ export default function Landing() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-background text-foreground">
+      <div className="relative min-h-screen bg-background text-foreground overflow-hidden">
+        {/* Animated gradient orbs */}
+        <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+          <div className="orb orb-1" />
+          <div className="orb orb-2" />
+          <div className="orb orb-3" />
+        </div>
         <EntranceObserver />
         <a className="skip-link" href="#main">
           {t.skipToContent}
