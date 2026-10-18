@@ -513,25 +513,27 @@ export default function ExamDetail() {
             )}
           </div>
 
+          {/* Focus mode sits in the body, not the footer: as a footer row the
+              label wrapped into a column and spilled over the buttons. */}
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-border/70 px-3 py-2.5">
+            <div className="min-w-0">
+              <p className="flex items-center gap-1.5 text-sm font-bold">
+                <Focus className="size-4" />
+                {t.focusMode}
+              </p>
+              <p className="mt-0.5 text-xs text-muted-foreground">{t.focusHint}</p>
+            </div>
+            <Switch
+              checked={focusChoice}
+              onCheckedChange={(v) => setFocusChoice(v)}
+              aria-label={t.focusMode}
+            />
+          </div>
+
           <DialogFooter>
             <Button variant="outline" onClick={() => setSetupOpen(false)}>
               {t.cancel}
             </Button>
-            <div className="flex items-center justify-between gap-3 rounded-xl border border-border/70 px-3 py-2.5">
-              <div className="min-w-0">
-                <p className="flex items-center gap-1.5 text-sm font-bold">
-                  <Focus className="size-4" />
-                  {t.focusMode}
-                </p>
-                <p className="mt-0.5 text-xs text-muted-foreground">{t.focusHint}</p>
-              </div>
-              <Switch
-                checked={focusChoice}
-                onCheckedChange={(v) => setFocusChoice(v)}
-                aria-label={t.focusMode}
-              />
-            </div>
-
             <Button
               onClick={() => {
                 setSetupOpen(false);

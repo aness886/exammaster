@@ -640,7 +640,9 @@ export default function TakeExam() {
           })}
         </div>
 
-        <div className="mt-3 grid grid-cols-2 gap-1.5">
+        {/* Stacked, not side-by-side: the long French labels overflowed a
+            2-col grid and drew on top of each other. */}
+        <div className="mt-3 flex flex-col gap-1.5">
           <Button
             variant="outline"
             size="sm"
