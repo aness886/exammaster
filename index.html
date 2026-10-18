@@ -117,47 +117,62 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      font-family: "IBM Plex Mono", ui-monospace, monospace;
-      background: #121212;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: oklch(0.16 0.02 260);
     }
+    /* Orbs removed: flat boot splash. */
     .boot-inner {
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 1.5rem;
+      animation: boot-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @keyframes boot-in {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
     }
     .boot-mark {
       width: 72px;
       height: 72px;
-      border-radius: 0rem;
-      border: 2px solid #E61919;
-      box-shadow: 0 0 0 4px #121212, 0 0 0 6px #DEE2E6;
+      border-radius: 24%;
+      box-shadow: 0 0 0 1px oklch(1 0 0 / 0.10), 0 8px 24px oklch(0 0 0 / 0.35);
+      animation: boot-float 3.2s ease-in-out infinite;
+    }
+    @keyframes boot-float {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
     }
     .boot-bar {
       width: 200px;
-      height: 4px;
-      border-radius: 0rem;
-      background: #2A2A2A;
-      border: 1px solid #DEE2E6;
+      height: 8px;
+      border-radius: 999px;
+      background: oklch(1 0 0 / 0.08);
+      border: 1px solid oklch(1 0 0 / 0.10);
+      box-shadow: inset 0 1px 2px oklch(0 0 0 / 0.35);
       overflow: hidden;
       position: relative;
     }
     .boot-fill {
       width: 5%;
       height: 100%;
-      border-radius: 0rem;
-      background: #E61919;
-      transition: width 0.45s linear;
+      border-radius: inherit;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(90deg, oklch(0.5 0.22 270), oklch(0.62 0.22 300), oklch(0.82 0.12 205));
+      box-shadow: 0 0 12px oklch(0.62 0.22 300 / 0.55);
+      transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     }
+    /* Shimmer removed: flat progress fill. */
     .boot p {
       margin: 0;
-      font-size: 0.75rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      letter-spacing: 0.3em;
-      padding-left: 0.3em;
+      letter-spacing: 0.34em;
+      padding-left: 0.34em;
       text-transform: uppercase;
-      color: #EAEAEA;
+      color: oklch(0.97 0.005 260);
     }
     .seo {
       position: absolute;
@@ -168,6 +183,7 @@
       white-space: nowrap;
     }
     @media (prefers-reduced-motion: reduce) {
+      .boot-mark, .boot-inner { animation: none !important; }
       .boot-fill { transition: none; }
     }
   </style>
@@ -175,7 +191,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400..900&family=Cairo:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
 </head>
 

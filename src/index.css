@@ -83,73 +83,37 @@
 
 /* CHANGE VALUES FOR THEME */
 :root {
-  --radius: 0rem;
+  --radius: 0.625rem;
 
-  /* ─── Swiss Industrial Print: Light Theme ─── */
-  /* Background: Magazine paper white */
-  --background: #F8F9FA;
-  --foreground: #212529;
-  /* Card: Pure white insert on paper */
-  --card: #FFFFFF;
-  --card-foreground: #212529;
-  --popover: #FFFFFF;
-  --popover-foreground: #212529;
-  /* Primary: Aviation hazard red */
-  --primary: #E61919;
-  --primary-foreground: #FFFFFF;
-  /* Secondary: Steel blue-gray */
-  --secondary: #495057;
-  --secondary-foreground: #F8F9FA;
-  /* Muted: Ink gray */
-  --muted: #6C757D;
-  --muted-foreground: #F8F9FA;
-  /* Accent: Signal orange */
-  --accent: #FD7E14;
-  --accent-foreground: #212529;
-  /* Destructive: Stop sign red */
-  --destructive: #DC3545;
-  /* Border: Blueprint grid lines */
-  --border: #DEE2E6;
-  --input: #E9ECEF;
-  /* Ring: Hazard tape */
-  --ring: #E61919;
+  /* ─── Premium Palette: Deep Midnight + Electric Indigo/Violet + Cyan Accent ─── */
+  --brand-midnight: oklch(0.16 0.02 260);      /* Near-neutral ink dark */
+  --brand-navy: oklch(0.22 0.02 260);          /* Neutral surface */
+  --brand-indigo: oklch(0.5 0.22 270);         /* Primary electric indigo */
+  --brand-cobalt: oklch(0.56 0.20 268);        /* Brighter indigo for elevation */
+  --brand-violet: oklch(0.62 0.22 300);        /* Violet accent */
+  --brand-cyan: oklch(0.82 0.12 205);          /* Cyan highlight */
+  --brand-teal: oklch(0.75 0.11 185);          /* Teal secondary */
+  --brand-green: oklch(0.78 0.14 165);         /* Success/emerald */
+  --brand-amber: oklch(0.82 0.16 78);          /* Warning/attention */
+  --brand-rose: oklch(0.68 0.20 15);           /* Destructive/error */
 
-  /* Chart: Data visualization palette (retained for charts) */
-  --chart-1: #E61919;
-  --chart-2: #FD7E14;
-  --chart-3: #F58231;
-  --chart-4: #FAD128;
-  --chart-5: #36B37E;
+  /* ─── Flat surfaces (de-gradiented: one hue, no neon blends) ─── */
+  --gradient-hero: linear-gradient(135deg, oklch(0.30 0.03 260) 0%, oklch(0.20 0.02 260) 100%);
+  --gradient-primary: oklch(0.55 0.19 268);
+  --gradient-premium: oklch(0.18 0.02 260);
+  --gradient-glass: transparent;
+  --gradient-success: oklch(0.78 0.14 165);
+  --gradient-mesh: none;
 
-  /* Sidebar: Panel insert */
-  --sidebar: #F8F9FA;
-  --sidebar-foreground: #212529;
-  --sidebar-primary: #E61919;
-  --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #E9ECEF;
-  --sidebar-accent-foreground: #212529;
-  --sidebar-border: #DEE2E6;
-  --sidebar-ring: #E61919;
-
-  /* ─── No Shadows: Typographic Hierarchy Only ─── */
-  --shadow-xs: 0 0 #0000;
-  --shadow-sm: 0 0 #0000;
-  --shadow-md: 0 0 #0000;
-  --shadow-lg: 0 0 #0000;
-  --shadow-xl: 0 0 #0000;
-  --shadow-2xl: 0 0 #0000;
-  --shadow-soft: 0 0 #0000;
+  /* ─── Elevated Shadows — layered, atmospheric ─── */
+  --shadow-xs: 0 1px 2px oklch(0.22 0.06 275 / 0.05);
+  --shadow-sm: 0 1px 3px oklch(0.22 0.06 275 / 0.08), 0 1px 2px oklch(0.22 0.06 275 / 0.06);
+  --shadow-md: 0 4px 6px -1px oklch(0.22 0.06 275 / 0.08), 0 2px 4px -2px oklch(0.22 0.06 275 / 0.06);
+  --shadow-lg: 0 10px 15px -3px oklch(0.22 0.06 275 / 0.10), 0 4px 6px -4px oklch(0.22 0.06 275 / 0.08);
+  --shadow-xl: 0 20px 25px -5px oklch(0.22 0.06 275 / 0.12), 0 8px 10px -6px oklch(0.22 0.06 275 / 0.08);
   --shadow-glow: 0 0 0 0 transparent;
   --shadow-glow-sm: 0 0 0 0 transparent;
-  --shadow-inner: inset 0 0 #0000;
-
-  /* ─── Flat Surfaces (no gradients) ─── */
-  --gradient-hero: none;
-  --gradient-primary: none;
-  --gradient-premium: none;
-  --gradient-glass: none;
-  --gradient-success: none;
-  --gradient-mesh: none;
+  --shadow-inner: inset 0 2px 4px 0 oklch(0.22 0.06 275 / 0.05);
 
   /* ─── Motion Tokens ─── */
   --dur-short: 150ms;
@@ -159,46 +123,79 @@
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ─── Light Theme Surfaces ─── */
+  --background: oklch(0.988 0.006 262);          /* Warm off-white */
+  --foreground: oklch(0.18 0.04 265);            /* Near-black, soft */
+  --card: oklch(1 0 0);                           /* Pure white */
+  --card-foreground: oklch(0.18 0.04 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.04 265);
+  --primary: var(--brand-indigo);
+  --primary-foreground: oklch(0.99 0.01 260);
+  --secondary: oklch(0.96 0.015 262);
+  --secondary-foreground: oklch(0.25 0.05 262);
+  --muted: oklch(0.97 0.01 262);
+  --muted-foreground: oklch(0.52 0.03 262);
+  --accent: oklch(0.95 0.03 265);
+  --accent-foreground: oklch(0.25 0.05 265);
+  --destructive: var(--brand-rose);
+  --border: oklch(0.92 0.015 262);
+  --input: oklch(0.94 0.015 262);
+  --ring: var(--brand-indigo);
+
+  --chart-1: var(--brand-indigo);
+  --chart-2: var(--brand-cyan);
+  --chart-3: var(--brand-amber);
+  --chart-4: var(--brand-violet);
+  --chart-5: oklch(0.68 0.18 20);
+
+  --sidebar: oklch(0.988 0.006 262);
+  --sidebar-foreground: oklch(0.18 0.04 265);
+  --sidebar-primary: var(--brand-indigo);
+  --sidebar-primary-foreground: oklch(0.99 0.01 260);
+  --sidebar-accent: oklch(0.95 0.02 265);
+  --sidebar-accent-foreground: oklch(0.25 0.05 265);
+  --sidebar-border: oklch(0.92 0.015 262);
+  --sidebar-ring: var(--brand-indigo);
+
 }
 
 .dark {
-  /* ─── Tactical Telemetry & CRT Terminal (Dark) ─── */
-  /* Background: Deactivated CRT - avoid pure black */
-  --background: oklch(0.08 0 0);           /* #121212 */
-  --foreground: oklch(0.92 0 0);           /* #EAEAEA - White phosphor */
-  --card: oklch(0.12 0 0);                 /* Slightly lighter than background */
-  --card-foreground: oklch(0.92 0 0);
-  --popover: oklch(0.12 0 0);
-  --popover-foreground: oklch(0.92 0 0);
-  --primary: oklch(0.55 0.20 30);          /* Aviation/Hazard Red - #E61919 */
-  --primary-foreground: oklch(0.92 0 0);   /* White text on red */
-  --secondary: oklch(0.92 0 0);            /* Same as foreground for uniformity */
-  --secondary-foreground: oklch(0.12 0 0); /* Dark text on light */
-  --muted: oklch(0.6 0 0);                 /* Medium gray for less important text */
-  --muted-foreground: oklch(0.92 0 0);
-  --accent: oklch(0.55 0.20 30);           /* Same as primary - red accent */
-  --accent-foreground: oklch(0.92 0 0);
-  --destructive: oklch(0.55 0.20 30);      /* Red for destructive actions */
-  --border: oklch(1 0 0 / 0.15);           /* Visible compartmentalization borders */
-  --input: oklch(0.12 0 0);
-  --ring: oklch(0.55 0.20 30);             /* Red ring for focus */
+  /* ─── Dark Theme: neutral ink surfaces, one restrained accent ─── */
+  --background: oklch(0.145 0.012 260);         /* Near-neutral ink */
+  --foreground: oklch(0.97 0.005 260);          /* Crisp white */
+  --card: oklch(0.19 0.012 260);                /* Slightly lighter card */
+  --card-foreground: oklch(0.97 0.005 260);
+  --popover: oklch(0.19 0.012 260);
+  --popover-foreground: oklch(0.97 0.005 260);
+  --primary: oklch(0.70 0.15 268);              /* Single restrained accent */
+  --primary-foreground: oklch(0.14 0.02 260);   /* Dark text on primary */
+  --secondary: oklch(0.235 0.01 260);
+  --secondary-foreground: oklch(0.97 0.005 260);
+  --muted: oklch(0.215 0.01 260);
+  --muted-foreground: oklch(0.70 0.012 260);
+  --accent: oklch(0.25 0.012 260);
+  --accent-foreground: oklch(0.97 0.005 260);
+  --destructive: oklch(0.72 0.18 18);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(0.23 0.01 260);
+  --ring: oklch(0.70 0.15 268);
 
-  /* Chart colors - retain data visualization hues but desaturated */
-  --chart-1: oklch(0.55 0.20 30);          /* Primary red */
-  --chart-2: oklch(0.70 0.25 120);         /* Terminal green - optional use only */
-  --chart-3: oklch(0.6 0 0);               /* Medium gray */
-  --chart-4: oklch(0.92 0 0);              /* White phosphor */
-  --chart-5: oklch(0.4 0.15 30);           /* Darker red */
+  --chart-1: oklch(0.75 0.16 275);
+  --chart-2: oklch(0.78 0.12 205);
+  --chart-3: oklch(0.85 0.14 78);
+  --chart-4: oklch(0.72 0.18 305);
+  --chart-5: oklch(0.75 0.16 18);
 
-  /* Sidebar - follow same principles */
-  --sidebar: oklch(0.08 0 0);              /* Same as background */
-  --sidebar-foreground: oklch(0.92 0 0);
-  --sidebar-primary: oklch(0.55 0.20 30);  /* Red accent */
-  --sidebar-primary-foreground: oklch(0.92 0 0);
-  --sidebar-accent: oklch(0.55 0.20 30);   /* Red accent */
-  --sidebar-accent-foreground: oklch(0.92 0 0);
-  --sidebar-border: oklch(1 0 0 / 0.15);
-  --sidebar-ring: oklch(0.55 0.20 30);
+  --sidebar: oklch(0.165 0.01 260);
+  --sidebar-foreground: oklch(0.97 0.005 260);
+  --sidebar-primary: oklch(0.70 0.15 268);
+  --sidebar-primary-foreground: oklch(0.14 0.02 260);
+  --sidebar-accent: oklch(0.235 0.01 260);
+  --sidebar-accent-foreground: oklch(0.97 0.005 260);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.70 0.15 268);
 }
 
 @layer base {
@@ -222,24 +219,21 @@
   html[lang="ar"] {
     font-family: "Cairo", "Inter", ui-sans-serif, system-ui, sans-serif;
   }
-  /* Display headings: bold slab-serif or sans for industrial feel */
+  /* Display headings: an cobalt-label serif set against the UI sans. */
   h1,
   h2,
   .font-display {
-    font-family: "IBM Plex Mono", "IBM Plex Sans", ui-monospace, monospace;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    text-transform: uppercase;
+    font-family: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
   }
   html[lang="ar"] h1,
   html[lang="ar"] h2 {
-    font-family: "IBM Plex Sans Arabic", "Inter", ui-sans-serif, system-ui, sans-serif;
-    text-transform: none;
+    font-family: "Cairo", ui-sans-serif, system-ui, sans-serif;
     letter-spacing: normal;
   }
   body {
     @apply bg-background text-foreground antialiased overscroll-none;
-    font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     touch-action: pan-y pan-x;
     overflow-x: clip;
     max-width: 100%;
@@ -249,8 +243,7 @@
     cursor: pointer;
   }
   ::selection {
-    background: var(--primary);
-    color: var(--primary-foreground);
+    background: color-mix(in oklab, var(--primary) 30%, transparent);
   }
   /* Slim, theme-aware scrollbars. */
   * {
@@ -262,84 +255,100 @@
     height: 10px;
   }
   *::-webkit-scrollbar-thumb {
-    background: var(--foreground);
-    border-radius: 0rem;
-    border: 0px solid transparent;
+    background: color-mix(in oklab, var(--foreground) 20%, transparent);
+    border-radius: 999px;
+    border: 3px solid transparent;
     background-clip: content-box;
   }
 }
 
 @layer utilities {
-  /* ─── Brutalist Surfaces: Flat, Visible Borders ─── */
+  /* ─── Premium Surfaces ─── */
   .surface-premium {
-    @apply border-2 border-border bg-card;
+    @apply rounded-[var(--radius-lg)] border border-foreground/10 bg-card;
+    box-shadow: var(--shadow-soft);
   }
   .card-soft {
-    @apply border border-border bg-card;
+    @apply rounded-[var(--radius-lg)] border border-foreground/10 bg-card;
+    box-shadow: var(--shadow-soft);
   }
   .card-lift {
-    @apply border-2 border-border bg-card transition-[border-color] duration-150 ease-in-out;
+    @apply rounded-[var(--radius-lg)] border border-foreground/10 bg-card transition-[transform,box-shadow,border-color] duration-200 ease-out;
+    box-shadow: var(--shadow-soft);
   }
   .card-lift:hover {
-    @apply border-primary;
+    @apply -translate-y-0.5 border-primary/40;
+    box-shadow: var(--shadow-lg);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .card-lift:active {
+      @apply translate-y-0;
+      box-shadow: var(--shadow-soft);
+    }
   }
 
-  /* ─── Flat Panels ─── */
+  /* ─── Flat cards (de-glassed) ─── */
   .glass {
     background: var(--card);
-    border: 2px solid var(--border);
+    border: 1px solid color-mix(in oklab, var(--foreground) 8%, transparent);
   }
   .glass-dark {
     background: var(--card);
-    border: 2px solid var(--border);
+    border: 1px solid oklch(1 0 0 / 0.08);
   }
   .frosted {
     background: var(--card);
-    border: 1px solid var(--border);
   }
   .dark .frosted {
-    background: oklch(0.12 0 0);
-    border: 1px solid oklch(1 0 0 / 0.15);
-  }
-
-  /* ─── No Gradients ─── */
-  .hero-gradient {
-    background: var(--background);
-  }
-  .gradient-primary {
-    background: var(--primary);
-  }
-  .gradient-premium {
     background: var(--card);
   }
+
+  /* ─── Signature Gradients ─── */
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  .gradient-premium {
+    background: var(--gradient-premium);
+  }
   .gradient-mesh {
-    background: transparent;
+    background: var(--gradient-mesh);
   }
   .text-gradient {
-    color: var(--primary);
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
   .text-gradient-alt {
-    color: var(--foreground);
+    color: oklch(0.80 0.09 250);
   }
 
-  /* ─── No Glow Effects ─── */
+  /* ─── Glow Effects ─── */
   .glow-primary {
-    box-shadow: none;
+    box-shadow: var(--shadow-glow);
   }
   .glow-primary:hover {
-    box-shadow: none;
+    box-shadow: var(--shadow-soft);
   }
   .glow-sm {
-    box-shadow: none;
+    box-shadow: var(--shadow-glow-sm);
   }
 
-  /* ─── No Animated Backgrounds ─── */
+  /* ─── Animated Backgrounds ─── */
   .bg-gradient-animated {
-    background: var(--background);
-    animation: none;
+    background-size: 200% 200%;
+    animation: gradient-shift 8s ease infinite;
+  }
+  @keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
   }
 
-  /* Orbs retired */
+  /* Orbs retired — flat, focused surfaces. */
   .orb {
     display: none;
   }
@@ -351,24 +360,28 @@
     scrollbar-width: none;
   }
 
-  /* ─── Selected States: Bold Indicators ─── */
+  /* ─── Selected States ─── */
   .is-selected {
-    @apply border-2 border-primary bg-primary/5 ring-0;
+    @apply border border-primary/50 bg-primary/[0.07] ring-1 ring-primary/20;
+    box-shadow: var(--shadow-soft);
   }
   .is-selected-strong {
-    @apply border-2 border-primary bg-primary/10 ring-0;
+    @apply border-2 border-primary bg-primary/10 ring-2 ring-primary/30;
+    box-shadow: var(--shadow-glow-sm);
   }
   /* --------------------------------------------------------- kept devices */
   /* Coupon cut-line: dashed stamp frame for the EmptyState ticket panel. */
+  /* Standard icon strokes (Lucide default). Kept as a no-op alias so older
+     class names keep rendering identically under the premium theme. */
   .icon-bold svg,
   svg.icon-bold {
-    stroke-width: 2.5;
+    stroke-width: 2;
   }
   /* Coupon cut-line: dashed stamp frame for illustration panels. */
   .coupon-cut {
-    border: 2px dashed color-mix(in oklab, var(--foreground) 40%, transparent);
+    border: 2px dashed color-mix(in oklab, var(--foreground) 30%, transparent);
   }
-  /* Running ticker */
+  /* Running ticker. Duplicated track scrolls one half-width, so it loops seamlessly. */
   .marquee-track {
     animation: qh-marquee 34s linear infinite;
   }
@@ -380,41 +393,38 @@
     animation-play-state: paused;
   }
 
-  /* ─── Brutalist Motion: Snappy, No Frills ─── */
+    /* ─── Premium Motion Utilities ─── */
   .transition-premium {
-    @apply transition-all duration-150 ease-in-out;
+    @apply transition-all duration-[var(--dur-mid)] ease-premium;
   }
   .transition-spring {
-    transition-timing-function: linear;
+    transition-timing-function: var(--ease-spring);
   }
   .hover-lift {
-    @apply transition-transform duration-150;
+    @apply transition-transform duration-200 ease-out;
   }
   .hover-lift:hover {
-    @apply translate-y-0.5;
+    @apply -translate-y-1;
   }
 
-  /* Focus ring: visible hazard tape */
+  /* Pulse ring for active states */
   .pulse-ring {
-    border: 2px solid var(--primary);
-    animation: pulse-ring 1.5s linear infinite;
+    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   }
   @keyframes pulse-ring {
-    0%, 100% { opacity: 1; border-color: var(--primary); }
-    50% { opacity: 0.6; border-color: var(--accent); }
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
   }
 
-  /* Shimmer for loading: solid block indicator */
+  /* Shimmer for loading states */
   .shimmer {
-    background: repeating-linear-gradient(
-      90deg,
-      var(--muted) 0px,
-      var(--muted) 2px,
-      var(--card) 2px,
-      var(--card) 10px
+    background: linear-gradient(90deg,
+      color-mix(in oklab, var(--muted) 0%, transparent) 0%,
+      color-mix(in oklab, var(--muted) 60%, transparent) 50%,
+      color-mix(in oklab, var(--muted) 0%, transparent) 100%
     );
     background-size: 200% 100%;
-    animation: shimmer 0.8s linear infinite;
+    animation: shimmer 1.5s infinite;
   }
   @keyframes shimmer {
     0% { background-position: -200% 0; }
