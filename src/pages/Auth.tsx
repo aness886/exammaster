@@ -1,27 +1,10 @@
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import {
-  InputOTP,
-  InputOTPGroup,
-  InputOTPSlot,
-} from "@/components/ui/input-otp";
-
 import { useAuth } from "@/hooks/use-auth";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useI18n } from "@/i18n/i18n";
 import { Brand } from "@/components/Brand";
-import { AnswerSheetArt } from "@/components/Illustrations";
 import { motion } from "framer-motion";
-import { ArrowRight, Loader2, Mail, ShieldCheck, UserX } from "lucide-react";
+import { Loader2, Mail, UserX } from "lucide-react";
 import { Suspense, useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 
@@ -78,6 +61,7 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
       navigate(redirect);
     }
   }, [authLoading, isAuthenticated, navigate, redirect]);
+  
   const handleEmailSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setIsLoading(true);
@@ -101,14 +85,11 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
     try {
       const formData = new FormData(event.currentTarget);
       await signIn("email-otp", formData);
-
       navigate(redirect);
     } catch (error) {
       console.error("OTP verification error:", error);
-
       setError(friendlyAuthError(error, t.authWrongCode));
       setIsLoading(false);
-
       setOtp("");
     }
   };
@@ -130,8 +111,6 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
     setIsGoogleLoading(true);
     setError(null);
     try {
-      // Redirect to Google; the client completes the flow on return and the
-      // auth state effect above then navigates to `redirect`.
       await signIn("google", { redirectTo: redirect });
     } catch (error) {
       console.error("Google sign-in error:", error);
@@ -146,199 +125,336 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
   };
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <div className="flex items-center justify-between border-b border-foreground/15 p-4 sm:p-6">
+    <div className="flex min-h-screen flex-col bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800">
+      {/* Top bar */}
+      <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 sm:px-6">
         <Brand />
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2">
           <LanguageSwitcher compact />
           <ThemeToggle />
         </div>
       </div>
 
-      {/* Auth Content */}
-      <div className="relative z-10 flex flex-1 items-center justify-center overflow-hidden px-4 pb-16">
-        <div aria-hidden className="pointer-events-none absolute inset-0 motion-reduce:hidden">
-          <div className="absolute -top-24 start-1/4 size-96 animate-[qh-drift_14s_ease-in-out_infinite_alternate] rounded-full bg-primary/10 blur-3xl" />
-          <div className="absolute -bottom-32 end-1/5 size-80 animate-[qh-drift_18s_ease-in-out_infinite_alternate-reverse] rounded-full bg-violet-500/10 blur-3xl" />
-        </div>
-        <div className="grid w-full max-w-4xl items-center gap-10 md:grid-cols-2">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
-            className="relative hidden md:block"
-          >
-            <AnswerSheetArt className="relative w-full" />
-            <p className="relative mt-6 text-balance text-center text-sm text-muted-foreground">
-              {t.landingHeroBody}
-            </p>
-          </motion.div>
+      {/* Auth Card */}
+      <div className="flex flex-1 items-center justify-center px-4 py-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+        >
+          <style>{`
+            .auth-form {
+              display: flex;
+              flex-direction: column;
+              gap: 10px;
+              background-color: #ffffff;
+              padding: 30px;
+              width: 450px;
+              border-radius: 20px;
+              font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+              box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            }
+            .dark .auth-form {
+              background-color: #1a1a1a;
+              border: 1px solid #333;
+            }
+            .auth-form input::placeholder {
+              font-family: inherit;
+              color: #94a3b8;
+            }
+            .auth-form button {
+              align-self: stretch;
+            }
+            .auth-label {
+              color: #151717;
+              font-weight: 600;
+              font-size: 14px;
+            }
+            .dark .auth-label {
+              color: #e2e8f0;
+            }
+            .inputForm {
+              border: 1.5px solid #ecedec;
+              border-radius: 10px;
+              height: 50px;
+              display: flex;
+              align-items: center;
+              padding-left: 10px;
+              transition: 0.2s ease-in-out;
+              background: white;
+            }
+            .dark .inputForm {
+              border-color: #334155;
+              background: #1e293b;
+            }
+            .inputForm:focus-within {
+              border: 1.5px solid #2d79f3;
+            }
+            .auth-input {
+              margin-left: 10px;
+              border: none;
+              width: 85%;
+              height: 100%;
+              background: transparent;
+              font-size: 14px;
+              color: #151717;
+            }
+            .dark .auth-input {
+              color: #e2e8f0;
+            }
+            .auth-input:focus {
+              outline: none;
+            }
+            .button-submit {
+              margin: 20px 0 10px 0;
+              background-color: #151717;
+              border: none;
+              color: white;
+              font-size: 15px;
+              font-weight: 500;
+              border-radius: 10px;
+              height: 50px;
+              cursor: pointer;
+              transition: 0.2s ease-in-out;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              gap: 8px;
+            }
+            .button-submit:hover {
+              background-color: #252727;
+            }
+            .button-submit:disabled {
+              background-color: #64748b;
+              cursor: not-allowed;
+            }
+            .auth-btn {
+              margin-top: 10px;
+              width: 100%;
+              height: 50px;
+              border-radius: 10px;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              font-weight: 500;
+              gap: 10px;
+              border: 1px solid #ededef;
+              background-color: white;
+              cursor: pointer;
+              transition: 0.2s ease-in-out;
+              font-size: 14px;
+            }
+            .dark .auth-btn {
+              background-color: #1e293b;
+              border-color: #334155;
+              color: #e2e8f0;
+            }
+            .auth-btn:hover {
+              border-color: #2d79f3;
+            }
+            .auth-p {
+              text-align: center;
+              color: #64748b;
+              font-size: 14px;
+              margin: 5px 0;
+            }
+            .dark .auth-p {
+              color: #94a3b8;
+            }
+            .auth-span {
+              font-size: 14px;
+              color: #2d79f3;
+              font-weight: 500;
+              cursor: pointer;
+              text-decoration: none;
+            }
+            .auth-span:hover {
+              text-decoration: underline;
+            }
+          `}</style>
+          
+          <div className="auth-form">
+            {step === "signIn" ? (
+              <>
+                <div className="text-center mb-6">
+                  <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
+                    {t.authGetStarted}
+                  </h1>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">
+                    {t.authEmailHint}
+                  </p>
+                </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-          >
-        <Card className="card-soft overflow-hidden pb-0">
-          {step === "signIn" ? (
-            <>
-              <div aria-hidden className="h-1 bg-primary" />
-              <CardHeader className="text-center">
-                <CardTitle className="text-xl font-semibold">{t.authGetStarted}</CardTitle>
-                <CardDescription>{t.authEmailHint}</CardDescription>
-              </CardHeader>
-              <form onSubmit={handleEmailSubmit}>
-                <CardContent>
-                  <div className="relative flex items-center gap-2">
-                    <div className="relative flex-1">
-                      <Mail className="absolute start-3 top-3 h-4 w-4 text-muted-foreground" />
-                      <Input
+                <form onSubmit={handleEmailSubmit} className="flex flex-col gap-4">
+                  <div className="flex flex-col gap-2">
+                    <label className="auth-label">
+                      {t.authEmailPlaceholder || "Email"}
+                    </label>
+                    <div className="inputForm">
+                      <Mail className="ml-2 h-4 w-4 text-slate-400" />
+                      <input
                         name="email"
-                        placeholder={t.authEmailPlaceholder}
                         type="email"
-                        className="ps-9"
+                        placeholder={t.authEmailPlaceholder}
+                        className="auth-input"
                         disabled={isLoading}
                         required
                       />
                     </div>
-                    <Button type="submit" size="icon" disabled={isLoading} aria-label={t.signIn}>
-                      {isLoading ? (
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                      ) : (
-                        <ArrowRight className="h-4 w-4 rtl:-scale-x-100" />
-                      )}
-                    </Button>
                   </div>
-                  {error && <p className="mt-2 text-sm text-destructive">{error}</p>}
 
-                  <div className="mt-5">
-                    <div className="relative">
-                      <div className="absolute inset-0 flex items-center">
-                        <span className="w-full border-t" />
-                      </div>
-                      <div className="relative flex justify-center text-xs uppercase">
-                        <span className="bg-card px-2 text-muted-foreground">{t.authOr}</span>
-                      </div>
+                  {error && (
+                    <p className="text-sm text-red-500 text-center">{error}</p>
+                  )}
+
+                  <button
+                    type="submit"
+                    className="button-submit"
+                    disabled={isLoading}
+                  >
+                    {isLoading ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : null}
+                    {t.signIn}
+                  </button>
+
+                  {/* Divider */}
+                  <div className="relative my-4">
+                    <div className="absolute inset-0 flex items-center">
+                      <div className="w-full border-t border-slate-200 dark:border-slate-700"></div>
                     </div>
-
-                    <Button
-                      type="button"
-                      variant="outline"
-                      className="mt-4 w-full transition-all hover:-translate-y-px hover:shadow-md"
-                      onClick={handleGoogleSignIn}
-                      disabled={isLoading}
-                    >
-                      {isGoogleLoading ? (
-                        <Loader2 className="me-2 h-4 w-4 animate-spin" />
-                      ) : (
-                        <GoogleG className="me-2 h-4 w-4" />
-                      )}
-                      {t.authContinueGoogle}
-                    </Button>
-
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      className="mt-2 w-full text-muted-foreground"
-                      onClick={handleGuestLogin}
-                      disabled={isLoading}
-                    >
-                      <UserX className="me-2 h-4 w-4" />
-                      {t.authContinueGuest}
-                    </Button>
+                    <div className="relative flex justify-center text-xs uppercase">
+                      <span className="bg-white dark:bg-[#1a1a1a] px-2 text-slate-500">
+                        {t.authOr}
+                      </span>
+                    </div>
                   </div>
-                </CardContent>
-              </form>
-            </>
-          ) : (
-            <>
-              <div aria-hidden className="h-1 bg-primary" />
-              <CardHeader className="mt-4 text-center">
-                <CardTitle className="text-xl font-semibold">{t.authCheckEmail}</CardTitle>
-                <CardDescription>
-                  {t.authCodeSent} <span className="font-semibold text-foreground">{step.email}</span>
-                </CardDescription>
-              </CardHeader>
-              <form onSubmit={handleOtpSubmit}>
-                <CardContent className="pb-4">
+
+                  {/* Google button */}
+                  <button
+                    type="button"
+                    className="auth-btn"
+                    onClick={handleGoogleSignIn}
+                    disabled={isLoading}
+                  >
+                    {isGoogleLoading ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <GoogleG className="h-4 w-4" />
+                    )}
+                    <span>{t.authContinueGoogle}</span>
+                  </button>
+
+                  {/* Guest login */}
+                  <button
+                    type="button"
+                    className="auth-btn"
+                    onClick={handleGuestLogin}
+                    disabled={isLoading}
+                  >
+                    <UserX className="h-4 w-4" />
+                    <span>{t.authContinueGuest}</span>
+                  </button>
+                </form>
+
+                {/* Footer links */}
+                <p className="auth-p">
+                  <a href="/auth/forgot-password" className="auth-span">
+                    {"Forgot password?"}
+                  </a>
+                </p>
+              </>
+            ) : (
+              <>
+                <div className="text-center mb-6">
+                  <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
+                    {t.authCheckEmail}
+                  </h1>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">
+                    {t.authCodeSent}{" "}
+                    <span className="font-semibold text-slate-900 dark:text-white">
+                      {step.email}
+                    </span>
+                  </p>
+                </div>
+
+                <form onSubmit={handleOtpSubmit} className="flex flex-col gap-4">
                   <input type="hidden" name="email" value={step.email} />
                   <input type="hidden" name="code" value={otp} />
 
                   <div className="flex justify-center">
-                    <InputOTP
-                      value={otp}
-                      onChange={setOtp}
-                      maxLength={6}
-                      disabled={isLoading}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" && otp.length === 6 && !isLoading) {
-                          // Find the closest form and submit it
-                          const form = (e.target as HTMLElement).closest("form");
-                          if (form) {
-                            form.requestSubmit();
-                          }
-                        }
-                      }}
-                    >
-                      <InputOTPGroup>
-                        {Array.from({ length: 6 }).map((_, index) => (
-                          <InputOTPSlot key={index} index={index} />
-                        ))}
-                      </InputOTPGroup>
-                    </InputOTP>
+                    <div className="flex gap-2">
+                      {Array.from({ length: 6 }).map((_, i) => (
+                        <input
+                          key={i}
+                          type="text"
+                          maxLength={1}
+                          className="w-10 h-12 text-center text-lg font-bold border-2 border-slate-200 dark:border-slate-700 rounded-lg focus:border-blue-500 focus:outline-none dark:bg-slate-800 dark:text-white"
+                          value={otp[i] || ""}
+                          onChange={(e) => {
+                            const newOtp = otp.split("");
+                            newOtp[i] = e.target.value;
+                            setOtp(newOtp.join(""));
+                            if (e.target.value && i < 5) {
+                              const next = e.target.nextElementSibling as HTMLInputElement;
+                              next?.focus();
+                            }
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === "Backspace" && !otp[i] && i > 0) {
+                              const prev = (e.target as HTMLElement).previousElementSibling as HTMLInputElement | null;
+                              prev?.focus();
+                            }
+                          }}
+                          disabled={isLoading}
+                        />
+                      ))}
+                    </div>
                   </div>
-                  {error && <p className="mt-3 text-center text-sm text-destructive">{error}</p>}
-                  <p className="mt-4 text-center text-sm text-muted-foreground">
-                    {t.authNoCode}{" "}
-                    <Button
-                      type="button"
-variant="link"
-                      className="h-auto p-0"
-                      onClick={() => setStep("signIn")}
-                    >
-                      {t.authTryAgain}
-                    </Button>
-                  </p>
-                </CardContent>
-                <CardFooter className="flex-col gap-2">
-                  <Button
+
+                  {error && (
+                    <p className="text-sm text-red-500 text-center">{error}</p>
+                  )}
+
+                  <button
                     type="submit"
-                    className="w-full gap-2"
+                    className="button-submit"
                     disabled={isLoading || otp.length !== 6}
                   >
                     {isLoading ? (
-                      <>
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                        {t.authVerifying}
-                      </>
+                      <Loader2 className="h-4 w-4 animate-spin" />
                     ) : (
                       <>
                         {t.authVerify}
-                        <ArrowRight className="h-4 w-4 rtl:-scale-x-100" />
+                        <span>→</span>
                       </>
                     )}
-                  </Button>
-                  <Button
+                  </button>
+
+                  <p className="auth-p">
+                    {t.authNoCode}{" "}
+                    <button
+                      type="button"
+                      className="auth-span"
+                      onClick={() => setStep("signIn")}
+                    >
+                      {t.authTryAgain}
+                    </button>
+                  </p>
+
+                  <button
                     type="button"
-                    variant="ghost"
+                    className="auth-btn"
                     onClick={() => setStep("signIn")}
                     disabled={isLoading}
-                    className="w-full text-muted-foreground"
                   >
-                    {t.authUseDifferentEmail}
-                  </Button>
-                </CardFooter>
-              </form>
-            </>
-          )}
-
-          <div className="flex items-center justify-center gap-1.5 border-t bg-muted/50 px-6 py-3.5 text-xs text-muted-foreground">
-            <ShieldCheck className="size-3.5" />
-            {t.authSecuredBy} {t.appName}
+                    <span>{t.authUseDifferentEmail}</span>
+                  </button>
+                </form>
+              </>
+            )}
           </div>
-        </Card>
-          </motion.div>
-        </div>
+        </motion.div>
       </div>
     </div>
   );
