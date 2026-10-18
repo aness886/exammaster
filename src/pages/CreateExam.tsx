@@ -227,6 +227,13 @@ export default function CreateExam() {
       width="max-w-4xl"
       crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: t.createExamTitle }]}
     >
+      {/* Animated gradient orbs */}
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div className="orb orb-1" />
+        <div className="orb orb-2" />
+        <div className="orb orb-3" />
+      </div>
+
       <PageTitle
         icon={<Upload className="size-5" />}
         title={t.createExamTitle}
@@ -494,7 +501,7 @@ export default function CreateExam() {
 
       {/* Sticky save bar */}
       <div className="sticky bottom-4 mt-8 z-30">
-        <div className="card-soft flex items-center justify-between gap-3 px-5 py-3.5">
+        <div className="surface-premium flex items-center justify-between gap-3 rounded-2xl border border-border/60 px-5 py-3.5">
           <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
             <span className="font-bold text-foreground">{validQuestions.length}</span>{" "}
             {validQuestions.length === 1 ? t.validQuestions : t.validQuestionsPlural}
