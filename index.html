@@ -118,41 +118,9 @@
       justify-content: center;
       overflow: hidden;
       font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: oklch(0.16 0.06 275);
+      background: oklch(0.16 0.02 260);
     }
-    .boot-orb {
-      position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
-      will-change: transform;
-    }
-    .boot-orb-1 {
-      width: 55vmax; height: 55vmax; top: -18vmax; left: -12vmax;
-      background: radial-gradient(circle, oklch(0.62 0.22 300 / 0.22), transparent 65%);
-      animation: boot-drift-1 11s ease-in-out infinite alternate;
-    }
-    .boot-orb-2 {
-      width: 45vmax; height: 45vmax; top: -10vmax; right: -14vmax;
-      background: radial-gradient(circle, oklch(0.82 0.12 205 / 0.14), transparent 65%);
-      animation: boot-drift-2 13s ease-in-out infinite alternate;
-    }
-    .boot-orb-3 {
-      width: 60vmax; height: 60vmax; bottom: -24vmax; left: 50%; margin-left: -30vmax;
-      background: radial-gradient(circle, oklch(0.5 0.22 270 / 0.30), transparent 65%);
-      animation: boot-drift-3 15s ease-in-out infinite alternate;
-    }
-    @keyframes boot-drift-1 {
-      from { transform: translate3d(0, 0, 0) scale(1); }
-      to   { transform: translate3d(6vmax, 4vmax, 0) scale(1.12); }
-    }
-    @keyframes boot-drift-2 {
-      from { transform: translate3d(0, 0, 0) scale(1); }
-      to   { transform: translate3d(-5vmax, 6vmax, 0) scale(0.92); }
-    }
-    @keyframes boot-drift-3 {
-      from { transform: translate3d(0, 0, 0) scale(1); }
-      to   { transform: translate3d(0, -5vmax, 0) scale(1.08); }
-    }
+    /* Orbs removed: flat boot splash. */
     .boot-inner {
       position: relative;
       display: flex;
@@ -169,10 +137,7 @@
       width: 72px;
       height: 72px;
       border-radius: 24%;
-      box-shadow:
-        0 0 0 1px oklch(1 0 0 / 0.10),
-        0 0 44px oklch(0.62 0.22 300 / 0.45),
-        0 0 90px oklch(0.5 0.22 270 / 0.30);
+      box-shadow: 0 0 0 1px oklch(1 0 0 / 0.10), 0 8px 24px oklch(0 0 0 / 0.35);
       animation: boot-float 3.2s ease-in-out infinite;
     }
     @keyframes boot-float {
@@ -199,17 +164,7 @@
       box-shadow: 0 0 12px oklch(0.62 0.22 300 / 0.55);
       transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .boot-fill::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(100deg, transparent 20%, oklch(1 0 0 / 0.45) 50%, transparent 80%);
-      transform: translateX(-100%);
-      animation: boot-shimmer 1.6s ease-in-out infinite;
-    }
-    @keyframes boot-shimmer {
-      to { transform: translateX(100%); }
-    }
+    /* Shimmer removed: flat progress fill. */
     .boot p {
       margin: 0;
       font-size: 0.9rem;
@@ -217,10 +172,7 @@
       letter-spacing: 0.34em;
       padding-left: 0.34em;
       text-transform: uppercase;
-      background: linear-gradient(90deg, oklch(0.85 0.06 280), oklch(0.75 0.10 300), oklch(0.85 0.08 210));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: oklch(0.97 0.005 260);
     }
     .seo {
       position: absolute;
@@ -231,7 +183,7 @@
       white-space: nowrap;
     }
     @media (prefers-reduced-motion: reduce) {
-      .boot-orb, .boot-mark, .boot-inner, .boot-fill::after { animation: none !important; }
+      .boot-mark, .boot-inner { animation: none !important; }
       .boot-fill { transition: none; }
     }
   </style>
@@ -265,9 +217,6 @@
     <!-- Loading animation: shown until React mounts and replaces #root.
          The hidden .seo block keeps real copy in the DOM for crawlers. -->
     <div class="boot" aria-hidden="true">
-      <div class="boot-orb boot-orb-1"></div>
-      <div class="boot-orb boot-orb-2"></div>
-      <div class="boot-orb boot-orb-3"></div>
       <div class="boot-inner">
         <img class="boot-mark" src="/brand-mark.svg" alt="" />
         <div class="boot-bar"><div class="boot-fill" id="qpBootFill"></div></div>
