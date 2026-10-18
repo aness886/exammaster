@@ -1,5 +1,5 @@
 {
-  "lecture": "Les drogues à iridoïdes (S2 - Cours 01)",
+  "lecture": "Les drogues à iridoïdes",
   "questions": [
     {
       "type": "multi",
@@ -11,7 +11,12 @@
         "Ils constituent la deuxième plus grande famille des métabolites secondaires",
         "Ils se caractérisent par leur nature hautement lipophile"
       ],
-      "correctIndexes": [0, 1, 3, 4],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
       "explanation": "Les terpènes sont composés d'unités isoprène en C5 (unité fondamentale) et se distinguent des autres métabolites secondaires par leur origine commune et leur nature hautement lipophile ; ils constituent la deuxième plus grande famille des métabolites secondaires."
     },
     {
@@ -24,7 +29,9 @@
         "15 C",
         "40 C"
       ],
-      "correctIndexes": [3],
+      "correctIndexes": [
+        3
+      ],
       "explanation": "D'après la classification par le nombre de carbones : monoterpenes 10 C, sesquiterpenes 15 C, diterpenes 20 C, triterpenes 30 C, tetraterpenes 40 C."
     },
     {
@@ -37,7 +44,12 @@
         "Les sécoiridoides sont issus des iridoides par ouverture du noyau cyclopentanique (rupture de la liaison 7-8)",
         "Leur nom est tiré d'une fourmi du genre Iridomyrmex (iridodial)"
       ],
-      "correctIndexes": [0, 2, 3, 4],
+      "correctIndexes": [
+        0,
+        2,
+        3,
+        4
+      ],
       "explanation": "Les iridoides sont des monoterpènes bicycliques à squelette de type iridane ; les sécoiridoides dérivent des iridoides par ouverture du noyau cyclopentanique (rupture de la liaison 7-8). Leur nom vient d'une fourmi du genre Iridomyrmex, dont l'iridodial fait partie des composés de défense."
     },
     {
@@ -50,7 +62,12 @@
         "Ils se trouvent notamment chez les gamopétales",
         "Ils se trouvent notamment dans les ordres des gentianales, lamiales et scrophulariales"
       ],
-      "correctIndexes": [1, 2, 3, 4],
+      "correctIndexes": [
+        1,
+        2,
+        3,
+        4
+      ],
       "explanation": "Les iridoides sont présents chez les végétaux supérieurs, notamment chez les angiospermes dicotylédones, et en particulier chez les gamopétales des ordres des gentianales, lamiales et scrophulariales."
     },
     {
@@ -63,7 +80,12 @@
         "Les composés non hétérosidiques peuvent être alcaloïdiques (skytanthine), polycycliques ou esters",
         "Les sécoiridoides non hétérosidiques sont exceptionnels (oléacées)"
       ],
-      "correctIndexes": [0, 1, 3, 4],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
       "explanation": "La majorité des hétérosides d'iridoides sont des glucosides, dont la liaison hétérosidique relie le OH du C1 du glucose au OH en C1 de la génine ; les composés non hétérosidiques peuvent être alcaloïdiques (skytanthine), polycycliques ou esters, et les sécoiridoides non hétérosidiques sont exceptionnels (oléacées)."
     },
     {
@@ -76,7 +98,9 @@
         "Un ester cyclopentanique",
         "Un terpène tétracyclique"
       ],
-      "correctIndexes": [2],
+      "correctIndexes": [
+        2
+      ],
       "explanation": "La skytanthine est un exemple de composé iridoidique non hétérosidique alcaloïdique, dans lequel N-CH3 remplace le O."
     },
     {
@@ -89,7 +113,12 @@
         "Les iridoides dérivent du squalène",
         "Le sécologanoside est le précurseur de tous les sécoiridoides et des alcaloïdes indoliques monoterpeniques"
       ],
-      "correctIndexes": [0, 1, 2, 4],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
       "explanation": "La biogenèse part du 10-hydroxygéraniol, oxydé en iridodial, puis glucosylé et oxydé en loganoside (précurseur des autres iridoides) ; l'ouverture du cycle donne les sécoiridoides et le sécologanoside, précurseur de tous les sécoiridoides et des alcaloïdes indoliques monoterpeniques."
     },
     {
@@ -102,7 +131,9 @@
         "Sulfate de fer + acide chlorhydrique",
         "Sulfate de cuivre + acide chlorhydrique"
       ],
-      "correctIndexes": [4],
+      "correctIndexes": [
+        4
+      ],
       "explanation": "Le réactif de Trim et Hill est un mélange de sulfate de cuivre et d'acide chlorhydrique, utilisé pour caractériser les iridoides."
     },
     {
@@ -115,7 +146,12 @@
         "L'extraction utilise des alcools de titres variables",
         "Les principes actifs étant peu intéressants, on utilise les drogues en nature ou sous forme d'extraits totaux"
       ],
-      "correctIndexes": [0, 2, 3, 4],
+      "correctIndexes": [
+        0,
+        2,
+        3,
+        4
+      ],
       "explanation": "Les iridoides sont instables une fois extraits (ils sont stables à l'état naturel dans la plante) et cette instabilité se manifeste par un noircissement des végétaux (hétérosides chromogènes) ; l'extraction se fait par des solvants polaires, notamment des alcools de titres variables, et les drogues sont utilisées en nature ou sous forme d'extraits totaux car les PA sont peu intéressants."
     },
     {
@@ -128,7 +164,12 @@
         "Ils possèdent une action analgésique centrale de type morphinique",
         "La pulméricine possède une action antibactérienne"
       ],
-      "correctIndexes": [0, 1, 2, 4],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
       "explanation": "Les iridoides sont surtout impliqués dans les interactions plante-animal (rôle défensif) et leur intérêt pharmacologique est limité : action anti-inflammatoire locale pour l'aucuboside, le verbénaloside et le loganoside, action antibactérienne pour la pulméricine."
     },
     {
@@ -141,7 +182,12 @@
         "La gentiane et la petite centaurée ont des applications en liquoristerie (industrie des boissons alcoolisées)",
         "Les iridoides entrent dans la composition de spécialités allothérapiques et phytothérapiques"
       ],
-      "correctIndexes": [0, 1, 3, 4],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
       "explanation": "Le géniposide et l'aspéruloside sont laxatifs, le catalpol est diurétique ; certains iridoides (gentiane, petite centaurée) servent en liquoristerie et les iridoides entrent dans la composition de spécialités allothérapiques et phytothérapiques."
     },
     {
@@ -154,7 +200,9 @@
         "Les spécialités phytothérapiques sont formées à la base par des organes desséchés de la plante sous forme de poudre ou d'extrait",
         "Aucune distinction n'est établie entre les deux"
       ],
-      "correctIndexes": [3],
+      "correctIndexes": [
+        3
+      ],
       "explanation": "Les spécialités phytothérapiques sont formées à la base par des organes desséchés de la plante sous forme de poudre ou d'extrait, tandis que les spécialités allothérapiques sont des formulations à base d'un ou de plusieurs principes actifs, mais pas d'extrait."
     },
     {
@@ -167,7 +215,12 @@
         "Le rhizome est ovoïde et les racines ont un faible diamètre (1 à 3 mm)",
         "L'Inde et l'Amérique centrale sont les principaux pays producteurs"
       ],
-      "correctIndexes": [0, 1, 3, 4],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
       "explanation": "La drogue de valériane est constituée par les organes souterrains (rhizome, racines, stolons), séchés à une température inférieure à 40 °C en raison de composés thermolabiles ; le rhizome est ovoïde, les racines mesurent 1 à 3 mm de diamètre, et l'Inde et l'Amérique centrale sont les principaux producteurs."
     },
     {
@@ -180,7 +233,12 @@
         "Le composé majoritaire des valépotriates est le valtrate",
         "La pharmacopée européenne exige une huile essentielle de 2 à 20 mL/kg, composée essentiellement de monoterpenes et de sesquiterpenes"
       ],
-      "correctIndexes": [1, 2, 3, 4],
+      "correctIndexes": [
+        1,
+        2,
+        3,
+        4
+      ],
       "explanation": "La valériane contient des sesquiterpenes en C15 (acide valérénique, valéranone, valérianol, valérénal) et des valépotriates, iridoides particuliers non hétérosidiques (0,8 à 1,7 % du poids de drogue sèche) dont le composé majoritaire est le valtrate ; la PhE exige une HE de 2 à 20 mL/kg formée surtout de mono- et sesquiterpenes."
     },
     {
@@ -193,7 +251,9 @@
         "Une action diurétique",
         "Une action laxative"
       ],
-      "correctIndexes": [2],
+      "correctIndexes": [
+        2
+      ],
       "explanation": "On reconnaît à la valériane une action tranquillisante mineure, attribuée à la fois aux valépotriates et aux sesquiterpenes."
     },
     {
@@ -206,7 +266,12 @@
         "Les valépotriates possèdent un effet tranquillisant mineur, psycho-stimulant et thymoleptique",
         "L'action tranquillisante globale est attribuée aux valépotriates et aux sesquiterpenes"
       ],
-      "correctIndexes": [1, 2, 3, 4],
+      "correctIndexes": [
+        1,
+        2,
+        3,
+        4
+      ],
       "explanation": "La valéranone possède des actions hypotensive, sédative et anti-convulsive ; l'acide valérénique est spasmolytique ; les valépotriates ont un effet tranquillisant mineur, psycho-stimulant et thymoleptique ; l'action tranquillisante globale est attribuée aux valépotriates et aux sesquiterpenes."
     },
     {
@@ -219,7 +284,9 @@
         "Ils sont cytotoxiques, mutagènes et génotoxiques",
         "Ils sont totalement inertes"
       ],
-      "correctIndexes": [3],
+      "correctIndexes": [
+        3
+      ],
       "explanation": "In vitro, les valépotriates sont des inhibiteurs de la synthèse des acides nucléiques et se révèlent cytotoxiques, mutagènes et génotoxiques ; par prudence, un traitement prolongé n'est donc pas recommandé."
     },
     {
@@ -232,7 +299,12 @@
         "Les préparations peuvent se présenter sous forme d'infusion",
         "Il existe des préparations galéniques dépourvues de valépotriates (teinture, alcoolature, nébulisât, poudre de drogue stabilisée)"
       ],
-      "correctIndexes": [0, 2, 3, 4],
+      "correctIndexes": [
+        0,
+        2,
+        3,
+        4
+      ],
       "explanation": "La valériane est utilisée en phytothérapie dans le traitement symptomatique des états neurotoniques des adultes et des enfants, notamment pour les troubles mineurs du sommeil ; elle peut être présentée en infusion ou dans des préparations galéniques dépourvues de valépotriates (teinture, alcoolature, nébulisât, poudre stabilisée)."
     },
     {
@@ -245,7 +317,11 @@
         "TRANQUITAL® associe aubépine et valériane en comprimés enrobés",
         "TRANQUITAL® ne contient que de la valériane"
       ],
-      "correctIndexes": [1, 2, 3],
+      "correctIndexes": [
+        1,
+        2,
+        3
+      ],
       "explanation": "Les spécialités ELUSANES sont des extraits hydro-alcooliques, les ARKOGELULES des poudres de plante desséchée et pulvérisée ; TRANQUITAL® est un comprimé enrobé associant aubépine et valériane."
     },
     {
@@ -258,7 +334,9 @@
         "Rutaceae, sud du continent africain",
         "Pedaliaceae, sud du continent africain"
       ],
-      "correctIndexes": [4],
+      "correctIndexes": [
+        4
+      ],
       "explanation": "Harpagophytum procumbens appartient à la famille des Pedaliaceae et est une espèce spécifique du sud du continent africain."
     },
     {
@@ -271,7 +349,12 @@
         "La drogue est constituée par les feuilles séchées",
         "La plante est pérenne, à tiges rampantes et grandes fleurs solitaires tubuliformes"
       ],
-      "correctIndexes": [0, 1, 2, 4],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
       "explanation": "Selon la PhF 10e édition, la drogue est la racine latérale ou secondaire, tubérisée, découpée et séchée, appelée « racine de Windhoek » ; le fruit est une capsule ligneuse garnie d'aiguillons et terminée par une couronne de crochets acérés, d'où le nom de griffe du diable ; la plante est pérenne à tiges rampantes et grandes fleurs solitaires tubuliformes."
     },
     {
@@ -284,7 +367,12 @@
         "Les bouchemone, peuple primitif, l'utilisaient contre la soif",
         "Sa saveur est particulièrement amère"
       ],
-      "correctIndexes": [0, 1, 3, 4],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
       "explanation": "La racine d'harpagophyton est tubérisée et fragmentée en éventails, avec un aspect de champignon desséché ; elle renferme plus de 90 % d'eau (les bouchemone l'utilisaient contre la soif) et sa saveur est particulièrement amère."
     },
     {
@@ -297,7 +385,12 @@
         "Ils sont représentés principalement par l'harpagoside, accompagné de procumbide",
         "Le génine de l'harpagoside est l'harpagile"
       ],
-      "correctIndexes": [0, 2, 3, 4],
+      "correctIndexes": [
+        0,
+        2,
+        3,
+        4
+      ],
       "explanation": "La racine d'harpagophyton contient des phytostérols, des triterpenes, des flavonoïdes et des acides phénoliques ; les iridoides (0,5 à 3 %) sont représentés principalement par l'harpagoside, accompagné de procumbide, dont la génine est l'harpagile."
     },
     {
@@ -310,7 +403,12 @@
         "Une CCM et un dosage spectrophotométrique pour déterminer la teneur en iridoides",
         "Un dosage de l'harpagoside supérieur à 1,2 % par HPLC"
       ],
-      "correctIndexes": [0, 1, 3, 4],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
       "explanation": "La pharmacopée préconise un essai botanique (examen de la poudre des éléments microscopiques caractéristiques) et un essai physicochimique comportant la réaction de Trim et Hill, une CCM et un dosage spectrophotométrique de la teneur en iridoides ; le dosage de l'harpagoside (> 1,2 %) est réalisé par HPLC."
     },
     {
@@ -323,7 +421,12 @@
         "L'harpagoside présente une action analgésique périphérique",
         "À long terme, les préparations améliorent sensiblement les différentes localisations de l'arthrose"
       ],
-      "correctIndexes": [0, 2, 3, 4],
+      "correctIndexes": [
+        0,
+        2,
+        3,
+        4
+      ],
       "explanation": "Dans son pays d'origine, l'harpagophyton est utilisé pour les désordres digestifs, les fièvres et les douleurs des parturientes ; l'infusé s'oppose à l'inflammation induite (effet identique au phénylbutazone) et l'harpagoside présente une action analgésique périphérique ; à long terme, les préparations améliorent sensiblement les localisations de l'arthrose."
     },
     {
@@ -336,7 +439,9 @@
         "Grossesse",
         "Constipation fonctionnelle"
       ],
-      "correctIndexes": [1],
+      "correctIndexes": [
+        1
+      ],
       "explanation": "Les contre-indications des préparations à base d'harpagophyton concernent l'ulcère gastrique et duodénal ; elles ne sont utilisées qu'après avis médical en cas de calculs biliaires."
     },
     {
@@ -349,7 +454,9 @@
         "La racine latérale, Apiaceae",
         "L'écorce de tige, Lauraceae"
       ],
-      "correctIndexes": [0],
+      "correctIndexes": [
+        0
+      ],
       "explanation": "Olea europaea L. appartient à la famille des Oléacées et la drogue est constituée par les feuilles, inscrites à la pharmacopée française."
     },
     {
@@ -362,7 +469,12 @@
         "La face supérieure est gris vert et la face inférieure blanchâtre chatoyante (présence de duvet)",
         "On leur attribue des propriétés hypotensives"
       ],
-      "correctIndexes": [1, 2, 3, 4],
+      "correctIndexes": [
+        1,
+        2,
+        3,
+        4
+      ],
       "explanation": "L'olivier est un arbre typiquement méditerranéen, officinal par ses feuilles coriaces auxquelles on attribue des propriétés hypotensives ; la face supérieure de la feuille est gris vert, la face inférieure blanchâtre chatoyante (duvet), avec une saveur amère."
     },
     {
@@ -375,7 +487,12 @@
         "Le principal sécoiridoïde hétérosidique de la feuille est l'aucuboside",
         "Les aldéhydes sécoiridoidiques non hétérosidiques sont représentés par l'oléacine"
       ],
-      "correctIndexes": [0, 1, 2, 4],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
       "explanation": "En plus des triterpenes et des flavonoïdes (rutoside), la feuille d'olivier est riche en sécoiridoides (goût amer) : essentiellement l'oleuropéoside et l'oleuroside (hétérosidiques majoritaires) et l'oléacine (aldéhyde non hétérosidique) ; l'aucuboside n'est pas le principal sécoiridoïde de cette drogue."
     },
     {
@@ -388,7 +505,12 @@
         "Cette inhibition de l'enzyme de conversion est due à l'oléacine et aux produits d'hydrolyse des sécoiridoides",
         "Les préparations traditionnelles facilitent les fonctions d'élimination urinaire (effet diurétique)"
       ],
-      "correctIndexes": [0, 1, 3, 4],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
       "explanation": "L'extrait aqueux de feuille d'olivier et l'oleuropéoside sont hypotenseurs, coronarodilatateurs et antiarythmiques ; in vivo, l'extrait aqueux inhibe l'enzyme de conversion de l'angiotensine, propriété due à l'oléacine et aux produits d'hydrolyse des sécoiridoides ; les préparations traditionnelles facilitent les fonctions d'élimination urinaire (effet diurétique)."
     }
   ]

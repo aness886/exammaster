@@ -1,5 +1,5 @@
 {
-  "lecture": "Généralités sur les alcaloïdes (S2 - Cours 05)",
+  "lecture": "Généralités sur les alcaloïdes",
   "questions": [
     {
       "type": "multi",
@@ -11,7 +11,11 @@
         "Ils ne montrent d'activité biologique qu'à fortes doses.",
         "Ce sont des composés biologiquement actifs à faibles doses."
       ],
-      "correctIndexes": [0, 2, 4],
+      "correctIndexes": [
+        0,
+        2,
+        4
+      ],
       "explanation": "Les alcaloïdes sont des substances organiques azotées, le plus souvent végétales, basiques, précipitant avec les réactifs généraux des alcaloïdes et biologiquement actives à faibles doses, avec des propriétés physiologiques marquées."
     },
     {
@@ -24,7 +28,9 @@
         "Meisner en 1818.",
         "Schiff en 1870."
       ],
-      "correctIndexes": [3],
+      "correctIndexes": [
+        3
+      ],
       "explanation": "Le terme « alcaloïde » a été introduit en 1818 par Meisner, pour désigner des substances naturelles se comportant comme des alcalis. Ce mot dérive de l'arabe al-kaly (la soude) et du grec eidos (la forme)."
     },
     {
@@ -37,7 +43,11 @@
         "les porphyrines, comme celles de l'hème.",
         "l'atropine."
       ],
-      "correctIndexes": [1, 2, 3],
+      "correctIndexes": [
+        1,
+        2,
+        3
+      ],
       "explanation": "Les acides aminés, peptides, amino-sucres, vitamines azotées, bases nucléiques et porphyrines ne remplissent pas les critères stricts (origine, structure, fonction) définissant les alcaloïdes. Les xanthines comme la caféine sont classées parmi les pseudo-alcaloïdes."
     },
     {
@@ -50,7 +60,11 @@
         "En 1870, Schiff élucide la structure de la coniine.",
         "La synthèse totale de la morphine date de 1803."
       ],
-      "correctIndexes": [0, 1, 3],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
       "explanation": "Derosne isole en 1803 un mélange actif issu de l'opium ; Sertürner identifie la morphine en 1806, naissance de la chimie des alcaloïdes ; Schiff élucide la structure de la coniine en 1870. Pelletier et Caventou isolent émétine, strychnine et quinine (1817–1820), et la synthèse totale de la morphine date de 1952."
     },
     {
@@ -63,7 +77,9 @@
         "La première synthèse de la coniine, fin du XIXe siècle.",
         "L'isolement de la quinine par Pelletier et Caventou."
       ],
-      "correctIndexes": [2],
+      "correctIndexes": [
+        2
+      ],
       "explanation": "En 1806, Sertürner identifie la morphine comme principe actif alcalin de l'opium, marquant la naissance de la chimie des alcaloïdes."
     },
     {
@@ -76,7 +92,11 @@
         "Tous les angiospermes contiennent des alcaloïdes.",
         "Chez les ptéridophytes, les alcaloïdes dérivés de la lysine sont rares (Lycopodiaceae)."
       ],
-      "correctIndexes": [1, 2, 4],
+      "correctIndexes": [
+        1,
+        2,
+        4
+      ],
       "explanation": "La répartition des alcaloïdes est inégale : exceptionnelle chez les bactéries (pyocyanine), assez rare chez les champignons, rare chez les ptéridophytes (Lycopodiaceae) et les gymnospermes. Les alcaloïdes sont présents chez seulement 10 à 15 % des angiospermes."
     },
     {
@@ -89,7 +109,11 @@
         "Rubiaceae.",
         "Cupressaceae."
       ],
-      "correctIndexes": [0, 2, 3],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
       "explanation": "Parmi les dicotylédones sont citées les familles Annonaceae, Apocynaceae, Fumariaceae, Lauraceae, Papaveraceae, Ranunculaceae, Rubiaceae, Rutaceae et Solanaceae ; les Amaryllidaceae et Liliaceae représentent les monocotylédones."
     },
     {
@@ -102,7 +126,11 @@
         "Ils sont assez fréquents chez les Arthropodes, bien connus chez les Hyménoptères.",
         "Ils sont totalement absents des Cléoptères et des Myriapodes."
       ],
-      "correctIndexes": [1, 2, 3],
+      "correctIndexes": [
+        1,
+        2,
+        3
+      ],
       "explanation": "Les structures alcaloïdiques animales proviennent soit d'alcaloïdes végétaux de la ration alimentaire (castoramine), soit du métabolisme de l'animal (salamandres). Elles sont assez fréquentes chez les Arthropodes (Hyménoptères, Cléoptères, Neuroptères) et certains Myriapodes."
     },
     {
@@ -115,7 +143,11 @@
         "Ils sont stockés dans les vacuoles, isolés de la cellule du fait de leur basicité et de leurs propriétés antimétaboliques.",
         "Ils sont toujours présents sous forme libre."
       ],
-      "correctIndexes": [0, 2, 3],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
       "explanation": "Les alcaloïdes sont rarement libres : ce sont le plus souvent des sels d'acides organiques ou des associations aux tanins. Ils se concentrent dans les tissus périphériques et sont stockés dans les vacuoles ; leur synthèse a lieu dans les racines en croissance, les laticifères ou les chloroplastes."
     },
     {
@@ -128,7 +160,11 @@
         "Certains se comportent comme des métabolites intermédiaires de voies dynamiques.",
         "Un rôle de stockage de l'azote et éventuellement de régulateur de croissance a été proposé."
       ],
-      "correctIndexes": [1, 3, 4],
+      "correctIndexes": [
+        1,
+        3,
+        4
+      ],
       "explanation": "Le rôle exact des alcaloïdes reste mal élucidé : hypothèses défensive, métabolites intermédiaires, forme de stockage de l'azote (discutée) ou régulateur de croissance. Longtemps tenus pour des produits terminaux, certains participent à des voies métaboliques dynamiques."
     },
     {
@@ -141,7 +177,9 @@
         "l'habitat de la plante productrice.",
         "leur masse moléculaire uniquement."
       ],
-      "correctIndexes": [1],
+      "correctIndexes": [
+        1
+      ],
       "explanation": "La classification des alcaloïdes repose principalement sur deux critères : le précurseur biosynthétique utilisé dans leur voie de synthèse et la nature du ou des cycles présents dans leur structure chimique."
     },
     {
@@ -154,7 +192,11 @@
         "Leur basicité variable dépend de la disponibilité du doublet libre de l'atome d'azote.",
         "Ils sont exclusivement des acides forts."
       ],
-      "correctIndexes": [0, 2, 3],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
       "explanation": "La diversité chimique des alcaloïdes est grande : leur seul point commun est la présence d'au moins un atome d'azote, source d'une basicité variable selon la disponibilité du doublet libre. Les masses moléculaires s'étalent de 100 à 900 Da."
     },
     {
@@ -167,7 +209,11 @@
         "La rétronécine est un alcaloïde pyrrolizidinique issu de l'ornithine.",
         "La spartéine et la lobéline sont des dérivés de la lysine."
       ],
-      "correctIndexes": [0, 3, 4],
+      "correctIndexes": [
+        0,
+        3,
+        4
+      ],
       "explanation": "L'ornithine engendre les alcaloïdes pyrrolidiniques (hygrine), tropaniques (atropine) et pyrrolizidiniques (rétronécine) ; la lysine engendre les pipéridiniques (lobéline), indolizidiniques (rares) et quinolizidiniques (spartéine)."
     },
     {
@@ -180,7 +226,9 @@
         "terpénique, dérivé des terpènes.",
         "quinoléique, dérivé du tryptophane."
       ],
-      "correctIndexes": [4],
+      "correctIndexes": [
+        4
+      ],
       "explanation": "Le tryptophane est le précurseur des alcaloïdes indoliques (ergolines, vincamine) et quinoléiques (quinine). La papavérine, isoquinoléique, dérive quant à elle de la phénylalanine et de la tyrosine."
     },
     {
@@ -193,7 +241,12 @@
         "L'aconitine (terpénique) dérive de la lysine.",
         "La solanidine est un alcaloïde stéroïdique issu des stérols."
       ],
-      "correctIndexes": [0, 1, 2, 4],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
       "explanation": "La nicotine dérive de l'acide nicotinique, l'éphédrine (phényléthylamine) de la phénylalanine et de la tyrosine, la pilocarpine de l'histidine, et les alcaloïdes stéroïdiques comme la solanidine des stérols. L'aconitine est un alcaloïde terpénique."
     },
     {
@@ -206,7 +259,11 @@
         "Les alcaloïdes oxygénés sont souvent optiquement actifs (pouvoir rotatoire).",
         "Les alcaloïdes non oxygénés sont essentiellement des solides incolores."
       ],
-      "correctIndexes": [1, 2, 3],
+      "correctIndexes": [
+        1,
+        2,
+        3
+      ],
       "explanation": "La grande majorité des alcaloïdes sont oxygénés : solides cristallins, incolores sauf exceptions (berbérine, jaune vif) et souvent optiquement actifs. Les non oxygénés (nicotine, spartéine, coniine) sont liquides à température ambiante, volatils et entraînables à la vapeur d'eau."
     },
     {
@@ -219,7 +276,9 @@
         "colorés en jaune vif.",
         "insolubles dans tous les solvants organiques."
       ],
-      "correctIndexes": [0],
+      "correctIndexes": [
+        0
+      ],
       "explanation": "Les alcaloïdes non oxygénés (nicotine, spartéine, coniine) sont liquides à température ambiante, volatils et entraînables à la vapeur d'eau, contrairement aux oxygénés cristallins."
     },
     {
@@ -232,7 +291,11 @@
         "Les alcaloïdes bases restent solubles dans l'eau.",
         "Leur solubilité dans les solvants polaires (alcools) est variable pour les sels et faible pour les bases."
       ],
-      "correctIndexes": [0, 2, 4],
+      "correctIndexes": [
+        0,
+        2,
+        4
+      ],
       "explanation": "Les alcaloïdes sels sont solubles dans l'eau et peu ou modérément solubles dans les solvants organiques, tandis que les bases sont solubles dans les solvants apolaires et insolubles dans l'eau. L'alcool constitue un solvant polaire où leur solubilité est variable."
     },
     {
@@ -245,7 +308,9 @@
         "sous forme de cristaux, les sels se conservent plutôt bien et correspondent aux formes commerciales.",
         "les deux formes ont la même stabilité."
       ],
-      "correctIndexes": [3],
+      "correctIndexes": [
+        3
+      ],
       "explanation": "Les alcaloïdes sels, cristallins, se conservent plutôt bien et constituent les formes commerciales, tandis que les bases sont sensibles à la chaleur, à la lumière et à l'oxygène."
     },
     {
@@ -258,7 +323,11 @@
         "Le réactif de Bertrand (solution silicotungstique) donne des précipités bruns.",
         "Ces réactions ont lieu en milieu alcalin fort."
       ],
-      "correctIndexes": [0, 1, 2],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
       "explanation": "Bouchardat (iodo-iodurée) donne des précipités bruns, Valser-Mayer des précipités blancs jaunâtres, Dragendorff des précipités orangés à rouges et Bertrand des précipités blancs jaunâtres. Ces réactions se déroulent en milieu aqueux légèrement acide."
     },
     {
@@ -271,7 +340,12 @@
         "Le Dragendorff peut donner des réactions faussement positives avec des protéines, certaines coumarines, des hydroxyflavones et des lignanes.",
         "Les alcaloïdes précipitent aussi avec certains acides (acide picrique) et les tanins."
       ],
-      "correctIndexes": [0, 1, 3, 4],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
       "explanation": "Les réactions de précipitation se font en milieu aqueux légèrement acide avec des réactifs iodés ou des sels de métaux lourds ; le Dragendorff peut donner des faux positifs (protéines, coumarines, hydroxyflavones, lignanes). Les alcaloïdes précipitent aussi avec l'acide picrique et les tanins."
     },
     {
@@ -284,7 +358,11 @@
         "Le réactif de Fröhde donne une coloration verte émeraude avec la codéine.",
         "Le réactif de Van-Urk donne une coloration bleue violacée ou rouge avec les alcaloïdes indoliques."
       ],
-      "correctIndexes": [1, 2, 4],
+      "correctIndexes": [
+        1,
+        2,
+        4
+      ],
       "explanation": "Erdmann (acide sulfonitrique) colore la brucine en rouge et la colchicine en violet ; Marquis (acide sulfoformolé) colore la morphine en pourpre virant au bleu ; Van-Urk détecte les alcaloïdes indoliques. La strychnine se colore avec Mandelin, et la coloration verte émeraude de la codéine relève du réactif de Lafon."
     },
     {
@@ -297,7 +375,9 @@
         "de la législation restrictives sur son emploi.",
         "de la faible volatilité de la majorité des alcaloïdes."
       ],
-      "correctIndexes": [4],
+      "correctIndexes": [
+        4
+      ],
       "explanation": "La CPG est d'usage limité du fait de la faible volatilité de la majorité des alcaloïdes. La CCM (Dragendorff, vapeurs d'iode) et surtout la HPLC restent les méthodes chromatographiques usuelles."
     },
     {
@@ -310,7 +390,11 @@
         "Le dosage colorimétrique est sensible, fondé sur des réactions colorées mesurées au spectrophotomètre.",
         "Le dosage gravimétrique convient parfaitement aux drogues pauvres en alcaloïdes."
       ],
-      "correctIndexes": [0, 2, 3],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
       "explanation": "Le dosage gravimétrique, limité par sa sensibilité, ne convient qu'aux drogues riches en alcaloïdes. La protométrie directe est peu courante (imprécise) ; l'indirecte exploite l'excès d'acide titré. Le dosage colorimétrique, plus sensible, est fréquemment utilisé."
     },
     {
@@ -323,7 +407,9 @@
         "La vincamine.",
         "La réserpine."
       ],
-      "correctIndexes": [2],
+      "correctIndexes": [
+        2
+      ],
       "explanation": "Parmi les alcaloïdes stimulants du SNC figurent la cocaïne, l'éphédrine et la strychnine. La morphine et la scopolamine sont des dépresseurs."
     },
     {
@@ -336,7 +422,11 @@
         "Les alcaloïdes tropaniques peuvent avoir des effets hallucinogènes à forte dose.",
         "La strychnine est un dépresseur du SNC."
       ],
-      "correctIndexes": [0, 1, 3],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
       "explanation": "Au niveau du SNC, les dépresseurs incluent morphine, codéine, héroïne et scopolamine, et les hallucinogènes mescaline, psilocybine, ergolines (LSD) et tropaniques à forte dose. La cocaïne et la strychnine sont au contraire des stimulants."
     },
     {
@@ -349,7 +439,11 @@
         "La yohimbine est un parasympathomimétique.",
         "La spartéine et la nicotine sont ganglioplégiques."
       ],
-      "correctIndexes": [1, 2, 4],
+      "correctIndexes": [
+        1,
+        2,
+        4
+      ],
       "explanation": "L'éphédrine est sympathomimétique, l'atropine et l'hyoscyamine anticholinergiques, la spartéine et la nicotine ganglioplégiques. Ésérine et pilocarpine sont parasympathomimétiques, et la yohimbine sympatholytique (avec certains alcaloïdes de l'ergot de seigle)."
     },
     {
@@ -362,7 +456,12 @@
         "La vinblastine et l'ellipticine sont des antitumoraux.",
         "L'émétine est un amœbicide."
       ],
-      "correctIndexes": [0, 1, 3, 4],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
       "explanation": "La quinidine est antifibrillante, la quinine antipaludique, la vinblastine et l'ellipticine antitumorales, et l'émétine amœbicide. La strychnine est quant à elle un stimulant du SNC, et la cocaïne un curarisant et anesthésique local."
     },
     {
@@ -375,7 +474,12 @@
         "La cocaïne a été utilisée historiquement comme anesthésique local.",
         "Tous les alcaloïdes utilisés aujourd'hui sont produits par synthèse totale."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "Les usages vont des préparations galéniques (feuilles de belladone) aux alcaloïdes naturels purifiés (morphine, atropine, quinine, éphédrine, vinblastine). La codéine, obtenue par méthylation de la morphine, illustre l'usage des alcaloïdes comme précurseurs de médicaments semi-synthétiques."
     },
     {
@@ -388,7 +492,9 @@
         "demeurent une classe majeure aux puissantes propriétés pharmacologiques, en thérapeutique humaine et vétérinaire.",
         "servent uniquement de colorants industriels."
       ],
-      "correctIndexes": [3],
+      "correctIndexes": [
+        3
+      ],
       "explanation": "Les alcaloïdes demeurent une classe majeure de substances naturelles végétales, aux puissantes propriétés pharmacologiques allant de l'analgésie à l'antipaludisme. Ils occupent une place essentielle en thérapeutique humaine et vétérinaire, et leur étude reste incontournable en pharmacognosie."
     }
   ]

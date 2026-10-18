@@ -1,214 +1,498 @@
 {
-  "lecture": "Systèmes à libération contrôlée destinés à la voie orale (S2 - Cours 10)",
+  "lecture": "Systèmes à libération contrôlée destinés à la voie orale",
   "questions": [
     {
       "type": "single",
       "prompt": "La pompe osmotique élémentaire orale (OROS) est destinée aux médicaments :",
-      "options": ["Lipophiles et volatils", "Insolubles dans l'eau", "Instables en milieu aqueux", "Présentant une bonne solubilité dans l'eau", "Radio-opaques"],
-      "correctIndexes": [3],
+      "options": [
+        "Lipophiles et volatils",
+        "Insolubles dans l'eau",
+        "Instables en milieu aqueux",
+        "Présentant une bonne solubilité dans l'eau",
+        "Radio-opaques"
+      ],
+      "correctIndexes": [
+        3
+      ],
       "explanation": "La structure de ce comprimé osmotique est simple et il est destiné aux médicaments présentant une bonne solubilité dans l'eau."
     },
     {
       "type": "single",
       "prompt": "Dans l'OROS, le polymère utilisé pour la membrane semi-perméable est :",
-      "options": ["Le PLGA", "Le PHEMA", "Le Carbopol", "La poudre de fer", "L'acétate de cellulose"],
-      "correctIndexes": [4],
+      "options": [
+        "Le PLGA",
+        "Le PHEMA",
+        "Le Carbopol",
+        "La poudre de fer",
+        "L'acétate de cellulose"
+      ],
+      "correctIndexes": [
+        4
+      ],
       "explanation": "Le polymère utilisé pour la membrane semi-perméable de l'OROS est l'acétate de cellulose."
     },
     {
       "type": "multi",
       "prompt": "Le réservoir du principe actif d'un comprimé OROS est un noyau solide jouant le rôle de noyau osmotique. Ce noyau contient : (plusieurs réponses possibles)",
-      "options": ["Le principe actif", "Des agents osmotiques non médicamenteux comme le KCl, le NaCl ou le mannitol", "Des additifs traditionnels de la compression", "Un aimant de ferrite", "Un mélange effervescent obligatoire"],
-      "correctIndexes": [0, 1, 2],
+      "options": [
+        "Le principe actif",
+        "Des agents osmotiques non médicamenteux comme le KCl, le NaCl ou le mannitol",
+        "Des additifs traditionnels de la compression",
+        "Un aimant de ferrite",
+        "Un mélange effervescent obligatoire"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
       "explanation": "Le noyau osmotique contient le principe actif, des agents osmotiques non médicamenteux (KCl, NaCl, mannitol) et des additifs traditionnels de la compression."
     },
     {
       "type": "multi",
       "prompt": "Concernant l'OROS, quelles affirmations sont exactes ? (plusieurs réponses possibles)",
-      "options": ["La source d'énergie est le noyau osmotique", "L'élément de contrôle est la membrane semi-perméable", "La membrane est perméable à l'eau", "La membrane est imperméable aux constituants du noyau", "La membrane laisse passer le KCl du noyau"],
-      "correctIndexes": [0, 1, 2, 3],
+      "options": [
+        "La source d'énergie est le noyau osmotique",
+        "L'élément de contrôle est la membrane semi-perméable",
+        "La membrane est perméable à l'eau",
+        "La membrane est imperméable aux constituants du noyau",
+        "La membrane laisse passer le KCl du noyau"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "Dans l'OROS, la source d'énergie est le noyau osmotique et l'élément de contrôle est la membrane semi-perméable : perméable à l'eau mais imperméable aux constituants du noyau."
     },
     {
       "type": "multi",
       "prompt": "La membrane semi-perméable de l'OROS doit : (plusieurs réponses possibles)",
-      "options": ["Régler le flux d'entrée et de sortie", "Résister aux agressions mécaniques", "Résister également aux agressions biochimiques", "Se dissoudre rapidement dans l'estomac", "Laisser passer les agents osmotiques"],
-      "correctIndexes": [0, 1, 2],
+      "options": [
+        "Régler le flux d'entrée et de sortie",
+        "Résister aux agressions mécaniques",
+        "Résister également aux agressions biochimiques",
+        "Se dissoudre rapidement dans l'estomac",
+        "Laisser passer les agents osmotiques"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
       "explanation": "La membrane doit régler le flux d'entrée et de sortie et résister aux agressions aussi bien mécaniques que biochimiques."
     },
     {
       "type": "single",
       "prompt": "Le système OROS push-pull est destiné :",
-      "options": ["Aux vaccins vivants", "Aux PA gazeux", "Aux PA extrêmement solubles ou, au contraire, insolubles micronisés", "Aux PA uniquement lipophiles", "Aux PA radioactifs"],
-      "correctIndexes": [2],
+      "options": [
+        "Aux vaccins vivants",
+        "Aux PA gazeux",
+        "Aux PA extrêmement solubles ou, au contraire, insolubles micronisés",
+        "Aux PA uniquement lipophiles",
+        "Aux PA radioactifs"
+      ],
+      "correctIndexes": [
+        2
+      ],
       "explanation": "Le système OROS push-pull est destiné aux principes actifs extrêmement solubles ou, au contraire, insolubles micronisés."
     },
     {
       "type": "multi",
       "prompt": "Le comprimé OROS push-pull est formé de deux compartiments. Lesquels ? (plusieurs réponses possibles)",
-      "options": ["Un compartiment supérieur contenant la substance active", "Un compartiment inférieur contenant une substance osmotique à l'état solide", "Un compartiment inférieur contenant un polymère hydrophile gonflant", "Un compartiment supérieur contenant le moteur osmotique", "Un unique compartiment mixte"],
-      "correctIndexes": [0, 1, 2],
+      "options": [
+        "Un compartiment supérieur contenant la substance active",
+        "Un compartiment inférieur contenant une substance osmotique à l'état solide",
+        "Un compartiment inférieur contenant un polymère hydrophile gonflant",
+        "Un compartiment supérieur contenant le moteur osmotique",
+        "Un unique compartiment mixte"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
       "explanation": "Le push-pull comporte un compartiment supérieur contenant la substance active et un compartiment inférieur contenant une substance osmotique solide et un polymère hydrophile gonflant."
     },
     {
       "type": "multi",
       "prompt": "Les systèmes à gastro-résidence prolongée sont conçus : (plusieurs réponses possibles)",
-      "options": ["Pour augmenter le temps de séjour gastrique", "Indépendamment du transit", "Afin d'augmenter l'efficacité thérapeutique", "Pour accélérer le transit intestinal", "Pour diminuer l'absorption du PA"],
-      "correctIndexes": [0, 1, 2],
+      "options": [
+        "Pour augmenter le temps de séjour gastrique",
+        "Indépendamment du transit",
+        "Afin d'augmenter l'efficacité thérapeutique",
+        "Pour accélérer le transit intestinal",
+        "Pour diminuer l'absorption du PA"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
       "explanation": "Ces systèmes visent à augmenter le temps de séjour gastrique, indépendamment du transit, afin d'augmenter l'efficacité thérapeutique."
     },
     {
       "type": "multi",
       "prompt": "Les formes à gastro-résidence de type flottant présentent une densité inférieure à celle du fluide stomacal. Quelles conséquences en découlent ? (plusieurs réponses possibles)",
-      "options": ["Elles flottent au-dessus du liquide stomacal", "Elles le font pendant une période de temps prolongée", "Cela permet de diminuer le nombre de prises quotidiennes", "Elles reposent au fond de l'estomac", "Elles érodent la muqueuse gastrique"],
-      "correctIndexes": [0, 1, 2],
+      "options": [
+        "Elles flottent au-dessus du liquide stomacal",
+        "Elles le font pendant une période de temps prolongée",
+        "Cela permet de diminuer le nombre de prises quotidiennes",
+        "Elles reposent au fond de l'estomac",
+        "Elles érodent la muqueuse gastrique"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
       "explanation": "Une densité inférieure à celle du fluide stomacal permet de flotter au-dessus du liquide gastrique de façon prolongée et de diminuer le nombre de prises quotidiennes."
     },
     {
       "type": "multi",
       "prompt": "Les systèmes flottants sont formulés de différentes façons. Lesquelles ? (plusieurs réponses possibles)",
-      "options": ["Les systèmes à base d'un polymère hydrophile", "Les comprimés flottants à faible densité", "Les gélules HBS ou capsules flottantes", "Les systèmes flottants par génération de gaz", "Uniquement des systèmes injectables"],
-      "correctIndexes": [0, 1, 2, 3],
+      "options": [
+        "Les systèmes à base d'un polymère hydrophile",
+        "Les comprimés flottants à faible densité",
+        "Les gélules HBS ou capsules flottantes",
+        "Les systèmes flottants par génération de gaz",
+        "Uniquement des systèmes injectables"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "Les flottants sont formulés à base de polymère hydrophile, en comprimés flottants à faible densité, en gélules HBS ou par génération de gaz."
     },
     {
       "type": "multi",
       "prompt": "Les principaux hydrocolloïdes utilisés dans les comprimés flottants à faible densité sont : (plusieurs réponses possibles)",
-      "options": ["Les dérivés cellulosiques (MC, HPMC, HPC, HEC, CMCS)", "Les gommes et les alginates", "Le Carbopol", "Le sulfate de baryum", "La poudre de fer"],
-      "correctIndexes": [0, 1, 2],
+      "options": [
+        "Les dérivés cellulosiques (MC, HPMC, HPC, HEC, CMCS)",
+        "Les gommes et les alginates",
+        "Le Carbopol",
+        "Le sulfate de baryum",
+        "La poudre de fer"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
       "explanation": "Les hydrocolloïdes cités sont les dérivés cellulosiques (MC, HPMC, HPC, HEC, CMCS), les gommes et alginates, et le Carbopol."
     },
     {
       "type": "multi",
       "prompt": "Concernant le fonctionnement du comprimé flottant à faible densité, quelles affirmations sont exactes ? (plusieurs réponses possibles)",
-      "options": ["Au contact du suc gastrique, les particules d'hydrocolloïdes de la partie externe s'hydratent", "Une barrière se forme et accroît la dimension du comprimé", "Le comprimé maintient sa forme et évite sa désagrégation", "La couche externe hydratée se dissout ensuite lentement en libérant le médicament", "Le comprimé se désagrège immédiatement"],
-      "correctIndexes": [0, 1, 2, 3],
+      "options": [
+        "Au contact du suc gastrique, les particules d'hydrocolloïdes de la partie externe s'hydratent",
+        "Une barrière se forme et accroît la dimension du comprimé",
+        "Le comprimé maintient sa forme et évite sa désagrégation",
+        "La couche externe hydratée se dissout ensuite lentement en libérant le médicament",
+        "Le comprimé se désagrège immédiatement"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "Les hydrocolloïdes externes s'hydratent au contact du suc gastrique et forment une barrière qui accroît la dimension du comprimé tout en maintenant sa forme ; la couche se dissout ensuite lentement en libérant le médicament."
     },
     {
       "type": "multi",
       "prompt": "Concernant les gélules HBS (Hydrodynamically Balanced System), quelles affirmations sont exactes ? (plusieurs réponses possibles)",
-      "options": ["Elles utilisent un polymère hydrophile, en général le HPMC", "Ce polymère est mélangé au principe actif", "Le mélange est placé au sein d'une capsule à base de gélatine", "Elles nécessitent un aimant extra-corporel", "Elles sont réservées à la voie rectale"],
-      "correctIndexes": [0, 1, 2],
+      "options": [
+        "Elles utilisent un polymère hydrophile, en général le HPMC",
+        "Ce polymère est mélangé au principe actif",
+        "Le mélange est placé au sein d'une capsule à base de gélatine",
+        "Elles nécessitent un aimant extra-corporel",
+        "Elles sont réservées à la voie rectale"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
       "explanation": "Le principe des gélules HBS est d'utiliser un polymère hydrophile (HPMC en général) mélangé au PA au sein d'une capsule de gélatine."
     },
     {
       "type": "multi",
       "prompt": "Les systèmes flottants par génération de gaz sont des systèmes multicouches. Leur composition comprend : (plusieurs réponses possibles)",
-      "options": ["Un noyau", "Une couche contenant le mélange effervescent bicarbonate sodique et acide tartrique", "Une couche renfermant le polymère gélifiant, par exemple HPMC et acétate de polyvinyle", "Une couche d'oxyde de fer magnétique", "Une membrane d'acétate de cellulose semi-perméable"],
-      "correctIndexes": [0, 1, 2],
+      "options": [
+        "Un noyau",
+        "Une couche contenant le mélange effervescent bicarbonate sodique et acide tartrique",
+        "Une couche renfermant le polymère gélifiant, par exemple HPMC et acétate de polyvinyle",
+        "Une couche d'oxyde de fer magnétique",
+        "Une membrane d'acétate de cellulose semi-perméable"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
       "explanation": "Le noyau est enrobé successivement par une couche de mélange effervescent (bicarbonate sodique et acide tartrique en proportions 2:1) et une couche de polymère gélifiant (HPMC + acétate de polyvinyle)."
     },
     {
       "type": "multi",
       "prompt": "Concernant les systèmes de densité élevée, quelles affirmations sont exactes ? (plusieurs réponses possibles)",
-      "options": ["Ils visent à demeurer dans la partie inférieure de l'estomac", "Ils reposent sur la muqueuse", "Leur densité doit être au minimum de 1,4 g/cm³", "Leur densité doit être inférieure à 1", "Ils flottent à la surface du liquide gastrique"],
-      "correctIndexes": [0, 1, 2],
+      "options": [
+        "Ils visent à demeurer dans la partie inférieure de l'estomac",
+        "Ils reposent sur la muqueuse",
+        "Leur densité doit être au minimum de 1,4 g/cm³",
+        "Leur densité doit être inférieure à 1",
+        "Ils flottent à la surface du liquide gastrique"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
       "explanation": "Pour demeurer dans la partie inférieure de l'estomac et reposer sur la muqueuse, la densité d'une forme solide doit être au minimum de 1,4 g/cm³."
     },
     {
       "type": "multi",
       "prompt": "Quels excipients sont utilisés pour augmenter la densité des systèmes à gastro-résidence de densité élevée ? (plusieurs réponses possibles)",
-      "options": ["Le sulfate de baryum", "L'oxyde de zinc", "La poudre de fer", "Le dioxyde de titane", "Le HPMC"],
-      "correctIndexes": [0, 1, 2, 3],
+      "options": [
+        "Le sulfate de baryum",
+        "L'oxyde de zinc",
+        "La poudre de fer",
+        "Le dioxyde de titane",
+        "Le HPMC"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "Les excipients densifiants cités sont le sulfate de baryum, l'oxyde de zinc, la poudre de fer et le dioxyde de titane."
     },
     {
       "type": "multi",
       "prompt": "Parmi les polymères bioadhésifs, le cours cite : (plusieurs réponses possibles)",
-      "options": ["La CMC", "Les dérivés acryliques", "Le sulfate de baryum", "Le polydiméthylsiloxane", "La poudre de fer"],
-      "correctIndexes": [0, 1],
+      "options": [
+        "La CMC",
+        "Les dérivés acryliques",
+        "Le sulfate de baryum",
+        "Le polydiméthylsiloxane",
+        "La poudre de fer"
+      ],
+      "correctIndexes": [
+        0,
+        1
+      ],
       "explanation": "Les polymères bioadhésifs cités sont la CMC et les dérivés acryliques."
     },
     {
       "type": "multi",
       "prompt": "Les polymères bioadhésifs : (plusieurs réponses possibles)",
-      "options": ["Gonflent en milieu aqueux", "Interagissent avec les macromolécules présentes dans le mucus", "Recouvrent les muqueuses d'un film qui favorise l'adhésion", "Ne gonflent jamais", "Sont tous magnétiques"],
-      "correctIndexes": [0, 1, 2],
+      "options": [
+        "Gonflent en milieu aqueux",
+        "Interagissent avec les macromolécules présentes dans le mucus",
+        "Recouvrent les muqueuses d'un film qui favorise l'adhésion",
+        "Ne gonflent jamais",
+        "Sont tous magnétiques"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
       "explanation": "Ces polymères gonflent en milieu aqueux et interagissent avec les macromolécules du mucus recouvrant les muqueuses."
     },
     {
       "type": "multi",
       "prompt": "Les systèmes de grande taille comprennent deux familles. Lesquelles ? (plusieurs réponses possibles)",
-      "options": ["Les systèmes dépliables", "Les systèmes superporeux", "Les gélules HBS", "Les pompes osmotiques", "Les comprimés effervescents"],
-      "correctIndexes": [0, 1],
+      "options": [
+        "Les systèmes dépliables",
+        "Les systèmes superporeux",
+        "Les gélules HBS",
+        "Les pompes osmotiques",
+        "Les comprimés effervescents"
+      ],
+      "correctIndexes": [
+        0,
+        1
+      ],
       "explanation": "Les systèmes de grande taille regroupent les systèmes dépliables et les systèmes superporeux."
     },
     {
       "type": "multi",
       "prompt": "Concernant les systèmes dépliables, quelles affirmations sont exactes ? (plusieurs réponses possibles)",
-      "options": ["Il s'agit d'un système géométrique de grande taille (2 à 5 cm)", "Il peut être replié de façon à pouvoir être transporté dans une gélule", "Ces systèmes sont faits en polymères biodégradables comme l'Eudragit E", "On les rencontre en anneau, en Y, en disque ou en tétraèdre", "Leur utilisation est libre de toute contrainte"],
-      "correctIndexes": [0, 1, 2, 3],
+      "options": [
+        "Il s'agit d'un système géométrique de grande taille (2 à 5 cm)",
+        "Il peut être replié de façon à pouvoir être transporté dans une gélule",
+        "Ces systèmes sont faits en polymères biodégradables comme l'Eudragit E",
+        "On les rencontre en anneau, en Y, en disque ou en tétraèdre",
+        "Leur utilisation est libre de toute contrainte"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "Les systèmes dépliables sont géométriques, de 2 à 5 cm, repliables dans une gélule, faits de polymères biodégradables (Eudragit E) et se présentent en anneau, en Y, en disque ou en tétraèdre."
     },
     {
       "type": "single",
       "prompt": "L'utilisation chez l'homme des systèmes dépliables est limitée par :",
-      "options": ["Leur densité trop élevée", "L'utilisation de gélules 000 difficiles à avaler", "L'absence de polymères adaptés", "Leur flottation excessive", "Leur coût magnétique"],
-      "correctIndexes": [1],
+      "options": [
+        "Leur densité trop élevée",
+        "L'utilisation de gélules 000 difficiles à avaler",
+        "L'absence de polymères adaptés",
+        "Leur flottation excessive",
+        "Leur coût magnétique"
+      ],
+      "correctIndexes": [
+        1
+      ],
       "explanation": "Leur utilisation est limitée par le recours à une gélule 000 difficile à avaler."
     },
     {
       "type": "multi",
       "prompt": "Concernant les systèmes superporeux, quelles affirmations sont exactes ? (plusieurs réponses possibles)",
-      "options": ["Le matériau de base est un hydrogel de poly(acrylate de sodium)", "Leur porosité est très supérieure à celle habituellement rencontrée", "Ils permettent de multiplier le volume initial par 1000", "Ils multiplient leur densité par 1000", "Ils reposent sur une membrane d'acétate de cellulose"],
-      "correctIndexes": [0, 1, 2],
+      "options": [
+        "Le matériau de base est un hydrogel de poly(acrylate de sodium)",
+        "Leur porosité est très supérieure à celle habituellement rencontrée",
+        "Ils permettent de multiplier le volume initial par 1000",
+        "Ils multiplient leur densité par 1000",
+        "Ils reposent sur une membrane d'acétate de cellulose"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
       "explanation": "Le matériau de base est un hydrogel de poly(acrylate de sodium) dont la porosité très supérieure permet de multiplier le volume initial par 1000."
     },
     {
       "type": "multi",
       "prompt": "Concernant les systèmes magnétiques de gastro-résidence, quelles affirmations sont exactes ? (plusieurs réponses possibles)",
-      "options": ["Un petit aimant à base de ferrite de magnésium (MgO-Fe2O3) est utilisé", "L'aimant est placé au centre d'un comprimé matriciel hydrophile", "Après administration, un aimant extra-corporel doit être fixé devant l'estomac", "L'aimant est contenu dans une gélule HBS flottante", "Aucun dispositif externe n'est nécessaire"],
-      "correctIndexes": [0, 1, 2],
+      "options": [
+        "Un petit aimant à base de ferrite de magnésium (MgO-Fe2O3) est utilisé",
+        "L'aimant est placé au centre d'un comprimé matriciel hydrophile",
+        "Après administration, un aimant extra-corporel doit être fixé devant l'estomac",
+        "L'aimant est contenu dans une gélule HBS flottante",
+        "Aucun dispositif externe n'est nécessaire"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
       "explanation": "Un petit aimant de ferrite de magnésium est placé au centre d'un comprimé matriciel hydrophile, et un aimant extra-corporel est fixé devant l'estomac après administration."
     },
     {
       "type": "single",
       "prompt": "La densité minimale qu'une forme solide doit atteindre pour demeurer dans la partie inférieure de l'estomac est de :",
-      "options": ["0,7 g/cm³", "1,0 g/cm³", "1,4 g/cm³", "2,0 g/cm³", "2,5 g/cm³"],
-      "correctIndexes": [2],
+      "options": [
+        "0,7 g/cm³",
+        "1,0 g/cm³",
+        "1,4 g/cm³",
+        "2,0 g/cm³",
+        "2,5 g/cm³"
+      ],
+      "correctIndexes": [
+        2
+      ],
       "explanation": "La densité doit être au minimum égale à 1,4 g/cm³ pour que la forme demeure dans la partie inférieure de l'estomac et repose sur la muqueuse."
     },
     {
       "type": "single",
       "prompt": "Dans le système flottant par génération de gaz, le mélange effervescent associe :",
-      "options": ["Du NaCl et du mannitol (1:1)", "Du bicarbonate sodique et de l'acide tartrique (2:1)", "De l'acide citrique et du bicarbonate (1:2)", "Du KCl et du tartrate (2:1)", "Du bicarbonate et du dioxyde de titane (1:1)"],
-      "correctIndexes": [1],
+      "options": [
+        "Du NaCl et du mannitol (1:1)",
+        "Du bicarbonate sodique et de l'acide tartrique (2:1)",
+        "De l'acide citrique et du bicarbonate (1:2)",
+        "Du KCl et du tartrate (2:1)",
+        "Du bicarbonate et du dioxyde de titane (1:1)"
+      ],
+      "correctIndexes": [
+        1
+      ],
       "explanation": "La couche effervescente contient un mélange de bicarbonate sodique et d'acide tartrique en proportions 2:1."
     },
     {
       "type": "single",
       "prompt": "La gélule Modopar est une gélule HBS qui contient :",
-      "options": ["Du diazépam", "200 mg de lévodopa et 50 mg de bensérazide", "50 mg de lévodopa et 200 mg de bensérazide", "De l'alginate de sodium seul", "Du mannitol seul"],
-      "correctIndexes": [1],
+      "options": [
+        "Du diazépam",
+        "200 mg de lévodopa et 50 mg de bensérazide",
+        "50 mg de lévodopa et 200 mg de bensérazide",
+        "De l'alginate de sodium seul",
+        "Du mannitol seul"
+      ],
+      "correctIndexes": [
+        1
+      ],
       "explanation": "Modopar est une gélule HBS contenant 200 mg de lévodopa et 50 mg de bensérazide."
     },
     {
       "type": "multi",
       "prompt": "Concernant la spécialité Gaviscon, quelles affirmations sont exactes ? (plusieurs réponses possibles)",
-      "options": ["C'est une préparation à base d'alginates", "En présence de bicarbonates, elle forme un gel", "Le gel flotte à la surface du liquide gastrique", "Elle assure la suppression du reflux gastro-œsophagien", "Elle contient de la lévodopa et de la bensérazide"],
-      "correctIndexes": [0, 1, 2, 3],
+      "options": [
+        "C'est une préparation à base d'alginates",
+        "En présence de bicarbonates, elle forme un gel",
+        "Le gel flotte à la surface du liquide gastrique",
+        "Elle assure la suppression du reflux gastro-œsophagien",
+        "Elle contient de la lévodopa et de la bensérazide"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "Gaviscon est à base d'alginates ; en présence de bicarbonates il forme un gel qui flotte à la surface du liquide gastrique et assure la suppression du reflux gastro-œsophagien."
     },
     {
       "type": "single",
       "prompt": "Valrelease est une spécialité présentée sous forme de :",
-      "options": ["Comprimé effervescent", "Gélule osmotique push-pull", "Capsule flottante contenant du diazépam", "Comprimé matriciel magnétique", "Suspension d'alginates"],
-      "correctIndexes": [2],
+      "options": [
+        "Comprimé effervescent",
+        "Gélule osmotique push-pull",
+        "Capsule flottante contenant du diazépam",
+        "Comprimé matriciel magnétique",
+        "Suspension d'alginates"
+      ],
+      "correctIndexes": [
+        2
+      ],
       "explanation": "Valrelease est une capsule flottante contenant du diazépam."
     },
     {
       "type": "single",
       "prompt": "Le polymère hydrophile utilisé en général dans les gélules HBS est :",
-      "options": ["Le Carbopol", "Le HPMC", "L'EVAC", "Le PLGA", "L'Eudragit E"],
-      "correctIndexes": [1],
+      "options": [
+        "Le Carbopol",
+        "Le HPMC",
+        "L'EVAC",
+        "Le PLGA",
+        "L'Eudragit E"
+      ],
+      "correctIndexes": [
+        1
+      ],
       "explanation": "Les gélules HBS utilisent en général un polymère hydrophile, le HPMC, mélangé au principe actif."
     },
     {
       "type": "single",
       "prompt": "Le polymère biodégradable cité pour les systèmes dépliables est :",
-      "options": ["Le HPMC", "L'alginate", "Le PHEMA", "L'Eudragit E", "Le polydiméthylsiloxane"],
-      "correctIndexes": [3],
+      "options": [
+        "Le HPMC",
+        "L'alginate",
+        "Le PHEMA",
+        "L'Eudragit E",
+        "Le polydiméthylsiloxane"
+      ],
+      "correctIndexes": [
+        3
+      ],
       "explanation": "Les systèmes dépliables sont faits en polymères biodégradables, l'Eudragit E étant cité en exemple."
     }
   ]

@@ -1,6 +1,6 @@
 {
   "module": "Pharmacognosie",
-  "lecture": "Huiles essentielles - généralités (S1 - Cours 8)",
+  "lecture": "Huiles essentielles - généralités",
   "questions": [
     {
       "type": "multi",
@@ -12,7 +12,11 @@
         "Appartiennent, à l'échelle des genres, à un nombre limité de familles : Myrtaceae, Lauraceae, Rutaceae, Lamiaceae, Asteraceae, Cupressaceae, Poaceae, Zingiberaceae et Piperaceae.",
         "Produisent obligatoirement des huiles essentielles entièrement dépourvues de terpènes."
       ],
-      "correctIndexes": [0, 1, 3],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
       "explanation": "Seules 10 % des espèces végétales sont aromatiques : elles élaborent des huiles essentielles via poils, poches ou canaux sécréteurs ; les genres concernés se concentrent dans un nombre limité de familles (Myrtaceae, Lauraceae, Rutaceae, Lamiaceae, Asteraceae, Cupressaceae, Poaceae, Zingiberaceae, Piperaceae)."
     },
     {
@@ -25,7 +29,11 @@
         "Ils sont produits par de nombreuses plantes, mais aussi par des animaux (phéromones et hormones sesquiterpéniques d'insectes, diterpènes).",
         "Le caoutchouc, polyterpène, compte parmi les composés les plus prescrits en thérapeutique."
       ],
-      "correctIndexes": [0, 2, 3],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
       "explanation": "Les terpénoïdes (polymères d'unités isoprènes assemblées « tête à queue ») : mono C10, sesqui C15, di C20, sesterterpènes C25, tri C30/stéroïdes, caroténoïdes C40, polyterpènes type caoutchouc sans application thérapeutique ; plus de 30 000 terpènes (plus grand groupe de produits naturels connu) ; seules les molécules de 10 à 20 C entrent dans les HE ; « terpène » vient de la térébenthine (oléorésine des Pinus)."
     },
     {
@@ -38,7 +46,12 @@
         "Ces deux voies nécessitent obligatoirement l'acide shikimique.",
         "Dans la voie du MEP, l'acide pyruvique donne le MEP (glycéraldéhyde) avant de générer l'isopenténylpyrophosphate."
       ],
-      "correctIndexes": [0, 1, 2, 4],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
       "explanation": "Voie mévalonique (la plus importante) : glucose → acide pyruvique → acétyl-CoA → acide mévalonique → IPP (unité activée), d'où dérive le DMAPP ; voie du MEP (années 90, coexistante) : acide pyruvique → MEP (glycéraldéhyde) → IPP ; ces deux voies expliquent tous les composés terpéniques."
     },
     {
@@ -51,7 +64,9 @@
         "L'isopenténylpyrophosphate (IPP).",
         "L'acide shikimique."
       ],
-      "correctIndexes": [3],
+      "correctIndexes": [
+        3
+      ],
       "explanation": "Glucose → acide pyruvique → acétyl-CoA → acide mévalonique → isopenténylpyrophosphate (IPP), unité isoprénique activée ; le DMAPP en dérive ensuite."
     },
     {
@@ -64,7 +79,12 @@
         "Elle se distingue des huiles végétales par sa volatilité.",
         "Elle peut contenir des terpènes, des dérivés aromatiques ou des dérivés soufrés."
       ],
-      "correctIndexes": [0, 1, 3, 4],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
       "explanation": "HE : produit odorant, généralement de composition complexe, issu d'une matière végétale botaniquement définie par entraînement à la vapeur d'eau, distillation sèche ou procédé mécanique sans chauffage ; volatile, donc distincte des huiles végétales ; peut contenir terpènes, dérivés aromatiques ou soufrés."
     },
     {
@@ -77,7 +97,12 @@
         "La résinoïde est obtenue à partir de plante fraîche, la concrète à partir de matière sèche.",
         "L'absolue provient de la concrète ou de la résinoïde, extraites à l'éthanol qui sera ensuite évaporé pour se débarrasser des cires."
       ],
-      "correctIndexes": [0, 1, 2, 4],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
       "explanation": "HE pharmaceutiques : déterpénée (privée partiellement ou totalement des hydrocarbures monoterpéniques), déterpénée et désesquiterpénée, rectifiée (distillation fractionnée), privée de « x » ; non pharmaceutiques : concrète (plante fraîche, solvant non aqueux), résinoïde (matière sèche), pommade florale (corps gras parfumé par enfleurage à froid ou à chaud), absolue (extraction à l'éthanol évaporé pour éliminer les cires)."
     },
     {
@@ -90,7 +115,9 @@
         "Poaceae.",
         "Cupressaceae."
       ],
-      "correctIndexes": [2],
+      "correctIndexes": [
+        2
+      ],
       "explanation": "Les Apiaceae (fenouil, angélique) figurent parmi les familles à huiles essentielles, avec Pinaceae, Cupressaceae, Poaceae, Myrtaceae, Lauraceae, Rutaceae et Lamiaceae."
     },
     {
@@ -103,7 +130,11 @@
         "La variabilité quantitative et qualitative dépend des organes, de la saison, de l'heure de récolte et du nom vernaculaire.",
         "Elles sont présentes uniquement dans les organes reproducteurs : les racines, l'écorce et le bois n'en contiennent jamais."
       ],
-      "correctIndexes": [0, 1, 3],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
       "explanation": "Familles à HE : Pinaceae, Cupressaceae, Poaceae, Myrtaceae (eucalyptus, girofliers), Lauraceae, Rutaceae, Apiaceae, Lamiaceae ; organes variés (racines, écorce, bois, tiges feuillées, fleurs, graines, fruits) ; localisation dans cellules épidermiques, poils, canaux ou à l'intérieur des tissus (menthe poivrée : cellules ; eucalyptus : poches) ; variabilité selon organe, saison, heure et nom vernaculaire."
     },
     {
@@ -116,7 +147,11 @@
         "Elles sont impliquées dans des processus allélopathiques et des interactions tritrophiques, certains de leurs composants pouvant être des messagers internes, des intermédiaires du métabolisme ou une source d'énergie lorsque la photosynthèse ne suffit plus.",
         "Elles n'interviennent dans aucune interaction de la plante avec son environnement et restent totalement inertes."
       ],
-      "correctIndexes": [0, 2, 3],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
       "explanation": "Fonction exacte encore mal connue, mais rôle dans l'adaptation à l'environnement : défense contre prédateurs, répulsion des insectes et herbivores, protection contre les pathogènes, attraction des pollinisateurs et disséminateurs ; processus allélopathiques et interactions tritrophiques ; messagers internes, intermédiaires métaboliques, source d'énergie quand la photosynthèse n'est plus suffisante."
     },
     {
@@ -129,7 +164,11 @@
         "La composition chimique des huiles essentielles ne dépend que de la détermination génétique.",
         "Elle est aussi influencée par la qualité du sol, le climat, l'altitude, l'hygrométrie, etc."
       ],
-      "correctIndexes": [1, 2, 4],
+      "correctIndexes": [
+        1,
+        2,
+        4
+      ],
       "explanation": "Chémotype (Santesson, 1968) : « groupe chimiquement défini au sein d'une population d'individus morphologiquement indiscernables » ; il distingue des HE d'espèces identiques mais de compositions chimiques différentes, définies par la dénomination scientifique ; la composition dépend aussi du sol, du climat, de l'altitude, de l'hygrométrie."
     },
     {
@@ -142,7 +181,9 @@
         "Constituent deux variétés de Lavandula angustifolia Mill.",
         "Sont obtenus par des méthodes d'extraction différentes."
       ],
-      "correctIndexes": [1],
+      "correctIndexes": [
+        1
+      ],
       "explanation": "Thym à thymol et thym à linalol : deux chémotypes de Thymus vulgaris L. ; à l'inverse, la lavande fine (Lavandula angustifolia Mill.) et la lavande aspic (Lavandula latifolia Medik.) sont deux espèces différentes."
     },
     {
@@ -155,7 +196,11 @@
         "Ils sont de loin les moins représentés des terpènes dans les huiles essentielles.",
         "Les acycliques ont une structure simple où l'on visualise l'assemblage « tête-queue » des unités isoprènes, comme dans le beta-ocimène, le géraniol, le linalol ou le citronellol."
       ],
-      "correctIndexes": [1, 2, 4],
+      "correctIndexes": [
+        1,
+        2,
+        4
+      ],
       "explanation": "Monoterpènes (C10) : précurseur = pyrophosphate de géranyle (GPP), condensation IPP-DMAPP en 1'-4 ; environ 1500 connus, les plus représentés dans les HE ; acycliques (beta-ocimène, géraniol, linalol, citronellol), monocycliques (les plus nombreux, cation alpha-terpinyl, squelette p-menthane : limonène, terpinènes, terpinolène), bi- et tricycliques."
     },
     {
@@ -168,7 +213,9 @@
         "Le pyrophosphate de farnésyle (FPP).",
         "L'acide mévalonique."
       ],
-      "correctIndexes": [3],
+      "correctIndexes": [
+        3
+      ],
       "explanation": "Le pyrophosphate de farnésyle (FPP), obtenu par addition d'un IPP sur le pyrophosphate de géranyle, est le précurseur des sesquiterpènes ; ses trois doubles liaisons offrent de nombreuses possibilités de cyclisation."
     },
     {
@@ -181,7 +228,12 @@
         "Le squelette pinane donne l'alpha-pinène et le beta-pinène, constituants importants de l'huile essentielle de pin aux propriétés antiseptiques.",
         "Le squelette thujane donne les thujones, très convulsivantes et capables d'entraîner des hallucinations, présentes dans l'armoise et l'absinthe."
       ],
-      "correctIndexes": [0, 1, 3, 4],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
       "explanation": "Monoterpènes aromatiques (cycle benzénique) : p-cymène, thymol, carvacrol (activité antimicrobienne puissante) ; bicycliques : bornane, carane, camphane, fenchane, pinane, thujane ; pinane → alpha/beta-pinène (HE de pin, antiseptique) ; thujane → thujones très convulsivantes (armoise, absinthe) ; 1,8-cinéole, 1,4-cinéole, ascaridol ; tricycliques rares (tricyclène)."
     },
     {
@@ -194,7 +246,12 @@
         "Le farnésol est un composé important de l'huile essentielle de fleurs de rose (Rosa x damascena Mill.) et du bois de santal australien (Santalum spicatum A.DC.).",
         "L'huile essentielle de camomille allemande (Matricaria recutita L.) est riche en alpha- et beta-bisabolol et en chamazulène, de la famille des azulènes, responsable d'une coloration bleue caractéristique."
       ],
-      "correctIndexes": [0, 1, 3, 4],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
       "explanation": "Sesquiterpènes (C15) : précurseur FPP (3 doubles liaisons) ; plus de 120 squelettes pour plus de mille composés, deuxième groupe le plus fréquent ; le (E)-nérolidol peut représenter jusqu'à 90 % de certaines HE de néroli ; farnésol (rose, santal) ; camomille allemande : alpha/beta-bisabolol et chamazulène (coloration bleue) ; tricycliques : cédrène, santalol."
     },
     {
@@ -207,7 +264,9 @@
         "Norisoprénoïdes (C13).",
         "Diterpènes (C20)."
       ],
-      "correctIndexes": [2],
+      "correctIndexes": [
+        2
+      ],
       "explanation": "Le chamazulène, du groupe des azulènes (sesquiterpènes bicycliques), donne sa coloration bleue caractéristique à l'huile essentielle de camomille allemande (Matricaria recutita L.)."
     },
     {
@@ -220,7 +279,11 @@
         "L'eugénol compte pour 70 à 90 % de la composition de l'huile essentielle de clou de girofle (Syzygium aromaticum L.).",
         "Chez l'animal, la voie de l'acide shikimique permet la synthèse des acides aminés aromatiques."
       ],
-      "correctIndexes": [0, 1, 3],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
       "explanation": "Phénylpropanoïdes : voie de l'acide shikimique (micro-organismes, plantes ; absente du règne animal) → tryptophane, tyrosine, phénylalanine → PAL → acide cinnamique ; squelette C6C3 avec groupement oxygéné en C3/C4/C5 ; environ 50 composés dans les HE, moins fréquents que les terpènes, exceptions : eugénol 70-90 % de l'HE de clou de girofle ; voie parallèle des benzénoïdes C6C1 (vanilline) ; familles riches : Apiaceae, Lamiaceae, Myrtaceae, Piperaceae, Rutaceae."
     },
     {
@@ -233,7 +296,9 @@
         "C6C3.",
         "C15."
       ],
-      "correctIndexes": [3],
+      "correctIndexes": [
+        3
+      ],
       "explanation": "Phénylpropanoïdes : cycle aromatique à six carbones portant une chaîne latérale à trois carbones en C1 (C6C3) ; les benzénoïdes sont en C6C1 (vanilline) ; quelques composés en C6C2 (phénylacétaldéhyde du genre Petunia) ont été décrits."
     },
     {
@@ -246,7 +311,11 @@
         "Les composés azotés et soufrés sont totalement absents des huiles essentielles.",
         "La peroxydation des acides linoléique et alpha-linolénique aboutit, après coupure, à des acides en C9 ou C12 puis aux alcools, aldéhydes et esters correspondants."
       ],
-      "correctIndexes": [1, 2, 4],
+      "correctIndexes": [
+        1,
+        2,
+        4
+      ],
       "explanation": "Composés atypiques des HE : dégradation des acides gras (peroxydation du linoléique et de l'alpha-linolénique → C9/C12, puis alcools, aldéhydes, esters ; beta-oxydation ; acides jasmoniques), norisoprénoïdes C13 (ionones par auto-oxydation des carotènes), irons C14 (dégradation de triterpènes bicycliques vieillissants des rhizomes d'iris), composés azotés ou soufrés issus de la dégradation des acides aminés."
     },
     {
@@ -259,7 +328,11 @@
         "Les traitements post-récolte et la conservation, de la récolte de la matière première au stockage de l'huile essentielle, peuvent induire des variations, voire l'apparition de nouvelles molécules.",
         "Deux plantes de la même espèce botanique produisent toujours des huiles essentielles de composition identique."
       ],
-      "correctIndexes": [0, 2, 3],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
       "explanation": "Variabilité : espèce et variété, chémotype, partie de la plante utilisée, période de récolte et cycle végétatif, facteurs environnementaux, traitements post-récolte et conservation ; tout le traitement, de la récolte au stockage, peut induire des variations ou l'apparition de nouvelles molécules ; certains facteurs peuvent être contrôlés (irrigation, période de récolte, méthode d'extraction) pour anticiper la composition de l'extrait."
     },
     {
@@ -272,7 +345,11 @@
         "Elles sont lipophiles, très peu solubles dans l'eau, mais leur solubilité est totale dans les huiles grasses, très grande dans les alcools à titres élevés et dans les solvants organiques.",
         "Elles sont miscibles à l'eau en toutes proportions, formant une solution homogène."
       ],
-      "correctIndexes": [0, 1, 3],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
       "explanation": "HE liquides à température ambiante (exceptions : myrrhe visqueuse, bois de gaïac pâteux, cèdre de Virginie solide, parfois rose, badiane solide-liquide) ; volatiles, entraînables à la vapeur, odorantes ; contrairement aux huiles fixes (taches indélébiles), leur tache tend à disparaître plus ou moins rapidement ; lipophiles, très peu solubles dans l'eau (exceptions : verbénone du romarin, lavandulol de la lavande vraie ; composants hydrosolubles → émulsions avec l'HE d'écorce de cannelle de Ceylan) ; solubles dans les huiles grasses, les alcools à titres élevés et les solvants organiques."
     },
     {
@@ -285,7 +362,9 @@
         "-105°, lévogyre.",
         "0°, sans déviation du plan de polarisation."
       ],
-      "correctIndexes": [0],
+      "correctIndexes": [
+        0
+      ],
       "explanation": "Pouvoir rotatoire (NF T 75-113, polarimètre) : valeurs négatives = lévogyre, positives = dextrogyre ; +105° chez l'oranger (Citrus sinensis) ; -17,75° chez la menthe poivrée (Mentha x piperita L.)."
     },
     {
@@ -298,7 +377,11 @@
         "L'indice de réfraction des huiles essentielles est toujours inférieur à 1.",
         "L'indice de réfraction, grandeur sans unité mesurée au réfractomètre selon la norme NF T 75-112, est généralement élevé (écorce de cannelier de Ceylan : 1,573-1,591)."
       ],
-      "correctIndexes": [0, 2, 4],
+      "correctIndexes": [
+        0,
+        2,
+        4
+      ],
       "explanation": "Densité relative (NF T 75-111, pycnomètre) : rapport à l'eau distillée à 20 °C, sans dimension, très souvent inférieure à 1, moyenne de 0,92 (mandarine 0,9929, santal 0,9741, cannelier 1,0027 ; gaulthérie couchée 1,1807 ; oignon 1,54-1,58) ; indice de réfraction (NF T 75-112, réfractomètre), sans unité, généralement élevé (cannelier de Ceylan : 1,573-1,591)."
     },
     {
@@ -311,7 +394,11 @@
         "L'extraction par solvants volatiles s'opère forcément à haute température, ce qui modifie les structures moléculaires de la part aromatique.",
         "L'extraction par CO2 à l'état supercritique évite les phénomènes d'hydrolyse, d'oxydation et de réarrangement thermique."
       ],
-      "correctIndexes": [0, 1, 4],
+      "correctIndexes": [
+        0,
+        1,
+        4
+      ],
       "explanation": "Ph. Eur. (9e éd.) : hydrodistillation, distillation sèche, procédé mécanique sans chauffage ; expression à froid réservée aux agrumes ; solvants volatiles opérés le plus souvent à température ambiante, sans altération moléculaire, mais problème de résidus et toxicité des solvants (benzène) ; enfleurage (imprégnation à froid sur châssis de matière grasse) et macération (fleurs renouvelées dans une graisse chaude) donnent des produits occasionnels, impropres à l'usage médical ; CO2 supercritique : solvant à « géométrie variable » évitant hydrolyse, oxydation, réarrangement thermique ; la distillation reste la méthode de référence."
     },
     {
@@ -324,7 +411,9 @@
         "L'enfleurage.",
         "La distillation."
       ],
-      "correctIndexes": [4],
+      "correctIndexes": [
+        4
+      ],
       "explanation": "Il existe de nombreuses variantes d'extraction, mais à l'heure actuelle la distillation reste la méthode de référence."
     },
     {
@@ -337,7 +426,11 @@
         "L'entraînement à la vapeur d'eau est rapide et permet d'obtenir de grandes quantités d'huile essentielle, mais il est limité par les risques d'altération de ses constituants.",
         "L'hydrodistillation exige un entraînement par une vapeur d'eau surchauffée à plus de 300 °C."
       ],
-      "correctIndexes": [0, 2, 3],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
       "explanation": "Hydrodistillation : matériel végétal immergé dans un alambic d'eau portée à ébullition, condensation des vapeurs hétérogènes, décantation ; économique en vapeur et productive ; entraînement à la vapeur d'eau : plantes sur grille perforée au-dessus du fond rempli d'eau, rapide, grandes quantités, mais altération possible des constituants ; séparation par décantation."
     },
     {
@@ -350,7 +443,11 @@
         "L'analyse de l'huile essentielle selon la Pharmacopée européenne couvre des indices physiques (densité relative, indice de réfraction, angle de rotation optique, point de solidification...), des indices chimiques (acide, ester, peroxyde) et des analyses chromatographiques (CCM, CLHP pour les furocoumarines de Citrus, CPG-SM), ainsi qu'un dosage UV (pro-azulène d'achillée).",
         "La densité relative et l'indice de réfraction sont déterminés directement sur la drogue sèche, sans isolement de l'huile essentielle."
       ],
-      "correctIndexes": [0, 1, 3],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
       "explanation": "Contrôle quantitatif : entraînement à la vapeur d'eau, distillat recueilli dans un tube gradué en présence de xylène (appareil de Clevenger) ; contrôle qualitatif : dénomination botanique avec chimiotype, examens macroscopiques et microscopiques, puis CCM ; analyse de l'HE (Ph. Eur.) : indices physiques, indices chimiques (acide, ester, peroxyde), CCM, CLHP (furocoumarines de Citrus), CPG-SM, dosage UV (pro-azulène d'achillée)."
     },
     {
@@ -363,7 +460,9 @@
         "Par macération à chaud dans un bac de graisse.",
         "Par distillation sèche."
       ],
-      "correctIndexes": [1],
+      "correctIndexes": [
+        1
+      ],
       "explanation": "Absolue : la concrète et la résinoïde sont extraites à l'éthanol, qui sera évaporé ensuite afin de se débarrasser des cires."
     },
     {
@@ -376,7 +475,12 @@
         "Uniquement cosmétiques, à l'exclusion de tout emploi thérapeutique.",
         "Insectifuges et insecticides, anti-inflammatoires, antihistaminiques, immunorégulatrices, anticatarrhales (expectorante, mucolytiques), endocrinorégulatrices, antitumorales, cicatrisantes, analeptiques et thermorégulatrices."
       ],
-      "correctIndexes": [0, 1, 2, 4],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
       "explanation": "Palette extrêmement large d'activités : anti-infectieuses (antibactérienne, antivirale, antifongique, antiparasitaire, antiseptique), insectifuge-insecticide, anti-inflammatoire, antihistaminique, immunorégulatrice, anticatarrhales (expectorante, mucolytique), neurotropes (antispasmodique, antiarythmique, antalgique, calmante-hypnotique-anxiolytique), endocrinorégulatrices, vasculotropes (hyperémiante, phlébotonique-lymphotonique, anticoagulante-fibrinolytique, antihématome-hémostatique, hypotensive), antitumorales, digestives (eupeptique-carminative, cholagogue-cholérétique, hépatostimulantes-hépatoprotectrices), cicatrisantes, analeptiques, thermorégulatrices."
     },
     {
@@ -389,7 +493,11 @@
         "La principale toxicité chronique en aromathérapie résulte de l'usage prolongé d'huiles essentielles phénoliques, dangereuses pour les hépatocytes.",
         "Une huile essentielle a exactement les mêmes indications et la même toxicité que la plante dont elle provient."
       ],
-      "correctIndexes": [0, 1, 3],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
       "explanation": "Toxicité : hépatotoxicité, dermotoxicité (irritations, brûlures, hypersensibilité, phototoxicité) et irritation des muqueuses, neurotoxicité (dépression/excitation du SNC, effet stupéfiant, convulsions), néphrotoxicité, effets tératogènes et abortifs, propriétés carcinogéniques, hypersensibilité ; intoxications aiguës graves rares (ingestion accidentelle par de jeunes enfants) ; toxicité chronique principale : HE phénoliques en usage prolongé (hépatocytes) ; une HE n'a ni les mêmes indications ni la même toxicité qu'une plante (ne pas mélanger aromathérapie et phytothérapie)."
     }
   ]

@@ -1,1 +1,336 @@
-{"lecture":"S1 Cours 9 – Les antipaludiques","module":"Chimie thérapeutique","questions":[{"correctIndex":1,"explanation":"Le Dr Laveran, médecin français, a découvert le parasite du paludisme en Algérie en 1880.","options":["Ronald Ross en Inde en 1897","Charles Louis Alphonse Laveran en Algérie en 1880","Robert Koch en Allemagne en 1882","Louis Pasteur en France en 1885"],"prompt":"Qui a découvert le parasite du paludisme, et où ?"},{"correctIndex":2,"explanation":"En 1630, l'épouse du vice-roi du Pérou fut guérie par de la poudre de quinquina ; en 1820, Pelletier et Caventou isolèrent la quinine, seul traitement jusque vers 1930.","options":["La quinine fut isolée du quinquina par Schuleman en 1928","La chloroquine fut extraite du quinquina en 1820","La poudre de quinquina guérit un cas en 1630 et la quinine fut isolée par Pelletier et Caventou en 1820","L'artémisinine fut isolée du quinquina par Pelletier et Caventou"],"prompt":"Concernant l'histoire du quinquina et de la quinine, quelle proposition est exacte ?"},{"correctIndex":0,"explanation":"La chloroquine s'est imposée mondialement comme antipaludique de premier choix en 1939.","options":["La chloroquine s'est imposée mondialement comme antipaludique de premier choix en 1939","La pamaquine a été créée en 1939 et la chloroquine en 1928","La primaquine a précédé la chloroquine dès 1928","La méfloquine s'est imposée comme premier choix en 1939"],"prompt":"En quelle année la chloroquine s'est-elle imposée mondialement comme antipaludique de premier choix ?"},{"correctIndex":3,"explanation":"Le proguanil (biguanide) a été préparé par Curd et coll. en 1944 et la primaquine obtenue en 1946.","options":["Le proguanil en 1928 et la primaquine en 1939","La primaquine en 1944 et le proguanil en 1946","Le proguanil et la primaquine ont tous deux été créés en 1939","Le proguanil en 1944 et la primaquine en 1946"],"prompt":"Quelles sont les dates correctes de création du proguanil et de la primaquine ?"},{"correctIndex":2,"explanation":"Plasmodium vivax et ovale donnent une fièvre tierce bénigne, Plasmodium malaraie une fièvre quarte.","options":["Plasmodium vivax donne une fièvre quarte et Plasmodium malaraie une fièvre tierce","Plasmodium falciparum donne une fièvre tierce bénigne","Plasmodium vivax et ovale donnent une fièvre tierce bénigne et Plasmodium malaraie une fièvre quarte","Toutes les espèces donnent une fièvre maligne"],"prompt":"Comment se répartissent les fièvres tierce bénigne et quarte selon l'espèce plasmodiale ?"},{"correctIndex":1,"explanation":"Plasmodium falciparum est responsable de la fièvre maligne avec convulsions suivies d'un coma hyperthermique.","options":["Plasmodium ovale, responsable d'accès fébriles violents et rythmés","Plasmodium falciparum, responsable de la fièvre maligne avec convulsions et coma hyperthermique","Plasmodium malaraie, responsable du coma hyperthermique","Plasmodium knowlesi, responsable de la fièvre quarte maligne"],"prompt":"Quelle espèce est responsable de la fièvre maligne avec convulsions et coma hyperthermique ?"},{"correctIndex":0,"explanation":"La chloroquine (4-[(4'-diéthylamino-1'-méthyl)butylamino]-7-chloro-quinoléine) appartient aux dérivés de la 4-aminoquinoléine, comme l'amodiaquine et la pipéraquine.","options":["Les dérivés de la 4-aminoquinoléine (chloroquine, amodiaquine, pipéraquine)","Les dérivés de la 8-aminoquinoléine","Les arylamino-alcools","Les dérivés biguanidiques"],"prompt":"À quelle famille chimique appartiennent la chloroquine, l'amodiaquine et la pipéraquine ?"},{"correctIndex":3,"explanation":"La méfloquine ([2,8-bis(trifluorométhyl)quinoléin-4-yl]pipéridin-2-ylméthanol) est un dérivé du 4-quinoléinylméthanol (arylamino-alcool), inspirée de la quinine.","options":["Un dérivé de la 8-aminoquinoléine","Un dérivé biguanidique","Une hydroxynaphtoquinone","Un dérivé du 4-quinoléinylméthanol (arylamino-alcool)"],"prompt":"Quelle est la famille chimique de la méfloquine ?"},{"correctIndex":1,"explanation":"La primaquine (8-{4'-amino-1'-méthyl(butylamino)}-6-méthoxy-quinoléine) et la tafénoquine sont des dérivés de la 8-aminoquinoléine.","options":["Les dérivés de la 4-aminoquinoléine","Les dérivés de la 8-aminoquinoléine (primaquine, tafénoquine)","Les dérivés de l'artémisinine","Les antibiotiques macrolides"],"prompt":"À quelle famille chimique appartiennent la primaquine et la tafénoquine ?"},{"correctIndex":2,"explanation":"Le proguanil (N-(4-chlorophényl)-N'-(1-méthyléthyl)biguanide) est un dérivé biguanidique.","options":["Une hydroxynaphtoquinone","Un arylamino-alcool","Un dérivé biguanidique","Une 4-aminoquinoléine"],"prompt":"Quelle est la nature chimique du proguanil ?"},{"correctIndex":0,"explanation":"L'atovaquone est un dérivé d'hydroxynaphtoquinone.","options":["Un dérivé d'hydroxynaphtoquinone","Un dérivé biguanidique","Un dérivé de la 8-aminoquinoléine","Un dérivé de l'artémisinine"],"prompt":"Quelle est la famille chimique de l'atovaquone ?"},{"correctIndex":3,"explanation":"La chloroquine est préparée industriellement à partir de la 4,7-dichloroquinoléine et de la N1,N1-diéthylpentane-1,4-diamine.","options":["La 7-chloro-4-hydroxyquinoléine et la pamaquine","La 3-chloroaniline et le cycloguanil","L'éthoxyméthylènemalonate de diéthyle et la primaquine","La 4,7-dichloroquinoléine et la N1,N1-diéthylpentane-1,4-diamine"],"prompt":"Quels sont les deux partenaires de la condensation finale conduisant à la chloroquine ?"},{"correctIndex":1,"explanation":"La 4,7-dichloroquinoléine est préparée à partir de la 3-chloroaniline, avec une étape de chloration par POCl3 via la 7-chloro-4-hydroxyquinoléine.","options":["La 4-chloroaniline avec SOCl2","La 3-chloroaniline avec chloration par POCl3","La 7-chloroquinine avec PCl5","Le 4-quinoléinylméthanol avec POCl3"],"prompt":"À partir de quel précurseur et avec quel réactif de chloration obtient-on la 4,7-dichloroquinoléine ?"},{"correctIndex":2,"explanation":"La chloroquine est séquestrée dans la vacuole digestive (pH 5,5) où elle inhibe la transformation de l'hème en hémozoïne ; l'accumulation d'hème toxique tue le parasite.","options":["Elle inhibe la dihydrofolate réductase du parasite","Elle bloque le complexe cytochrome bc1 mitochondrial","Elle est séquestrée dans la vacuole digestive et inhibe la transformation de l'hème en hémozoïne","Elle inhibe la synthèse des protéines parasitaires"],"prompt":"Quel est le mécanisme d'action de la chloroquine ?"},{"correctIndex":0,"explanation":"La résistance à la chloroquine est liée à une incapacité à accumuler la molécule dans la vacuole digestive, par un phénomène d'efflux.","options":["Un efflux de chloroquine hors de la vacuole digestive, avec défaut d'accumulation","Une mutation de la dihydrofolate réductase","Une mutation du complexe cytochrome bc1","Une inhibition de l'ATPase-Ca2+ du parasite"],"prompt":"Quel est le mécanisme de la résistance à la chloroquine ?"},{"correctIndex":3,"explanation":"La chloroquine est très efficace contre les formes intra-érythrocytaires de toutes les espèces humaines mais inactive sur les formes tissulaires quiescentes.","options":["Elle est active uniquement sur les formes tissulaires quiescentes","Elle est efficace sur les gamétocytes des 4 espèces","Elle détruit les stades hépatiques tardifs de P. vivax","Elle est très efficace sur les formes intra-érythrocytaires de toutes les espèces mais inactive sur les formes tissulaires quiescentes"],"prompt":"Quel est le spectre d'activité de la chloroquine ?"},{"correctIndex":1,"explanation":"La méfloquine est schizonticide sur les formes intra-érythrocytaires uniquement, par le même mécanisme que la chloroquine ; ses effets secondaires sont gastro-intestinaux, dermatologiques et cardiovasculaires.","options":["Elle est gamétocytocide sur les 4 espèces plasmodiales","Elle est schizonticide sur les formes intra-érythrocytaires uniquement, avec des effets secondaires gastro-intestinaux, dermatologiques et cardiovasculaires","Elle détruit les formes tissulaires quiescentes de P. ovale","Elle est active sur les stades hépatiques tardifs"],"prompt":"Quelle proposition décrit correctement la méfloquine ?"},{"correctIndex":2,"explanation":"La primaquine détruit les stades hépatiques tardifs et les formes tissulaires quiescentes de P. vivax et P. ovale, évitant les accès de reviviscence.","options":["Elle est schizonticide sanguin sur les formes intra-érythrocytaires","Elle inhibe la dihydrofolate réductase","Elle détruit les stades hépatiques tardifs et les formes tissulaires quiescentes de P. vivax et P. ovale","Elle bloque le transport d'électrons mitochondrial"],"prompt":"Quelle est l'activité propre de la primaquine ?"},{"correctIndex":0,"explanation":"Les 8-aminoquinoléines exercent un effet gamétocytocide marqué contre les 4 espèces plasmodiales.","options":["Les 8-aminoquinoléines, gamétocytocides marqués contre les 4 espèces","Les 4-aminoquinoléines, gamétocytocides contre P. vivax","Les biguanides, gamétocytocides contre P. falciparum","Les arylamino-alcools, gamétocytocides contre les 4 espèces"],"prompt":"Quelle famille possède un effet gamétocytocide marqué contre les 4 espèces plasmodiales ?"},{"correctIndex":3,"explanation":"La primaquine est utilisée en traitement radical du paludisme à P. vivax et P. ovale, associée à un schizonticide sanguin (chloroquine ou quinine) pendant 14 jours.","options":["La primaquine seule pendant 3 jours dans le paludisme à P. falciparum","L'association primaquine-méfloquine pendant 7 jours","La primaquine associée à l'atovaquone en prophylaxie","La primaquine associée à un schizonticide sanguin pendant 14 jours dans le paludisme à P. vivax et P. ovale"],"prompt":"Quel est le schéma du traitement radical par la primaquine ?"},{"correctIndex":1,"explanation":"Le proguanil est une prodrogue métabolisée en cycloguanil (dérivé diaminotriazinique), un antifolinique qui inhibe la dihydrofolate réductase.","options":["Le proguanil est actif tel quel et stimule la DHFR","Le proguanil est une prodrogue métabolisée en cycloguanil qui inhibe la dihydrofolate réductase","Le cycloguanil est une prodrogue du proguanil qui bloque l'hémozoïne","Le proguanil inhibe directement le cytochrome bc1"],"prompt":"Quel est le mécanisme d'action du proguanil ?"},{"correctIndex":2,"explanation":"Les inhibiteurs de la DHFR doivent avoir une spécificité d'action suffisante vis-à-vis de la DHFR de Plasmodium (réduction du dihydrofolate en tétrahydrofolate).","options":["Ils doivent inhiber préférentiellement la DHFR humaine","Ils doivent inhiber la DHFR sans aucune sélectivité d'espèce","Ils doivent avoir une spécificité suffisante vis-à-vis de la DHFR de Plasmodium","Ils doivent activer la DHFR parasitaire"],"prompt":"Quelle exigence s'applique aux inhibiteurs de la DHFR comme le cycloguanil ?"},{"correctIndex":0,"explanation":"L'atovaquone agit au niveau du complexe cytochrome bc1 mitochondrial (complexe III) ; le blocage du transport d'électrons inhibe la synthèse d'acides nucléiques et d'ATP.","options":["Le complexe cytochrome bc1 mitochondrial (complexe III)","La vacuole digestive et l'hémozoïne","La dihydrofolate réductase","L'ATPase-Ca2+ du parasite"],"prompt":"Quelle est la cible de l'atovaquone ?"},{"correctIndex":3,"explanation":"Le Plasmodium développe rapidement des résistances à l'atovaquone, qui est donc utilisée en association synergique avec le proguanil.","options":["L'atovaquone est utilisée en monothérapie prolongée","L'atovaquone est associée à la chloroquine","L'atovaquone est associée à la primaquine","L'atovaquone est utilisée en association synergique avec le proguanil car le parasite développe rapidement des résistances"],"prompt":"Pourquoi l'atovaquone est-elle associée au proguanil ?"},{"correctIndex":1,"explanation":"Ces antibiotiques affectent la synthèse des protéines ; la doxycycline est contre-indiquée chez l'enfant et la femme enceinte.","options":["Ils inhibent la formation de l'hémozoïne","Ils affectent la synthèse des protéines et la doxycycline est contre-indiquée chez l'enfant et la femme enceinte","Ils bloquent le cytochrome bc1 et sont interdits chez l'adulte","Ils sont schizonticides majeurs sans contre-indication"],"prompt":"Quelle proposition est exacte concernant les antibiotiques antipaludiques (doxycycline, clindamycine, azithromycine) ?"},{"correctIndex":2,"explanation":"La clindamycine est active contre les formes érythrocytaires ; la clindamycine et l'azithromycine sont des médicaments de secours utilisables chez l'enfant et la femme enceinte.","options":["La clindamycine est active sur les formes hépatiques et interdite chez l'enfant","La clindamycine et l'azithromycine, médicaments de secours utilisables chez l'enfant et la femme enceinte, la clindamycine étant active sur les formes érythrocytaires","L'azithromycine est contre-indiquée chez la femme enceinte","Les tétracyclines sont les médicaments de secours chez l'enfant"],"prompt":"Quelle est la place de la clindamycine et de l'azithromycine dans le paludisme ?"},{"correctIndex":0,"explanation":"L'artémisinine, extraite d'Artemisia annua, est une lactone sesquiterpénique portant un peroxyde, clé de son efficacité ; elle ciblerait l'ATPase-Ca2+ du parasite.","options":["Une lactone sesquiterpénique à peroxyde extraite d'Artemisia annua, ciblant l'ATPase-Ca2+ du parasite","Un alcaloïde du quinquina inhibant l'hémozoïne","Un biguanide antifolinique","Une 4-aminoquinoléine de synthèse"],"prompt":"Que savez-vous de l'artémisinine ?"},{"correctIndex":3,"explanation":"En 2002, l'OMS a recommandé les polythérapies à base d'artémisinine (ACT) en remplacement des monothérapies, par exemple artésunate-méfloquine et artésunate-amodiaquine.","options":["L'OMS a interdit les dérivés de l'artémisinine en 2002","L'OMS recommande les monothérapies par artésunate seul","Les ACT associent deux schizonticides sanguins sans artémisinine","L'OMS recommande depuis 2002 les associations à base d'artémisinine (ACT), comme artésunate-méfloquine et artésunate-amodiaquine"],"prompt":"Que recommande l'OMS depuis 2002 pour le traitement du paludisme ?"},{"correctIndex":1,"explanation":"La chimioprophylaxie débute 1 à 10 jours avant le départ et se poursuit 1 à 4 semaines après la sortie de la zone d'endémie.","options":["Elle débute le jour du départ et s'arrête au retour","Elle débute 1 à 10 jours avant le départ et se poursuit 1 à 4 semaines après la sortie de la zone d'endémie","Elle se limite à la durée du séjour en zone d'endémie","Elle débute un mois après le retour pendant 6 mois"],"prompt":"Quel est le schéma correct de la chimioprophylaxie du paludisme ?"},{"correctIndex":2,"explanation":"Depuis octobre 2021, l'OMS recommande une large utilisation du vaccin RTS,S/AS01 chez l'enfant dans les zones à transmission modérée à forte du paludisme à P. falciparum.","options":["Le vaccin RTS,S/AS01 est recommandé depuis 2002 chez l'adulte voyageur","Le vaccin RTS,S/AS01 est réservé aux zones sans transmission","Le vaccin RTS,S/AS01 est recommandé depuis octobre 2021 chez l'enfant dans les zones à transmission modérée à forte à P. falciparum","Aucun vaccin antipaludique n'est recommandé par l'OMS"],"prompt":"Que recommande l'OMS concernant le vaccin antipaludique RTS,S/AS01 ?"}]}
+{
+  "lecture": "Les antipaludiques",
+  "module": "Chimie thérapeutique",
+  "questions": [
+    {
+      "correctIndex": 1,
+      "explanation": "Le Dr Laveran, médecin français, a découvert le parasite du paludisme en Algérie en 1880.",
+      "options": [
+        "Ronald Ross en Inde en 1897",
+        "Charles Louis Alphonse Laveran en Algérie en 1880",
+        "Robert Koch en Allemagne en 1882",
+        "Louis Pasteur en France en 1885"
+      ],
+      "prompt": "Qui a découvert le parasite du paludisme, et où ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "En 1630, l'épouse du vice-roi du Pérou fut guérie par de la poudre de quinquina ; en 1820, Pelletier et Caventou isolèrent la quinine, seul traitement jusque vers 1930.",
+      "options": [
+        "La quinine fut isolée du quinquina par Schuleman en 1928",
+        "La chloroquine fut extraite du quinquina en 1820",
+        "La poudre de quinquina guérit un cas en 1630 et la quinine fut isolée par Pelletier et Caventou en 1820",
+        "L'artémisinine fut isolée du quinquina par Pelletier et Caventou"
+      ],
+      "prompt": "Concernant l'histoire du quinquina et de la quinine, quelle proposition est exacte ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "La chloroquine s'est imposée mondialement comme antipaludique de premier choix en 1939.",
+      "options": [
+        "La chloroquine s'est imposée mondialement comme antipaludique de premier choix en 1939",
+        "La pamaquine a été créée en 1939 et la chloroquine en 1928",
+        "La primaquine a précédé la chloroquine dès 1928",
+        "La méfloquine s'est imposée comme premier choix en 1939"
+      ],
+      "prompt": "En quelle année la chloroquine s'est-elle imposée mondialement comme antipaludique de premier choix ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "Le proguanil (biguanide) a été préparé par Curd et coll. en 1944 et la primaquine obtenue en 1946.",
+      "options": [
+        "Le proguanil en 1928 et la primaquine en 1939",
+        "La primaquine en 1944 et le proguanil en 1946",
+        "Le proguanil et la primaquine ont tous deux été créés en 1939",
+        "Le proguanil en 1944 et la primaquine en 1946"
+      ],
+      "prompt": "Quelles sont les dates correctes de création du proguanil et de la primaquine ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Plasmodium vivax et ovale donnent une fièvre tierce bénigne, Plasmodium malaraie une fièvre quarte.",
+      "options": [
+        "Plasmodium vivax donne une fièvre quarte et Plasmodium malaraie une fièvre tierce",
+        "Plasmodium falciparum donne une fièvre tierce bénigne",
+        "Plasmodium vivax et ovale donnent une fièvre tierce bénigne et Plasmodium malaraie une fièvre quarte",
+        "Toutes les espèces donnent une fièvre maligne"
+      ],
+      "prompt": "Comment se répartissent les fièvres tierce bénigne et quarte selon l'espèce plasmodiale ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "Plasmodium falciparum est responsable de la fièvre maligne avec convulsions suivies d'un coma hyperthermique.",
+      "options": [
+        "Plasmodium ovale, responsable d'accès fébriles violents et rythmés",
+        "Plasmodium falciparum, responsable de la fièvre maligne avec convulsions et coma hyperthermique",
+        "Plasmodium malaraie, responsable du coma hyperthermique",
+        "Plasmodium knowlesi, responsable de la fièvre quarte maligne"
+      ],
+      "prompt": "Quelle espèce est responsable de la fièvre maligne avec convulsions et coma hyperthermique ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "La chloroquine (4-[(4'-diéthylamino-1'-méthyl)butylamino]-7-chloro-quinoléine) appartient aux dérivés de la 4-aminoquinoléine, comme l'amodiaquine et la pipéraquine.",
+      "options": [
+        "Les dérivés de la 4-aminoquinoléine (chloroquine, amodiaquine, pipéraquine)",
+        "Les dérivés de la 8-aminoquinoléine",
+        "Les arylamino-alcools",
+        "Les dérivés biguanidiques"
+      ],
+      "prompt": "À quelle famille chimique appartiennent la chloroquine, l'amodiaquine et la pipéraquine ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "La méfloquine ([2,8-bis(trifluorométhyl)quinoléin-4-yl]pipéridin-2-ylméthanol) est un dérivé du 4-quinoléinylméthanol (arylamino-alcool), inspirée de la quinine.",
+      "options": [
+        "Un dérivé de la 8-aminoquinoléine",
+        "Un dérivé biguanidique",
+        "Une hydroxynaphtoquinone",
+        "Un dérivé du 4-quinoléinylméthanol (arylamino-alcool)"
+      ],
+      "prompt": "Quelle est la famille chimique de la méfloquine ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "La primaquine (8-{4'-amino-1'-méthyl(butylamino)}-6-méthoxy-quinoléine) et la tafénoquine sont des dérivés de la 8-aminoquinoléine.",
+      "options": [
+        "Les dérivés de la 4-aminoquinoléine",
+        "Les dérivés de la 8-aminoquinoléine (primaquine, tafénoquine)",
+        "Les dérivés de l'artémisinine",
+        "Les antibiotiques macrolides"
+      ],
+      "prompt": "À quelle famille chimique appartiennent la primaquine et la tafénoquine ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Le proguanil (N-(4-chlorophényl)-N'-(1-méthyléthyl)biguanide) est un dérivé biguanidique.",
+      "options": [
+        "Une hydroxynaphtoquinone",
+        "Un arylamino-alcool",
+        "Un dérivé biguanidique",
+        "Une 4-aminoquinoléine"
+      ],
+      "prompt": "Quelle est la nature chimique du proguanil ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "L'atovaquone est un dérivé d'hydroxynaphtoquinone.",
+      "options": [
+        "Un dérivé d'hydroxynaphtoquinone",
+        "Un dérivé biguanidique",
+        "Un dérivé de la 8-aminoquinoléine",
+        "Un dérivé de l'artémisinine"
+      ],
+      "prompt": "Quelle est la famille chimique de l'atovaquone ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "La chloroquine est préparée industriellement à partir de la 4,7-dichloroquinoléine et de la N1,N1-diéthylpentane-1,4-diamine.",
+      "options": [
+        "La 7-chloro-4-hydroxyquinoléine et la pamaquine",
+        "La 3-chloroaniline et le cycloguanil",
+        "L'éthoxyméthylènemalonate de diéthyle et la primaquine",
+        "La 4,7-dichloroquinoléine et la N1,N1-diéthylpentane-1,4-diamine"
+      ],
+      "prompt": "Quels sont les deux partenaires de la condensation finale conduisant à la chloroquine ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "La 4,7-dichloroquinoléine est préparée à partir de la 3-chloroaniline, avec une étape de chloration par POCl3 via la 7-chloro-4-hydroxyquinoléine.",
+      "options": [
+        "La 4-chloroaniline avec SOCl2",
+        "La 3-chloroaniline avec chloration par POCl3",
+        "La 7-chloroquinine avec PCl5",
+        "Le 4-quinoléinylméthanol avec POCl3"
+      ],
+      "prompt": "À partir de quel précurseur et avec quel réactif de chloration obtient-on la 4,7-dichloroquinoléine ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "La chloroquine est séquestrée dans la vacuole digestive (pH 5,5) où elle inhibe la transformation de l'hème en hémozoïne ; l'accumulation d'hème toxique tue le parasite.",
+      "options": [
+        "Elle inhibe la dihydrofolate réductase du parasite",
+        "Elle bloque le complexe cytochrome bc1 mitochondrial",
+        "Elle est séquestrée dans la vacuole digestive et inhibe la transformation de l'hème en hémozoïne",
+        "Elle inhibe la synthèse des protéines parasitaires"
+      ],
+      "prompt": "Quel est le mécanisme d'action de la chloroquine ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "La résistance à la chloroquine est liée à une incapacité à accumuler la molécule dans la vacuole digestive, par un phénomène d'efflux.",
+      "options": [
+        "Un efflux de chloroquine hors de la vacuole digestive, avec défaut d'accumulation",
+        "Une mutation de la dihydrofolate réductase",
+        "Une mutation du complexe cytochrome bc1",
+        "Une inhibition de l'ATPase-Ca2+ du parasite"
+      ],
+      "prompt": "Quel est le mécanisme de la résistance à la chloroquine ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "La chloroquine est très efficace contre les formes intra-érythrocytaires de toutes les espèces humaines mais inactive sur les formes tissulaires quiescentes.",
+      "options": [
+        "Elle est active uniquement sur les formes tissulaires quiescentes",
+        "Elle est efficace sur les gamétocytes des 4 espèces",
+        "Elle détruit les stades hépatiques tardifs de P. vivax",
+        "Elle est très efficace sur les formes intra-érythrocytaires de toutes les espèces mais inactive sur les formes tissulaires quiescentes"
+      ],
+      "prompt": "Quel est le spectre d'activité de la chloroquine ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "La méfloquine est schizonticide sur les formes intra-érythrocytaires uniquement, par le même mécanisme que la chloroquine ; ses effets secondaires sont gastro-intestinaux, dermatologiques et cardiovasculaires.",
+      "options": [
+        "Elle est gamétocytocide sur les 4 espèces plasmodiales",
+        "Elle est schizonticide sur les formes intra-érythrocytaires uniquement, avec des effets secondaires gastro-intestinaux, dermatologiques et cardiovasculaires",
+        "Elle détruit les formes tissulaires quiescentes de P. ovale",
+        "Elle est active sur les stades hépatiques tardifs"
+      ],
+      "prompt": "Quelle proposition décrit correctement la méfloquine ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "La primaquine détruit les stades hépatiques tardifs et les formes tissulaires quiescentes de P. vivax et P. ovale, évitant les accès de reviviscence.",
+      "options": [
+        "Elle est schizonticide sanguin sur les formes intra-érythrocytaires",
+        "Elle inhibe la dihydrofolate réductase",
+        "Elle détruit les stades hépatiques tardifs et les formes tissulaires quiescentes de P. vivax et P. ovale",
+        "Elle bloque le transport d'électrons mitochondrial"
+      ],
+      "prompt": "Quelle est l'activité propre de la primaquine ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "Les 8-aminoquinoléines exercent un effet gamétocytocide marqué contre les 4 espèces plasmodiales.",
+      "options": [
+        "Les 8-aminoquinoléines, gamétocytocides marqués contre les 4 espèces",
+        "Les 4-aminoquinoléines, gamétocytocides contre P. vivax",
+        "Les biguanides, gamétocytocides contre P. falciparum",
+        "Les arylamino-alcools, gamétocytocides contre les 4 espèces"
+      ],
+      "prompt": "Quelle famille possède un effet gamétocytocide marqué contre les 4 espèces plasmodiales ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "La primaquine est utilisée en traitement radical du paludisme à P. vivax et P. ovale, associée à un schizonticide sanguin (chloroquine ou quinine) pendant 14 jours.",
+      "options": [
+        "La primaquine seule pendant 3 jours dans le paludisme à P. falciparum",
+        "L'association primaquine-méfloquine pendant 7 jours",
+        "La primaquine associée à l'atovaquone en prophylaxie",
+        "La primaquine associée à un schizonticide sanguin pendant 14 jours dans le paludisme à P. vivax et P. ovale"
+      ],
+      "prompt": "Quel est le schéma du traitement radical par la primaquine ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "Le proguanil est une prodrogue métabolisée en cycloguanil (dérivé diaminotriazinique), un antifolinique qui inhibe la dihydrofolate réductase.",
+      "options": [
+        "Le proguanil est actif tel quel et stimule la DHFR",
+        "Le proguanil est une prodrogue métabolisée en cycloguanil qui inhibe la dihydrofolate réductase",
+        "Le cycloguanil est une prodrogue du proguanil qui bloque l'hémozoïne",
+        "Le proguanil inhibe directement le cytochrome bc1"
+      ],
+      "prompt": "Quel est le mécanisme d'action du proguanil ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Les inhibiteurs de la DHFR doivent avoir une spécificité d'action suffisante vis-à-vis de la DHFR de Plasmodium (réduction du dihydrofolate en tétrahydrofolate).",
+      "options": [
+        "Ils doivent inhiber préférentiellement la DHFR humaine",
+        "Ils doivent inhiber la DHFR sans aucune sélectivité d'espèce",
+        "Ils doivent avoir une spécificité suffisante vis-à-vis de la DHFR de Plasmodium",
+        "Ils doivent activer la DHFR parasitaire"
+      ],
+      "prompt": "Quelle exigence s'applique aux inhibiteurs de la DHFR comme le cycloguanil ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "L'atovaquone agit au niveau du complexe cytochrome bc1 mitochondrial (complexe III) ; le blocage du transport d'électrons inhibe la synthèse d'acides nucléiques et d'ATP.",
+      "options": [
+        "Le complexe cytochrome bc1 mitochondrial (complexe III)",
+        "La vacuole digestive et l'hémozoïne",
+        "La dihydrofolate réductase",
+        "L'ATPase-Ca2+ du parasite"
+      ],
+      "prompt": "Quelle est la cible de l'atovaquone ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "Le Plasmodium développe rapidement des résistances à l'atovaquone, qui est donc utilisée en association synergique avec le proguanil.",
+      "options": [
+        "L'atovaquone est utilisée en monothérapie prolongée",
+        "L'atovaquone est associée à la chloroquine",
+        "L'atovaquone est associée à la primaquine",
+        "L'atovaquone est utilisée en association synergique avec le proguanil car le parasite développe rapidement des résistances"
+      ],
+      "prompt": "Pourquoi l'atovaquone est-elle associée au proguanil ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "Ces antibiotiques affectent la synthèse des protéines ; la doxycycline est contre-indiquée chez l'enfant et la femme enceinte.",
+      "options": [
+        "Ils inhibent la formation de l'hémozoïne",
+        "Ils affectent la synthèse des protéines et la doxycycline est contre-indiquée chez l'enfant et la femme enceinte",
+        "Ils bloquent le cytochrome bc1 et sont interdits chez l'adulte",
+        "Ils sont schizonticides majeurs sans contre-indication"
+      ],
+      "prompt": "Quelle proposition est exacte concernant les antibiotiques antipaludiques (doxycycline, clindamycine, azithromycine) ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "La clindamycine est active contre les formes érythrocytaires ; la clindamycine et l'azithromycine sont des médicaments de secours utilisables chez l'enfant et la femme enceinte.",
+      "options": [
+        "La clindamycine est active sur les formes hépatiques et interdite chez l'enfant",
+        "La clindamycine et l'azithromycine, médicaments de secours utilisables chez l'enfant et la femme enceinte, la clindamycine étant active sur les formes érythrocytaires",
+        "L'azithromycine est contre-indiquée chez la femme enceinte",
+        "Les tétracyclines sont les médicaments de secours chez l'enfant"
+      ],
+      "prompt": "Quelle est la place de la clindamycine et de l'azithromycine dans le paludisme ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "L'artémisinine, extraite d'Artemisia annua, est une lactone sesquiterpénique portant un peroxyde, clé de son efficacité ; elle ciblerait l'ATPase-Ca2+ du parasite.",
+      "options": [
+        "Une lactone sesquiterpénique à peroxyde extraite d'Artemisia annua, ciblant l'ATPase-Ca2+ du parasite",
+        "Un alcaloïde du quinquina inhibant l'hémozoïne",
+        "Un biguanide antifolinique",
+        "Une 4-aminoquinoléine de synthèse"
+      ],
+      "prompt": "Que savez-vous de l'artémisinine ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "En 2002, l'OMS a recommandé les polythérapies à base d'artémisinine (ACT) en remplacement des monothérapies, par exemple artésunate-méfloquine et artésunate-amodiaquine.",
+      "options": [
+        "L'OMS a interdit les dérivés de l'artémisinine en 2002",
+        "L'OMS recommande les monothérapies par artésunate seul",
+        "Les ACT associent deux schizonticides sanguins sans artémisinine",
+        "L'OMS recommande depuis 2002 les associations à base d'artémisinine (ACT), comme artésunate-méfloquine et artésunate-amodiaquine"
+      ],
+      "prompt": "Que recommande l'OMS depuis 2002 pour le traitement du paludisme ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "La chimioprophylaxie débute 1 à 10 jours avant le départ et se poursuit 1 à 4 semaines après la sortie de la zone d'endémie.",
+      "options": [
+        "Elle débute le jour du départ et s'arrête au retour",
+        "Elle débute 1 à 10 jours avant le départ et se poursuit 1 à 4 semaines après la sortie de la zone d'endémie",
+        "Elle se limite à la durée du séjour en zone d'endémie",
+        "Elle débute un mois après le retour pendant 6 mois"
+      ],
+      "prompt": "Quel est le schéma correct de la chimioprophylaxie du paludisme ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Depuis octobre 2021, l'OMS recommande une large utilisation du vaccin RTS,S/AS01 chez l'enfant dans les zones à transmission modérée à forte du paludisme à P. falciparum.",
+      "options": [
+        "Le vaccin RTS,S/AS01 est recommandé depuis 2002 chez l'adulte voyageur",
+        "Le vaccin RTS,S/AS01 est réservé aux zones sans transmission",
+        "Le vaccin RTS,S/AS01 est recommandé depuis octobre 2021 chez l'enfant dans les zones à transmission modérée à forte à P. falciparum",
+        "Aucun vaccin antipaludique n'est recommandé par l'OMS"
+      ],
+      "prompt": "Que recommande l'OMS concernant le vaccin antipaludique RTS,S/AS01 ?"
+    }
+  ]
+}

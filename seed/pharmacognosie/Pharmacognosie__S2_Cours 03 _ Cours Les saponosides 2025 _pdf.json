@@ -1,5 +1,5 @@
 {
-  "lecture": "Les saponosides (S2 - Cours 03)",
+  "lecture": "Les saponosides",
   "questions": [
     {
       "type": "multi",
@@ -11,7 +11,11 @@
         "Leurs solutions aqueuses sont dépourvues de tout pouvoir moussant.",
         "Leur nom vient de la Saponaire (Saponaria officinalis), utilisée en Europe pour ses propriétés détergentes ; le Bois de Panama (Quillaja saponaria) est une autre drogue historique, utilisée en Amérique du Sud."
       ],
-      "correctIndexes": [0, 1, 4],
+      "correctIndexes": [
+        0,
+        1,
+        4
+      ],
       "explanation": "Du latin sapo, saponis (= savon), les saponines tirent leur nom de la Saponaire officinale ; les solutions aqueuses possèdent des propriétés tensioactives qui abaissent la tension superficielle entre deux liquides, d'où le pouvoir moussant. La dualité génine lipophile / partie osidique hydrophile explique le comportement tensioactif."
     },
     {
@@ -24,7 +28,11 @@
         "Des propriétés hémolytiques : éclatement des globules rouges.",
         "Une activité analgésique centrale spécifique."
       ],
-      "correctIndexes": [1, 2, 3],
+      "correctIndexes": [
+        1,
+        2,
+        3
+      ],
       "explanation": "Les solutions aqueuses de saponosides abaissent la tension superficielle (tensioactives), possèdent un pouvoir moussant (aphrogènes) et sont hémolytiques (éclatement des globules rouges). L'ichtyotoxicité et l'augmentation de la perméabilité membranaire sont les autres caractéristiques citées."
     },
     {
@@ -37,7 +45,9 @@
         "Une toxicité vis-à-vis des hématies de mouton",
         "Une aptitude à extraire les métaux"
       ],
-      "correctIndexes": [0],
+      "correctIndexes": [
+        0
+      ],
       "explanation": "Ictus = poisson : la propriété ichtyotoxique est une cytotoxicité vis-à-vis des animaux à sang froid, en particulier les poissons."
     },
     {
@@ -50,7 +60,12 @@
         "Les saponosides sont présents dans tous les organes, surtout les racines, et localisés dans les vacuoles.",
         "On les retrouve également chez des organismes marins (éponges, étoiles de mer, holothuries) et chez quelques fougères."
       ],
-      "correctIndexes": [1, 2, 3, 4],
+      "correctIndexes": [
+        1,
+        2,
+        3,
+        4
+      ],
       "explanation": "Les saponosides triterpéniques sont rares chez les monocotylédones et répandus chez les dicotylédones ; ils existent aussi chez des organismes marins et quelques fougères et sont présents dans tous les organes, surtout les racines, localisés dans les vacuoles."
     },
     {
@@ -63,7 +78,11 @@
         "Un carbone spiro en C22 justifie la dénomination « spirostane ».",
         "Ce sont des saponosides acides."
       ],
-      "correctIndexes": [0, 2, 3],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
       "explanation": "La génine stéroïdique est un spirostane hexacyclique à 27 carbones : noyau stéroïdique (cycles A-B-C-D), cycles furanique E et pyranique F en C17, carbone spiro en C22. Ces saponosides sont neutres et portent toujours un alcool secondaire en C3 qui permet la formation de la liaison osidique."
     },
     {
@@ -76,7 +95,11 @@
         "La structure devient pentacyclique de type furostane et n'existe qu'à l'état hétérosidique.",
         "L'hydrolyse d'un saponoside furostanique conduit à un dérivé spirostanique (ouverture du cycle pyranique)."
       ],
-      "correctIndexes": [1, 3, 4],
+      "correctIndexes": [
+        1,
+        3,
+        4
+      ],
       "explanation": "Dans les plantes fraîches, l'hydroxyle en C26 peut être glycosylé ; la structure est alors pentacyclique (furostane) et n'existe qu'à l'état hétérosidique. Son hydrolyse (ouverture du cycle pyranique) conduit à un dérivé spirostanique."
     },
     {
@@ -89,7 +112,11 @@
         "Le type oléanane est le moins fréquent des squelettes pentacycliques.",
         "Les squelettes pentacycliques principaux sont les types oléanane (β-amyrine, les plus fréquents, > 50 %), ursane (α-amyrine) et lupane."
       ],
-      "correctIndexes": [0, 2, 4],
+      "correctIndexes": [
+        0,
+        2,
+        4
+      ],
       "explanation": "Les génines triterpéniques (squelette C30, saponosides acides) présentent des types tétracycliques rares (dammarane) et pentacycliques : oléanane (β-amyrine, > 50 % des cas), ursane (α-amyrine) et lupane."
     },
     {
@@ -102,7 +129,9 @@
         "La réaction à l'aldéhyde anisique",
         "L'épreuve de la mousse"
       ],
-      "correctIndexes": [1],
+      "correctIndexes": [
+        1
+      ],
       "explanation": "La réaction de Neller, en présence de chlorure de thionyle et de traces d'oxydant (FeCl3 2 %), donne une coloration violette en 2 minutes avec les saponosides acides."
     },
     {
@@ -115,7 +144,11 @@
         "La liaison osidique peut être de type O-hétéroside ou de type ester.",
         "Elle est toujours linéaire et limitée à un unique oside."
       ],
-      "correctIndexes": [0, 1, 3],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
       "explanation": "La partie osidique comprend 2 à 11 oses (chaîne linéaire ou ramifiée) : oses banaux, pentoses, hexoses et acides uroniques (acide D-glucuronique ou galacturonique). La liaison est de type O-hétéroside (ou liaison ester)."
     },
     {
@@ -128,7 +161,12 @@
         "Les saponosides sont rarement cristallisables, à la différence des sapogénines.",
         "Les saponosides sont insolubles dans les solvants organiques apolaires."
       ],
-      "correctIndexes": [0, 2, 3, 4],
+      "correctIndexes": [
+        0,
+        2,
+        3,
+        4
+      ],
       "explanation": "Les sapogénines, lipophiles, sont insolubles dans l'eau, solubles dans les solvants organiques et cristallisables ; les saponosides sont solubles dans l'eau et les alcools à chaud, rarement cristallisables et insolubles dans les solvants apolaires. Des réactions colorées non spécifiques complètent cette caractérisation (Liebermann, Neller, réactions à la vanilline ou au trichlorure d'antimoine pour les triterpènes)."
     },
     {
@@ -141,7 +179,11 @@
         "La réaction à la vanilline ou à l'aldéhyde anisique en milieu acide fort donne des produits absorbant vers 200 nm.",
         "La réaction de Carr et Price (trichlorure d'antimoine en anhydride acétique) donne une coloration bleue ou rose ; en présence d'acide sulfurique, la coloration jaunâtre vire au rouge puis au bleu violacé."
       ],
-      "correctIndexes": [0, 2, 4],
+      "correctIndexes": [
+        0,
+        2,
+        4
+      ],
       "explanation": "La réaction de Liebermann donne du rose-rouge pour les génines triterpéniques et du bleu-vert pour les génines stéroïdiques ; la réaction à la vanilline ou à l'aldéhyde anisique donne des produits fortement colorés absorbant entre 510 et 620 nm. La réaction de Carr et Price (trichlorure d'antimoine dans l'anhydride acétique) et la réaction à H2SO4 (jaunâtre → rouge → bleu violacé) complètent la caractérisation."
     },
     {
@@ -154,7 +196,9 @@
         "L'hémolyse complète, après 20 min de contact, de 1 ml d'une suspension d'hématies de mouton par le décocté dilué de la drogue en solution isotonique",
         "Un dosage colorimétrique réalisé après une séparation par CCM"
       ],
-      "correctIndexes": [3],
+      "correctIndexes": [
+        3
+      ],
       "explanation": "L'indice hémolytique correspond à la concentration minimale du décocté de la drogue en solution isotonique qui, après 20 min de contact, donne une hémolyse complète de 1 ml d'une suspension d'hématies de mouton ; l'absorbance du surnageant après hémolyse sert d'indicateur."
     },
     {
@@ -167,7 +211,11 @@
         "L'indice de mousse correspond à l'inverse de la dilution du tube donnant une mousse résiduelle de 1 cm (ex. tube n°3 : 1,5/1000 → IM = 667).",
         "La hauteur de mousse est mesurée après 24 heures de repos."
       ],
-      "correctIndexes": [0, 2, 3],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
       "explanation": "Le décocté à 1 g/100 ml (1 % m/V) est dilué en série ; après une agitation de 15 s (2 agitations/s) et un repos de 15 min, on note le tube donnant une mousse résiduelle de 1 cm. L'indice de mousse est l'inverse de cette dilution (ex. 1,5/1000 → 667)."
     },
     {
@@ -180,7 +228,11 @@
         "Une mousse de 1 cm dans deux tubes correspond à un IM = 0.",
         "Une mousse de 1 cm dans deux tubes différents impose une dilution intermédiaire entre les deux tubes."
       ],
-      "correctIndexes": [0, 2, 4],
+      "correctIndexes": [
+        0,
+        2,
+        4
+      ],
       "explanation": "Mousse < 1 cm dans tous les tubes : IM < 100 ; mousse > 1 cm dans tous les tubes : IM > 1000 et il faut diluer le décocté puis recommencer ; mousse de 1 cm dans deux tubes différents : dilution intermédiaire entre les deux."
     },
     {
@@ -193,7 +245,9 @@
         "L'inhibition des bactéries Gram positives",
         "L'abaissement de la tension superficielle"
       ],
-      "correctIndexes": [2],
+      "correctIndexes": [
+        2
+      ],
       "explanation": "L'indice de poisson (ichtyotoxicité) est la concentration du saponoside qui, pour 100 ml de solution, provoque en une heure de contact la mort d'un poisson d'espèce et de poids déterminés."
     },
     {
@@ -206,7 +260,11 @@
         "La première extraction se fait à l'eau bouillante ou par des solutions hydroalcooliques.",
         "Une seconde extraction au butanol, suivie de l'ajout d'éther, provoque la précipitation des saponosides ; la purification se fait ensuite par CCM et HPLC."
       ],
-      "correctIndexes": [1, 3, 4],
+      "correctIndexes": [
+        1,
+        3,
+        4
+      ],
       "explanation": "Le schéma : délipidation de la drogue (éther de pétrole, hexane), première extraction à l'eau bouillante ou en solutions hydroalcooliques, seconde extraction au butanol, puis ajout d'éther pour précipiter les saponosides ; la purification finale fait appel à la CCM et à la HPLC."
     },
     {
@@ -219,7 +277,11 @@
         "Le dosage gravimétrique repose sur la précipitation des sapogénines après hydrolyse et la pesée du résidu.",
         "Le dosage colorimétrique est impossible après une séparation par CCM ou HPLC."
       ],
-      "correctIndexes": [0, 2, 3],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
       "explanation": "La CCM sert à la séparation et à la caractérisation (comparaison avec des témoins) et la HPLC ou HPLC/SM à la purification et au contrôle de pureté. Le dosage peut être gravimétrique (précipitation et pesée des sapogénines après hydrolyse), colorimétrique et spectrophotométrique après séparation par CCM, ou réalisé par HPLC ; les indices (mousse, hémolytique, poisson) ne sont qu'un dosage non précis."
     },
     {
@@ -232,7 +294,11 @@
         "Leurs propriétés sont limitées au pouvoir moussant.",
         "Ils possèdent des propriétés antibactériennes, antivirales, antifongiques, immunostimulantes, spermicides, cicatrisantes et anti-hémorroïdaires."
       ],
-      "correctIndexes": [0, 1, 4],
+      "correctIndexes": [
+        0,
+        1,
+        4
+      ],
       "explanation": "Les saponosides se caractérisent par un large panel d'activités (anti-inflammatoire, anti-œdémateuse, veinotonique, vitamine P, antibactérienne, immunostimulante, spermicide, cicatrisante, anti-hémorroïdaire...). Leur action irritante sur la cellule explique l'effet diurétique au niveau rénal et l'effet expectorant au niveau pulmonaire ; ils sont cytotoxiques et hémolytiques."
     },
     {
@@ -245,7 +311,9 @@
         "La diosgénine",
         "La baccatine III"
       ],
-      "correctIndexes": [3],
+      "correctIndexes": [
+        3
+      ],
       "explanation": "Dioscorea fournit la diosgénine, précurseur de l'hémisynthèse des stéroïdes : hormones, cortisone, progestérone, vitamines, anti-inflammatoires et contraceptifs oraux ; les saponosides continuent d'ailleurs à servir à l'extraction des principes actifs (aescine, glycyrrhizine)."
     },
     {
@@ -258,7 +326,12 @@
         "La saponaire et la salsepareille sont employées comme dépuratifs et diurétiques ; la réglisse et le lierre comme antispasmodiques.",
         "Le marronnier d'Inde est le principal antitussif de la pharmacopée."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "Les emplois cités associent antiulcéreux (réglisse, suc de réglisse antiacide), action vitaminique P du marronnier d'Inde (hémorroïdes, phlébites), antitussif (Polygala de Virginie), antispasmodique (réglisse, lierre) et dépuratif-diurétique (saponaire, salsepareille)."
     },
     {
@@ -271,7 +344,11 @@
         "Le Quillaya E999 est un conservateur alimentaire.",
         "Dans l'industrie des métaux, leur pouvoir surfactant diminue la tension de surface des électrolytes, facilitant l'extraction du cuivre."
       ],
-      "correctIndexes": [0, 1, 4],
+      "correctIndexes": [
+        0,
+        1,
+        4
+      ],
       "explanation": "Les saponosides servent de détergents/émulsifiants en cosmétique (shampooings) et d'édulcorants ou d'additifs en agroalimentaire (Quillaya E999). L'extraction du cuivre exploite leur pouvoir surfactant, qui diminue la tension de surface des électrolytes, et non un effet réducteur."
     },
     {
@@ -284,7 +361,11 @@
         "La drogue est constituée des feuilles séchées.",
         "La réglisse contient 1–2 % de flavonoïdes jaunes (liquiritoside, isoliquiritoside) et 3–5 % de saponosides triterpéniques, dont la glycyrrhizine (6–13 %) au pouvoir sucrant environ 60 fois celui du saccharose."
       ],
-      "correctIndexes": [1, 2, 4],
+      "correctIndexes": [
+        1,
+        2,
+        4
+      ],
       "explanation": "Glycyrrhiza glabra (Fabaceae), cultivée en Espagne, Italie et Turquie, fournit les racines et stolons séchés ; la drogue contient aussi de l'amidon, du D-glucose, du saccharose et des stérols. Les flavonoïdes jaunes représentent 1–2 % et la glycyrrhizine (saponoside triterpénique majoritaire) 6–13 %, avec un pouvoir sucrant environ 60 × le saccharose."
     },
     {
@@ -297,7 +378,9 @@
         "L'escigénine",
         "L'aescine"
       ],
-      "correctIndexes": [0],
+      "correctIndexes": [
+        0
+      ],
       "explanation": "La glycyrrhizine (6–13 % de la drogue) est responsable du pouvoir sucrant (≈ 60 × saccharose) et possède une activité minéralocorticoïde à l'origine de l'effet « cortisone-like »."
     },
     {
@@ -310,7 +393,11 @@
         "La glycyrrhizine possède une activité minéralocorticoïde (rétention d'eau, de Na+ et Cl−, excrétion de K+) via le système rénine-angiotensine-aldostérone ; son abus provoque hypokaliémie, œdèmes et HTA (effet « cortisone-like »).",
         "Les flavonoïdes sont antispasmodiques ; les usages incluent l'édulcorant, l'expectorant, l'antiulcéreux, le traitement symptomatique de la crise hémorroïdaire et des congestions ORL, ainsi que la confiserie."
       ],
-      "correctIndexes": [1, 3, 4],
+      "correctIndexes": [
+        1,
+        3,
+        4
+      ],
       "explanation": "La glycyrrhizine est antiulcéreuse, expectorante/béchique, anti-inflammatoire et très sucrante ; avec l'acide glycyrrhétique, elle est aussi anti-inflammatoire en dermato et antiulcéreuse (ex. Dermanox®). Son activité minéralocorticoïde (rétention eau/Na+/Cl−, excrétion K+ via le SRA) explique hypokaliémie, œdèmes et HTA en cas d'abus."
     },
     {
@@ -323,7 +410,11 @@
         "La β-escine est un saponoside stéroïdique.",
         "La graine est riche en saponosides triterpéniques (> 10 %), dont la β-escine, hydrolysée en escigénine (C30) et un trisaccharide ; l'écorce contient 2–3 % d'hétérosides coumariniques (esculoside, fraxoside), des tanins catéchiques et des flavonoïdes."
       ],
-      "correctIndexes": [0, 2, 4],
+      "correctIndexes": [
+        0,
+        2,
+        4
+      ],
       "explanation": "Le marronnier d'Inde (Sapindaceae, ex Hippocastanaceae) fournit des graines fraîches et de l'écorce ; la graine (cotylédons riches en amidon, lipides et flavonoïdes) contient > 10 % de saponosides triterpéniques dont la β-escine. La β-escine est un saponoside triterpénique (pas stéroïdique) hydrolysé en escigénine (C30) + trisaccharide ; l'écorce apporte des coumarines (esculoside, fraxoside), des tanins et des flavonoïdes."
     },
     {
@@ -336,7 +427,9 @@
         "Un effet purgatif drastique",
         "Des effets anti-inflammatoire, anti-œdémateux et anti-exsudatifs, par modification de la perméabilité des membranes vasculaires"
       ],
-      "correctIndexes": [4],
+      "correctIndexes": [
+        4
+      ],
       "explanation": "La β-escine exerce des propriétés anti-inflammatoires, anti-œdémateuses et anti-exsudatives en modifiant la perméabilité des membranes vasculaires ; la toxicité est faible par voie locale, avec une irritation possible au point d'injection par voie parentérale."
     },
     {
@@ -349,7 +442,11 @@
         "L'asiaticoside stimulerait la synthèse du collagène et accélérerait la guérison des blessures cutanées, brûlures et plaies chirurgicales.",
         "L'hydrocotyle est indiqué dans le traitement du paludisme."
       ],
-      "correctIndexes": [0, 2, 3],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
       "explanation": "La drogue est la plante entière de Centella asiatica (Apiaceae), contenant asiaticoside et madécassoside. L'asiaticoside, en stimulant la synthèse du collagène, accélère la cicatrisation ; le saponoside est pentacyclique."
     },
     {
@@ -362,7 +459,9 @@
         "La plante entière",
         "La racine séchée entière ou coupée"
       ],
-      "correctIndexes": [4],
+      "correctIndexes": [
+        4
+      ],
       "explanation": "La drogue de ginseng est la racine séchée, entière ou coupée."
     },
     {
@@ -375,7 +474,9 @@
         "L'acide escigénique",
         "L'acide oléanolique"
       ],
-      "correctIndexes": [4],
+      "correctIndexes": [
+        4
+      ],
       "explanation": "Le groupe mineur des ginsénosides (type oléanane) est constitué des hétérosides de l'acide oléanolique (β-amyrine) ; le groupe principal (dammarane) réunit les hétérosides de protopanaxadiol et de protopanaxatriol."
     },
     {
@@ -388,7 +489,11 @@
         "Il est indiqué dans l'insuffisance veino-lymphatique de l'adulte (poids, douleurs) et dans les signes fonctionnels de la crise hémorroïdaire.",
         "Il est utilisé traditionnellement comme hémostatique, sans aucun usage diurétique rapporté."
       ],
-      "correctIndexes": [1, 2, 3],
+      "correctIndexes": [
+        1,
+        2,
+        3
+      ],
       "explanation": "Le petit houx (Asparagaceae) fournit des souches rhizomateuses contenant ≈ 6 % de ruscogénines et néoruscogénine (saponosides stéroïdiques anti-hémorroïdaires), utilisées chez l'adulte pour l'insuffisance veino-lymphatique et la crise hémorroïdaire ; il est également utilisé comme diurétique. La drogue contient en outre stérols, acides gras, oses, HE et flavonoïdes."
     }
   ]

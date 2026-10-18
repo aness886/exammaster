@@ -1,1 +1,336 @@
-{"lecture":"S3 Cours 6 – Les agents intercalants","module":"Chimie thérapeutique","questions":[{"correctIndex":1,"explanation":"Structure plane s'intercalant entre les brins d'ADN ; l'intercalation seule ne suffit pas : le médicament doit altérer chimiquement l'ADN (radicaux libres) et inhiber réplication ou transcription.","options":["Une structure globulaire qui détruit directement les membranes","Une structure plane s'intercalant dans l'ADN, devant en plus l'altérer chimiquement (radicaux libres) pour bloquer réplication et transcription","Une structure linéaire qui casse les microtubules","Un alkylant covalent des bases puriques"],"prompt":"Que sont les agents intercalants ?"},{"correctIndex":0,"explanation":"Enzymes des problèmes topologiques (réplication, transcription, chromatine, recombinaison, séparation) : maîtrisent le surenroulement par coupures temporaires puis ligation.","options":["Enzymes du surenroulement agissant par coupures temporaires puis ligation (réplication, transcription, chromatine, recombinaison)","Enzymes de synthèse des nucléotides","Enzymes de réparation des mésappariements","Polymérases de l'ADN mitochondrial"],"prompt":"Que sont les topo-isomérases ?"},{"correctIndex":2,"explanation":"La topo I coupe transitoirement un seul brin et la topo II les deux brins, pour la condensation/décondensation et la relaxation des torsions de réplication.","options":["La topo I coupe les deux brins et la topo II un seul","Les deux coupent les deux brins en permanence","La topo I coupe un brin et la topo II les deux, transitoirement, pour condensation et relaxation","Les topos ne créent jamais de coupures"],"prompt":"Quelle différence entre topo-isomérases I et II ?"},{"correctIndex":3,"explanation":"Intercalation entre 2 bases adjacentes au complexe topo II-ADN avec stabilisation des coupures double-brin, plus radicaux libres (quinones, diols, époxydes, superoxydes, H2O2) altérant aussi les membranes.","options":["Inhibition des microtubules et arrêt mitotique","Blocage de la synthèse des folates","Alkylation covalente du N7 de la guanine","Intercalation au complexe topo II-ADN (coupures double-brin stabilisées) et radicaux libres membranaires"],"prompt":"Quel est le mécanisme d'action des intercalants ?"},{"correctIndex":1,"explanation":"Anthracyclines tétracycliques (principale classe), intercalants tricycliques (plus récents), et autres molécules.","options":["Alkylants, antimétabolites et vinca-alcaloïdes","Anthracyclines tétracycliques (principales), tricycliques récents, et autres molécules","Uniquement des dérivés du platine","Sulfamides, aminosides et macrolides"],"prompt":"Comment classe-t-on les intercalants en clinique ?"},{"correctIndex":0,"explanation":"En 1963, Di Marco détecte l'activité d'antibiotiques d'Actinomycètes sur des tumeurs de souris ; fluorescentes couleur rubis (suffixe rubicine) ; daunorubicine première, puis doxorubicine de référence.","options":["Di Marco 1963 (Actinomycètes, souris), couleur rubis (rubicine) ; daunorubicine 1re, doxorubicine référence","Fleming 1928 (Penicillium) ; streptomycine 1re","Waksman 1944 (Streptomyces) ; amikacine référence","Bari 1942 (gaz moutarde) ; chlorméthine 1re"],"prompt":"Que savez-vous de l'histoire des anthracyclines ?"},{"correctIndex":2,"explanation":"Un aglycone polycyclique tétracyclique (anthraquinone) et un sucre (glucosamine : daunosamine).","options":["Un stéroïde et un disaccharide","Deux cyclopeptides identiques","Un aglycone anthraquinonique tétracyclique et un sucre (daunosamine)","Un cycle platine et deux amines"],"prompt":"Quels sont les 2 composants des anthracyclines ?"},{"correctIndex":3,"explanation":"8-acétylées, 8-(14-hydroxyacétylées) et 8-éthylées.","options":["8-méthylées, 8-chlorées et 8-aminées","4-hydroxy et 4-méthoxy uniquement","14-désoxy et 14-amino uniquement","8-acétylées, 8-(14-hydroxyacétylées) et 8-éthylées"],"prompt":"Quelle est la classification chimique des anthracyclines ?"},{"correctIndex":1,"explanation":"Daunorubicine (daunomycine) et idarubicine (1-déméthoxydaunorubicine).","options":["Doxorubicine et épirubicine","Daunorubicine (daunomycine) et idarubicine (1-déméthoxy)","Aclarubicine et pirarubicine","Mitoxantrone et amsacrine"],"prompt":"Quelles sont les anthracyclines 8-acétylées ?"},{"correctIndex":0,"explanation":"La doxorubicine (adriamycine) est la 14-hydroxy-daunorubicine, et l'épirubicine son épimère par inversion chirale de l'hydroxyle en 4' du sucre.","options":["Doxorubicine = 14-hydroxy-daunorubicine (adriamycine) ; épirubicine = épimère (inversion 4' du sucre)","Doxorubicine = 1-déméthoxy et épirubicine = 8-éthylée","Les deux sont des 8-acétylées","Les deux portent trois sucres"],"prompt":"Que savez-vous de la doxorubicine et de l'épirubicine ?"},{"correctIndex":2,"explanation":"Isolée en 1975 de Streptomyces galilaeus : aglycone aklavinone et trois sucres (L-cinérulose A, 2-désoxy-L-fucose, L-rhodosamine osidique).","options":["Isolée de S. peucetius avec un seul sucre","Dérivée 14-hydroxylée de la daunorubicine","Aclarubicine (1975, S. galilaeus) : aklavinone et trois sucres (cinérulose, fucose, rhodosamine)","Épimère 4' de la doxorubicine"],"prompt":"Que savez-vous de l'aclarubicine ?"},{"correctIndex":3,"explanation":"Origine Streptomyces (S. peucetius pour la daunorubicine, var. caesuis pour la doxorubicine), puis synthétisées en 2 étapes : aglycone puis couplage à la daunosamine.","options":["Synthèse totale à partir du glucose en une étape","Fermentation de Penicillium puis couplage","Extraction du quinquina puis hémisynthèse","Streptomyces (peucetius, caesuis) puis synthèse en 2 étapes : aglycone et couplage daunosamine"],"prompt":"Comment obtient-on les anthracyclines ?"},{"correctIndex":1,"explanation":"Intercalation entre les brins bloquant la topo II (cassure bicaténaire nécessaire à la transcription).","options":["Alkylation du N7 de la guanine","Intercalation bloquant la topo II (cassure bicaténaire de transcription)","Inhibition de la DHPS folique","Blocage des canaux sodiques"],"prompt":"Quel est le mécanisme des anthracyclines sur l'ADN ?"},{"correctIndex":0,"explanation":"Fortement oxydées dans les mitochondries, elles produisent des radicaux libres d'oxygène responsables de la cardiotoxicité aiguë et d'une partie de l'effet anticancéreux.","options":["Les radicaux mitochondriaux expliquent cardiotoxicité aiguë et partie de l'effet","Les radicaux libres sont sans rôle thérapeutique","La cardiotoxicité vient de l'intercalation cardiaque directe","Les mitochondries sont épargnées"],"prompt":"Quel est le rôle des radicaux libres mitochondriaux ?"},{"correctIndex":2,"explanation":"Le plan anthraquinonique (cycles A, B, C) intercale ; le C8 de stéréochimie S à alcool tertiaire est nécessaire ; avec la doxorubicine, une liaison H entre l'OH en C14 et un phosphate explique la grande affinité pour l'ADN.","options":["Le sucre seul détermine l'intercalation","Le C8 de configuration R est nécessaire","Plan anthraquinonique (A,B,C) intercalant, C8 S à alcool tertiaire nécessaire, liaison H OH-C14/phosphate (doxorubicine)","L'affinité pour l'ADN vient du seul aglycone"],"prompt":"Quelle est la RSA des anthracyclines ?"},{"correctIndex":3,"explanation":"Leucémies et lymphomes (daunorubicine, idarubicine non méthoxylée) ; tumeurs solides (doxorubicine, épirubicine, pirarubicine) : sein, ovaire, enfant (neuroblastome, néphroblastome, ORL, ostéosarcome), poumon, estomac, vessie.","options":["Leucémies (doxorubicine) et solides (daunorubicine)","Solides de l'adulte pour la daunorubicine","Hémopathies pour l'épirubicine uniquement","Hémopathies (daunorubicine, idarubicine) et solides (doxorubicine, épirubicine, pirarubicine) : sein, ovaire, enfant, poumon, estomac, vessie"],"prompt":"Quelles sont les indications des anthracyclines ?"},{"correctIndex":1,"explanation":"Cardiaque, cutanée par fuite (escarre), muqueuses digestives, et sanguine (globules rouges, blancs, plaquettes).","options":["Uniquement rénale et hépatique","Cardiaque, cutanée (escarre par extravasation), digestive et sanguine (GR, GB, plaquettes)","Uniquement neurologique","Aucune toxicité sanguine"],"prompt":"Quels sont les effets indésirables des anthracyclines ?"},{"correctIndex":0,"explanation":"Corriger les FDR (HTA, cholestérol, tabac, sédentarité, surpoids), surveiller les coronariens, optimiser antihypertenseurs et statines, et envisager IEC, ARA II ou bêtabloquants cardioprotecteurs.","options":["Corriger les FDR, optimiser HTA et statines, envisager IEC, ARA II ou bêtabloquants cardioprotecteurs","Augmenter les doses sans surveillance","Associer systématiquement un autre intercalant","Aucune mesure préventive n'existe"],"prompt":"Comment limiter la cardiotoxicité des anthracyclines ?"},{"correctIndex":2,"explanation":"Grossesse-allaitement, hypersensibilité, antécédents cardiaques ou coronariens, insuffisances hépatique ou rénale graves (adapter à la bilirubine et à la créatinine).","options":["Diabète et HTA contrôlée","Allaitement seul","Grossesse-allaitement, hypersensibilité, cardiaques/coronariens, IH/IR graves (adapter bilirubine, créatinine)","Âge supérieur à 60 ans"],"prompt":"Quelles sont les contre-indications des anthracyclines ?"},{"correctIndex":3,"explanation":"Mitoxantrone, bisantrène, amsacrine.","options":["Daunorubicine, doxorubicine et épirubicine","Aclarubicine, pirarubicine et idarubicine","Dactinomycine, bléomycine et mitomycine","Mitoxantrone, bisantrène, amsacrine"],"prompt":"Quelles sont les 3 molécules tricycliques majeures ?"},{"correctIndex":1,"explanation":"Le criblage NCI de près de 1500 quinones et les analogies anthraquinones/anthracyclines ont conduit à la mitoxantrone à la fin des années 70.","options":["Découverte fortuite d'un gaz de combat","Criblage NCI de 1500 quinones et analogies anthraquinones/anthracyclines (fin 70s)","Isolement d'Actinomycètes en 1963","Hémisynthèse de la céphalosporine C"],"prompt":"Comment a-t-on découvert la mitoxantrone ?"},{"correctIndex":0,"explanation":"Cycle quinonique central avec deux benzéniques para-disubstitués : A diphénolique et C diaminé.","options":["Cycle quinonique central avec A diphénolique et C diaminé (para-disubstitués)","Tricycle phénoxazone à deux peptides","Tétracycle anthraquinonique à un sucre","Cycle platine à deux amines"],"prompt":"Que savez-vous de la structure de la mitoxantrone ?"},{"correctIndex":2,"explanation":"Le tricycle polyinsaturé intercale, avec moins de radicaux libres (moindre peroxydation lipidique) qu'avec les anthracyclines, d'où une cardiotoxicité réduite.","options":["Elle n'intercale pas l'ADN","Elle produit plus de radicaux libres","Intercalation avec moins de radicaux libres (moindre peroxydation) : cardiotoxicité réduite","Elle alkyle le N7 de la guanine"],"prompt":"Quel est le mécanisme et l'avantage de la mitoxantrone ?"},{"correctIndex":3,"explanation":"Sein (et métastases), hémopathies (affinité pour les éléments figurés), SEP agressives ; effets : insuffisance ovarienne, infertilité masculine, leucémie promyélocytaire.","options":["Leucémies de l'enfant et neuroblastome","Tumeurs testiculaires et utérines","Glioblastome et mélanome","Sein, hémopathies, SEP agressives ; insuffisance ovarienne, infertilité masculine, leucémie promyélocytaire"],"prompt":"Quelles sont les indications et effets de la mitoxantrone ?"},{"correctIndex":1,"explanation":"L'actinomycine D (1954, un des premiers antibiotiques antitumoraux) est un tricycle phénoxazone lié à deux cyclopeptides de même séquence.","options":["Un tétracycle à un sucre isolé en 1963","Un tricycle phénoxazone à deux cyclopeptides identiques (actinomycine D, 1954)","Un dérivé du platine","Un sulfonylalcane"],"prompt":"Que savez-vous de la structure de la dactinomycine ?"},{"correctIndex":0,"explanation":"La phénoxazone s'insère entre deux paires G-C ; inhibitrice de la topo II, avec propriétés antibactériennes, hypocalcémiantes et immunosuppressives exploitées.","options":["Insertion entre paires G-C, inhibitrice de topo II, antibactérienne, hypocalcémiante et immunosuppressive","Alkylation des purines uniquement","Inhibition des microtubules","Activation des topo-isomérases"],"prompt":"Quel est le mécanisme de la dactinomycine ?"},{"correctIndex":2,"explanation":"Carcinomes des testicules et de l'utérus.","options":["Leucémies et lymphomes","Sein et ovaire","Testicules et utérus","Poumon et vessie"],"prompt":"Quelles sont les indications de la dactinomycine ?"},{"correctIndex":3,"explanation":"L'idarubicine est la 1-déméthoxydaunorubicine, analogue non méthoxylé actif dans les leucémies et lymphomes.","options":["La 14-hydroxy-daunorubicine","L'épimère 4' de la doxorubicine","La trioside de Streptomyces galilaeus","La 1-déméthoxydaunorubicine active dans les hémopathies"],"prompt":"Que savez-vous de l'idarubicine ?"},{"correctIndex":1,"explanation":"Un épimère diffère par l'inversion chirale d'un centre, ici l'hydroxyle en 4' du sucre entre doxorubicine et épirubicine.","options":["Un épimère diffère par le nombre de sucres","Un épimère (épirubicine) diffère par l'inversion chirale de l'OH en 4' du sucre","Un épimère diffère par l'aglycone","Doxorubicine et épirubicine sont identiques"],"prompt":"Qu'est-ce qu'un épimère dans le cas de l'épirubicine ?"},{"correctIndex":0,"explanation":"La daunosamine est le sucre (glucosamine) couplé à l'aglycone par couplage osidique lors de la synthèse.","options":["La daunosamine est l'aglycone tétracyclique","La daunosamine est le sucre couplé à l'aglycone par couplage osidique","La daunosamine est un inhibiteur de topo II","La daunosamine est un platine aminé"],"prompt":"Qu'est-ce que la daunosamine ?"}]}
+{
+  "lecture": "Les agents intercalants",
+  "module": "Chimie thérapeutique",
+  "questions": [
+    {
+      "correctIndex": 1,
+      "explanation": "Structure plane s'intercalant entre les brins d'ADN ; l'intercalation seule ne suffit pas : le médicament doit altérer chimiquement l'ADN (radicaux libres) et inhiber réplication ou transcription.",
+      "options": [
+        "Une structure globulaire qui détruit directement les membranes",
+        "Une structure plane s'intercalant dans l'ADN, devant en plus l'altérer chimiquement (radicaux libres) pour bloquer réplication et transcription",
+        "Une structure linéaire qui casse les microtubules",
+        "Un alkylant covalent des bases puriques"
+      ],
+      "prompt": "Que sont les agents intercalants ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "Enzymes des problèmes topologiques (réplication, transcription, chromatine, recombinaison, séparation) : maîtrisent le surenroulement par coupures temporaires puis ligation.",
+      "options": [
+        "Enzymes du surenroulement agissant par coupures temporaires puis ligation (réplication, transcription, chromatine, recombinaison)",
+        "Enzymes de synthèse des nucléotides",
+        "Enzymes de réparation des mésappariements",
+        "Polymérases de l'ADN mitochondrial"
+      ],
+      "prompt": "Que sont les topo-isomérases ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "La topo I coupe transitoirement un seul brin et la topo II les deux brins, pour la condensation/décondensation et la relaxation des torsions de réplication.",
+      "options": [
+        "La topo I coupe les deux brins et la topo II un seul",
+        "Les deux coupent les deux brins en permanence",
+        "La topo I coupe un brin et la topo II les deux, transitoirement, pour condensation et relaxation",
+        "Les topos ne créent jamais de coupures"
+      ],
+      "prompt": "Quelle différence entre topo-isomérases I et II ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "Intercalation entre 2 bases adjacentes au complexe topo II-ADN avec stabilisation des coupures double-brin, plus radicaux libres (quinones, diols, époxydes, superoxydes, H2O2) altérant aussi les membranes.",
+      "options": [
+        "Inhibition des microtubules et arrêt mitotique",
+        "Blocage de la synthèse des folates",
+        "Alkylation covalente du N7 de la guanine",
+        "Intercalation au complexe topo II-ADN (coupures double-brin stabilisées) et radicaux libres membranaires"
+      ],
+      "prompt": "Quel est le mécanisme d'action des intercalants ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "Anthracyclines tétracycliques (principale classe), intercalants tricycliques (plus récents), et autres molécules.",
+      "options": [
+        "Alkylants, antimétabolites et vinca-alcaloïdes",
+        "Anthracyclines tétracycliques (principales), tricycliques récents, et autres molécules",
+        "Uniquement des dérivés du platine",
+        "Sulfamides, aminosides et macrolides"
+      ],
+      "prompt": "Comment classe-t-on les intercalants en clinique ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "En 1963, Di Marco détecte l'activité d'antibiotiques d'Actinomycètes sur des tumeurs de souris ; fluorescentes couleur rubis (suffixe rubicine) ; daunorubicine première, puis doxorubicine de référence.",
+      "options": [
+        "Di Marco 1963 (Actinomycètes, souris), couleur rubis (rubicine) ; daunorubicine 1re, doxorubicine référence",
+        "Fleming 1928 (Penicillium) ; streptomycine 1re",
+        "Waksman 1944 (Streptomyces) ; amikacine référence",
+        "Bari 1942 (gaz moutarde) ; chlorméthine 1re"
+      ],
+      "prompt": "Que savez-vous de l'histoire des anthracyclines ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Un aglycone polycyclique tétracyclique (anthraquinone) et un sucre (glucosamine : daunosamine).",
+      "options": [
+        "Un stéroïde et un disaccharide",
+        "Deux cyclopeptides identiques",
+        "Un aglycone anthraquinonique tétracyclique et un sucre (daunosamine)",
+        "Un cycle platine et deux amines"
+      ],
+      "prompt": "Quels sont les 2 composants des anthracyclines ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "8-acétylées, 8-(14-hydroxyacétylées) et 8-éthylées.",
+      "options": [
+        "8-méthylées, 8-chlorées et 8-aminées",
+        "4-hydroxy et 4-méthoxy uniquement",
+        "14-désoxy et 14-amino uniquement",
+        "8-acétylées, 8-(14-hydroxyacétylées) et 8-éthylées"
+      ],
+      "prompt": "Quelle est la classification chimique des anthracyclines ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "Daunorubicine (daunomycine) et idarubicine (1-déméthoxydaunorubicine).",
+      "options": [
+        "Doxorubicine et épirubicine",
+        "Daunorubicine (daunomycine) et idarubicine (1-déméthoxy)",
+        "Aclarubicine et pirarubicine",
+        "Mitoxantrone et amsacrine"
+      ],
+      "prompt": "Quelles sont les anthracyclines 8-acétylées ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "La doxorubicine (adriamycine) est la 14-hydroxy-daunorubicine, et l'épirubicine son épimère par inversion chirale de l'hydroxyle en 4' du sucre.",
+      "options": [
+        "Doxorubicine = 14-hydroxy-daunorubicine (adriamycine) ; épirubicine = épimère (inversion 4' du sucre)",
+        "Doxorubicine = 1-déméthoxy et épirubicine = 8-éthylée",
+        "Les deux sont des 8-acétylées",
+        "Les deux portent trois sucres"
+      ],
+      "prompt": "Que savez-vous de la doxorubicine et de l'épirubicine ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Isolée en 1975 de Streptomyces galilaeus : aglycone aklavinone et trois sucres (L-cinérulose A, 2-désoxy-L-fucose, L-rhodosamine osidique).",
+      "options": [
+        "Isolée de S. peucetius avec un seul sucre",
+        "Dérivée 14-hydroxylée de la daunorubicine",
+        "Aclarubicine (1975, S. galilaeus) : aklavinone et trois sucres (cinérulose, fucose, rhodosamine)",
+        "Épimère 4' de la doxorubicine"
+      ],
+      "prompt": "Que savez-vous de l'aclarubicine ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "Origine Streptomyces (S. peucetius pour la daunorubicine, var. caesuis pour la doxorubicine), puis synthétisées en 2 étapes : aglycone puis couplage à la daunosamine.",
+      "options": [
+        "Synthèse totale à partir du glucose en une étape",
+        "Fermentation de Penicillium puis couplage",
+        "Extraction du quinquina puis hémisynthèse",
+        "Streptomyces (peucetius, caesuis) puis synthèse en 2 étapes : aglycone et couplage daunosamine"
+      ],
+      "prompt": "Comment obtient-on les anthracyclines ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "Intercalation entre les brins bloquant la topo II (cassure bicaténaire nécessaire à la transcription).",
+      "options": [
+        "Alkylation du N7 de la guanine",
+        "Intercalation bloquant la topo II (cassure bicaténaire de transcription)",
+        "Inhibition de la DHPS folique",
+        "Blocage des canaux sodiques"
+      ],
+      "prompt": "Quel est le mécanisme des anthracyclines sur l'ADN ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "Fortement oxydées dans les mitochondries, elles produisent des radicaux libres d'oxygène responsables de la cardiotoxicité aiguë et d'une partie de l'effet anticancéreux.",
+      "options": [
+        "Les radicaux mitochondriaux expliquent cardiotoxicité aiguë et partie de l'effet",
+        "Les radicaux libres sont sans rôle thérapeutique",
+        "La cardiotoxicité vient de l'intercalation cardiaque directe",
+        "Les mitochondries sont épargnées"
+      ],
+      "prompt": "Quel est le rôle des radicaux libres mitochondriaux ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Le plan anthraquinonique (cycles A, B, C) intercale ; le C8 de stéréochimie S à alcool tertiaire est nécessaire ; avec la doxorubicine, une liaison H entre l'OH en C14 et un phosphate explique la grande affinité pour l'ADN.",
+      "options": [
+        "Le sucre seul détermine l'intercalation",
+        "Le C8 de configuration R est nécessaire",
+        "Plan anthraquinonique (A,B,C) intercalant, C8 S à alcool tertiaire nécessaire, liaison H OH-C14/phosphate (doxorubicine)",
+        "L'affinité pour l'ADN vient du seul aglycone"
+      ],
+      "prompt": "Quelle est la RSA des anthracyclines ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "Leucémies et lymphomes (daunorubicine, idarubicine non méthoxylée) ; tumeurs solides (doxorubicine, épirubicine, pirarubicine) : sein, ovaire, enfant (neuroblastome, néphroblastome, ORL, ostéosarcome), poumon, estomac, vessie.",
+      "options": [
+        "Leucémies (doxorubicine) et solides (daunorubicine)",
+        "Solides de l'adulte pour la daunorubicine",
+        "Hémopathies pour l'épirubicine uniquement",
+        "Hémopathies (daunorubicine, idarubicine) et solides (doxorubicine, épirubicine, pirarubicine) : sein, ovaire, enfant, poumon, estomac, vessie"
+      ],
+      "prompt": "Quelles sont les indications des anthracyclines ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "Cardiaque, cutanée par fuite (escarre), muqueuses digestives, et sanguine (globules rouges, blancs, plaquettes).",
+      "options": [
+        "Uniquement rénale et hépatique",
+        "Cardiaque, cutanée (escarre par extravasation), digestive et sanguine (GR, GB, plaquettes)",
+        "Uniquement neurologique",
+        "Aucune toxicité sanguine"
+      ],
+      "prompt": "Quels sont les effets indésirables des anthracyclines ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "Corriger les FDR (HTA, cholestérol, tabac, sédentarité, surpoids), surveiller les coronariens, optimiser antihypertenseurs et statines, et envisager IEC, ARA II ou bêtabloquants cardioprotecteurs.",
+      "options": [
+        "Corriger les FDR, optimiser HTA et statines, envisager IEC, ARA II ou bêtabloquants cardioprotecteurs",
+        "Augmenter les doses sans surveillance",
+        "Associer systématiquement un autre intercalant",
+        "Aucune mesure préventive n'existe"
+      ],
+      "prompt": "Comment limiter la cardiotoxicité des anthracyclines ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Grossesse-allaitement, hypersensibilité, antécédents cardiaques ou coronariens, insuffisances hépatique ou rénale graves (adapter à la bilirubine et à la créatinine).",
+      "options": [
+        "Diabète et HTA contrôlée",
+        "Allaitement seul",
+        "Grossesse-allaitement, hypersensibilité, cardiaques/coronariens, IH/IR graves (adapter bilirubine, créatinine)",
+        "Âge supérieur à 60 ans"
+      ],
+      "prompt": "Quelles sont les contre-indications des anthracyclines ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "Mitoxantrone, bisantrène, amsacrine.",
+      "options": [
+        "Daunorubicine, doxorubicine et épirubicine",
+        "Aclarubicine, pirarubicine et idarubicine",
+        "Dactinomycine, bléomycine et mitomycine",
+        "Mitoxantrone, bisantrène, amsacrine"
+      ],
+      "prompt": "Quelles sont les 3 molécules tricycliques majeures ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "Le criblage NCI de près de 1500 quinones et les analogies anthraquinones/anthracyclines ont conduit à la mitoxantrone à la fin des années 70.",
+      "options": [
+        "Découverte fortuite d'un gaz de combat",
+        "Criblage NCI de 1500 quinones et analogies anthraquinones/anthracyclines (fin 70s)",
+        "Isolement d'Actinomycètes en 1963",
+        "Hémisynthèse de la céphalosporine C"
+      ],
+      "prompt": "Comment a-t-on découvert la mitoxantrone ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "Cycle quinonique central avec deux benzéniques para-disubstitués : A diphénolique et C diaminé.",
+      "options": [
+        "Cycle quinonique central avec A diphénolique et C diaminé (para-disubstitués)",
+        "Tricycle phénoxazone à deux peptides",
+        "Tétracycle anthraquinonique à un sucre",
+        "Cycle platine à deux amines"
+      ],
+      "prompt": "Que savez-vous de la structure de la mitoxantrone ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Le tricycle polyinsaturé intercale, avec moins de radicaux libres (moindre peroxydation lipidique) qu'avec les anthracyclines, d'où une cardiotoxicité réduite.",
+      "options": [
+        "Elle n'intercale pas l'ADN",
+        "Elle produit plus de radicaux libres",
+        "Intercalation avec moins de radicaux libres (moindre peroxydation) : cardiotoxicité réduite",
+        "Elle alkyle le N7 de la guanine"
+      ],
+      "prompt": "Quel est le mécanisme et l'avantage de la mitoxantrone ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "Sein (et métastases), hémopathies (affinité pour les éléments figurés), SEP agressives ; effets : insuffisance ovarienne, infertilité masculine, leucémie promyélocytaire.",
+      "options": [
+        "Leucémies de l'enfant et neuroblastome",
+        "Tumeurs testiculaires et utérines",
+        "Glioblastome et mélanome",
+        "Sein, hémopathies, SEP agressives ; insuffisance ovarienne, infertilité masculine, leucémie promyélocytaire"
+      ],
+      "prompt": "Quelles sont les indications et effets de la mitoxantrone ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "L'actinomycine D (1954, un des premiers antibiotiques antitumoraux) est un tricycle phénoxazone lié à deux cyclopeptides de même séquence.",
+      "options": [
+        "Un tétracycle à un sucre isolé en 1963",
+        "Un tricycle phénoxazone à deux cyclopeptides identiques (actinomycine D, 1954)",
+        "Un dérivé du platine",
+        "Un sulfonylalcane"
+      ],
+      "prompt": "Que savez-vous de la structure de la dactinomycine ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "La phénoxazone s'insère entre deux paires G-C ; inhibitrice de la topo II, avec propriétés antibactériennes, hypocalcémiantes et immunosuppressives exploitées.",
+      "options": [
+        "Insertion entre paires G-C, inhibitrice de topo II, antibactérienne, hypocalcémiante et immunosuppressive",
+        "Alkylation des purines uniquement",
+        "Inhibition des microtubules",
+        "Activation des topo-isomérases"
+      ],
+      "prompt": "Quel est le mécanisme de la dactinomycine ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Carcinomes des testicules et de l'utérus.",
+      "options": [
+        "Leucémies et lymphomes",
+        "Sein et ovaire",
+        "Testicules et utérus",
+        "Poumon et vessie"
+      ],
+      "prompt": "Quelles sont les indications de la dactinomycine ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "L'idarubicine est la 1-déméthoxydaunorubicine, analogue non méthoxylé actif dans les leucémies et lymphomes.",
+      "options": [
+        "La 14-hydroxy-daunorubicine",
+        "L'épimère 4' de la doxorubicine",
+        "La trioside de Streptomyces galilaeus",
+        "La 1-déméthoxydaunorubicine active dans les hémopathies"
+      ],
+      "prompt": "Que savez-vous de l'idarubicine ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "Un épimère diffère par l'inversion chirale d'un centre, ici l'hydroxyle en 4' du sucre entre doxorubicine et épirubicine.",
+      "options": [
+        "Un épimère diffère par le nombre de sucres",
+        "Un épimère (épirubicine) diffère par l'inversion chirale de l'OH en 4' du sucre",
+        "Un épimère diffère par l'aglycone",
+        "Doxorubicine et épirubicine sont identiques"
+      ],
+      "prompt": "Qu'est-ce qu'un épimère dans le cas de l'épirubicine ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "La daunosamine est le sucre (glucosamine) couplé à l'aglycone par couplage osidique lors de la synthèse.",
+      "options": [
+        "La daunosamine est l'aglycone tétracyclique",
+        "La daunosamine est le sucre couplé à l'aglycone par couplage osidique",
+        "La daunosamine est un inhibiteur de topo II",
+        "La daunosamine est un platine aminé"
+      ],
+      "prompt": "Qu'est-ce que la daunosamine ?"
+    }
+  ]
+}

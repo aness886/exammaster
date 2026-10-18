@@ -1,5 +1,5 @@
 {
-  "lecture": "Alcaloïdes isoquinoléiques (S2 - Cours 07)",
+  "lecture": "Alcaloïdes isoquinoléiques",
   "questions": [
     {
       "type": "multi",
@@ -11,7 +11,11 @@
         "Ils dérivent d'acides aminés aliphatiques.",
         "Tous appartiennent au type morphinane."
       ],
-      "correctIndexes": [0, 1, 2],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
       "explanation": "Les alcaloïdes isoquinoléiques sont issus d'acides aminés aromatiques et se rattachent au noyau isoquinoléine ; la forme 1,2,3,4-tétrahydroisoquinoléine est prédominante."
     },
     {
@@ -24,7 +28,12 @@
         "La colchicine appartient aux isoquinoléino-monoterpéniques.",
         "Le type morphinane dérive des tétrahydroisoquinoléines simples."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "Le type morphinane, comme l'aporphine ou les curares, se rattache aux benzyltétrahydroisoquinoléines, non aux tétrahydroisoquinoléines simples."
     },
     {
@@ -37,7 +46,9 @@
         "quinoléique",
         "1,2,3,4-tétrahydroisoquinoléique"
       ],
-      "correctIndexes": [4],
+      "correctIndexes": [
+        4
+      ],
       "explanation": "Le noyau 1,2,3,4-tétrahydroisoquinoléine est explicitement indiqué comme le plus fréquent de ce vaste groupe."
     },
     {
@@ -50,7 +61,12 @@
         "Curares (bibenzylisoquinoléiques) : Menispermaceae et Renonculaceae.",
         "Isoquinoléino-monoterpéniques : limitées aux Amaryllidaceae."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "Les isoquinoléino-monoterpéniques correspondent aux Colchicaceae (colchicine), tandis que les alcaloïdes des Amaryllidaceae sont propres à cette seule famille."
     },
     {
@@ -63,7 +79,12 @@
         "Protoberbérine : Fumariaceae, Renonculaceae, Berberidaceae, Menispermaceae.",
         "Boldine : isolée d'une Papaveraceae."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "La boldine (type aporphine) provient du boldo (Peumus boldus, Monimiaceae), non d'une Papaveraceae ; Fumaria officinalis et Hydrastis canadensis sont des exemples du type protoberbérine."
     },
     {
@@ -76,7 +97,12 @@
         "Fruit : baie charnue riche en graines.",
         "Un latex blanc s'écoule à l'incision des différentes parties de la plante."
       ],
-      "correctIndexes": [0, 1, 2, 4],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
       "explanation": "Le fruit est une capsule sphérique ou oblongue sur un plateau stigmatique, à pores de déhiscence, renfermant de minuscules graines ; c'est de son incision qu'écoule le latex, origine de l'opium."
     },
     {
@@ -89,7 +115,9 @@
         "la vareité glabrum (Anatolie)",
         "la variété nigrum (œillette)"
       ],
-      "correctIndexes": [0],
+      "correctIndexes": [
+        0
+      ],
       "explanation": "Actuellement subsistent P. somniferum ssp. setigerum (sauvage) et les sous-espèces cultivées somniferum et songaricum."
     },
     {
@@ -102,7 +130,12 @@
         "La paille du pavot comprend la capsule sans graine et le tiers supérieur de la tige séchée.",
         "La graine est la matière première principale pour l'extraction des alcaloïdes."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "La graine ne contient pas d'alcaloïdes ; elle sert à l'alimentation et à l'huile d'œillette, dont la production n'est pas soumise à déclaration."
     },
     {
@@ -115,7 +148,9 @@
         "la noscapine (chlorure ferrique)",
         "l'huile d'œillette"
       ],
-      "correctIndexes": [1],
+      "correctIndexes": [
+        1
+      ],
       "explanation": "La réaction de Marquis utilise le réactif sulfoformolé sur le résidu d'extraction des alcaloïdes bases : coloration rouge spécifique de la morphine."
     },
     {
@@ -128,7 +163,9 @@
         "rouge",
         "noire"
       ],
-      "correctIndexes": [3],
+      "correctIndexes": [
+        3
+      ],
       "explanation": "L'extrait aqueux acide de l'opium, riche en acide méconique (marqueur de plus de 5%), développe une coloration rouge avec le chlorure ferrique, caractérisant l'opium."
     },
     {
@@ -141,7 +178,12 @@
         "La codéine est l'éther méthylique de la morphine, à teneur de 2,5-5%.",
         "La noscapine représente 5-10% de l'opium."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "La noscapine (narcotine, « qui ne donne pas d'accoutumance ») est le chef de file des phtalyltétrahydroisoquinoléines à teneur de 3-8% ; la papavérine (benzylisoquinoléine) atteint 0,5-1,5%."
     },
     {
@@ -154,7 +196,12 @@
         "Elle possède des propriétés réductrices vis-à-vis du nitrate d'argent ammoniacal, de l'acide iodique et du ferricyanure de potassium.",
         "Elle ne colore pas le chlorure ferrique."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "La fonction phénol confère à la morphine ses solubilités particulières, ses propriétés réductrices et une coloration bleu-vert avec FeCl3 ; l'étherification du phénol en C3 conduit à la codéine."
     },
     {
@@ -167,7 +214,12 @@
         "La structure lactonique de la noscapine la rend sensible aux pH alcalins.",
         "La codéine porte un phénol libre responsible de sa coloration bleu-vert avec FeCl3."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "L'étherification du phénol en C3 de la morphine en codéine supprime les propriétés réductrices et la coloration ferrique ; la noscapine, lactonique, est sensible aux pH alcalins."
     },
     {
@@ -180,7 +232,12 @@
         "La morphine base est obtenue par traitement des sels de Grégory au NH4OH, puis filtration.",
         "L'extraction s'effectue directement par le chloroforme à froid sur l'opium brut."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "Dans ce schéma (opium à 12-15%), la solution concentrée précipite successivement noscapine (4-8%), narcéine (0,1-2%), thébaïne (0,5-2%), papavérine (4-8%), morphine base (4-21%) puis codéine (0,8-2,5%) après traitement des eaux mères au KOH."
     },
     {
@@ -193,7 +250,9 @@
         "le latex frais encore dans la capsule",
         "la paille de pavot"
       ],
-      "correctIndexes": [4],
+      "correctIndexes": [
+        4
+      ],
       "explanation": "La méthode de Kabay traite la paille de pavot : extraction par eau chaude, concentration, Na2CO3, extraction au dichlorométhane, H2SO4 dilué, puis précipitation au NH3, redissolution par HCl et cristallisation en chlorhydrate de morphine."
     },
     {
@@ -206,7 +265,12 @@
         "Le dosage colorimétrique repose sur la formation jaune de nitrosomorphine.",
         "Le dosage de référence est l'acidimétrie en retour des bases non volatiles."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "Les dosages quantitatifs abandonnent l'acidimétrie en retour au profit du dosage pondéral, du dosage colorimétrique (nitrosomorphine) et des méthodes chromatographiques (HPLC, CPG/SM)."
     },
     {
@@ -219,7 +283,12 @@
         "Sur l'intestin isolé de rat ou de lapin, on observe une diminution du péristaltisme.",
         "L'essai de référence mesure la mydriase sur l'œil du lapin."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "Les essais physiologiques de l'opium portent sur l'analgésie, la dépression centrale et l'effet sur le péristaltisme ; l'essai de mydriase sur l'œil de lapin est propre aux drogues tropaniques."
     },
     {
@@ -232,7 +301,12 @@
         "L'introduction d'un OH en C14 augmente l'activité analgésique.",
         "L'alcool en C6 et l'insaturation en 7-8 sont strictement indispensables."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "L'alcool en C6 et l'insaturation 7-8 ne sont pas strictement indispensables à l'activité analgésique, contrairement à la configuration naturelle en C9/C13."
     },
     {
@@ -245,7 +319,12 @@
         "Excitante à faible dose et dépresseure à forte dose, avec un effet antitussif puissant au niveau du centre de la toux.",
         "Elle stimule les centres respiratoires bulbaires aux doses usuelles."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "La morphine déprime les centres respiratoires bulbaires — d'où la surveillance de la somnolence croissante, signe précoce de dépression respiratoire — et inhibe le centre de la toux."
     },
     {
@@ -258,7 +337,9 @@
         "bradycardisant, vasodilatateur et hypotenseur",
         "sans effet hémodynamique"
       ],
-      "correctIndexes": [3],
+      "correctIndexes": [
+        3
+      ],
       "explanation": "Au niveau cardiaque, la morphine est bradycardisante, vasodilatatrice et hypotensive à forte dose."
     },
     {
@@ -271,7 +352,12 @@
         "Sur le centre du vomissement : vomissements à faible dose, action antiémétique à forte dose.",
         "Diarrhée profuse persistante."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "La constipation est l'effet indésirable le plus fréquent (80%) ; la stimulation puis la dépression du centre du vomissement expliquent vomissements à faible dose et antiémèse à forte dose."
     },
     {
@@ -284,7 +370,9 @@
         "l'augmentation de la dose d'entretien",
         "le passage à la voie péridurale"
       ],
-      "correctIndexes": [2],
+      "correctIndexes": [
+        2
+      ],
       "explanation": "L'addiction étant exceptionnelle au cours du traitement antalgique, l'arrêt brutal doit être évité par une diminution progressive de la posologie."
     },
     {
@@ -297,7 +385,9 @@
         "papavérine",
         "pholcodine"
       ],
-      "correctIndexes": [1],
+      "correctIndexes": [
+        1
+      ],
       "explanation": "La codéine (« Kodé, tête de pavot ») est antitussive, légèrement dépresseure respiratoire, antidiarrhéique majeur par ralentissement des sécrétions, et son analgésie faible s'explique par sa O-déméthylation en morphine."
     },
     {
@@ -310,7 +400,12 @@
         "La noscapine ne dérive pas du noyau morphinane.",
         "La papavérine est un antitussif central puissant."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "La papavérine, inoffensive pour le SNC, est spasmolytique et vasodilatatrice (spasmolytique musculotrope), et non antitussive."
     },
     {
@@ -323,7 +418,9 @@
         "les suppositoires de morphine",
         "le collyre opiacé"
       ],
-      "correctIndexes": [2],
+      "correctIndexes": [
+        2
+      ],
       "explanation": "La poudre d'opium à 10% de morphine fournit la teinture d'opium safrané et la teinture benzoïque (élixir parégorique) ; l'extrait à 20% donnait autrefois les sirops thébaïne et diacode."
     },
     {
@@ -336,7 +433,12 @@
         "Les feuilles ont un usage externe (liniment, lotion) et entrent dans l'huile de jusquiame « Baume tranquille ».",
         "L'opium brut est délivré tel quel au comptoir."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "L'opium brut (Ph. Française) sert de matière première pour les préparations galéniques (2%) et l'extraction d'alcaloïdes (98%) ; il est classé stupéfiant et non délivré tel quel."
     },
     {
@@ -349,7 +451,12 @@
         "Contre-indications : insuffisance respiratoire décompensée, insuffisance hépato-cellulaire, traumatisme crânien et hypertension intracrânienne ; grossesse non recommandée.",
         "Une somnolence croissante est un signe bénin sans gravité."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "La somnolence croissante est un signe précoce de dépression respiratoire, imposant oxygénation et naloxone ; la constipation (80%) se prend en charge par mesures hygiéno-diététiques et laxatifs."
     },
     {
@@ -362,7 +469,12 @@
         "L'héroïne (diacétylmorphine) est interdite de production et d'emploi, induisant forte tolérance et dépendance.",
         "Le tramadol est dérivé de la cocaïne et proche du tropane."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "Le tramadol est une molécule de synthèse agissant comme une morphine simplifiée, environ huit fois moins puissante, antalgique de palier II ; la buprénorphine (liste I) est un analgésique antagoniste et la dihydrocodéine un agoniste."
     },
     {
@@ -375,7 +487,12 @@
         "La chélidoine (Chelidonium majus, Papavéracées) fournit ses parties aériennes ; son latex est actif contre les verrues, faiblement antispasmodique et cholérétique.",
         "La chélidonine est un alcaloïde de type morphinane."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "La chélidonine est une benzophénanthridine (type protobérine), cytotoxique ; l'écorce du boldo sert à l'extraction de la boldine."
     },
     {
@@ -388,7 +505,12 @@
         "La production licite s'étend aussi à l'Europe orientale (Hongrie), occidentale (Hollande, France, Espagne) et à l'Australie.",
         "Ces cultures ont échappé au contrôle du contrôleinternational des stupéfiants de l'ONU (OICS)."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "L'organe international de contrôle des stupéfiants (ONU) encadre la production licite, dont découle notamment l'héroïne par hémisynthèse de la morphine."
     }
   ]

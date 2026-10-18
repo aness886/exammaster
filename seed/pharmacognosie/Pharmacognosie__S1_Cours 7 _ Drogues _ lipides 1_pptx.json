@@ -1,6 +1,6 @@
 {
   "module": "Pharmacognosie",
-  "lecture": "Drogues à lipides (S1 - Cours 7)",
+  "lecture": "Drogues à lipides",
   "questions": [
     {
       "type": "multi",
@@ -12,7 +12,12 @@
         "Ils sont hydrophobes, parfois amphiphiles, et non volatils.",
         "Les termes huile, beurre, graisse et cire désignent l'état physique à température ambiante."
       ],
-      "correctIndexes": [0, 1, 3, 4],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
       "explanation": "Lipides : du grec lipos (graisse) ; esters d'acide gras et d'un alcool ou polyol ; hydrophobes, parfois amphiphiles, non volatils ; huile, beurre, graisse et cire ne désignent l'état physique à température ambiante, non une famille chimique."
     },
     {
@@ -25,7 +30,9 @@
         "Le glycérol supplémentaire.",
         "L'acide palmitique."
       ],
-      "correctIndexes": [2],
+      "correctIndexes": [
+        2
+      ],
       "explanation": "Les céphalines sont de structure voisine des lécithines, la choline étant remplacée par l'éthanolamine ; elles sont moins répandues chez les plantes."
     },
     {
@@ -38,7 +45,11 @@
         "Les stérides sont des phospholipides largement répandus chez les légumineuses.",
         "Les stérides sont des esters d'acides gras par des stérols, très rares dans le règne végétal."
       ],
-      "correctIndexes": [1, 2, 4],
+      "correctIndexes": [
+        1,
+        2,
+        4
+      ],
       "explanation": "Les lipides simples regroupent glycérides, cérides et stérides ; les cérides (cires) sont des monoesters d'acides gras et d'alcools à longue chaîne, et les stérides des esters d'acides gras par des stérols, très rares chez les végétaux (ergostérol)."
     },
     {
@@ -51,7 +62,9 @@
         "Une fonction alcool secondaire pour le ricinoléique, un noyau cyclopenténique pour les deux autres.",
         "Une fonction alcool primaire pour le ricinoléique, un noyau cyclopenténique pour les deux autres."
       ],
-      "correctIndexes": [3],
+      "correctIndexes": [
+        3
+      ],
       "explanation": "L'acide ricinoléique est un AG hydroxylé (fonction alcool secondaire, 90 % des AG de l'huile de ricin) ; les acides hydnocarpique et chaulmogrique sont des AG cycliques à noyau cyclopenténique."
     },
     {
@@ -64,7 +77,11 @@
         "Les isoprénoïdes en font partie et dérivent de l'isoprène, avec les terpènes et les dérivés du stérol.",
         "Il ne s'agit que de produits de synthèse pure, sans origine naturelle."
       ],
-      "correctIndexes": [0, 2, 3],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
       "explanation": "Les composés à caractère lipidique sont dépourvus d'acides gras mais ont les propriétés physiques des lipides ; on y distingue les icosanoïdes (dérivés arachidoniques) et les isoprénoïdes (dérivés de l'isoprène : terpènes, dérivés du stérol)."
     },
     {
@@ -77,7 +94,11 @@
         "Les céphalines sont plus répandues chez les plantes que les lécithines.",
         "Les lécithines sont abondantes dans les graines des légumineuses, à hauteur de 1 à 2 % dans les graines de soja."
       ],
-      "correctIndexes": [1, 2, 4],
+      "correctIndexes": [
+        1,
+        2,
+        4
+      ],
       "explanation": "Les hétérolipides contiennent des groupes phosphate, sulfate ou glucidique (phospholipides, glycolipides) ; dans les lécithines, deux fonctions alcool portent des AG et la troisième l'acide phosphorique estérifiant la choline (1-2 % des graines de soja) ; dans les céphalines, c'est la choline qui est remplacée par l'éthanolamine, moins répandues chez les plantes."
     },
     {
@@ -90,7 +111,9 @@
         "Exactement 30 carbones, chez toutes les huiles végétales.",
         "Un nombre impair de carbones, de 11 à 23."
       ],
-      "correctIndexes": [1],
+      "correctIndexes": [
+        1
+      ],
       "explanation": "Les AG communs ont 14 à 20 carbones avec prédominance C16/C18 ; C<12 : lait et beurre ; C>24 : cires des plantes, bactéries et insectes."
     },
     {
@@ -103,7 +126,11 @@
         "La volatilité de leurs esters étant inférieure à celle des acides, l'analyse par CPG est impossible.",
         "Les acides gras insaturés absorbent dans l'UV et leurs esters, plus volatils que les acides, permettent l'analyse par CPG."
       ],
-      "correctIndexes": [0, 2, 4],
+      "correctIndexes": [
+        0,
+        2,
+        4
+      ],
       "explanation": "À température ordinaire : C<10 liquides, C>10 solides ; les AG insaturés absorbent dans l'UV ; leurs sels servent aux savons/détergents et leurs esters, plus volatils, se dosent par CPG."
     },
     {
@@ -116,7 +143,11 @@
         "Certains fruits, comme l'olive, l'avocat et la baie du laurier, concentrent les triacylglycérols dans leur péricarpe.",
         "Les triacylglycérols se concentrent exclusivement dans les racines."
       ],
-      "correctIndexes": [1, 2, 3],
+      "correctIndexes": [
+        1,
+        2,
+        3
+      ],
       "explanation": "Localisation : fines granulations, complexes lipoprotéiques, gouttelettes cytoplasmiques ; stockage en inclusions huileuses (oléosomes issus du réticulum endoplasmique) ; olive, avocat et baie du laurier concentrent les triacylglycérols dans le péricarpe."
     },
     {
@@ -129,7 +160,11 @@
         "La formation d'émulsions huileuses instables à partir des triglycérides.",
         "Une stabilité systématique du corps gras vis-à-vis de l'oxydation."
       ],
-      "correctIndexes": [0, 1, 3],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
       "explanation": "Le rancissement donne peroxydes puis aldéhydes avec mauvaise odeur ; l'auto-oxydation à l'air libre et l'oxydation biologique (UV, radicaux libres) y participent ; les émulsions des TG sont instables."
     },
     {
@@ -142,7 +177,11 @@
         "La désodorisation élimine les aldéhydes et les cétones par injection de vapeurs d'eau dans l'huile portée à 200 °C.",
         "Les huiles brutes ne subissent aucun traitement supplémentaire après extraction."
       ],
-      "correctIndexes": [1, 2, 3],
+      "correctIndexes": [
+        1,
+        2,
+        3
+      ],
       "explanation": "Raffinage : démucilagination (lécithines, protéines), neutralisation, décoloration (terres adsorbantes, charbon actif), décirage (cires du tournesol, maïs, coton) et désodorisation (aldéhydes, cétones ; vapeur d'eau à 200 °C)."
     },
     {
@@ -155,7 +194,11 @@
         "Une extraction par solvants fournissant une miscella et une farine déshuilée.",
         "Des huiles brutes exemptes de tout raffinage."
       ],
-      "correctIndexes": [0, 2, 3],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
       "explanation": "Après contrôle de la matière première et opérations préliminaires : extraction par pression (cuisson des graines, presses à vis) ou par solvants (miscella, farine déshuilée) ; la farine déshuilée appartient à la voie solvants."
     },
     {
@@ -168,7 +211,9 @@
         "Par distillation sèche des olives fraîches.",
         "Par pression à froid, à partir des drupes mûres."
       ],
-      "correctIndexes": [4],
+      "correctIndexes": [
+        4
+      ],
       "explanation": "Huile d'olive vierge d'Olea europaea L. (Oleaceae) : huile grasse de drupes mûres obtenue par pression à froid (Espagne, Grèce, Turquie, Portugal, Maroc, Syrie, Algérie…)."
     },
     {
@@ -181,7 +226,9 @@
         "Le nombre de milligrammes de KOH transformant en savon 1 g de corps gras.",
         "Le pourcentage d'insaponifiable de l'huile examinée."
       ],
-      "correctIndexes": [2],
+      "correctIndexes": [
+        2
+      ],
       "explanation": "Indice de peroxyde : microgrammes d'oxygène fixé par 1 g de corps gras ; il permet de déceler très tôt le rancissement."
     },
     {
@@ -194,7 +241,11 @@
         "L'indice de saponification permet de déterminer la teneur pour cent en acides gras totaux et la longueur des chaînes.",
         "L'indice d'iode traduit le degré d'insaturation des acides gras."
       ],
-      "correctIndexes": [0, 3, 4],
+      "correctIndexes": [
+        0,
+        3,
+        4
+      ],
       "explanation": "Indice d'acide : mg KOH pour l'acidité libre de 1 g (titrage avec phénol-phtaléine) ; indice de saponification : mg KOH pour savonner 1 g (teneur % AG totaux, longueur des chaînes) ; indice d'iode : g d'iode fixés sur les doubles liaisons de 100 g (degré d'insaturation)."
     },
     {
@@ -207,7 +258,11 @@
         "Les huiles non siccatives ont un indice d'iode compris entre 75 et 100.",
         "L'indice d'iode exprime la teneur en insaponifiable de chaque huile."
       ],
-      "correctIndexes": [0, 1, 3],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
       "explanation": "L'indice d'iode (g d'iode fixés sur les doubles liaisons de 100 g de corps gras) traduit le degré d'insaturation ; huiles siccatives 150-190, demi-siccatives 100-150, non siccatives 75-100."
     },
     {
@@ -220,7 +275,12 @@
         "La fraction est extraite par un solvant non miscible à l'eau, puis le solvant est évaporé et le résidu pesé.",
         "On vérifie en fin d'essai l'absence de quantité significative d'acides gras."
       ],
-      "correctIndexes": [0, 1, 3, 4],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
       "explanation": "Insaponifiable : substances non volatiles à 100-105 °C obtenues par extraction avec un solvant organique après saponification ; protocole : saponification, extraction par solvant non miscible à l'eau, évaporation, pesée du résidu, vérification de l'absence d'AG significatifs."
     },
     {
@@ -233,7 +293,9 @@
         "résiste au passage de la feuille à l'étuve à 105 °C.",
         "n'existe que pour les huiles essentielles."
       ],
-      "correctIndexes": [3],
+      "correctIndexes": [
+        3
+      ],
       "explanation": "Sur les drogues à huiles végétales, la tache grasse du papier buvard résiste à l'étuve à 105 °C ; les coupes microscopiques sont colorées au rouge soudan III et le dosage reste gravimétrique (extraction puis pesée)."
     },
     {
@@ -246,7 +308,12 @@
         "Son usage traditionnel est hémostatique et antidiarrhéique.",
         "Raffinée, elle constitue un solvant pour préparations injectables."
       ],
-      "correctIndexes": [0, 1, 2, 4],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
       "explanation": "Huile d'olive vierge d'Olea europaea L. (Oleaceae), de drupes mûres par pression à froid : oléique 56-85 %, palmitique 7,5-20 %, linoléique 3,5-20 %, insaponifiable < 1,5 % (stérols, tocophérols, triterpènes, carotènes, chlorophylles) ; traditionnellement cholérétique et cholagogue ; raffinée, solvant pour préparations injectables."
     },
     {
@@ -259,7 +326,12 @@
         "65 % de son insaponifiable est représenté par l'alpha-tocophérol.",
         "Elle sert d'excipient dans des médicaments à base de mébéverine et d'allopurinol."
       ],
-      "correctIndexes": [0, 2, 3, 4],
+      "correctIndexes": [
+        0,
+        2,
+        3,
+        4
+      ],
       "explanation": "Arachis hypogaea L. (Fabaceae) : huile grasse raffinée de graines décortiquées, herbacée annuelle d'origine tropicale sud-américaine ; 65 % de l'insaponifiable = α-tocophérol ; l'huile hydrogénée sert en pharmacotechnie et l'huile est excipient de médicaments (mébéverine, allopurinol)."
     },
     {
@@ -272,7 +344,11 @@
         "Son emploi purgatif drastique traditionnel est à proscrire formellement.",
         "La graine est récoltée sur Ricinus communis L. (Fabaceae)."
       ],
-      "correctIndexes": [0, 2, 3],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
       "explanation": "Huile de ricin de Ricinus communis L. (Euphorbiaceae), pression à froid : 90 % d'acide ricinoléique ; les dérivés polyoxyéthylénés sont des véhicules pour PI ; usage purgatif drastique proscrit ; toxique violent bloquant la synthèse protéique, très toxique par voie injectable."
     },
     {
@@ -285,7 +361,9 @@
         "0,1 µg.",
         "1 g."
       ],
-      "correctIndexes": [3],
+      "correctIndexes": [
+        3
+      ],
       "explanation": "Toxique violent bloqueur de la synthèse protéique : DL50 souris = 0,1 µg par voie injectable ; per os, simplement des troubles gastro-intestinaux."
     },
     {
@@ -298,7 +376,12 @@
         "L'insaponifiable renferme des stérols dont des tocophérols, prédominamment l'isomère gamma (44-60 %).",
         "Elle est la principale des huiles siccatives, avec un indice d'iode supérieur à 150."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "Huile grasse raffinée de graines de Glycine soja et Glycine max (Fabaceae) : principale source de lécithines (liposomes) ; alimentation parentérale en émulsion H/E à 10 ou 20 % (Intralipide) ; insaponifiable à tocophérols γ (44-60 %), δ (30-43 %), α (5-10 %), β (2-3 %) ; graines à 15-20 % de lipides et 35-40 % de protéines."
     },
     {
@@ -311,7 +394,11 @@
         "Les essais ont déjà démontré son efficacité contre l'eczéma atopique et l'arthrite rhumatoïde.",
         "Ses graines sont pauvres en acides gras insaturés, d'où une excellente conservation."
       ],
-      "correctIndexes": [0, 1, 2],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
       "explanation": "Bourrache (Borago officinalis, Boraginaceae) : fleurs et sommités fleuries d'usage traditionnel bronchique (alcaloïdes pyrrolizidiniques) ; graines à 13-33 % d'huile riche en insaturés (linoléique 30-40 %, γ-linolénique 18-25 %) qui se conserve difficilement ; essais en cours sur l'eczéma atopique et l'arthrite rhumatoïde."
     },
     {
@@ -324,7 +411,9 @@
         "Lauraceae.",
         "Sterculiaceae."
       ],
-      "correctIndexes": [2],
+      "correctIndexes": [
+        2
+      ],
       "explanation": "Oenothera biennis L. (Onagraceae), originaire d'Amérique du Nord ; graines très riches en acides gras insaturés se conservant très mal ; l'huile entre dans des produits cosmétiques pour l'élasticité de l'épiderme et la prévention des rides."
     },
     {
@@ -337,7 +426,12 @@
         "Les tocophérols sont des dérivés prénylés du benzocyclooctane, dont le plus actif biologiquement est le delta-tocophérol.",
         "Le palmier de Floride, Serenoa repens, fournit l'extrait hexanique lipido-stérolique commercial PERMIXON, indiqué dans les troubles mictionnels modérés de l'hypertrophie bénigne de la prostate."
       ],
-      "correctIndexes": [0, 1, 2, 4],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
       "explanation": "Avocatier (Persea americana, Lauraceae) : insaponifiable 1 %, employé en stomatologie et en rhumatologie ; tocophérols dérivés prénylés du benzodihydropyrane, l'alpha-tocophérol étant le plus actif (antioxydant liposoluble naturel) ; Serenoa repens donne l'extrait hexanique lipido-stérolique PERMIXON (troubles mictionnels de l'HBP)."
     },
     {
@@ -350,7 +444,9 @@
         "La stimulation de la synthèse protéique des polynucléaires.",
         "Un effet sédatif central purement anxiolytique."
       ],
-      "correctIndexes": [0],
+      "correctIndexes": [
+        0
+      ],
       "explanation": "Prunus africana Kalkman (Rosaceae) : écorce à faible odeur d'acide cyanhydrique ; le complexe lipido-stérolique inhibe la 5-lipoxygénase des polynucléaires infiltrant le tissu prostatique (extrait anti-inflammatoire) ; commercialisé sous le nom de TADENAN pour les troubles mictionnels modérés de l'HBP."
     },
     {
@@ -363,7 +459,12 @@
         "L'albumen de la graine de cocotier est entièrement liquide, ce qui explique le nom de « lait de coco ».",
         "En pharmacie, l'huile de coco est utilisée pour l'obtention de glycérides semi-synthétiques."
       ],
-      "correctIndexes": [0, 1, 2, 4],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
       "explanation": "Beurre de cacao (Theobroma cacao, Sterculiaceae) : excipient suppositoire auquel on préfère les glycérides semi-synthétiques ; cocotier (Arecacées) : albumen en partie liquide (lait de coco) et en partie solide (coprah, 65 % de lipides) ; au-dessous de 25 °C, l'huile forme une masse blanche insipide et inodore ; employée pour les glycérides semi-synthétiques."
     },
     {
@@ -376,7 +477,11 @@
         "L'essence d'amande amère, extraite des amandes amères, sert à l'aromatisation, principalement dans l'industrie agroalimentaire.",
         "La fraction protéique associée aux glucides aggrave l'irritation cutanée, d'où son éviction des formulations d'après-rasage."
       ],
-      "correctIndexes": [0, 2, 3],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
       "explanation": "Graines des variétés dulcis et amara de Prunus dulcis (Rosaceae), riches en huile (50-60 %) ; l'amygdaloside de la variété amara, hydrolysé, libère deux molécules de glucose, l'aldéhyde benzoïque et l'acide cyanhydrique ; la fraction protéico-glucidique diminue l'irritation cutanée (après-soleil, après-rasage, démaquillants) ; les amandes amères donnent l'essence d'amande amère."
     },
     {
@@ -389,7 +494,12 @@
         "Son indice d'iode inférieur à 75 la classe parmi les huiles siccatives.",
         "Elle assouplit et protège la peau, nourrit les cheveux, aide à la cicatrisation des boutons de varicelle et est appliquée chez la femme enceinte pour éviter les vergetures."
       ],
-      "correctIndexes": [0, 1, 2, 4],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
       "explanation": "Arganier (Argania spinosa, sud-ouest marocain) : fruit charnu destiné au bétail ; huile nettement insaturée (oléique 45 %, linoléique 35 %) ; elle assouplit et protège la peau, nourrit les cheveux, contribue à la cicatrisation des boutons de varicelle et prévient les vergetures chez la femme enceinte."
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "lecture": "Alcaloïdes quinoléiques - quinquinas (S2 - Cours 08)",
+  "lecture": "Alcaloïdes quinoléiques - quinquinas",
   "questions": [
     {
       "type": "multi",
@@ -11,7 +11,12 @@
         "Leur distribution végétale s'étend largement aux Solanacées et aux Papavéracées.",
         "L'espèce Camptotheca acuminata (Nyssaceae) en contient également."
       ],
-      "correctIndexes": [0, 1, 2, 4],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
       "explanation": "Les alcaloïdes quinoléiques dérivent du tryptophane et possèdent un noyau quinoléique ; leur distribution est restreinte au genre Cinchona (quinquinas) et à Camptotheca acuminata."
     },
     {
@@ -24,7 +29,12 @@
         "Introduit en Europe au XVIIe siècle sous les noms de poudre des Jésuites et poudre de la comtesse.",
         "La quinine y a été isolée en 1820 par Pelletier et Caventou."
       ],
-      "correctIndexes": [0, 2, 3, 4],
+      "correctIndexes": [
+        0,
+        2,
+        3,
+        4
+      ],
       "explanation": "Kina-kina signifie « écorce des écorces » (et non « arbre sacré de la quinine ») ; utilisée par les Incas comme fébrifuge puis rapportée en Europe au XVIIe siècle, l'écorce fournit la quinine isolée en 1820 par Pelletier et Caventou."
     },
     {
@@ -37,7 +47,11 @@
         "Famille des Nyssaceae.",
         "Fruit charnu indéhiscent."
       ],
-      "correctIndexes": [0, 1, 2],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
       "explanation": "Le quinquina est un Angiosperme dicotylédone de l'ordre des Gentianales et de la famille des Rubiaceae ; les Nyssaceae correspondent à Camptotheca acuminata et le fruit du quinquina est une capsule déhiscente."
     },
     {
@@ -50,7 +64,12 @@
         "Cinchona ledgeriana : variété du quinquina jaune, trs riche en quinine, utilisée pour l'extraction de cette dernière.",
         "Cinchona officinalis est l'espèce la plus riche en alcaloïdes."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "Le quinquina rouge (succirubra) est l'espèce officinale robuste ; le gris (officinalis) pauvre en alcaloïdes va en liquoristerie ; le jaune (calisaya) et sa variété ledgeriana, très riche en quinine, servent à l'extraction."
     },
     {
@@ -63,7 +82,12 @@
         "Fruit : capsule oblongue déhiscente.",
         "Fruit : baie charnue à nombreuses graines."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "Les feuilles sont opposées à nervation pennée souvent rougeâtre, les fleurs régulières de type 5 forment des grappes de cymes terminales, et le fruit est une capsule oblongue déhiscente."
     },
     {
@@ -76,7 +100,9 @@
         "Le bois du tronc.",
         "Les fleurs."
       ],
-      "correctIndexes": [2],
+      "correctIndexes": [
+        2
+      ],
       "explanation": "La drogue de quinquina est constituée de l'écorce séchée du tronc et des branches."
     },
     {
@@ -89,7 +115,9 @@
         "5 %",
         "2 %"
       ],
-      "correctIndexes": [2],
+      "correctIndexes": [
+        2
+      ],
       "explanation": "Les écorces de quinquina doivent contenir au moins 6,5 % d'alcaloïdes totaux."
     },
     {
@@ -102,7 +130,9 @@
         "60 à 90 %",
         "90 à 100 %"
       ],
-      "correctIndexes": [2],
+      "correctIndexes": [
+        2
+      ],
       "explanation": "Sur les alcaloïdes totaux (6,5 % minimum), 30 à 60 % doivent être de type quinine."
     },
     {
@@ -115,7 +145,12 @@
         "Séchage au soleil ou à l'air chaud.",
         "Récolte limitée aux écorces de racines."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "La récolte se fait par écorage des arbres (7-10 m) à l'aide de maillets et de couteaux en os ou en acier inoxydable, puis les écorces sont séchées au soleil ou à l'air chaud et triées selon la taille des fragments."
     },
     {
@@ -128,7 +163,12 @@
         "Odeur aromatique.",
         "Saveur amère et astringente."
       ],
-      "correctIndexes": [1, 2, 3, 4],
+      "correctIndexes": [
+        1,
+        2,
+        3,
+        4
+      ],
       "explanation": "Les écorces de quinquina sont plates (tronc) ou roulées (branches), de 2 à 6 mm d'épaisseur, à cassure courte puis fibreuse, avec une odeur aromatique et une saveur amère et astringente."
     },
     {
@@ -141,7 +181,11 @@
         "Un endoderme subérifié et remanié par des cellules sécrétrices.",
         "Un cambium libéro-ligneux épais."
       ],
-      "correctIndexes": [0, 1, 2],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
       "explanation": "De l'extérieur vers l'intérieur, la coupe d'écorce de quinquina montre un suber d'épaisseur variable (manquant dans les écorces raclées), un parenchyme cortical, puis des cônes libériens séparés par des rayons médullaires larges de 2-3 cellules."
     },
     {
@@ -154,7 +198,12 @@
         "Éléments sécréteurs à suc gommo-résineux et à tanin (dans la zone profonde).",
         "Fibres ligneuses de bois (élément caractéristique)."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "Le parenchyme cortical du quinquina contient des grains d'amidon et des cellules à sable, éventuellement des cellules scléreuses à large lumen ; dans la zone profonde, on observe des éléments sécréteurs à suc gommo-résineux et à tanin."
     },
     {
@@ -167,7 +216,9 @@
         "8 à 10 cellules.",
         "Plus de 15 cellules."
       ],
-      "correctIndexes": [1],
+      "correctIndexes": [
+        1
+      ],
       "explanation": "Les cônes libériens du quinquina sont séparés par des rayons médullaires larges de 2 à 3 cellules, dans lesquels se trouvent des cellules à sable et surtout des fibres très caractéristiques."
     },
     {
@@ -180,7 +231,12 @@
         "Tanins catéchiques (3 à 5 %) dont l'oxydation donne le « rouge de quinquina » (phlobaphène).",
         "Huiles essentielles abondantes (> 5 %)."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "Le quinquina contient 8-10 % d'eau, 4-5 % de matières minérales, de l'amidon et des matières gommeuses, et 3 à 5 % de tanins catéchiques dont l'oxydation donne le rouge de quinquina ; l'huile essentielle n'est présente qu'à l'état de traces (0,005 %)."
     },
     {
@@ -193,7 +249,12 @@
         "Des acides organiques dont l'acide quinique sont présents dans la drogue.",
         "Son sucre est du glucose acétylé."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "Le quinovoside, principe amer saponosidique, s'hydrolyse en quinovose (6-désoxy-glucose) et en acide quinovique (triterpène diacide) ; la drogue contient aussi des saponosides et des acides organiques dont l'acide quinique."
     },
     {
@@ -206,7 +267,11 @@
         "L'alcaloïde cinchéine est le plus abondant.",
         "Teneur constante à 8 % dans toutes les espèces."
       ],
-      "correctIndexes": [0, 1, 2],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
       "explanation": "La teneur en alcaloïdes varie de 2 à 15 % (pouvant atteindre 20 %) selon les espèces ; les quatre principaux alcaloïdes (quinine, quinidine, cinchonine, cinchonidine) existent sous forme de stéréoisomères."
     },
     {
@@ -219,7 +284,9 @@
         "Un noyau quinoléique sans pont carbinol.",
         "Un noyau atheunoléique à deux azotes tertiaires."
       ],
-      "correctIndexes": [0],
+      "correctIndexes": [
+        0
+      ],
       "explanation": "Ces alcaloïdes sont constitués d'un noyau quinoléique relié à une quinuclidine via un pont carbinol (alcool secondaire), en formant des stéréoisomères."
     },
     {
@@ -232,7 +299,9 @@
         "Les graines.",
         "Les écorces du tronc."
       ],
-      "correctIndexes": [4],
+      "correctIndexes": [
+        4
+      ],
       "explanation": "Le feuillage contient l'alcaloïde indolique cinchonamine ; les écorces du tronc et des branches se limitent aux alcaloïdes quinoléiques."
     },
     {
@@ -245,7 +314,9 @@
         "Dibasiques : deux azotes tertiaires de même basicité.",
         "Acidiques, grâce à l'acide quinique."
       ],
-      "correctIndexes": [2],
+      "correctIndexes": [
+        2
+      ],
       "explanation": "Les alcaloïdes du quinquina sont dibasiques : l'azote tertiaire de la quinuclidine est fortement basique tandis que l'azote du noyau quinoléique l'est beaucoup moins ; cette asymétrie permet la formation de deux séries de sels aux solubilités différentes selon le pH."
     },
     {
@@ -258,7 +329,11 @@
         "Les tartrates de quinine et de cinchonidine sont très hydrosolubles.",
         "La solubilité des tartrates ne dépend pas du stéréoisomère."
       ],
-      "correctIndexes": [0, 1, 2],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
       "explanation": "Les tartrates de la quinine et de la cinchonidine sont très peu hydrosolubles, contrairement à ceux de la cinchonine et de la quinidine ; ces différences servent pour l'extraction et la séparation des alcaloïdes."
     },
     {
@@ -271,7 +346,10 @@
         "Cette fluorescence est partagée avec la cinchonine.",
         "La fluorescence est insensible aux variations d'acide."
       ],
-      "correctIndexes": [0, 1],
+      "correctIndexes": [
+        0,
+        1
+      ],
       "explanation": "En solution dans des acides oxygénés, la quinine (et la quinidine) présentent une fluorescence bleue intense en lumière ultraviolette, supprimée par addition d'acide chlorhydrique."
     },
     {
@@ -284,7 +362,9 @@
         "Réaction sulfurique aboutissant après traitement à une coloration verte dite « vert émeraude », extractible par le chloroforme.",
         "Réaction insensible à la quinidine."
       ],
-      "correctIndexes": [3],
+      "correctIndexes": [
+        3
+      ],
       "explanation": "Dans la réaction de la thalléoquinine, la quinine (et la quinidine) en solution sulfurique, traitée d'eau de brome jusqu'à disparition de la fluorescence, donne après addition d'ammoniaque une coloration vert émeraude extractible par le chloroforme."
     },
     {
@@ -297,7 +377,9 @@
         "Ammoniaque.",
         "Acide iodhydrique concentré."
       ],
-      "correctIndexes": [3],
+      "correctIndexes": [
+        3
+      ],
       "explanation": "C'est l'addition d'ammoniaque, sur la quinine ou la quinidine préalablement traitées par l'eau de brome jusqu'à disparition de la fluorescence, qui fait apparaître le vert émeraude ; la coloration proviendrait d'un dimère cétionique."
     },
     {
@@ -310,7 +392,9 @@
         "Une dilution de permanganate de potassium en milieu alcalin.",
         "Une dilution de chlorure de fer en milieu alcalin."
       ],
-      "correctIndexes": [0],
+      "correctIndexes": [
+        0
+      ],
       "explanation": "L'addition d'une solution saturée de ferrocyanure de potassium en milieu alcalin à la solution sulfurique de quinine (ou de quinidine) engendre une coloration rouge violacée également soluble dans le chloroforme."
     },
     {
@@ -323,7 +407,11 @@
         "Précipitation du sulfate de quinine après concentration et refroidissement de la solution sulfurique.",
         "Dissolution complète des écorces par l'eau distillée."
       ],
-      "correctIndexes": [0, 1, 3],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
       "explanation": "Les écorces pulvérisées sont extraites par un solvant organique apolaire en milieu alcalin, puis la solution obtenue est agitée avec une solution aqueuse d'acide sulfurique ; après concentration et refroidissement, le sulfate de quinine précipite, les autres alcaloïdes restant dans les eaux mères."
     },
     {
@@ -336,7 +424,11 @@
         "Le chloroforme en milieu acide : précipitation de la cinchonidine.",
         "La liqueur colorée (vert émeraude) : extraction de l'ensemble des alcaloïdes."
       ],
-      "correctIndexes": [0, 1, 2],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
       "explanation": "Dans les eaux mères sulfuriques, le tartrate alcalin (sel de Seignette) précipite la cinchonidine, l'iodure de potassium précipite la quinidine, et la cinchonine est précipitée de sa solution par l'ammoniaque."
     },
     {
@@ -349,7 +441,12 @@
         "Astringent, du fait de ses alcaloïdes.",
         "Astringent, du fait de ses tanins."
       ],
-      "correctIndexes": [0, 1, 2, 4],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
       "explanation": "La drogue totale de quinquina est tonique amer, antipyrétique, antipaludique (grâce à ses alcaloïdes quinoléiques) et astringente (grâce à ses tanins)."
     },
     {
@@ -362,7 +459,12 @@
         "Toxicité (cinchonisme) : acouphènes, vertiges, troubles visuels.",
         "Cinchonisme grave : aucun trouble cardiovasculaire."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "La quinine est principalement antipaludique (Plasmodium), antipyrétique, faiblement analgésique et provoque une bradycardie ; son cinchonisme associe acouphènes, vertiges, troubles visuels, et des troubles cardiovasculaires dans les formes graves."
     },
     {
@@ -375,7 +477,12 @@
         "L'ascorbate de quinine à faibles doses sert de rééquilibrant dans les cures de désintoxication tabagique.",
         "Usage principal : anticholestérologue."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "La quinine est antimalarique curative dans les accès pernicieux ou graves, et en cas de souches résistantes aux amino-4 quinoléines de synthèse ; elle entre dans des spécialités associées (antipyrétiques, vitamine C, camphre, codéine) et l'ascorbate de quinine à faible dose sert au rééquilibrage dans la désintoxication tabagique."
     },
     {
@@ -388,7 +495,12 @@
         "La quinine sert de matière première pour la fabrication de la quinidine.",
         "Le rouge de quinquina (phlobaphène) est un alcaloïde dérivé de la quinine."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "La quinicrine (ou quinicinine), produit d'oxydation de la quinine, a été proposée dans les accidents vasculaires cérébraux (viquidil) ; l'hydroquinidine est anticholinergique et vasodilatrice artérielle ; l'hydroxychloroquine sert au fond des maladies auto-immunes ; la quinine est la matière première de la quinidine (le rouge de quinquina provient des tanins)."
     }
   ]

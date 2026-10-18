@@ -1,1 +1,336 @@
-{"lecture":"S3 Cours 4 – Les sulfamides antibactériens","module":"Chimie thérapeutique","questions":[{"correctIndex":1,"explanation":"Les sulfamides, seuls agents antibactériens efficaces de leur époque, ont ouvert la voie de l'antibiothérapie moderne ; ce sont des agents essentiellement bactériostatiques.","options":["Des agents bactéricides découverts après les bêtalactamines","Seuls agents antibactériens efficaces de leur époque, ayant ouvert la voie de l'antibiothérapie moderne, essentiellement bactériostatiques","Des antibiotiques naturels extraits de Streptomyces","Des agents uniquement bactéricides sur les Gram+"],"prompt":"Quelle est la place historique des sulfamides antibactériens ?"},{"correctIndex":0,"explanation":"Le chef de file est le para-amino-benzène-sulfonamide (sulfanilamide).","options":["Le para-amino-benzène-sulfonamide (sulfanilamide)","L'acide para-aminobenzoïque","Le triméthoprime","La sulfadiazine"],"prompt":"Quelle est la structure de base des sulfamides ?"},{"correctIndex":2,"explanation":"La substitution sur le groupe aminé donne une prodrogue hydrolysée en forme active, et l'adjonction d'un cycle à 5 ou 6 chaînons donne les molécules les plus actives.","options":["Toute substitution abolit l'activité","La substitution du sulfonamide augmente l'activité","La substitution sur l'amino (hydrolysée en forme active) et l'adjonction d'un cycle à 5 ou 6 chaînons donnent les molécules les plus actives","Seule la substitution du cycle benzénique compte"],"prompt":"Quelle est la RSA générale des sulfamides ?"},{"correctIndex":3,"explanation":"Analogues de l'acide para-aminobenzoïque (PABA), ils en sont des inhibiteurs compétitifs dans la synthèse des folates, avec inhibition principale de la dihydroptéroate synthétase (DHPS).","options":["Ils activent la synthèse des folates","Ils inhibent la paroi via les PLP","Ils se fixent sur le ribosome 30S","Analogues du PABA, inhibiteurs compétitifs de la synthèse des folates par blocage de la DHPS"],"prompt":"Quel est le mécanisme d'action des sulfamides ?"},{"correctIndex":1,"explanation":"Les sulfamides et le triméthoprime bloquent deux niveaux successifs de la synthèse de l'acide folique, tous deux avec un effet bactériostatique.","options":["Les sulfamides sont bactéricides et le triméthoprime bactériostatique","Les sulfamides et le triméthoprime bloquent deux niveaux de la synthèse folique, tous deux bactériostatiques","Le triméthoprime agit sur la paroi bactérienne","Les sulfamides agissent après le triméthoprime sur la même enzyme"],"prompt":"Comment s'articulent sulfamides et triméthoprime dans la synthèse folique ?"},{"correctIndex":0,"explanation":"Première étape : acétylation de l'aniline par l'anhydride acétique, donnant l'acétanilide (protection de l'amine).","options":["Acétylation de l'aniline par l'anhydride acétique (acétanilide)","Nitration directe de l'aniline","Sulfonation directe de l'aniline libre","Condensation de l'aniline avec l'ammoniac"],"prompt":"Quelle est la première étape de la synthèse de la sulfanilamide ?"},{"correctIndex":2,"explanation":"La chlorhydrine sulfurique fixe le groupement sulfonamide sur l'acétanilide, donnant le chlorure de p-acétamidobenzène sulfonyle.","options":["L'acide sulfurique concentré seul","L'ammoniac concentré","La chlorhydrine sulfurique sur l'acétanilide (chlorure de p-acétamidobenzène sulfonyle)","Le chlorure de thionyle sur l'aniline"],"prompt":"Quel réactif fixe le groupement sulfonamide ?"},{"correctIndex":3,"explanation":"L'ammoniac transforme le chlorure de sulfonyle en acétylsulfanilamide (avec HCl éliminé).","options":["L'acide acétique glacial","La soude concentrée","L'urée substituée","L'ammoniac, donnant l'acétylsulfanilamide"],"prompt":"Quel réactif donne l'acétylsulfanilamide ?"},{"correctIndex":1,"explanation":"L'hydrolyse de l'acétylsulfanilamide libère la sulfanilamide et l'acide acétique.","options":["La sulfanilamide et l'acide sulfurique","La sulfanilamide et l'acide acétique","L'aniline et le sulfonamide","L'acétanilide et l'ammoniac"],"prompt":"Que donne l'hydrolyse finale de la synthèse ?"},{"correctIndex":0,"explanation":"Les amino-substitués (ex. benzylsulfanilamide) exigent une fonction amine libre pour l'activité et sont des molécules abandonnées.","options":["Les amino-substitués (benzylsulfanilamide) exigent une amine libre et sont abandonnés","Les amino-substitués sont les plus utilisés actuellement","La fonction amine doit être substituée pour l'activité","Le benzylsulfanilamide est un sulfamide urinaire majeur"],"prompt":"Que savez-vous des sulfamides amino-substitués ?"},{"correctIndex":2,"explanation":"Les sulfonamido-substitués sont les plus nombreux et intéressants (spectre plus étendu), avec R1 aliphatique ou hétérocyclique.","options":["Ce sont les moins actifs avec un spectre étroit","Ils ne comportent que des R1 aliphatiques","Les sulfonamido-substitués (R1 aliphatique ou hétérocycle) sont les plus nombreux et intéressants, au spectre étendu","Ils sont tous à action locale"],"prompt":"Que savez-vous des sulfamides sulfonamido-substitués ?"},{"correctIndex":3,"explanation":"Le sulfacétamide porte un R1 acétyle (-CO-CH3).","options":["Un R1 guanidyle","Un R1 thiazolique","Un R1 pyrimidinique","Un R1 acétyle (-CO-CH3) : sulfacétamide"],"prompt":"Quel est le R1 du sulfacétamide ?"},{"correctIndex":1,"explanation":"La sulfaguanidine porte un R1 guanidyle.","options":["Un R1 acétyle","Un R1 guanidyle : sulfaguanidine","Un R1 thiazolique","Un R1 pyridinique"],"prompt":"Quel est le R1 de la sulfaguanidine ?"},{"correctIndex":0,"explanation":"Le sulfathiazole porte un hétérocycle thiazolique à 5 chaînons.","options":["Le sulfathiazole (hétérocycle thiazolique à 5 chaînons)","Le sulfaméthizol (hétérocycle thiazolique)","Le sulfaméthoxazole (hétérocycle thiazolique)","La sulfapyridine (hétérocycle à 5 chaînons)"],"prompt":"Quel sulfamide porte un hétérocycle thiazolique ?"},{"correctIndex":2,"explanation":"Le sulfaméthizol porte un hétérocycle thiadiazolique à 5 chaînons (méthylé).","options":["Le sulfathiazole","Le sulfaméthoxazole","Le sulfaméthizol (hétérocycle thiadiazolique à 5 chaînons)","La sulfadiazine"],"prompt":"Quel sulfamide porte un hétérocycle thiadiazolique ?"},{"correctIndex":3,"explanation":"Le sulfaméthoxazole et le sulfamoxole portent un hétérocycle oxazolique/isoxazolique à 5 chaînons (diméthylé pour le sulfaméthoxazole).","options":["Le sulfathiazole et le sulfaméthizol","La sulfapyridine et la sulfadiazine","La sulfaguanidine et le sulfacétamide","Le sulfaméthoxazole et le sulfamoxole (oxazole/isoxazole à 5 chaînons)"],"prompt":"Quels sulfamides portent un hétérocycle oxazolique ?"},{"correctIndex":1,"explanation":"La sulfapyridine porte un hétérocycle pyridinique à 6 chaînons.","options":["La sulfadiazine","La sulfapyridine (hétérocycle pyridinique à 6 chaînons)","Le sulfaméthoxazole","La sulfisomidine"],"prompt":"Quel sulfamide porte un hétérocycle pyridinique ?"},{"correctIndex":0,"explanation":"Les pyrimidiniques se divisent en dérivés de la 2-aminopyrimidine (1er groupe : sulfadiazine) et de la 4-aminopyrimidine (2e groupe : sulfisomidine diméthylée).","options":["Sulfadiazine (2-aminopyrimidine) et sulfisomidine (4-aminopyrimidine diméthylée)","Sulfapyridine et sulfadiazine du même groupe","Sulfisomidine (2-aminopyrimidine) et sulfadiazine (4-aminopyrimidine)","Tous les pyrimidiniques sont du 1er groupe"],"prompt":"Comment se divisent les sulfamides pyrimidiniques ?"},{"correctIndex":2,"explanation":"Le succinylsulfathiazole associe l'acide succinique au sulfathiazole, et la sulfasalazine est l'autre sulfamide mixte cité.","options":["Le sulfacétamide et la sulfaguanidine","La sulfadiazine et la sulfisomidine","Le succinylsulfathiazole (acide succinique + sulfathiazole) et la sulfasalazine","Le cotrimoxazole et la sulfasalazine"],"prompt":"Quels sont les sulfamides mixtes ?"},{"correctIndex":3,"explanation":"Action locale (peau, muqueuses) : sulfacétamide (Albucid, collyre) et sulfadiazine (Flammazine, crème) ; générale : sulfadimérazine ; urinaire : sulfaméthoxazole, sulfaméthizol ; digestive : sulfaguanidine.","options":["Locale : sulfaguanidine ; urinaire : sulfacétamide","Générale : sulfaméthizol ; digestive : sulfadiazine","Digestive : sulfadiazine ; locale : sulfaméthoxazole","Locale (sulfacétamide Albucid, sulfadiazine Flammazine), générale (sulfadimérazine), urinaire (sulfaméthoxazole, sulfaméthizol), digestive (sulfaguanidine)"],"prompt":"Comment classe-t-on les sulfamides selon le site d'action ?"},{"correctIndex":1,"explanation":"Rapide (t1/2 < 8 h) : sulfaméthizol ; moyenne (8-16 h) : sulfadiazine, sulfaméthoxazole ; longue (24-48 h) : sulfaméthoxydiazine, sulfadimérazine ; extrêmement longue (> 150 h).","options":["Rapide : sulfadiazine ; moyenne : sulfaméthizol","Rapide (< 8 h, sulfaméthizol), moyenne (8-16 h, sulfadiazine, sulfaméthoxazole), longue (24-48 h, sulfaméthoxydiazine, sulfadimérazine), extrêmement longue (> 150 h)","Longue : sulfaméthizol ; rapide : sulfadimérazine","Tous ont une demi-vie de 8 à 16 h"],"prompt":"Comment classe-t-on les sulfamides selon la durée d'action ?"},{"correctIndex":0,"explanation":"Le cotrimoxazole associe le sulfaméthoxazole au triméthoprime, très utilisé dans les infections urinaires, respiratoires, digestives, la toxoplasmose et la pneumocystose (attention allergies et interactions).","options":["Le cotrimoxazole (sulfaméthoxazole + triméthoprime) : urinaires, respiratoires, digestives, toxoplasmose, pneumocystose","Le cotrimoxazole (sulfadiazine + pyriméthamine)","Le cotrimoxazole en monothérapie des brûlures","Le cotrimoxazole (sulfacétamide + triméthoprime) en collyre"],"prompt":"Que savez-vous du cotrimoxazole ?"},{"correctIndex":2,"explanation":"La sulfadiazine (orale ou topique argentique) est utilisée dans la toxoplasmose (avec la pyriméthamine) et les infections de brûlures (forme argentique).","options":["La sulfadiazine est réservée aux infections urinaires","La sulfadiazine est un collyre des conjonctivites","La sulfadiazine (avec pyriméthamine dans la toxoplasmose ; forme argentique dans les brûlures)","La sulfadiazine est un sulfamide digestif"],"prompt":"Quelles sont les indications de la sulfadiazine ?"},{"correctIndex":3,"explanation":"Le sulfacétamide en collyre (ophtalmique) traite conjonctivites bactériennes et kératites, avec peu d'effets systémiques.","options":["Le sulfacétamide per os des infections digestives","Le sulfacétamide en crème des brûlures","Le sulfacétamide injectable des septicémies","Le sulfacétamide en collyre (conjonctivites, kératites), à usage local peu systémique"],"prompt":"Quelles sont les indications du sulfacétamide ?"},{"correctIndex":1,"explanation":"La sulfadiazine argentique (Flammazine en crème) est la forme topique des infections de brûlures.","options":["Le sulfacétamide en crème","La sulfadiazine argentique (Flammazine) en crème dans les brûlures","Le cotrimoxazole en crème","La sulfaguanidine en crème"],"prompt":"Quelle forme topique utilise-t-on dans les brûlures ?"},{"correctIndex":0,"explanation":"L'Albucid est la spécialité collyre du sulfacétamide pour application locale oculaire.","options":["L'Albucid est le collyre de sulfacétamide","L'Albucid est la crème de sulfadiazine","L'Albucid est le comprimé de sulfaméthoxazole","L'Albucid est la forme digestive de sulfaguanidine"],"prompt":"Qu'est-ce que l'Albucid ?"},{"correctIndex":2,"explanation":"La sulfaguanidine est le sulfamide à action digestive.","options":["La sulfaguanidine est un sulfamide urinaire","La sulfaguanidine est un sulfamide à action générale","La sulfaguanidine est le sulfamide à action digestive","La sulfaguanidine est un collyre"],"prompt":"Quel est le sulfamide à action digestive ?"},{"correctIndex":3,"explanation":"Le PABA (acide para-aminobenzoïque) est le substrat naturel dont les sulfamides sont les analogues structuraux compétitifs.","options":["L'acide folique lui-même","La dihydroptéroate synthétase","Le triméthoprime","L'acide para-aminobenzoïque (PABA), substrat mimé par les sulfamides"],"prompt":"Qu'est-ce que le PABA ?"},{"correctIndex":1,"explanation":"La DHPS (dihydroptéroate synthétase) est l'enzyme principalement inhibée par les sulfamides dans la synthèse des folates.","options":["La dihydrofolate réductase","La dihydroptéroate synthétase (DHPS), cible principale des sulfamides","L'anhydrase carbonique","La transpeptidase PLP"],"prompt":"Quelle enzyme les sulfamides inhibent-ils ?"},{"correctIndex":0,"explanation":"Le sulfaméthoxazole et le sulfaméthizol sont les sulfamides à action urinaire.","options":["Le sulfaméthoxazole et le sulfaméthizol sont les sulfamides urinaires","La sulfadiazine et la sulfadimérazine sont urinaires","Le sulfacétamide est le sulfamide urinaire","La sulfaguanidine est urinaire"],"prompt":"Quels sont les sulfamides à action urinaire ?"}]}
+{
+  "lecture": "Les sulfamides antibactériens",
+  "module": "Chimie thérapeutique",
+  "questions": [
+    {
+      "correctIndex": 1,
+      "explanation": "Les sulfamides, seuls agents antibactériens efficaces de leur époque, ont ouvert la voie de l'antibiothérapie moderne ; ce sont des agents essentiellement bactériostatiques.",
+      "options": [
+        "Des agents bactéricides découverts après les bêtalactamines",
+        "Seuls agents antibactériens efficaces de leur époque, ayant ouvert la voie de l'antibiothérapie moderne, essentiellement bactériostatiques",
+        "Des antibiotiques naturels extraits de Streptomyces",
+        "Des agents uniquement bactéricides sur les Gram+"
+      ],
+      "prompt": "Quelle est la place historique des sulfamides antibactériens ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "Le chef de file est le para-amino-benzène-sulfonamide (sulfanilamide).",
+      "options": [
+        "Le para-amino-benzène-sulfonamide (sulfanilamide)",
+        "L'acide para-aminobenzoïque",
+        "Le triméthoprime",
+        "La sulfadiazine"
+      ],
+      "prompt": "Quelle est la structure de base des sulfamides ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "La substitution sur le groupe aminé donne une prodrogue hydrolysée en forme active, et l'adjonction d'un cycle à 5 ou 6 chaînons donne les molécules les plus actives.",
+      "options": [
+        "Toute substitution abolit l'activité",
+        "La substitution du sulfonamide augmente l'activité",
+        "La substitution sur l'amino (hydrolysée en forme active) et l'adjonction d'un cycle à 5 ou 6 chaînons donnent les molécules les plus actives",
+        "Seule la substitution du cycle benzénique compte"
+      ],
+      "prompt": "Quelle est la RSA générale des sulfamides ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "Analogues de l'acide para-aminobenzoïque (PABA), ils en sont des inhibiteurs compétitifs dans la synthèse des folates, avec inhibition principale de la dihydroptéroate synthétase (DHPS).",
+      "options": [
+        "Ils activent la synthèse des folates",
+        "Ils inhibent la paroi via les PLP",
+        "Ils se fixent sur le ribosome 30S",
+        "Analogues du PABA, inhibiteurs compétitifs de la synthèse des folates par blocage de la DHPS"
+      ],
+      "prompt": "Quel est le mécanisme d'action des sulfamides ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "Les sulfamides et le triméthoprime bloquent deux niveaux successifs de la synthèse de l'acide folique, tous deux avec un effet bactériostatique.",
+      "options": [
+        "Les sulfamides sont bactéricides et le triméthoprime bactériostatique",
+        "Les sulfamides et le triméthoprime bloquent deux niveaux de la synthèse folique, tous deux bactériostatiques",
+        "Le triméthoprime agit sur la paroi bactérienne",
+        "Les sulfamides agissent après le triméthoprime sur la même enzyme"
+      ],
+      "prompt": "Comment s'articulent sulfamides et triméthoprime dans la synthèse folique ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "Première étape : acétylation de l'aniline par l'anhydride acétique, donnant l'acétanilide (protection de l'amine).",
+      "options": [
+        "Acétylation de l'aniline par l'anhydride acétique (acétanilide)",
+        "Nitration directe de l'aniline",
+        "Sulfonation directe de l'aniline libre",
+        "Condensation de l'aniline avec l'ammoniac"
+      ],
+      "prompt": "Quelle est la première étape de la synthèse de la sulfanilamide ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "La chlorhydrine sulfurique fixe le groupement sulfonamide sur l'acétanilide, donnant le chlorure de p-acétamidobenzène sulfonyle.",
+      "options": [
+        "L'acide sulfurique concentré seul",
+        "L'ammoniac concentré",
+        "La chlorhydrine sulfurique sur l'acétanilide (chlorure de p-acétamidobenzène sulfonyle)",
+        "Le chlorure de thionyle sur l'aniline"
+      ],
+      "prompt": "Quel réactif fixe le groupement sulfonamide ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "L'ammoniac transforme le chlorure de sulfonyle en acétylsulfanilamide (avec HCl éliminé).",
+      "options": [
+        "L'acide acétique glacial",
+        "La soude concentrée",
+        "L'urée substituée",
+        "L'ammoniac, donnant l'acétylsulfanilamide"
+      ],
+      "prompt": "Quel réactif donne l'acétylsulfanilamide ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "L'hydrolyse de l'acétylsulfanilamide libère la sulfanilamide et l'acide acétique.",
+      "options": [
+        "La sulfanilamide et l'acide sulfurique",
+        "La sulfanilamide et l'acide acétique",
+        "L'aniline et le sulfonamide",
+        "L'acétanilide et l'ammoniac"
+      ],
+      "prompt": "Que donne l'hydrolyse finale de la synthèse ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "Les amino-substitués (ex. benzylsulfanilamide) exigent une fonction amine libre pour l'activité et sont des molécules abandonnées.",
+      "options": [
+        "Les amino-substitués (benzylsulfanilamide) exigent une amine libre et sont abandonnés",
+        "Les amino-substitués sont les plus utilisés actuellement",
+        "La fonction amine doit être substituée pour l'activité",
+        "Le benzylsulfanilamide est un sulfamide urinaire majeur"
+      ],
+      "prompt": "Que savez-vous des sulfamides amino-substitués ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Les sulfonamido-substitués sont les plus nombreux et intéressants (spectre plus étendu), avec R1 aliphatique ou hétérocyclique.",
+      "options": [
+        "Ce sont les moins actifs avec un spectre étroit",
+        "Ils ne comportent que des R1 aliphatiques",
+        "Les sulfonamido-substitués (R1 aliphatique ou hétérocycle) sont les plus nombreux et intéressants, au spectre étendu",
+        "Ils sont tous à action locale"
+      ],
+      "prompt": "Que savez-vous des sulfamides sulfonamido-substitués ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "Le sulfacétamide porte un R1 acétyle (-CO-CH3).",
+      "options": [
+        "Un R1 guanidyle",
+        "Un R1 thiazolique",
+        "Un R1 pyrimidinique",
+        "Un R1 acétyle (-CO-CH3) : sulfacétamide"
+      ],
+      "prompt": "Quel est le R1 du sulfacétamide ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "La sulfaguanidine porte un R1 guanidyle.",
+      "options": [
+        "Un R1 acétyle",
+        "Un R1 guanidyle : sulfaguanidine",
+        "Un R1 thiazolique",
+        "Un R1 pyridinique"
+      ],
+      "prompt": "Quel est le R1 de la sulfaguanidine ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "Le sulfathiazole porte un hétérocycle thiazolique à 5 chaînons.",
+      "options": [
+        "Le sulfathiazole (hétérocycle thiazolique à 5 chaînons)",
+        "Le sulfaméthizol (hétérocycle thiazolique)",
+        "Le sulfaméthoxazole (hétérocycle thiazolique)",
+        "La sulfapyridine (hétérocycle à 5 chaînons)"
+      ],
+      "prompt": "Quel sulfamide porte un hétérocycle thiazolique ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Le sulfaméthizol porte un hétérocycle thiadiazolique à 5 chaînons (méthylé).",
+      "options": [
+        "Le sulfathiazole",
+        "Le sulfaméthoxazole",
+        "Le sulfaméthizol (hétérocycle thiadiazolique à 5 chaînons)",
+        "La sulfadiazine"
+      ],
+      "prompt": "Quel sulfamide porte un hétérocycle thiadiazolique ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "Le sulfaméthoxazole et le sulfamoxole portent un hétérocycle oxazolique/isoxazolique à 5 chaînons (diméthylé pour le sulfaméthoxazole).",
+      "options": [
+        "Le sulfathiazole et le sulfaméthizol",
+        "La sulfapyridine et la sulfadiazine",
+        "La sulfaguanidine et le sulfacétamide",
+        "Le sulfaméthoxazole et le sulfamoxole (oxazole/isoxazole à 5 chaînons)"
+      ],
+      "prompt": "Quels sulfamides portent un hétérocycle oxazolique ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "La sulfapyridine porte un hétérocycle pyridinique à 6 chaînons.",
+      "options": [
+        "La sulfadiazine",
+        "La sulfapyridine (hétérocycle pyridinique à 6 chaînons)",
+        "Le sulfaméthoxazole",
+        "La sulfisomidine"
+      ],
+      "prompt": "Quel sulfamide porte un hétérocycle pyridinique ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "Les pyrimidiniques se divisent en dérivés de la 2-aminopyrimidine (1er groupe : sulfadiazine) et de la 4-aminopyrimidine (2e groupe : sulfisomidine diméthylée).",
+      "options": [
+        "Sulfadiazine (2-aminopyrimidine) et sulfisomidine (4-aminopyrimidine diméthylée)",
+        "Sulfapyridine et sulfadiazine du même groupe",
+        "Sulfisomidine (2-aminopyrimidine) et sulfadiazine (4-aminopyrimidine)",
+        "Tous les pyrimidiniques sont du 1er groupe"
+      ],
+      "prompt": "Comment se divisent les sulfamides pyrimidiniques ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Le succinylsulfathiazole associe l'acide succinique au sulfathiazole, et la sulfasalazine est l'autre sulfamide mixte cité.",
+      "options": [
+        "Le sulfacétamide et la sulfaguanidine",
+        "La sulfadiazine et la sulfisomidine",
+        "Le succinylsulfathiazole (acide succinique + sulfathiazole) et la sulfasalazine",
+        "Le cotrimoxazole et la sulfasalazine"
+      ],
+      "prompt": "Quels sont les sulfamides mixtes ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "Action locale (peau, muqueuses) : sulfacétamide (Albucid, collyre) et sulfadiazine (Flammazine, crème) ; générale : sulfadimérazine ; urinaire : sulfaméthoxazole, sulfaméthizol ; digestive : sulfaguanidine.",
+      "options": [
+        "Locale : sulfaguanidine ; urinaire : sulfacétamide",
+        "Générale : sulfaméthizol ; digestive : sulfadiazine",
+        "Digestive : sulfadiazine ; locale : sulfaméthoxazole",
+        "Locale (sulfacétamide Albucid, sulfadiazine Flammazine), générale (sulfadimérazine), urinaire (sulfaméthoxazole, sulfaméthizol), digestive (sulfaguanidine)"
+      ],
+      "prompt": "Comment classe-t-on les sulfamides selon le site d'action ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "Rapide (t1/2 < 8 h) : sulfaméthizol ; moyenne (8-16 h) : sulfadiazine, sulfaméthoxazole ; longue (24-48 h) : sulfaméthoxydiazine, sulfadimérazine ; extrêmement longue (> 150 h).",
+      "options": [
+        "Rapide : sulfadiazine ; moyenne : sulfaméthizol",
+        "Rapide (< 8 h, sulfaméthizol), moyenne (8-16 h, sulfadiazine, sulfaméthoxazole), longue (24-48 h, sulfaméthoxydiazine, sulfadimérazine), extrêmement longue (> 150 h)",
+        "Longue : sulfaméthizol ; rapide : sulfadimérazine",
+        "Tous ont une demi-vie de 8 à 16 h"
+      ],
+      "prompt": "Comment classe-t-on les sulfamides selon la durée d'action ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "Le cotrimoxazole associe le sulfaméthoxazole au triméthoprime, très utilisé dans les infections urinaires, respiratoires, digestives, la toxoplasmose et la pneumocystose (attention allergies et interactions).",
+      "options": [
+        "Le cotrimoxazole (sulfaméthoxazole + triméthoprime) : urinaires, respiratoires, digestives, toxoplasmose, pneumocystose",
+        "Le cotrimoxazole (sulfadiazine + pyriméthamine)",
+        "Le cotrimoxazole en monothérapie des brûlures",
+        "Le cotrimoxazole (sulfacétamide + triméthoprime) en collyre"
+      ],
+      "prompt": "Que savez-vous du cotrimoxazole ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "La sulfadiazine (orale ou topique argentique) est utilisée dans la toxoplasmose (avec la pyriméthamine) et les infections de brûlures (forme argentique).",
+      "options": [
+        "La sulfadiazine est réservée aux infections urinaires",
+        "La sulfadiazine est un collyre des conjonctivites",
+        "La sulfadiazine (avec pyriméthamine dans la toxoplasmose ; forme argentique dans les brûlures)",
+        "La sulfadiazine est un sulfamide digestif"
+      ],
+      "prompt": "Quelles sont les indications de la sulfadiazine ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "Le sulfacétamide en collyre (ophtalmique) traite conjonctivites bactériennes et kératites, avec peu d'effets systémiques.",
+      "options": [
+        "Le sulfacétamide per os des infections digestives",
+        "Le sulfacétamide en crème des brûlures",
+        "Le sulfacétamide injectable des septicémies",
+        "Le sulfacétamide en collyre (conjonctivites, kératites), à usage local peu systémique"
+      ],
+      "prompt": "Quelles sont les indications du sulfacétamide ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "La sulfadiazine argentique (Flammazine en crème) est la forme topique des infections de brûlures.",
+      "options": [
+        "Le sulfacétamide en crème",
+        "La sulfadiazine argentique (Flammazine) en crème dans les brûlures",
+        "Le cotrimoxazole en crème",
+        "La sulfaguanidine en crème"
+      ],
+      "prompt": "Quelle forme topique utilise-t-on dans les brûlures ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "L'Albucid est la spécialité collyre du sulfacétamide pour application locale oculaire.",
+      "options": [
+        "L'Albucid est le collyre de sulfacétamide",
+        "L'Albucid est la crème de sulfadiazine",
+        "L'Albucid est le comprimé de sulfaméthoxazole",
+        "L'Albucid est la forme digestive de sulfaguanidine"
+      ],
+      "prompt": "Qu'est-ce que l'Albucid ?"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "La sulfaguanidine est le sulfamide à action digestive.",
+      "options": [
+        "La sulfaguanidine est un sulfamide urinaire",
+        "La sulfaguanidine est un sulfamide à action générale",
+        "La sulfaguanidine est le sulfamide à action digestive",
+        "La sulfaguanidine est un collyre"
+      ],
+      "prompt": "Quel est le sulfamide à action digestive ?"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "Le PABA (acide para-aminobenzoïque) est le substrat naturel dont les sulfamides sont les analogues structuraux compétitifs.",
+      "options": [
+        "L'acide folique lui-même",
+        "La dihydroptéroate synthétase",
+        "Le triméthoprime",
+        "L'acide para-aminobenzoïque (PABA), substrat mimé par les sulfamides"
+      ],
+      "prompt": "Qu'est-ce que le PABA ?"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "La DHPS (dihydroptéroate synthétase) est l'enzyme principalement inhibée par les sulfamides dans la synthèse des folates.",
+      "options": [
+        "La dihydrofolate réductase",
+        "La dihydroptéroate synthétase (DHPS), cible principale des sulfamides",
+        "L'anhydrase carbonique",
+        "La transpeptidase PLP"
+      ],
+      "prompt": "Quelle enzyme les sulfamides inhibent-ils ?"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "Le sulfaméthoxazole et le sulfaméthizol sont les sulfamides à action urinaire.",
+      "options": [
+        "Le sulfaméthoxazole et le sulfaméthizol sont les sulfamides urinaires",
+        "La sulfadiazine et la sulfadimérazine sont urinaires",
+        "Le sulfacétamide est le sulfamide urinaire",
+        "La sulfaguanidine est urinaire"
+      ],
+      "prompt": "Quels sont les sulfamides à action urinaire ?"
+    }
+  ]
+}

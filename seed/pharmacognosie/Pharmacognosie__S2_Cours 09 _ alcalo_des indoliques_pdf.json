@@ -1,5 +1,5 @@
 {
-  "lecture": "Alcaloïdes indoliques (S2 - Cours 09)",
+  "lecture": "Alcaloïdes indoliques",
   "questions": [
     {
       "type": "multi",
@@ -11,14 +11,27 @@
         "Ce groupe est dépourvu de perspectives d'hémisynthèse.",
         "Le tryptophane en est le principal précurseur."
       ],
-      "correctIndexes": [0, 1, 2, 4],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
       "explanation": "Les alcaloïdes indoliques sont le plus vaste groupe ; leur étude s'est développée depuis 1953 (réserpine) et avec les dimères anticancéreux du Catharanthus. Le tryptophane est le précurseur."
     },
     {
       "type": "single",
       "prompt": "Quel acide aminé est le principal précurseur des alcaloïdes indoliques ?",
-      "options": ["La tyrosine", "La lysine", "Le tryptophane", "Le mévalonate", "La phénylalanine"],
-      "correctIndexes": [2],
+      "options": [
+        "La tyrosine",
+        "La lysine",
+        "Le tryptophane",
+        "Le mévalonate",
+        "La phénylalanine"
+      ],
+      "correctIndexes": [
+        2
+      ],
       "explanation": "Le tryptophane (ou sa dérivée la tryptamine) est le précurseur du noyau indolique."
     },
     {
@@ -31,7 +44,12 @@
         "Les alcaloïdes indolo-isopréniques dérivent du noyau ergoline et sont représentés par l'ergot de seigle.",
         "Les alcaloïdes indolo-monoterpéniques ont une distribution universelle dans tout le règne végétal."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "Les indolo-monoterpéniques (pervenches, Rauwolfia) ont une distribution restreinte à quelques familles, pas universelle."
     },
     {
@@ -44,7 +62,12 @@
         "Le LSD fut découvert en 1941 par le chimiste Albert Hofmann.",
         "Les propriétés ocytociques furent utilisées sans danger pour accélérer l'accouchement au 19e siècle."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "Les dangers de l'ergot limitèrent son usage ; aujourd'hui la culture saprophytique domine l'approvisionnement."
     },
     {
@@ -57,14 +80,27 @@
         "Odeur désagréable qui s'accentue avec le vieillissement ; saveur faible, nauséabonde et légèrement amère.",
         "Surface lisse, dépourvue de sillons longitudinaux."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "Le sclérote présente une surface noire violacée sillonnée, une cassure blanche à bord vineux, et une odeur désagréable."
     },
     {
       "type": "single",
       "prompt": "Le Claviceps purpurea (ergot de seigle) est un :",
-      "options": ["Un Basidiomycète", "Un Phycomycète", "Un Myxomycète", "Un Ascomycète", "Un Déutéromycète"],
-      "correctIndexes": [3],
+      "options": [
+        "Un Basidiomycète",
+        "Un Phycomycète",
+        "Un Myxomycète",
+        "Un Ascomycète",
+        "Un Déutéromycète"
+      ],
+      "correctIndexes": [
+        3
+      ],
       "explanation": "Claviceps purpurea est un Ascomycète parasite de l'ovaire du seigle ; le sclérote est la forme de résistance."
     },
     {
@@ -77,14 +113,27 @@
         "Le stroma conidiogène (sphacélie) produit des conidies baignant dans le miellat, disséminées par les insectes.",
         "Les conidies sont formées à l'intérieur des périthèces."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "Les conidies naissent dans les tissus ovariens (sphacélie), non dans les périthèces."
     },
     {
       "type": "single",
       "prompt": "Comment appelle-t-on le stroma conidiogène, forme végétative assurant la reproduction asexuée du Claviceps ?",
-      "options": ["Le sclérote", "La sphacélie", "Le périthèce", "Le stroma ascogène", "L'apothécie"],
-      "correctIndexes": [1],
+      "options": [
+        "Le sclérote",
+        "La sphacélie",
+        "Le périthèce",
+        "Le stroma ascogène",
+        "L'apothécie"
+      ],
+      "correctIndexes": [
+        1
+      ],
       "explanation": "Le stroma conidiogène est appelé sphacélie ; il baigne dans le miellat sucré et produit les conidies disséminées par les insectes."
     },
     {
@@ -97,7 +146,12 @@
         "Ils se conservent dans des flacons secs et bien bouchés, de préférence avec un déshydratant.",
         "Les alcaloïdes s'isomérisent en bases beaucoup moins actives au cours de la conservation."
       ],
-      "correctIndexes": [0, 2, 3, 4],
+      "correctIndexes": [
+        0,
+        2,
+        3,
+        4
+      ],
       "explanation": "On récolte avant la chute des sclérotes ; l'isomérisation des alcaloïdes en milieu alcalin pendant le stockage est le principal facteur de péremption."
     },
     {
@@ -110,7 +164,12 @@
         "En Algérie, l'ergot du Diss (Ampelodesma tenax) est plus riche en alcaloïdes que l'ergot de seigle.",
         "Parmi les ergots abondants en Algérie, l'ergot d'avoine peut servir à l'extraction des alcaloïdes."
       ],
-      "correctIndexes": [0, 1, 2, 4],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
       "explanation": "L'ergot du Diss a un sclérote plus allongé et mince avec une faible proportion d'alcaloïdes."
     },
     {
@@ -123,7 +182,12 @@
         "Les matières colorantes jaunes possèdent des propriétés antimicrobiennes.",
         "Les matières grasses facilitent la conservation de la drogue."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "Les matières grasses (20-40%) gênent la conservation ; les pigments rouges servent à la caractérisation, les jaunes sont antimicrobiens."
     },
     {
@@ -136,14 +200,27 @@
         "Les dérivés de l'acide isolysergique sont les plus actifs physiologiquement.",
         "26 alcaloïdes isomères deux à deux dérivent de l'acide lysergique et de son isomère."
       ],
-      "correctIndexes": [0, 1, 2, 4],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
       "explanation": "Les dérivés de l'acide isolysergique (dextrogyres, suffixe -inine) sont peu actifs ; les lysergiques (lévogyres, -ine) sont les plus actifs."
     },
     {
       "type": "single",
       "prompt": "Quel est le 3e acide aminé commun à tous les groupes d'ergopeptines ?",
-      "options": ["L'hydroxy-alanine", "L'hydroxyvaline", "La phénylalanine", "La valine", "La proline"],
-      "correctIndexes": [4],
+      "options": [
+        "L'hydroxy-alanine",
+        "L'hydroxyvaline",
+        "La phénylalanine",
+        "La valine",
+        "La proline"
+      ],
+      "correctIndexes": [
+        4
+      ],
       "explanation": "Le 3e acide aminé des ergopeptines est toujours la proline ; le 1er définit le groupe (hydroxy-alanine, hydroxyvaline, hydroxy-aminobutyrique)."
     },
     {
@@ -156,7 +233,11 @@
         "Les amides simples renferment un système peptidique cyclique de trois acides aminés.",
         "La proline est l'acide aminé qui amide le carboxyle en C8 dans les ergopeptines."
       ],
-      "correctIndexes": [0, 1, 2],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
       "explanation": "Les amides simples sont amidés par un seul acide aminé ; les ergopeptines comportent un système peptidique cyclique de trois acides aminés."
     },
     {
@@ -169,7 +250,9 @@
         "Parce qu'il est impossible d'extraire des drogues fraîches.",
         "Parce qu'ils sont volatils à la chaleur."
       ],
-      "correctIndexes": [2],
+      "correctIndexes": [
+        2
+      ],
       "explanation": "L'alcalinisation nécessaire à l'extraction provoque l'isomérisation des dérivés -ine (actifs) en dérivés -inine (peu actifs)."
     },
     {
@@ -182,7 +265,12 @@
         "Des crises d'ergotisme restent possibles avec les molécules thérapeutiques dérivées.",
         "Les atteintes valvulaires et l'HTA au long terme ont conduit à supprimer un grand nombre de spécialités."
       ],
-      "correctIndexes": [0, 1, 3, 4],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
       "explanation": "La marge thérapeutique est étroite ; les atteintes valvulaires et l'HTA ont conduit à la suppression de nombreuses spécialités."
     },
     {
@@ -195,7 +283,12 @@
         "Sa résorption est très rapide et son métabolisme hépatique avec élimination biliaire.",
         "Elle possède une puissante activité α-adrénolytique."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "L'organe cible de l'ergométrine est l'utérus ; elle n'a pas d'action adrénolytique."
     },
     {
@@ -208,7 +301,12 @@
         "Ils inhibent la sécrétion de prolactine et stimulent les centres du vomissement.",
         "Les dérivés dihydrogénés conservent un effet majeur sur l'utérus."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "Les dihydro-dérivés (dihydro-ergotoxine, etc.) voient leur effet sur l'utérus diminué et ciblent préférentiellement les vaisseaux."
     },
     {
@@ -221,14 +319,26 @@
         "L'ergotisme survient exclusivement après une intoxication aiguë unique.",
         "La forme convulsive se caractérise par une gangrène et une perte des membres."
       ],
-      "correctIndexes": [0, 1, 2],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
       "explanation": "L'ergotisme est un empoisonnement chronique ; les deux formes (gangréneuse et convulsive) sont bien distinctes."
     },
     {
       "type": "single",
       "prompt": "Quelle technique est retenue pour le dosage des alcaloïdes de l'ergot ?",
-      "options": ["La chromatographie sur couche mince", "L'essai de la crête de coq", "La HPLC", "La cryoscopie", "La saponification"],
-      "correctIndexes": [2],
+      "options": [
+        "La chromatographie sur couche mince",
+        "L'essai de la crête de coq",
+        "La HPLC",
+        "La cryoscopie",
+        "La saponification"
+      ],
+      "correctIndexes": [
+        2
+      ],
       "explanation": "Le dosage chromatographique HPLC complète les essais quantitatifs (eau, cendres, AT, hydrosolubles)."
     },
     {
@@ -241,7 +351,11 @@
         "La méthode de Brown & Clark mesure les propriétés ocytociques et sympatholytiques sur utérus isolé.",
         "La teneur en alcaloïdes étant uniforme, les essais quantitatifs sont inutiles."
       ],
-      "correctIndexes": [0, 1, 3],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
       "explanation": "La crête de coq mesure l'activité vasoconstrictrice périphérique (dose min provoquant noircissement/gangrène) ; la teneur varie, rendant les essais quantitatifs indispensables."
     },
     {
@@ -254,7 +368,12 @@
         "La double liaison en 9-10 est importante pour l'action sur les fibres lisses (utérus).",
         "L'activité α-adrénolytique provient du noyau indolique."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "L'activité α-adrénolytique provient de la partie peptidique, non du noyau indolique."
     },
     {
@@ -267,7 +386,12 @@
         "La bromocriptine (PARLODEL®) est un promoteur de la lactation.",
         "Les incompatibilités incluent tanins, iode, tabac, alcool et macrolides (érythromycine)."
       ],
-      "correctIndexes": [0, 1, 2, 4],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
       "explanation": "La bromocriptine est un inhibiteur de la lactation (dérivé de l'ergocryptine) ; les macrolides potentialisent les accidents ischémiques avec l'ergotamine."
     },
     {
@@ -280,7 +404,12 @@
         "Les racines contiennent >0,4% d'ajmalicine.",
         "Vinca minor est une plante tropicale dont les feuilles constituent la drogue."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "Vinca minor est une plante d'Europe tempérée dont les feuilles persistent constituent la source industrielle de vincamine."
     },
     {
@@ -293,7 +422,9 @@
         "Inhibition de la dihydrofolate réductase.",
         "Empoisonnement des ribosomes."
       ],
-      "correctIndexes": [1],
+      "correctIndexes": [
+        1
+      ],
       "explanation": "La vinblastine et la vincristine se fixent sur la tubuline, empêchant la polymérisation en microtubules et bloquant la mitose en métaphase."
     },
     {
@@ -306,14 +437,27 @@
         "Les deux molécules agissent comme des alkylants de l'ADN.",
         "Leur indication inclut la maladie de Hodgkin et divers lymphomes non hodgkiniens."
       ],
-      "correctIndexes": [0, 1, 2, 4],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
       "explanation": "Ce ne sont pas des alkylants de l'ADN mais des poisons du fuseau ; les dérivés hémisynthétiques incluent la vindésine (Eldisine), la vinorelbine (Navelbine) et la vinflunine."
     },
     {
       "type": "single",
       "prompt": "Le dosage colorimétrique de l'ajmalicine (minimum 0,4%) s'applique aux parties de Catharanthus roseus :",
-      "options": ["Les parties aériennes", "Les fleurs", "Les fruits", "Les racines", "Les graines"],
-      "correctIndexes": [3],
+      "options": [
+        "Les parties aériennes",
+        "Les fleurs",
+        "Les fruits",
+        "Les racines",
+        "Les graines"
+      ],
+      "correctIndexes": [
+        3
+      ],
       "explanation": "L'essai qualitatif/quantitatif des racines inclut le dosage colorimétrique spécifique de l'ajmalicine (min 0,4%)."
     },
     {
@@ -326,7 +470,12 @@
         "Le Vincarutine est une association de vincamine et de rutoside.",
         "La vincamine est un antimitotique indiqué dans la maladie de Hodgkin."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "La vincamine est un vasodilatateur cérébral ; elle n'a pas d'action antimitotique. Les associations Vincarutine et Rutovincine sont utilisées dans les troubles de la sénescence."
     },
     {
@@ -339,7 +488,12 @@
         "La yohimbine est bien tolérée et sans danger.",
         "Les effets indésirables de la réserpine incluent ulcère, galactorrhée, congestion nasale et dépression."
       ],
-      "correctIndexes": [0, 1, 2, 4],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
       "explanation": "La yohimbine est beaucoup plus toxique que l'ajmalicine ; les contre-indications de la réserpine incluent l'ulcère, la dépression, les IMAO, la grossesse et l'allaitement."
     },
     {
@@ -352,7 +506,9 @@
         "Inhibition de la lactation.",
         "Traitement de la maladie de Parkinson."
       ],
-      "correctIndexes": [1],
+      "correctIndexes": [
+        1
+      ],
       "explanation": "L'ajmaline bloque les canaux sodiques et est utilisée dans le WPW et comme test diagnostique du syndrome de Brugada, bien qu'elle soit toxique à fortes doses."
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "lecture": "Lactones sesquiterpéniques et diterpènes (S2 - Cours 02)",
+  "lecture": "Lactones sesquiterpéniques et diterpènes",
   "questions": [
     {
       "type": "multi",
@@ -11,7 +11,11 @@
         "Certains terpènes se retrouvent chez les insectes, notamment sous forme de phéromones ou d'hormones juvéniles.",
         "Les terpènes résultent de la condensation répétée d'unités isopréniques (C5H8) selon un schéma « tête-à-queue »."
       ],
-      "correctIndexes": [2, 3, 4],
+      "correctIndexes": [
+        2,
+        3,
+        4
+      ],
       "explanation": "Les terpénoïdes (isoprénoïdes) forment la plus vaste classe de métabolites secondaires des plantes supérieures, mais existent aussi chez les animaux et les insectes (phéromones, hormones juvéniles). Ils proviennent de la condensation d'unités isopréniques en tête-à-queue, la biosynthèse debutant par le DMAPP."
     },
     {
@@ -24,7 +28,12 @@
         "Un diterpène est formé de quatre unités isopréniques (C20).",
         "Un triterpène comprend cinq unités isopréniques (C25)."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "Les classes terpéniques suivent le nombre d'unités C5 : hémiterpène (1), monoterpène (2), sesquiterpène (3), diterpène (4), triterpène (6 unités, C30), tétraterpène (8 unités, C40)."
     },
     {
@@ -37,7 +46,10 @@
         "Le squalène est issu de la condensation du GGPP.",
         "DHAPP + IPP donne le GPP (monoterpènes), puis GPP + IPP donne le FPP (sesquiterpènes)."
       ],
-      "correctIndexes": [2, 4],
+      "correctIndexes": [
+        2,
+        4
+      ],
       "explanation": "La biosynthèse débute par le DMAPP : DMAPP + IPP → GPP (monoterpènes), GPP + IPP → FPP (sesquiterpènes), FPP + IPP → GGPP (diterpènes). Le squalène, précurseur des triterpènes et stéroïdes, provient de l'association de deux FPP ; à noter, deux DMAPP peuvent conduire à des monoterpènes irréguliers."
     },
     {
@@ -50,7 +62,11 @@
         "Leur nomenclature repose sur le nom du squelette carboné de base suivi du suffixe -olide (ex. germacranolide, eudesmanolide).",
         "Elles dérivent directement du squelette du squalène."
       ],
-      "correctIndexes": [1, 2, 3],
+      "correctIndexes": [
+        1,
+        2,
+        3
+      ],
       "explanation": "Les lactones sesquiterpéniques sont des sesquiterpènes en C15 (formule générale C15H22) ayant subi cyclisation et oxygénation, aboutissant à un cycle δ-lactone à cinq chaînons. Elles sont historiquement appelées « principes amers » et leur nomenclature utilise le suffixe -olide."
     },
     {
@@ -63,7 +79,9 @@
         "Le géranylgéranyl pyrophosphate (GGPP)",
         "Le squalène"
       ],
-      "correctIndexes": [2],
+      "correctIndexes": [
+        2
+      ],
       "explanation": "Les lactones sesquiterpéniques sont des dérivés oxygénés des sesquiterpènes, issus du farnésyl pyrophosphate (FPP)."
     },
     {
@@ -76,7 +94,11 @@
         "Toutes les lactones sesquiterpéniques possèdent un squelette strictement acyclique.",
         "Les eudesmanolides et les guaianolides appartiennent à la famille des diterpènes."
       ],
-      "correctIndexes": [0, 1, 2],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
       "explanation": "Le FPP subit une cyclisation enzymatique puis des réarrangements et oxydations, générant un cycle δ-lactone et des squelettes variés (acycliques à polycycliques). Les cycles à 6 ou 7 chaînons conduisent aux principaux types : germacranolides, eudesmanolides et guaianolides."
     },
     {
@@ -89,7 +111,11 @@
         "La lactucine a été retrouvée dans les organes souterrains de la chicorée (Cichorium intybus).",
         "Elles se trouvent exclusivement dans les racines des plantes."
       ],
-      "correctIndexes": [0, 2, 3],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
       "explanation": "La répartition est sporadique : champignons, Bryophytes et nombreuses Angiospermes, avec une abondance marquée chez les Asteraceae (également Lauraceae, Menispermaceae). La localisation domine dans les poils sécréteurs, plus rarement dans les organes souterrains (lactucine des racines de chicorée)."
     },
     {
@@ -102,7 +128,9 @@
         "1 200",
         "5 000"
       ],
-      "correctIndexes": [3],
+      "correctIndexes": [
+        3
+      ],
       "explanation": "Plus de 1 200 structures de diterpènes ont été décrites, réparties en environ une centaine de squelettes carbonés distincts (précurseur commun : le GGPP ; squelettes courants : labdane, clerodane, abietane, kaurane)."
     },
     {
@@ -115,7 +143,10 @@
         "Le réactif chlorure de cobalt en solution sulfurique est particulièrement adapté, en CCM, à la mise en évidence des lactones.",
         "Les diterpènes glycosylés, comme les stéviosides, sont extraits uniquement à l'éther de pétrole."
       ],
-      "correctIndexes": [1, 3],
+      "correctIndexes": [
+        1,
+        3
+      ],
       "explanation": "Aucune méthode d'extraction n'est spécifique : les solvants organiques sont choisis selon la lipophilie (DCM pour les lactones ; solvants polaires type méthanol, éthanol, eau pour les diterpènes glycosylés). En CCM, les réactifs classiques incluent vapeurs d'iode, permanganate de potassium dilué, vanilline sulfurique et chlorure de cobalt (particulièrement adapté aux lactones)."
     },
     {
@@ -128,7 +159,11 @@
         "En CCM, des réactifs classiques comme les vapeurs d'iode, le permanganate de potassium dilué ou la vanilline sulfurique servent à la caractérisation.",
         "Aucune méthode chromatographique ne permet de les doser."
       ],
-      "correctIndexes": [0, 1, 3],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
       "explanation": "Le dosage est principalement réalisé par HPLC, en phase normale pour les composés lipophiles et en phase inversée pour les formes glycosylées. La CCM sert surtout à la caractérisation à l'aide de réactifs classiques."
     },
     {
@@ -141,7 +176,11 @@
         "Leur réactivité avec certaines enzymes (ex. ADN polymérase) leur confère un potentiel anticancéreux, limité par une toxicité élevée.",
         "Certaines, comme l'artémisinine, sont antiparasitaires et validées cliniquement dans le traitement du paludisme."
       ],
-      "correctIndexes": [0, 3, 4],
+      "correctIndexes": [
+        0,
+        3,
+        4
+      ],
       "explanation": "Elles sont toniques amers, antibactériens surtout vis-à-vis des bactéries Gram positives, et cytotoxiques (interaction avec des enzymes comme l'ADN polymérase), mais leur forte toxicité limite l'usage clinique. L'artémisinine est l'antiparasitaire validé de référence ; en dehors de ses dérivés, peu de lactones ont des applications médicales validées, même si l'intérêt tonique amer persiste en phytothérapie."
     },
     {
@@ -154,7 +193,10 @@
         "La picrotoxine et la coriamyrtine, lactones polycycliques, provoquent des troubles neurologiques graves, voire mortels.",
         "Plusieurs espèces végétales à lactones agissent comme haptènes et induisent dermatites de contact et conjonctivites."
       ],
-      "correctIndexes": [3, 4],
+      "correctIndexes": [
+        3,
+        4
+      ],
       "explanation": "Certaines lactones polycycliques (picrotoxine, coriamyrtine) sont hautement toxiques et provoquent des troubles neurologiques graves. D'autres espèces à lactones sont responsables de dermatites de contact et de conjonctivites en raison de leur comportement d'haptènes."
     },
     {
@@ -167,7 +209,9 @@
         "L'artémisinine",
         "L'aescine"
       ],
-      "correctIndexes": [1],
+      "correctIndexes": [
+        1
+      ],
       "explanation": "La forskoline, diterpène issu du coléus (Coleus forskohlii), active l'adényl cyclase et possède une activité antihypertensive."
     },
     {
@@ -180,7 +224,11 @@
         "La forskoline est extraite de l'if.",
         "Certains diterpènes inhibent le facteur d'activation plaquettaire (PAF), conférant des propriétés anti-inflammatoires."
       ],
-      "correctIndexes": [0, 2, 4],
+      "correctIndexes": [
+        0,
+        2,
+        4
+      ],
       "explanation": "Les taxanes de l'if sont anticancéreux, la forskoline (coléus) active l'adényl cyclase, et certains diterpènes anti-PAF sont anti-inflammatoires. Les esters de types tigliane/daphnane (Euphorbiaceae) sont des purgatifs drastiques irritants pour la peau et les muqueuses ; l'usage thérapeutique des diterpènes reste par ailleurs limité aux taxoïdes, avec en phytothérapie des préparations pour troubles respiratoires, cardiovasculaires ou inflammatoires articulaires."
     },
     {
@@ -193,7 +241,12 @@
         "Elle est cultivée principalement en Chine, mais aussi dans certaines régions d'Europe (centre et sud) et d'Amérique du Nord.",
         "Elle est originaire du Paraguay."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "Artemisia annua (Asteraceae) est une plante annuelle aromatique originaire de Chine, à feuilles palmatiséquées caduques après floraison et capitules globuleux de 2–3 mm en panicules lâches. Elle est cultivée principalement en Chine, ainsi qu'en Europe centro-méridionale et en Amérique du Nord."
     },
     {
@@ -206,7 +259,9 @@
         "Les capitules floraux seuls",
         "L'écorce"
       ],
-      "correctIndexes": [2],
+      "correctIndexes": [
+        2
+      ],
       "explanation": "La drogue d'Artemisia annua est constituée des parties aériennes séchées."
     },
     {
@@ -219,7 +274,10 @@
         "L'huile essentielle représente environ 3 % de la drogue.",
         "Le parthénolide est le constituant principal de l'armoise annuelle."
       ],
-      "correctIndexes": [2, 3],
+      "correctIndexes": [
+        2,
+        3
+      ],
       "explanation": "L'artémisinine est présente à 0,01–0,08 % de matière sèche ; c'est une lactone sesquiterpénique à noyau endoperoxydique biosynthétisée à partir de l'artéannuine B. L'huile essentielle représente environ 3 % de la drogue."
     },
     {
@@ -232,7 +290,11 @@
         "Elle est inactive sur les souches résistantes à la chloroquine.",
         "Elle est destinée au traitement curatif du paludisme, notamment des formes résistantes aux antipaludiques classiques."
       ],
-      "correctIndexes": [1, 2, 4],
+      "correctIndexes": [
+        1,
+        2,
+        4
+      ],
       "explanation": "La rupture du pont peroxydique en présence de fer génère des radicaux libres toxiques pour le parasite, ce qui rend l'artémisinine active contre P. falciparum multirésistant. Elle est indiquée dans le traitement curatif du paludisme, notamment des formes résistantes aux antipaludiques classiques."
     },
     {
@@ -245,7 +307,11 @@
         "Ses capitules sont solitaires, de grande taille, à fleurs jaune orangé.",
         "Les inflorescences sont des corymbes de petits capitules : fleurs ligulées blanches stériles en périphérie, fleurs tubuleuses jaunes fertiles au centre."
       ],
-      "correctIndexes": [0, 1, 4],
+      "correctIndexes": [
+        0,
+        1,
+        4
+      ],
       "explanation": "Tanacetum parthenium (Asteraceae) présente des tiges quadrangulaires, des feuilles alternes très découpées, et des corymbes de petits capitules à fleurs ligulées blanches stériles et fleurs tubuleuses jaunes fertiles. Les capitules solitaires de grande taille à fleurs jaune orangé correspondent à l'arnica."
     },
     {
@@ -258,7 +324,12 @@
         "Le parthénolide exerce un effet anti-inflammatoire indirect, notamment via l'inhibition du NF-κB.",
         "Elle est prescrite en traitement curatif de la crise migraineuse aiguë."
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "La drogue contient une huile essentielle riche en camphre et le parthénolide comme principale lactone sesquiterpénique. Le parthénolide inhibe la libération de sérotonine induite par l'adrénaline et exerce un effet anti-inflammatoire indirect via l'inhibition du NF-κB ; l'usage phytothérapique (tisane, gélules standardisées) est préventif des migraines et des céphalées récidivantes."
     },
     {
@@ -271,7 +342,9 @@
         "La taxine",
         "L'aescine"
       ],
-      "correctIndexes": [1],
+      "correctIndexes": [
+        1
+      ],
       "explanation": "L'huile essentielle de la grande camomille est riche en camphre, responsable de son odeur forte."
     },
     {
@@ -284,7 +357,11 @@
         "Ses capitules floraux sont petits et nombreux.",
         "L'involucre est formé de 18 à 24 bractées velues, à poils jaunes, disposées en plusieurs rangs."
       ],
-      "correctIndexes": [0, 2, 4],
+      "correctIndexes": [
+        0,
+        2,
+        4
+      ],
       "explanation": "Arnica montana (Asteraceae) pousse dans les montagnes d'Europe centrale et méridionale : feuilles entières en rosette basale, capitules solitaires de grande taille à fleurs jaune orangé, et involucre de 18–24 bractées velues disposées en plusieurs rangs."
     },
     {
@@ -297,7 +374,9 @@
         "Les graines",
         "L'écorce"
       ],
-      "correctIndexes": [0],
+      "correctIndexes": [
+        0
+      ],
       "explanation": "La drogue d'arnica est constituée des capitules floraux séchés."
     },
     {
@@ -310,7 +389,11 @@
         "L'usage oral prolongé est recommandé au quotidien.",
         "L'usage est externe exclusif, la voie orale étant toxique en raison de l'hélénaline ; l'arnica possède des propriétés vulnéraire, anti-inflammatoire et anti-ecchymotique."
       ],
-      "correctIndexes": [0, 1, 4],
+      "correctIndexes": [
+        0,
+        1,
+        4
+      ],
       "explanation": "L'arnica contient des caroténoïdes (couleur), une huile essentielle responsable de l'odeur aromatique et des lactones sesquiterpéniques (hélénaline, 11,13-dihydro-hélénaline et esters, 0,2–0,5 %). L'usage est externe exclusif (vulnéraire, anti-inflammatoire, analgésique, anti-ecchymotique), la voie orale étant toxique du fait de l'hélénaline ; la drogue se reconnaît aussi par ses poils tecteurs jumeaux à paroi commune ponctuée."
     },
     {
@@ -323,7 +406,11 @@
         "Les arilles rouges entourant les graines sont très toxiques.",
         "Taxus baccata est l'if de l'Ouest américain."
       ],
-      "correctIndexes": [0, 2, 3],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
       "explanation": "Les ifs (Taxaceae) sont de petits arbres à croissance lente : la drogue est composée de feuilles et jeunes rameaux, l'écorce ayant été abandonnée (ressource non renouvelable). Taxus brevifolia (if de l'Ouest américain) est la source originelle du paclitaxel, tandis que Taxus baccata est l'if commun d'Europe ; les principes actifs majeurs sont des diterpènes tricycliques à noyau taxane (taxine, taxusine, taxagufine, baccatine III). Le paclitaxel, isolé à l'origine de l'écorce de T. brevifolia, est produit aujourd'hui à partir des feuilles de cultivars (ex. Taxus media) et par hémisynthèse à partir de la 10-désacétylbaccatine III."
     },
     {
@@ -336,7 +423,9 @@
         "Il inhibe la libération de sérotonine induite par l'adrénaline.",
         "Il active le NF-κB."
       ],
-      "correctIndexes": [0],
+      "correctIndexes": [
+        0
+      ],
       "explanation": "Le paclitaxel est un poison du fuseau : il stabilise les microtubules et inhibe la mitose. Il est utilisé dans les cancers de l'ovaire, du sein, du poumon et le sarcome de Kaposi, avec pour effets indésirables fréquents une neutropénie, une alopécie, des nausées et une toxicité cardiaque."
     },
     {
@@ -349,7 +438,9 @@
         "200 fois",
         "300 fois"
       ],
-      "correctIndexes": [4],
+      "correctIndexes": [
+        4
+      ],
       "explanation": "L'effet édulcorant de la stévia est très puissant : jusqu'à 300 fois le pouvoir sucrant du saccharose, sans apport calorique."
     },
     {
@@ -362,7 +453,10 @@
         "Les glycosides principaux sont le stévioside et le rebaudioside A, auxquels s'ajoutent le rebaudioside C et le dulcoside A.",
         "Les jeunes feuilles supérieures sont plus riches en glycosides que les feuilles inférieures."
       ],
-      "correctIndexes": [1, 3],
+      "correctIndexes": [
+        1,
+        3
+      ],
       "explanation": "Stevia rebaudiana (Asteraceae) est originaire du Paraguay, avec des feuilles riches en environ 15 % de glycosides diterpéniques (stévioside ++, rebaudioside A ++, rebaudioside C, dulcoside A). L'accumulation est progressive : les feuilles inférieures sont plus riches que les jeunes feuilles supérieures."
     },
     {
@@ -375,7 +469,11 @@
         "Elle est autorisée comme additif alimentaire (E 960) et commercialisée sous forme d'extraits secs ou liquides.",
         "Son pouvoir sucrant atteint jusqu'à 300 fois celui du saccharose, sans apport calorique."
       ],
-      "correctIndexes": [2, 3, 4],
+      "correctIndexes": [
+        2,
+        3,
+        4
+      ],
       "explanation": "Les glycosides de la stévia sont fortement sucrants (jusqu'à 300 × le saccharose) sans apport calorique, et la stévia est autorisée comme additif alimentaire sous la référence E 960. Son effet antibiofilm constitue un intérêt potentiel en prévention bucco-dentaire, et elle est commercialisée sous forme d'extraits secs ou liquides."
     },
     {
@@ -388,7 +486,9 @@
         "La découverte de l'artémisinine",
         "La découverte de l'aescine"
       ],
-      "correctIndexes": [3],
+      "correctIndexes": [
+        3
+      ],
       "explanation": "Tu Youyou a reçu le prix Nobel 2015 pour la découverte de l'artémisinine, extraite d'Artemisia annua. Issue d'un savoir traditionnel chinois et validée scientifiquement, cette découverte a réduit la mortalité due au paludisme, notamment dans les formes résistantes à la chloroquine."
     }
   ]

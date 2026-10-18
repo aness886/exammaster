@@ -1,5 +1,5 @@
 {
-  "lecture": "Huiles essentielles - monographies (S1 - Cours 9)",
+  "lecture": "Huiles essentielles - monographies",
   "questions": [
     {
       "type": "multi",
@@ -11,7 +11,11 @@
         "C'est un antispasmodique",
         "C'est un antitussif"
       ],
-      "correctIndexes": [0, 1, 3],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
       "explanation": "La Badiane de Chine est décrite comme eupeptique, stomachique, carminatif et antispasmodique ; à petite dose elle stimule la digestion, alors qu'à forte dose elle devient un poison du système nerveux central."
     },
     {
@@ -24,7 +28,9 @@
         "Le camphre",
         "Le limonène"
       ],
-      "correctIndexes": [0],
+      "correctIndexes": [
+        0
+      ],
       "explanation": "Le constituant essentiel de l'huile essentielle de la Badiane de Chine est le trans-anéthole, présent à 80-90 %."
     },
     {
@@ -37,7 +43,12 @@
         "Il contient un poison du système nerveux central",
         "Son huile essentielle contient 80 à 90 % d'anéthole"
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "La falsification par l'anis étoilé du Japon se reconnaît à la forme irrégulière du fruit et au nombre variable de follicules ; I. anisatum est très toxique car il contient l'anisatine, une sesquiterpène lactone qui agit comme poison du système nerveux central."
     },
     {
@@ -50,7 +61,12 @@
         "Le tractus digestif",
         "Le système nerveux central"
       ],
-      "correctIndexes": [0, 1, 3, 4],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
       "explanation": "L'anisatine de l'anis étoilé du Japon est responsable d'inflammations sévères des reins, du tractus urinaire, du tractus digestif et du système nerveux central ; le foie n'est pas cité."
     },
     {
@@ -63,7 +79,9 @@
         "Il est prescrit à l'état pur comme carminatif",
         "Il n'est utilisé que par voie orale à fortes doses"
       ],
-      "correctIndexes": [1],
+      "correctIndexes": [
+        1
+      ],
       "explanation": "L'emploi de l'anéthole officinal à l'état pur est interdit en pharmacie en raison de ses propriétés convulsivantes ; l'huile essentielle n'est utilisée que comme aromatisant."
     },
     {
@@ -76,7 +94,11 @@
         "Sa vente a été suspendue de 11/2001 à 10/2007",
         "Elle est réservée aux usages vétérinaires"
       ],
-      "correctIndexes": [0, 2, 3],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
       "explanation": "La Badiane de Chine est délivrée sur ordonnance médicale avec mention au registre des ordonnances ; sa délivrance a été suspendue de novembre 2001 à octobre 2007."
     },
     {
@@ -89,7 +111,12 @@
         "Elle fournit une partie fine très cassante",
         "La drogue est constituée par l'écorce de racine"
       ],
-      "correctIndexes": [0, 1, 2, 3],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        3
+      ],
       "explanation": "C'est l'écorce de tige qui est récoltée, détachée et fermentée une nuit avant séchage ; elle est toujours raclée avant d'être vendue, ce qui fournit une partie fine très cassante."
     },
     {
@@ -102,7 +129,9 @@
         "L'anéthole",
         "Le cinnamaldéhyde"
       ],
-      "correctIndexes": [4],
+      "correctIndexes": [
+        4
+      ],
       "explanation": "L'écorce de cannelle de Ceylan renferme environ 2 % d'huile essentielle, plus dense que l'eau, et majoritairement constituée de cinnamaldéhyde (70-80 %)."
     },
     {
@@ -115,7 +144,12 @@
         "Elle est plus dense que l'eau",
         "L'écorce en renferme environ 2 %"
       ],
-      "correctIndexes": [1, 2, 3, 4],
+      "correctIndexes": [
+        1,
+        2,
+        3,
+        4
+      ],
       "explanation": "L'écorce de cannelle contient environ 2 % d'une huile essentielle plus dense que l'eau, à base de cinnamaldéhyde ; la drogue a des propriétés toniques et stomachiques et son HE entre dans la teinture d'opium safranée."
     },
     {
@@ -128,7 +162,12 @@
         "L'huile essentielle du bois contient du 1,8-cinéole et du safrole",
         "Le Ravintsara est utilisé pour réduire le péristaltisme intestinal"
       ],
-      "correctIndexes": [0, 1, 3, 4],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
       "explanation": "La drogue du camphrier du Japon est le bois, qui contient 2 à 3 % d'huile essentielle à camphre, avec du 1,8-cinéole et du safrole ; le Ravintsara réduit le péristaltisme intestinal et est rubéfiant, révulsif (analgésique) et antiseptique."
     },
     {
@@ -141,7 +180,9 @@
         "La myristicine",
         "L'anéthole"
       ],
-      "correctIndexes": [3],
+      "correctIndexes": [
+        3
+      ],
       "explanation": "La muscade, riche en limonène et en myristicine, contient une myristicine qui possède une action ocytocique."
     },
     {
@@ -154,7 +195,12 @@
         "L'huile essentielle contient du limonène et de la myristicine",
         "À forte dose, elle est narcotique et convulsivante"
       ],
-      "correctIndexes": [0, 1, 3, 4],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
       "explanation": "La noix de muscade est une graine sans son tégument, riche en 10-15 % d'une huile essentielle contenant du limonène et de la myristicine ; c'est un stimulant aromatique et un condiment, narcotique et convulsivant à forte dose."
     },
     {
@@ -167,7 +213,12 @@
         "Elles sont riches en limonène",
         "Elles contiennent des aldéhydes monoterpeniques (géranial, néral, citronellal)"
       ],
-      "correctIndexes": [0, 2, 3, 4],
+      "correctIndexes": [
+        0,
+        2,
+        3,
+        4
+      ],
       "explanation": "Les huiles essentielles d'agrumes, appelées hespéridés, servent d'excipients pour l'aromatisation en pharmacotechnie ; elles sont riches en limonène et en aldéhydes monoterpeniques comme le géranial, le néral et le citronellal."
     },
     {
@@ -180,7 +231,9 @@
         "L'essence de giroflier",
         "Un extrait de muscade"
       ],
-      "correctIndexes": [0],
+      "correctIndexes": [
+        0
+      ],
       "explanation": "Le Goménol correspond commercialement à l'essence rectifiée (purifiée) de niaouli, issue de Melaleuca quinquenervia."
     },
     {
@@ -193,7 +246,12 @@
         "L'huile essentielle est moins dense que l'eau",
         "C'est un antiseptique bien toléré par les muqueuses"
       ],
-      "correctIndexes": [0, 1, 2, 4],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
       "explanation": "La drogue du niaouli (Melaleuca quinquenervia) est constituée par les feuilles ; son huile essentielle rectifiée est vendue sous le nom de Goménol, renferme 45-65 % d'eucalyptol et constitue un antiseptique bien toléré par les muqueuses."
     },
     {
@@ -206,7 +264,12 @@
         "L'huile essentielle contient de l'eucalyptol (cinéol)",
         "L'huile essentielle contient du phéllandrène"
       ],
-      "correctIndexes": [1, 2, 3, 4],
+      "correctIndexes": [
+        1,
+        2,
+        3,
+        4
+      ],
       "explanation": "Eucalyptus globulus est le gommier bleu (à ne pas confondre avec E. radiata) ; la drogue est constituée par les feuilles séchées et l'huile essentielle contient de l'eucalyptol (cinéol) et du phéllandrène, ce qui en fait un antiseptique pulmonaire."
     },
     {
@@ -219,7 +282,12 @@
         "L'huile essentielle est plus dense que l'eau",
         "L'huile essentielle contient 70 à 80 % d'eugénol et ses acétates"
       ],
-      "correctIndexes": [0, 2, 3, 4],
+      "correctIndexes": [
+        0,
+        2,
+        3,
+        4
+      ],
       "explanation": "Le clou de girofle est le bouton floral non épanoui du giroflier ; il renferme environ 20 % d'une huile essentielle plus dense que l'eau, contenant 70-80 % d'eugénol et ses acétates."
     },
     {
@@ -232,7 +300,9 @@
         "Ocytocique",
         "Tranquillisant mineur"
       ],
-      "correctIndexes": [2],
+      "correctIndexes": [
+        2
+      ],
       "explanation": "L'huile essentielle de clou de girofle, riche en eugénol, est utilisée comme antiseptique en dentisterie et comme analgésique léger."
     },
     {
@@ -245,7 +315,11 @@
         "La consommation de leurs huiles essentielles augmente avec le développement des plats préparés",
         "Ses huiles essentielles sont les principales sources de camphre"
       ],
-      "correctIndexes": [0, 1, 3],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
       "explanation": "Les Apiaceae fournissent des épices et aromates utilisés autrefois pour assurer la conservation des aliments ; le développement de l'industrie alimentaire (plats préparés) se traduit par une augmentation de la consommation de leurs huiles essentielles."
     },
     {
@@ -258,7 +332,9 @@
         "Le cinéole",
         "L'anéthole"
       ],
-      "correctIndexes": [0],
+      "correctIndexes": [
+        0
+      ],
       "explanation": "La famille des Lamiaceae est citée dans le cours comme source de menthol pour ses huiles essentielles."
     },
     {
@@ -271,7 +347,12 @@
         "Elle a été définie au XXe siècle par un industriel allemand",
         "Elle classe les notes verticalement de la plus volatile à la plus tenace"
       ],
-      "correctIndexes": [0, 1, 2, 4],
+      "correctIndexes": [
+        0,
+        1,
+        2,
+        4
+      ],
       "explanation": "C'est Aimé Guerlain qui a initié, pour la première fois en 1889, la pyramide olfactive ; elle définit la structure d'un parfum en trois notes (tête, cœur, fond), classées verticalement de la plus volatile à la plus tenace, décrivant l'évolution du parfum dans le temps."
     },
     {
@@ -284,7 +365,12 @@
         "Elle est composée surtout d'hespéridés et d'aromates",
         "Elle persiste de quelques minutes jusqu'à environ deux heures"
       ],
-      "correctIndexes": [0, 1, 3, 4],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
       "explanation": "La note de tête constitue la première impression olfactive ; très volatile et éphémère, elle persiste de quelques minutes à environ deux heures et est composée de notes fraîches et toniques, surtout d'hespéridés et d'aromates."
     },
     {
@@ -297,7 +383,12 @@
         "Elle donne au parfum son caractère et sa signature olfactive",
         "Elle peut inclure des substances synthétiques comme le géraniol, l'eugénol et le terpinéol"
       ],
-      "correctIndexes": [1, 2, 3, 4],
+      "correctIndexes": [
+        1,
+        2,
+        3,
+        4
+      ],
       "explanation": "La note de cœur détermine le thème du parfum et s'exprime alors que la note de tête s'atténue ; elle développe son sillage durant plus de 4 heures, donne le caractère et la signature olfactive, et est composée d'éléments floraux, fruités ou épicés ainsi que de substances synthétiques (géraniol, eugénol, terpinéol)."
     },
     {
@@ -310,7 +401,12 @@
         "Elle sert de fixateur aux notes de tête et de cœur",
         "Elle est lourde, chaude et boisée (musc, patchouli, santal, vanille…)"
       ],
-      "correctIndexes": [1, 2, 3, 4],
+      "correctIndexes": [
+        1,
+        2,
+        3,
+        4
+      ],
       "explanation": "La note de fond confère au parfum sa ténacité et sa profondeur ; peu volatile et persistante, elle diffuse jusqu'à 24 heures, sert de fixateur aux notes de tête et de cœur, et regroupe des notes lourdes, chaudes et boisées comme le musc, le patchouli, le santal ou la vanille."
     },
     {
@@ -323,7 +419,9 @@
         "La note de tête",
         "Le sillage"
       ],
-      "correctIndexes": [3],
+      "correctIndexes": [
+        3
+      ],
       "explanation": "Les hespéridés, huiles essentielles obtenues par expression du zeste des agrumes (citron, bergamote, orange, néroli, pamplemousse…), forment avec les aromates l'essentiel des notes de tête, fraîches et toniques."
     },
     {
@@ -336,7 +434,11 @@
         "Il dégage rarement la même odeur sur deux personnes différentes",
         "Son évolution ne dépend que de sa composition chimique"
       ],
-      "correctIndexes": [0, 2, 3],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
       "explanation": "Le parfum évolue sensiblement selon le type de peau et son acidité, ce qui le personnalise selon celui ou celle qui le porte ; c'est pourquoi il dégage rarement la même odeur sur deux personnes différentes."
     },
     {
@@ -349,7 +451,12 @@
         "Ils ont longtemps été associés à la pharmacie",
         "Leurs vertus sont redécouvertes aujourd'hui avec l'aromathérapie et l'aromachologie"
       ],
-      "correctIndexes": [0, 1, 3, 4],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
       "explanation": "Les parfums ont d'abord été utilisés à des fins sacrées, puis considérés comme des médicaments de l'Antiquité jusqu'au XIXe siècle, ce qui les a longtemps associés à la pharmacie ; aujourd'hui leurs vertus sont redécouvertes avec l'aromathérapie et l'aromachologie."
     },
     {
@@ -362,7 +469,12 @@
         "Elle utilise les propriétés thérapeutiques et odorantes de ces produits",
         "Elle vise à soigner ou à prévenir les maladies"
       ],
-      "correctIndexes": [0, 2, 3, 4],
+      "correctIndexes": [
+        0,
+        2,
+        3,
+        4
+      ],
       "explanation": "L'aromathérapie, du grec aroma (odeur) et therapia (soin), est une médecine naturelle qui utilise les propriétés thérapeutiques et odorantes des huiles essentielles, des essences et des hydrolats pour soigner ou prévenir les maladies."
     },
     {
@@ -375,7 +487,9 @@
         "La phytothérapie exclut toute plante médicinale",
         "La phytothérapie ignore les formes galéniques"
       ],
-      "correctIndexes": [1],
+      "correctIndexes": [
+        1
+      ],
       "explanation": "Contrairement à l'aromathérapie, la phytothérapie utilise les extraits actifs contenus dans les plantes médicinaales, aromatiques ou non, présentés sous différentes formes médicamenteuses : tisanes, gélules, décoctions, teinture-mère, etc."
     },
     {
@@ -388,7 +502,12 @@
         "Le message olfactif passe en premier par le système limbique",
         "Le système limbique est le siège de la mémoire et des émotions"
       ],
-      "correctIndexes": [0, 1, 3, 4],
+      "correctIndexes": [
+        0,
+        1,
+        3,
+        4
+      ],
       "explanation": "L'aromachologie étudie l'influence des odeurs sur le comportement, l'humeur et le psychisme : l'odorat est le seul sens qui n'accède pas directement à la conscience, le message olfactif passant d'abord par le système limbique, siège de la mémoire et des émotions."
     }
   ]
