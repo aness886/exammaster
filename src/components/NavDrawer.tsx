@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import { motion } from "framer-motion";
 import { Link, useLocation } from "react-router";
 import { useTheme } from "next-themes";
+import { withViewTransition } from "@/components/ThemeProvider";
 import {
   ArrowRight,
   FilePlus2,
@@ -242,7 +243,7 @@ export function NavDrawer() {
                     <button
                       key={value}
                       type="button"
-                      onClick={() => setTheme(value)}
+                      onClick={() => withViewTransition(() => setTheme(value))}
                       aria-label={value}
                       className={cn(
                         "flex size-6 items-center justify-center rounded-full transition-colors",
