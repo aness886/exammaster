@@ -391,3 +391,12 @@
     .hover-lift { transition: none; }
   }
 }
+
+/* Smooth dark/light cross-fade: fade color properties on theme switch.
+   0-specificity universal selector, so Tailwind transition-* classes keep their own durations. */
+@media (prefers-reduced-motion: no-preference) {
+  *, ::before, ::after {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-duration: 250ms;
+  }
+}
