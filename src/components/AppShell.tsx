@@ -18,7 +18,6 @@ import { InstallPrompt } from "@/components/InstallPrompt";
 import { NavDrawer } from "@/components/NavDrawer";
 import { QuickSwitcher } from "@/components/QuickSwitcher";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { useAuth } from "@/hooks/use-auth";
 import { useAccess } from "@/hooks/use-access";
 import { useI18n } from "@/i18n/i18n";
@@ -100,8 +99,7 @@ export function AppShell({
           <div className="flex items-center gap-2">
             <QuickSwitcher />
             <LanguageSwitcher compact />
-            <ThemeToggle />
-            {isAuthenticated ? (
+                        {isAuthenticated ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button
@@ -276,3 +274,4 @@ export function StatTile({
     </div>
   );
 }
+

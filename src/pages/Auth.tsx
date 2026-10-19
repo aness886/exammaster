@@ -1,6 +1,5 @@
 import { useAuth } from "@/hooks/use-auth";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { useI18n } from "@/i18n/i18n";
 import { Brand } from "@/components/Brand";
 import { motion } from "framer-motion";
@@ -136,8 +135,7 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
         <Brand />
         <div className="flex items-center gap-2">
           <LanguageSwitcher compact />
-          <ThemeToggle />
-        </div>
+                  </div>
       </div>
 
       {/* Auth Card */}
@@ -514,3 +512,4 @@ export default function AuthPage(props: AuthProps) {
     </Suspense>
   );
 }
+
