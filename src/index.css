@@ -202,6 +202,7 @@
     scroll-behavior: smooth;
     overflow-x: clip;
     max-width: 100%;
+    scrollbar-gutter: stable; /* reserve scrollbar space so theme/language switches never reflow the layout */
   }
   html.light {
     color-scheme: light;
