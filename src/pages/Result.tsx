@@ -385,7 +385,7 @@ export default function Result() {
             className="card-soft flex items-center gap-3 p-4"
           >
             <span
-              className={`flex size-10 shrink-0 items-center justify-center rounded-xl ring-1 ring-inset ring-foreground/10 ${
+              className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${
                 s.tone === "green"
                   ? "bg-chart-2/15 text-chart-2"
                   : s.tone === "amber"
