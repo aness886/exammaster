@@ -317,7 +317,7 @@ export default function Landing() {
 
               <h1 className="fade-up-start mt-7 text-balance font-bold leading-[1.02] tracking-[-0.04em] text-mega text-foreground sm:text-[clamp(2.5rem,8vw,4.5rem)]">
                 {t.landingHeroTitle1}{" "}
-                <span className="bg-gradient-to-b from-white to-[#A1A1AA] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-b from-[#3F3F46] to-[#71717A] dark:from-white dark:to-[#A1A1AA] bg-clip-text text-transparent">
                   {t.landingHeroTitle2}
                 </span>
               </h1>
