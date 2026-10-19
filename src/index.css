@@ -260,12 +260,7 @@
   .card-lift:hover {
     @apply border-[oklch(0.5_0_0/0.3)];
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .card-lift:active {
-      @apply scale-95;
-    }
-  }
-   
+ 
   /* Vercel Glass Panels */
   .glass {
     background: rgba(255, 255, 255, 0.8);
