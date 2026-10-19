@@ -24,7 +24,7 @@ import {
   Users,
 } from "lucide-react";
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 
 const PERKS = ["perk1", "perk2", "perk3", "perk4", "perk5"] as const;
 
@@ -45,7 +45,8 @@ export default function Pricing() {
   const SINGLE = tiers?.yearPrice ?? tiers?.single.unit ?? 350;
 
   const yearRows = years ?? [];
-  const [selectedYearId, setSelectedYearId] = useState<string | null>(null);
+  const [searchParams] = useSearchParams();
+  const [selectedYearId, setSelectedYearId] = useState<string | null>(searchParams.get("year"));
   /** The year whose card is expanded: the first one still to buy, else the first. */
   const selected =
     yearRows.find((y) => y._id === selectedYearId) ??

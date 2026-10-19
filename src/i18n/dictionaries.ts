@@ -395,6 +395,7 @@ const en = {
   pricingBody:
     "Pick your year and pay once for it. Every year costs the same, and you get that year's papers only — add another year any time.",
   chooseYear: "Choose your year",
+  passBannerTitle: "Get your year pass",
   noYearsYet: "No years have been published yet.",
   yearOwned: "Yours",
   yearLocked: "Not purchased yet",
@@ -1509,6 +1510,7 @@ const fr: Dict = {
   pricingBody:
     "Choisissez votre année et payez une seule fois. Chaque année coûte le même prix, et vous n'avez que les examens de cette année — ajoutez-en d'autres à tout moment.",
   chooseYear: "Choisissez votre année",
+  passBannerTitle: "Obtenez votre pass annuel",
   noYearsYet: "Aucune année n'a encore été publiée.",
   yearOwned: " Acquise",
   yearLocked: "Pas encore achetée",
@@ -2617,6 +2619,7 @@ const ar: Dict = {
   pricingBody:
     "اختر سنتك وادفع مرة واحدة مقابلها. كل سنة بالسعر نفسه، وتحصل على امتحانات تلك السنة فقط — أضف سنة أخرى في أي وقت.",
   chooseYear: "اختر سنتك",
+  passBannerTitle: "اشترِ باقة سنتك",
   noYearsYet: "لم تُنشر أي سنة بعد.",
   yearOwned: "مملوكة لك",
   yearLocked: "لم تُشترَ بعد",

@@ -96,7 +96,9 @@ function StatCard({
   */
 export default function Dashboard() {
   const { t, locale } = useI18n();
-  const { isAdmin } = useAccess();
+  const access = useAccess();
+  const { isAdmin } = access;
+  const tiers = useQuery(api.payments.getPricingTiers);
   const { user } = useAuth();
   const years = useQuery(api.quality.listYears);
   const attempts = useQuery(api.quality.listMyAttempts);
@@ -176,6 +178,27 @@ export default function Dashboard() {
         </div>
       </section>
 
+      {/* Pass upsell for users without any pass yet */}
+      {!access.hasAccess && (
+        <section className="mt-2 mb-6 flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius)] border border-primary/30 bg-card p-5">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <Sparkles className="size-4 text-amber-400" />
+              <span className="text-sm font-semibold">{t.passBannerTitle}</span>
+            </div>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {interpolate(t.daysOfAccess, { n: String(tiers?.passDays ?? 90) })}
+            </p>
+          </div>
+          <Button asChild className="gap-2 bg-foreground text-background shadow-lg hover:bg-foreground/90">
+            <Link to="/pricing">
+              {t.buyPass350}
+              <ArrowRight className="size-4 rtl:rotate-180" />
+            </Link>
+          </Button>
+        </section>
+      )}
+
       {/* Stats row */}
       {totalAttempts > 0 && (
         <div className="mt-4 mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -233,9 +256,19 @@ export default function Dashboard() {
                       {interpolate(t.modulesCount, { n: y.moduleCount })}
                     </p>
                     {locked && (
-                      <Badge variant="outline" className="w-fit text-xs">
-                        {t.yearLocked}
-                      </Badge>
+                      <div className="flex w-full items-center gap-2">
+                        <Badge variant="outline" className="text-xs">
+                          {t.yearLocked}
+                        </Badge>
+                        <Link
+                          to={`/pricing?year=${y._id}`}
+                          onClick={(e) => e.stopPropagation()}
+                          className="ms-auto inline-flex items-center gap-1 rounded px-1.5 py-1 text-xs font-semibold text-primary hover:underline"
+                        >
+                          {t.buyPass}
+                          <ArrowRight className="size-3 rtl:rotate-180" />
+                        </Link>
+                      </div>
                     )}
                   </CardContent>
                 </div>
