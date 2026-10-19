@@ -396,9 +396,14 @@
   }
 }
 
-/* Verbatim ripple loader (user-supplied styled-components source, translated to
-   plain CSS 1:1; scope prefix is containment only, values unchanged) */
+/* Ripple loader (user's pasted styled-components source, plain CSS) with three
+   motion fixes: single blur layer, opacity-composited shadow sweep, steady
+   centered logo, + short fade-in gate so fast loads never flash. */
 @layer utilities {
+  .qp-ripple {
+    opacity: 0;
+    animation: qp-appear 0.25s ease-out 0.15s forwards;
+  }
   .qp-ripple .loader {
     --size: 250px;
     --duration: 2s;
@@ -415,17 +420,29 @@
     border-radius: 50%;
     border-top: 1px solid rgba(100, 100, 100, 1);
     box-shadow: rgba(0, 0, 0, 0.3) 0px 10px 10px -0px;
-    backdrop-filter: blur(5px);
-    animation: ripple var(--duration) infinite ease-in-out;
+    animation: ripple var(--duration) infinite ease-in-out var(--delay, 0s);
   }
-  .qp-ripple .box:nth-child(1) { inset: 40%; z-index: 99; }
-  .qp-ripple .box:nth-child(2) { inset: 30%; z-index: 98; border-color: rgba(100, 100, 100, 0.8); animation-delay: 0.2s; }
-  .qp-ripple .box:nth-child(3) { inset: 20%; z-index: 97; border-color: rgba(100, 100, 100, 0.6); animation-delay: 0.4s; }
-  .qp-ripple .box:nth-child(4) { inset: 10%; z-index: 96; border-color: rgba(100, 100, 100, 0.4); animation-delay: 0.6s; }
-  .qp-ripple .box:nth-child(5) { inset: 0%; z-index: 95; border-color: rgba(100, 100, 100, 0.2); animation-delay: 0.8s; }
+  .qp-ripple .box::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    box-shadow: rgba(0, 0, 0, 0.3) 0px 30px 20px -0px;
+    opacity: 0;
+    animation: qp-shadow-pulse var(--duration) infinite ease-in-out var(--delay, 0s);
+  }
+  .qp-ripple .box:nth-child(1) { inset: 40%; z-index: 99; --delay: 0s; }
+  .qp-ripple .box:nth-child(2) { inset: 30%; z-index: 98; border-color: rgba(100, 100, 100, 0.8); --delay: 0.2s; }
+  .qp-ripple .box:nth-child(3) { inset: 20%; z-index: 97; border-color: rgba(100, 100, 100, 0.6); --delay: 0.4s; }
+  .qp-ripple .box:nth-child(4) { inset: 10%; z-index: 96; border-color: rgba(100, 100, 100, 0.4); --delay: 0.6s; }
+  .qp-ripple .box:nth-child(5) { inset: 0%; z-index: 95; border-color: rgba(100, 100, 100, 0.2); --delay: 0.8s; }
+  /* One blur region only (the full-size disc covers the entire field): five
+     stacked backdrop-filters re-filtering on every scale frame = jank source. */
+  .qp-ripple .box:nth-child(5) { backdrop-filter: blur(5px); }
   .qp-ripple .logo {
     position: absolute;
     inset: 0;
+    z-index: 99;
     display: grid;
     place-content: center;
     padding: 30%;
@@ -436,23 +453,32 @@
     animation: color-change var(--duration) infinite ease-in-out;
   }
   @keyframes ripple {
-    0%, 100% {
-      transform: scale(1);
-      box-shadow: rgba(0, 0, 0, 0.3) 0px 10px 10px -0px;
-    }
-    50% {
-      transform: scale(1.3);
-      box-shadow: rgba(0, 0, 0, 0.3) 0px 30px 20px -0px;
-    }
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+  }
+  @keyframes qp-shadow-pulse {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
   }
   @keyframes color-change {
     0%, 100% { fill: var(--logo-color); }
     50% { fill: white; }
   }
+  @keyframes qp-appear {
+    to { opacity: 1; }
+  }
   @media (prefers-reduced-motion: reduce) {
+    .qp-ripple,
+    .qp-ripple .box::after {
+      opacity: 1;
+      animation: none;
+    }
     .qp-ripple .box,
     .qp-ripple .logo svg {
       animation: none;
+    }
+    .qp-ripple .box::after {
+      opacity: 0;
     }
   }
 }
