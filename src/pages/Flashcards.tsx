@@ -99,26 +99,25 @@ export default function Flashcards() {
                       animate={{ opacity: 1, y: 0 }}
                       className="mt-4 space-y-1.5"
                     >
-                      {card.question.options.map((opt, oi) => {
+                      {(() => {
                         const keys = card.question.multi
                           ? (card.question.correctIndexes ?? [card.question.correctIndex])
                           : [card.question.correctIndex];
-                        return (
-                          <div
-                            key={oi}
-                            className={
-                              keys.includes(oi)
-                                ? "flex items-center gap-2.5 rounded-xl border border-chart-2/40 bg-chart-2/10 px-3.5 py-2 text-sm font-medium"
-                                : "flex items-center gap-2.5 px-3.5 py-2 text-sm text-muted-foreground"
-                            }
-                          >
-                            <span className="flex size-5 shrink-0 items-center justify-center rounded bg-muted text-[10px] font-bold">
-                              {LETTERS[oi]}
-                            </span>
-                            {opt}
-                          </div>
+                        // Flashcard mode: show only the correct answer(s), not every option.
+                        return card.question.options.map((opt, oi) =>
+                          keys.includes(oi) ? (
+                            <div
+                              key={oi}
+                              className="flex items-center gap-2.5 rounded-xl border border-chart-2/40 bg-chart-2/10 px-3.5 py-2 text-sm font-medium"
+                            >
+                              <span className="flex size-5 shrink-0 items-center justify-center rounded bg-muted text-[10px] font-bold">
+                                {LETTERS[oi]}
+                              </span>
+                              {opt}
+                            </div>
+                          ) : null,
                         );
-                      })}
+                      })()}
                       {card.question.explanation && (
                         <p className="mt-3 rounded-lg bg-muted/50 px-3.5 py-2.5 text-sm text-muted-foreground">
                           <span className="font-semibold text-foreground">{t.explanation} </span>
