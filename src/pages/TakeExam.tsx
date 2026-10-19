@@ -358,8 +358,12 @@ export default function TakeExam() {
     }
   }, [remaining, attempt, t, stopwatch]);
 
+  // Optimistic local selections: shown instantly on click; server write follows.
+  const [optimistic, setOptimistic] = useState<Record<number, number[]>>({});
+
   // Which options the current question has selected (multi or single).
   const selectionFor = (i: number): number[] => {
+    if (optimistic[i]) return optimistic[i];
     if (!answerSets) {
       const a = answers?.[i];
       return a == null || a < 0 ? [] : [a];
@@ -373,11 +377,13 @@ export default function TakeExam() {
     setSaving(true);
     void saveAnswer({ attemptId, index, ...payload })
       .then(() => setSavedAt(Date.now()))
+      .catch(() => toast.error(t.saveFailed))
       .finally(() => setSaving(false));
   };
 
   const handleSingle = (index: number, choice: number | null) => {
     if (!attemptId || !attempt || attempt.status !== "in_progress") return;
+    setOptimistic((m) => ({ ...m, [index]: choice == null ? [] : [choice] }));
     persist(index, { choice });
   };
 
@@ -387,6 +393,7 @@ export default function TakeExam() {
     const next = cur.includes(choice)
       ? cur.filter((c) => c !== choice)
       : [...cur, choice].sort((a, b) => a - b);
+    setOptimistic((m) => ({ ...m, [index]: next }));
     persist(index, { choices: next });
   };
 
@@ -417,6 +424,7 @@ export default function TakeExam() {
           ? { choices: last.prev }
           : { choice: last.prev[0] ?? null };
     persist(last.index, restore);
+    setOptimistic((m) => ({ ...m, [last.index]: [...last.prev] }));
     setUndoStack((s) => s.slice(0, -1));
     setCurrent(last.index);
   };
@@ -1008,8 +1016,10 @@ export default function TakeExam() {
                     className="mt-4 gap-1.5 text-muted-foreground"
                     onClick={() => {
                       pushUndo(current);
-                      if (q.multi === true) persist(current, { choices: [] });
-                      else handleSingle(current, null);
+                      if (q.multi === true) {
+                        setOptimistic((m) => ({ ...m, [current]: [] }));
+                        persist(current, { choices: [] });
+                      } else handleSingle(current, null);
                     }}
                   >
                     <Circle className="size-3.5" />
