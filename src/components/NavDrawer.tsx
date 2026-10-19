@@ -172,8 +172,8 @@ export function NavDrawer() {
                           className={cn(
                             "flex size-8 shrink-0 items-center justify-center rounded-lg transition-colors icon-bold",
                             active
-                              ? "bg-primary/15 text-primary"
-                              : "bg-muted/60 text-muted-foreground group-hover:text-foreground",
+                              ? "text-primary"
+                              : "text-muted-foreground group-hover:text-foreground",
                           )}
                         >
                           <item.icon className={`size-4 ${active ? "fill-current" : ""}`} />
@@ -197,7 +197,7 @@ export function NavDrawer() {
                 to="/create"
                 className="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-foreground/80 transition-colors hover:bg-accent/60 hover:text-foreground"
               >
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground transition-colors group-hover:text-foreground icon-bold">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors group-hover:text-foreground icon-bold">
                   <FilePlus2 className="size-4" />
                 </span>
                 <span className="truncate">{t.newExam}</span>
@@ -213,7 +213,7 @@ export function NavDrawer() {
             <div className="flex flex-col gap-0.5">
               <div className="flex items-center justify-between gap-3 rounded-xl px-3 py-2">
                 <span className="flex items-center gap-3 text-sm font-semibold text-foreground/80">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground icon-bold">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground icon-bold">
                     <Languages className="size-4" />
                   </span>
                   {t.language}
@@ -222,7 +222,7 @@ export function NavDrawer() {
               </div>
               <div className="flex items-center justify-between gap-3 rounded-xl px-3 py-2">
                 <span className="flex items-center gap-3 text-sm font-semibold text-foreground/80">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground icon-bold">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground icon-bold">
                     {theme === "dark" ? (
                       <Moon className="size-4" />
                     ) : theme === "light" ? (
