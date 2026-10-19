@@ -65,8 +65,8 @@ export function AppShell({
   return (
     <div className="relative min-h-screen">
       {/* Vercel Exact Header — floating card style */}
-      <header className="sticky top-0 z-40 border-b border-[rgba(255,255,255,0.08)] bg-[#000000]/95 backdrop-blur-xl">
-        <div className={`mx-auto flex h-12 w-full ${width} items-center justify-between gap-3 px-5`}>
+      <header className="sticky top-0 z-40 h-16 w-full border-b border-[rgba(255,255,255,0.08)] bg-[#000000]/95 backdrop-blur-xl">
+        <div className={`mx-auto flex h-full w-full ${width} items-center justify-between gap-3 px-6`}>
           <div className="flex min-w-0 shrink-0 items-center gap-2">
             <NavDrawer />
             {showBack && (
@@ -85,8 +85,8 @@ export function AppShell({
           </div>
 
           {/* Desktop nav links - Vercel exact style */}
-          <nav className="hidden items-center gap-7 text-xs font-medium text-[#A1A1AA] md:flex">
-            <a href="/dashboard" className="text-white transition-colors duration-100 hover:text-white">
+          <nav className="hidden items-center gap-8 text-sm font-medium text-zinc-400 md:flex">
+            <a href="/dashboard" className="transition-colors duration-100 hover:text-white">
               Dashboard
             </a>
             <a href="#features" className="transition-colors duration-100 hover:text-white">
@@ -97,7 +97,7 @@ export function AppShell({
             </a>
           </nav>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             <QuickSwitcher />
             <LanguageSwitcher compact />
             <ThemeToggle />
@@ -107,15 +107,15 @@ export function AppShell({
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="size-7 text-zinc-400 hover:text-white"
+                    className="size-8 text-zinc-400 hover:text-white"
                     aria-label={t.account}
                   >
-                    <span className="flex size-5 items-center justify-center rounded-[3px] bg-zinc-800 text-[10px] font-bold text-white">
+                    <span className="flex size-6 items-center justify-center rounded-[4px] bg-zinc-800 text-[11px] font-bold text-white">
                       {(user?.name ?? user?.email ?? "?").slice(0, 1).toUpperCase()}
                     </span>
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-52 border border-[oklch(1_0_0/0.1)] bg-black/95 p-1 backdrop-blur-xl">
+                <DropdownMenuContent align="end" className="w-52 border border-[oklch(1_0_0/0.08)] bg-black/95 p-1 backdrop-blur-xl">
                   <div className="px-2 py-1.5 text-xs text-zinc-500">
                     {user?.email}
                   </div>
