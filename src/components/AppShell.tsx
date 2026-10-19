@@ -65,8 +65,8 @@ export function AppShell({
   return (
     <div className="relative min-h-screen">
       {/* Vercel Exact Header — fixed to avoid sticky+dropdown layout shifts */}
-      <header className="fixed top-0 left-0 right-0 z-50 h-14 w-full border-b border-border bg-background/95 backdrop-blur-xl">
-        <div className={`mx-auto flex h-full w-full ${width} items-center justify-between gap-3 px-5`}>
+      <header className="fixed top-0 left-0 right-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur-xl">
+        <div className={`mx-auto flex h-14 w-full shrink-0 ${width} items-center justify-between gap-3 px-5`}>
           <div className="flex min-w-0 shrink-0 items-center gap-2">
             <NavDrawer />
             {showBack && (
@@ -172,7 +172,7 @@ export function AppShell({
         initial={{ opacity: 0, y: 4 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.2, ease: [0.4, 0, 0.2, 1] }}
-        className={`relative z-10 mx-auto w-full ${width} px-5 pt-20 py-8`}
+        className={`relative z-10 mx-auto w-full ${width} px-5 ${crumbs && crumbs.length > 0 ? "pt-28" : "pt-20"} py-8`}
       >
         {children}
       </motion.main>
