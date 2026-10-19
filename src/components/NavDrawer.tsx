@@ -154,7 +154,7 @@ export function NavDrawer() {
                         key={item.to}
                         to={item.to}
                         className={cn(
-                          "group flex items-center gap-3 px-3 py-2 text-sm font-medium transition-colors",
+                          "group relative flex items-center gap-3 px-3 py-2 text-sm font-medium transition-colors",
                           active
                             ? "text-primary"
                             : "text-foreground/80 hover:bg-accent/60 hover:text-foreground",
@@ -164,7 +164,7 @@ export function NavDrawer() {
                           <motion.span
                             layoutId="nav-active-pill"
                             aria-hidden
-                            className="absolute inset-0 rounded-xl bg-primary/10"
+                            className="pointer-events-none absolute inset-0 rounded-xl bg-primary/10"
                             transition={spring}
                           />
                         )}
