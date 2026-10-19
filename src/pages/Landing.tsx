@@ -233,7 +233,7 @@ export default function Landing() {
   ];
 
   const stats = [
-    { label: t.tickerLanguages, value: "FR · AR" },
+    { label: t.tickerLanguages, value: "FR · AR · EN" },
     { label: t.tickerPass, value: "350 DZD" },
     { label: t.tickerTiming, value: t.tickerTimingValue },
   ];
