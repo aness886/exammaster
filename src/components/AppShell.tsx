@@ -102,7 +102,7 @@ export function AppShell({
             <LanguageSwitcher compact />
             <ThemeToggle />
                         {isAuthenticated ? (
-              <DropdownMenu>
+              <DropdownMenu modal={false}>
                 <DropdownMenuTrigger asChild>
                   <Button
                     variant="ghost"

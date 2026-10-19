@@ -33,7 +33,7 @@ export function LogoDropdown() {
   };
 
   return (
-    <DropdownMenu>
+    <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" className="h-10 w-10" aria-label={t.appName}>
           <img
