@@ -128,7 +128,7 @@ export function FeedbackTab() {
           type="button"
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
-          className="flex items-center gap-2 bg-primary py-3 pe-4 ps-3.5 text-sm font-bold text-primary-foreground ring-1 ring-primary/60 transition-all hover:-translate-y-0.5 hover:bg-primary/90 active:translate-y-0"
+          className="flex items-center gap-2 rounded-xl bg-primary py-3 pe-4 ps-3.5 text-sm font-bold text-primary-foreground ring-1 ring-primary/60 transition-all hover:-translate-y-0.5 hover:bg-primary/90 active:translate-y-0"
         >
           {open ? <X className="size-5" /> : <MessageSquareText className="size-5" />}
           <span>{t.feedback}</span>

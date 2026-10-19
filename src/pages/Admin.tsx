@@ -595,7 +595,7 @@ export default function Admin() {
               key={a._id}
               className="flex items-center gap-2 rounded-xl border border-border/70 bg-card px-3 py-2"
             >
-              <span className="flex size-7 items-center justify-center rounded-[3px] bg-primary text-[11px] font-bold text-primary-foreground">
+              <span className="flex size-7 items-center justify-center rounded-md bg-primary text-[11px] font-bold text-primary-foreground">
                 {(a.email ?? "?").slice(0, 1).toUpperCase()}
               </span>
               <span className="text-sm">{a.email}</span>
@@ -668,7 +668,7 @@ export default function Admin() {
                 <CardContent className="flex flex-wrap items-center justify-between gap-3 py-4">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="flex size-7 items-center justify-center rounded-[3px] bg-muted text-[11px] font-bold text-muted-foreground">
+                      <span className="flex size-7 items-center justify-center rounded-md bg-muted text-[11px] font-bold text-muted-foreground">
                         {s.email.slice(0, 1).toUpperCase()}
                       </span>
                       <p className="truncate text-sm font-semibold">{s.email}</p>
