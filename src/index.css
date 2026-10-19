@@ -98,15 +98,15 @@
 
 /* CHANGE VALUES FOR THEME */
 :root {
-  /* Base radius - Vercel style: smooth and balanced */
+  /* Base radius - Vercel style: subtle rounding */
   --radius: 0.5rem;
 
   /* Vercel-like Palette Redesign - Refined Teal/Blue */
   --brand-primary: oklch(0.68 0.15 195);        /* Sophisticated Teal */
   
-  /* Neutral base: Pure black background, pure white foreground */
-  --background: #000000;                /* Pure Black */
-  --foreground: #FFFFFF;                /* Pure White */
+  /* Neutral base: Pure white for light theme */
+  --background: #FFFFFF;                /* Pure White */
+  --foreground: #171717;                /* Near-black text */
   
   /* Gradients - Minimal and purposeful */
   --gradient-hero: linear-gradient(180deg, oklch(0.95 0 0) 0%, oklch(0.85 0 0) 100%); /* Subtle white-to-gray */
@@ -131,7 +131,13 @@
   --dur-long: 150ms;
   --dur-xlong: 300ms;
   
-  /* Light Theme (for completeness) */
+  /* Light Theme (proper light colors) */
+  --background: #FFFFFF;
+  --foreground: #171717;
+  --card: #FAFAFA;
+  --card-foreground: #171717;
+  --popover: #FFFFFF;
+  --popover-foreground: #171717;
   --primary: var(--brand-primary);
   --primary-foreground: oklch(0.97 0 0);
   --secondary: oklch(0.96 0.008 260);
@@ -141,7 +147,7 @@
   --accent: var(--brand-accent);
   --accent-foreground: oklch(0.18 0.01 260);
   --destructive: oklch(0.65 0.20 20);
-  --border: oklch(0.90 0.01 260);
+  --border: oklch(0.85 0.01 260);
   --input: oklch(0.94 0.01 260);
   --ring: var(--brand-primary);
   
