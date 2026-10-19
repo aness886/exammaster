@@ -141,6 +141,15 @@
   --sidebar-border: #E5E5E5;
   --sidebar-ring: var(--brand-primary);
   --brand-accent: var(--brand-primary);
+
+  /* Tokens referenced by components but previously undefined (rendered as no-ops) */
+  --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary));
+  --dur-mid: 200ms;
+  --shadow-soft: 0 0 #0000;
+  --shadow-sm: 0 0 #0000;
+  --shadow-md: 0 0 #0000;
+  --shadow-lg: 0 0 #0000;
+  --shadow-lift: 0 0 #0000;
 }
 
 .dark {
