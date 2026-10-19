@@ -127,6 +127,13 @@ if (bootFill) {
   bootFill.style.width = "80%";
 }
 function bootDone(render: () => void) {
+  // rAF and timers are frozen in hidden or occluded tabs, so waiting on them
+  // would leave the boot screen up forever. Render straight away there.
+  if (document.visibilityState !== "visible") {
+    if (bootFill) bootFill.style.width = "100%";
+    render();
+    return;
+  }
   requestAnimationFrame(() =>
     requestAnimationFrame(() => {
       if (bootFill) bootFill.style.width = "100%";
