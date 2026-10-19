@@ -108,73 +108,11 @@
   }
   </script>
 
-  <!-- Boot loader shown inside #root until React mounts (replaces it on boot).
-       A visually-hidden SEO copy block stays in the DOM for crawlers. -->
+  <!-- #root stays empty until React mounts; the .seo copy block below keeps
+       content in the DOM for crawlers. Dark guard matches the theme script's
+       pre-paint class to avoid a white flash before CSS loads. -->
   <style>
-    .boot {
-      position: relative;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: oklch(0.16 0.02 260);
-    }
-    /* Orbs removed: flat boot splash. */
-    .boot-inner {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1.5rem;
-      animation: boot-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-    @keyframes boot-in {
-      from { opacity: 0; transform: translateY(14px) scale(0.97); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .boot-mark {
-      width: 72px;
-      height: 72px;
-      border-radius: 24%;
-      box-shadow: 0 0 0 1px oklch(1 0 0 / 0.10), 0 8px 24px oklch(0 0 0 / 0.35);
-      animation: boot-float 3.2s ease-in-out infinite;
-    }
-    @keyframes boot-float {
-      0%, 100% { transform: translateY(0); }
-      50%      { transform: translateY(-8px); }
-    }
-    .boot-bar {
-      width: 200px;
-      height: 8px;
-      border-radius: 999px;
-      background: oklch(1 0 0 / 0.08);
-      border: 1px solid oklch(1 0 0 / 0.10);
-      box-shadow: inset 0 1px 2px oklch(0 0 0 / 0.35);
-      overflow: hidden;
-      position: relative;
-    }
-    .boot-fill {
-      width: 5%;
-      height: 100%;
-      border-radius: inherit;
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(90deg, oklch(0.5 0.22 270), oklch(0.62 0.22 300), oklch(0.82 0.12 205));
-      box-shadow: 0 0 12px oklch(0.62 0.22 300 / 0.55);
-      transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    /* Shimmer removed: flat progress fill. */
-    .boot p {
-      margin: 0;
-      font-size: 0.9rem;
-      font-weight: 700;
-      letter-spacing: 0.34em;
-      padding-left: 0.34em;
-      text-transform: uppercase;
-      color: oklch(0.97 0.005 260);
-    }
+    html.dark body { background: #000; }
     .seo {
       position: absolute;
       width: 1px;
@@ -182,10 +120,6 @@
       overflow: hidden;
       clip: rect(0 0 0 0);
       white-space: nowrap;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .boot-mark, .boot-inner { animation: none !important; }
-      .boot-fill { transition: none; }
     }
   </style>
 
@@ -214,15 +148,6 @@
       } catch (e) {}
     })();
   </script><div id="root">
-    <!-- Loading animation: shown until React mounts and replaces #root.
-         The hidden .seo block keeps real copy in the DOM for crawlers. -->
-    <div class="boot" aria-hidden="true">
-      <div class="boot-inner">
-        <img class="boot-mark" src="/brand-mark.svg" alt="" />
-        <div class="boot-bar"><div class="boot-fill" id="qpBootFill"></div></div>
-        <p>QuizPharm</p>
-      </div>
-    </div>
     <div class="seo">
       <h1>QuizPharm — Timed MCQ Exam Simulator for Pharmacy Students</h1>
       <p>
@@ -241,26 +166,6 @@
       <p>QuizPharm · MCQ exam practice for pharmacy students in Algeria.</p>
     </div>
   </div>
-  <script>
-    // Staged boot progress: HTML parsed -> 20%, then creep toward 65% while
-    // JS chunks download. main.tsx takes over at 80% once modules execute.
-    (function () {
-      var fill = document.getElementById("qpBootFill");
-      if (!fill) return;
-      var pct = 20;
-      fill.style.width = pct + "%";
-      window.__qpBootCreep = setInterval(function () {
-        if (!document.contains(fill)) {
-          clearInterval(window.__qpBootCreep);
-          return;
-        }
-        if (pct < 65) {
-          pct = Math.min(65, pct + 7);
-          fill.style.width = pct + "%";
-        }
-      }, 700);
-    })();
-  </script>
   <script type="module" src="/src/main.tsx"></script>
 </body>
 

@@ -144,32 +144,6 @@ if (!convexUrl) {
 }
 const convex = new ConvexReactClient(convexUrl);
 
-/**
- * Drive the static boot loader through real milestones: module execution
- * means chunks are loaded (80%), then 100% right before React replaces #root.
- */
-const bootFill = document.getElementById("qpBootFill");
-if (bootFill) {
-  const creep = (window as unknown as { __qpBootCreep?: number }).__qpBootCreep;
-  if (creep) clearInterval(creep);
-  bootFill.style.width = "80%";
-}
-function bootDone(render: () => void) {
-  // rAF and timers are frozen in hidden or occluded tabs, so waiting on them
-  // would leave the boot screen up forever. Render straight away there.
-  if (document.visibilityState !== "visible") {
-    if (bootFill) bootFill.style.width = "100%";
-    render();
-    return;
-  }
-  requestAnimationFrame(() =>
-    requestAnimationFrame(() => {
-      if (bootFill) bootFill.style.width = "100%";
-      setTimeout(render, 220);
-    }),
-  );
-}
-
 
 
 function RouteSyncer() {
@@ -213,7 +187,7 @@ function RouteSyncer() {
 initAnalytics();
 initMonitoring();
 
-bootDone(() => createRoot(document.getElementById("root")!).render(
+createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <RootErrorBoundary>
       <ThemeProvider>
@@ -379,5 +353,5 @@ bootDone(() => createRoot(document.getElementById("root")!).render(
       </ThemeProvider>
     </RootErrorBoundary>
   </StrictMode>,
-  ));
+  );
 
