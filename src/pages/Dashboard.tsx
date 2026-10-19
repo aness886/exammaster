@@ -80,7 +80,7 @@ function StatCard({
     rose: "from-rose-400/20 to-pink-400/5 text-rose-500",
   };
   return (
-    <div className="card-lift rounded-[var(--radius)] border border-[rgba(255,255,255,0.08)] bg-card p-4">
+    <div className="card-lift rounded-[var(--radius)] border border-border bg-card p-4">
       <div className={`mb-2 inline-flex size-9 items-center justify-center rounded-md ${colorMap[accent] || colorMap.primary}`}>
         <Icon className="size-5" />
       </div>
@@ -151,7 +151,7 @@ export default function Dashboard() {
       {/* Animated gradient background orbs */}
 
       {/* Premium welcome section */}
-      <section className="relative mt-2 mb-6 overflow-hidden rounded-[var(--radius)] border border-[rgba(255,255,255,0.08)] bg-card p-6 sm:p-8">
+      <section className="relative mt-2 mb-6 overflow-hidden rounded-[var(--radius)] border border-border bg-card p-6 sm:p-8">
         
         <div className="relative flex items-end justify-between gap-4">
           <div>
@@ -164,7 +164,7 @@ export default function Dashboard() {
             </h1>
             <p className="mt-2 max-w-md text-sm text-muted-foreground">{t.dashboardMotivation}</p>
             {continueTo && (
-              <Button asChild className="mt-5 gap-2 bg-white text-primary shadow-lg hover:bg-white/90">
+              <Button asChild className="mt-5 gap-2 bg-foreground text-background shadow-lg hover:bg-foreground/90">
                 <Link to={continueTo}>
                   {t.continueLearning}
                   <ArrowRight className="size-4 rtl:rotate-180" />
@@ -215,7 +215,7 @@ export default function Dashboard() {
             const locked = y.locked && !isAdmin;
             return (
               <Link key={y._id} to={`/year/${y._id}`} className="group block h-full">
-                <div className="card-lift relative h-full overflow-hidden rounded-[var(--radius)] border border-[rgba(255,255,255,0.08)] bg-card">
+                <div className="card-lift relative h-full overflow-hidden rounded-[var(--radius)] border border-border bg-card">
                   {/* gradient accent bar */}
                   
                   <CardContent className="flex h-full flex-col gap-3 p-5">
@@ -258,7 +258,7 @@ export default function Dashboard() {
             { to: "/stats", label: t.myStats, icon: GraduationCap, accent: "from-teal-400/20 to-cyan-500/10" },
           ].map((a) => (
             <Link key={a.to} to={a.to} className="group block">
-              <div className={`card-lift relative overflow-hidden rounded-[var(--radius)] border border-[rgba(255,255,255,0.08)] bg-card p-4`}>
+              <div className={`card-lift relative overflow-hidden rounded-[var(--radius)] border border-border bg-card p-4`}>
                 
                 <div className="relative flex items-center gap-3">
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-foreground/10 bg-muted/50 text-primary">

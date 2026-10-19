@@ -65,7 +65,7 @@ export function FeedbackTab() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setOpen(false)}
-            className="fixed inset-0 z-40 bg-black/25 backdrop-blur-[2px]"
+            className="fixed inset-0 z-40 bg-background/25 backdrop-blur-[2px]"
           />
         )}
       </AnimatePresence>

@@ -1,8 +1,20 @@
+import { ThemeProvider as NextThemesProvider } from "next-themes";
 import type { ReactNode } from "react";
 
 /**
- * The site is always dark (Vercel.com style). No theme switching.
+ * Class-based theming on <html> (`.dark`), matching the token blocks in
+ * index.css. `system` follows the OS preference; the inline script in
+ * index.html applies the stored choice before first paint to avoid a flash.
  */
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  return <>{children}</>;
+  return (
+    <NextThemesProvider
+      attribute="class"
+      defaultTheme="dark"
+      enableSystem
+      disableTransitionOnChange
+    >
+      {children}
+    </NextThemesProvider>
+  );
 }

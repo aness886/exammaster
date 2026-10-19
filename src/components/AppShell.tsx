@@ -18,6 +18,7 @@ import { InstallPrompt } from "@/components/InstallPrompt";
 import { NavDrawer } from "@/components/NavDrawer";
 import { QuickSwitcher } from "@/components/QuickSwitcher";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { useAuth } from "@/hooks/use-auth";
 import { useAccess } from "@/hooks/use-access";
 import { useI18n } from "@/i18n/i18n";
@@ -64,7 +65,7 @@ export function AppShell({
   return (
     <div className="relative min-h-screen">
       {/* Vercel Exact Header — fixed to avoid sticky+dropdown layout shifts */}
-      <header className="fixed top-0 left-0 right-0 z-50 h-14 w-full border-b border-[rgba(255,255,255,0.08)] bg-[#000000]/95 backdrop-blur-xl">
+      <header className="fixed top-0 left-0 right-0 z-50 h-14 w-full border-b border-border bg-background/95 backdrop-blur-xl">
         <div className={`mx-auto flex h-full w-full ${width} items-center justify-between gap-3 px-5`}>
           <div className="flex min-w-0 shrink-0 items-center gap-2">
             <NavDrawer />
@@ -75,7 +76,7 @@ export function AppShell({
                 onClick={goBack}
                 aria-label={t.goBack}
                 title={t.goBack}
-                className="size-7 text-zinc-400 hover:text-white transition-colors duration-100"
+                className="size-7 text-muted-foreground hover:text-foreground transition-colors duration-100"
               >
                 <ArrowLeft className="size-3.5 rtl:-scale-x-100" />
               </Button>
@@ -84,14 +85,14 @@ export function AppShell({
           </div>
 
           {/* Desktop nav links - Vercel exact style */}
-          <nav className="hidden items-center gap-8 text-sm font-medium text-zinc-400 md:flex">
-            <a href="/dashboard" className="transition-colors duration-100 hover:text-white">
+          <nav className="hidden items-center gap-8 text-sm font-medium text-muted-foreground md:flex">
+            <a href="/dashboard" className="transition-colors duration-100 hover:text-foreground">
               Dashboard
             </a>
-            <a href="#features" className="transition-colors duration-100 hover:text-white">
+            <a href="#features" className="transition-colors duration-100 hover:text-foreground">
               Features
             </a>
-            <a href="#how" className="transition-colors duration-100 hover:text-white">
+            <a href="#how" className="transition-colors duration-100 hover:text-foreground">
               How it works
             </a>
           </nav>
@@ -99,38 +100,39 @@ export function AppShell({
           <div className="flex items-center gap-2">
             <QuickSwitcher />
             <LanguageSwitcher compact />
+            <ThemeToggle />
                         {isAuthenticated ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="size-8 text-zinc-400 hover:text-white"
+                    className="size-8 text-muted-foreground hover:text-foreground"
                     aria-label={t.account}
                   >
-                    <span className="flex size-6 items-center justify-center rounded-[4px] bg-zinc-800 text-[11px] font-bold text-white">
+                    <span className="flex size-6 items-center justify-center rounded-[4px] bg-secondary text-[11px] font-bold text-foreground">
                       {(user?.name ?? user?.email ?? "?").slice(0, 1).toUpperCase()}
                     </span>
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-52 border border-[oklch(1_0_0/0.08)] bg-black/95 p-1 backdrop-blur-xl">
-                  <div className="px-2 py-1.5 text-xs text-zinc-500">
+                <DropdownMenuContent align="end" className="w-52 border border-border bg-background/95 p-1 backdrop-blur-xl">
+                  <div className="px-2 py-1.5 text-xs text-muted-foreground">
                     {user?.email}
                   </div>
                   <DropdownMenuSeparator className="my-1 bg-[oklch(1_0_0/0.1)]" />
-                  <DropdownMenuItem asChild className="gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-zinc-800">
+                  <DropdownMenuItem asChild className="gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-secondary">
                     <Link to="/dashboard">
                       <LayoutDashboard className="size-4" />
                       {t.dashboard}
                     </Link>
                   </DropdownMenuItem>
-                  <DropdownMenuItem asChild className="gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-zinc-800">
+                  <DropdownMenuItem asChild className="gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-secondary">
                     <Link to="/stats">
                       <ChartNoAxesCombined className="size-4" />
                       {t.myStats}
                     </Link>
                   </DropdownMenuItem>
-                  <DropdownMenuItem asChild className="gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-zinc-800">
+                  <DropdownMenuItem asChild className="gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-secondary">
                     <Link to="/">
                       <Home className="size-4" />
                       {t.appName}
@@ -139,7 +141,7 @@ export function AppShell({
                   <DropdownMenuSeparator className="my-1 bg-[oklch(1_0_0/0.1)]" />
                   <DropdownMenuItem
                     onClick={() => void signOut()}
-                    className="gap-2 rounded-md px-2 py-1.5 text-sm text-red-400 hover:bg-zinc-800 hover:text-red-300"
+                    className="gap-2 rounded-md px-2 py-1.5 text-sm text-red-400 hover:bg-secondary hover:text-red-300"
                   >
                     <LogOut className="size-4 rtl:-scale-x-100" />
                     {t.signOut}
@@ -148,7 +150,7 @@ export function AppShell({
               </DropdownMenu>
             ) : (
               <div className="flex items-center gap-1.5">
-                <Button asChild size="sm" variant="ghost" className="hidden sm:inline-flex text-zinc-400 hover:text-white px-3 h-8">
+                <Button asChild size="sm" variant="ghost" className="hidden sm:inline-flex text-muted-foreground hover:text-foreground px-3 h-8">
                   <Link to="/auth">{t.signIn}</Link>
                 </Button>
                 <Button asChild size="sm" variant="premium" className="h-8 px-4 text-xs font-semibold">
@@ -159,7 +161,7 @@ export function AppShell({
           </div>
         </div>
         {crumbs && crumbs.length > 0 && (
-          <div className={`mx-auto w-full ${width} border-t border-[rgba(255,255,255,0.05)] px-5 py-1.5`}>
+          <div className={`mx-auto w-full ${width} border-t border-border px-5 py-1.5`}>
             <Breadcrumbs items={crumbs} />
           </div>
         )}
@@ -225,7 +227,7 @@ export function PageTitle({
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="flex items-start gap-3.5">
         {icon && (
-          <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-white/5">
+          <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-secondary">
             {icon}
           </span>
         )}
@@ -261,7 +263,7 @@ export function StatTile({
   return (
     <div className="card-lift group flex items-center gap-3.5 p-4">
       <span
-        className={`flex size-10 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-white/5 ${tones[tone]}`}
+        className={`flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-secondary ${tones[tone]}`}
       >
         {icon}
       </span>

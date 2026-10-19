@@ -11,7 +11,7 @@ const buttonVariants = cva(
       variant: {
         /* Vercel primary: solid white on dark, dark text */
         default:
-          "bg-white text-black hover:bg-zinc-100 border border-transparent",
+          "bg-foreground text-background hover:bg-foreground/90 border border-transparent",
         /* Vercel premium: violet CTA with subtle border */
         premium:
           "bg-violet-600 text-white hover:bg-violet-700 border border-violet-600",
@@ -19,11 +19,11 @@ const buttonVariants = cva(
           "bg-red-600 text-white hover:bg-red-700 border border-transparent",
         /* Vercel outline: transparent with white border on dark */
         outline:
-          "bg-transparent text-white border border-white/20 hover:bg-white/10 hover:border-white/40",
+          "bg-transparent text-foreground border border-border hover:bg-secondary hover:border-border",
         secondary:
-          "bg-zinc-800 text-white hover:bg-zinc-700 border border-zinc-700",
+          "bg-secondary text-foreground hover:bg-muted border border-border",
         ghost:
-          "bg-transparent text-zinc-300 hover:bg-white/10 hover:text-white",
+          "bg-transparent text-muted-foreground hover:bg-secondary hover:text-foreground",
         link: "text-violet-400 underline-offset-4 hover:underline bg-transparent border-transparent",
       },
       size: {

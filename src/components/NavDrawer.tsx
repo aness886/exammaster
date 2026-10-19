@@ -118,15 +118,15 @@ export function NavDrawer() {
         </div>
 
         {!isAuthenticated && (
-          <div className="mx-4 mb-4 flex items-center gap-3 rounded-lg border border-white/20 bg-white/5 p-4">
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-white">
+          <div className="mx-4 mb-4 flex items-center gap-3 rounded-lg border border-border bg-secondary p-4">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-foreground">
               <GraduationCap className="size-4" />
             </span>
             <div className="min-w-0">
               <p className="text-base font-semibold leading-tight">{t.appName}</p>
               <Link
                 to="/auth"
-                className="flex items-center gap-2 text-xs font-semibold text-white underline-offset-2 hover:underline/75"
+                className="flex items-center gap-2 text-xs font-semibold text-foreground underline-offset-2 hover:underline/75"
               >
                 {t.signIn}
                 <ArrowRight className="size-3" />

@@ -742,7 +742,7 @@ export default function TakeExam() {
       
 
       {/* Exam chrome */}
-      <header className="sticky top-0 z-40 border-b border-[rgba(255,255,255,0.08)] bg-[#000000]">
+      <header className="sticky top-0 z-40 border-b border-border bg-background">
         {tutorMode && (
           <div className="flex items-center justify-center gap-2 border-b border-chart-4/25 bg-chart-4/10 px-4 py-1.5 text-center text-xs font-semibold text-chart-4">
             <GraduationCap className="size-3.5" />
@@ -853,8 +853,8 @@ export default function TakeExam() {
                 exit={{ opacity: 0, x: -24 }}
                 transition={{ duration: 0.25, ease: [0.21, 0.47, 0.32, 0.98] }}
               >
-            <Card className="card-lift overflow-hidden py-0 border border-[rgba(255,255,255,0.08)] bg-card">
-              <div className="flex items-center justify-between gap-3 border-b border-[rgba(255,255,255,0.08)] px-5 py-3">
+            <Card className="card-lift overflow-hidden py-0 border border-border bg-card">
+              <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-3">
                 <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                   <Gauge className="size-3.5" />
                   {interpolate(t.questionOf, { i: current + 1, n: questions.length })}
@@ -924,7 +924,7 @@ export default function TakeExam() {
                               ? "flex w-full cursor-pointer items-center gap-3 rounded-xl border-2 border-destructive bg-destructive/10 px-4 py-3 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                               : isSel
                                 ? "flex w-full cursor-pointer items-center gap-3 rounded-xl is-selected px-4 py-3 shadow-[var(--shadow-lift)] ring-1 ring-primary/30 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                                : "flex w-full cursor-pointer items-center gap-3 rounded-[var(--radius)] border border-[rgba(255,255,255,0.08)] bg-card px-4 py-3 transition-all hover:border-[rgba(255,255,255,0.15)] hover:bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                                : "flex w-full cursor-pointer items-center gap-3 rounded-[var(--radius)] border border-border bg-card px-4 py-3 transition-all hover:border-[rgba(255,255,255,0.15)] hover:bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                         }
                         onClick={(e) => {
                           e.preventDefault();

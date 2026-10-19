@@ -198,8 +198,22 @@
 
 
 <body>
-  <script>document.documentElement.classList.add("dark");</script>
-<div id="root">
+  <script>
+    // Apply the stored theme before first paint to avoid a flash.
+    // Key must match next-themes' default storage key ("theme").
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        var dark =
+          t !== "light" &&
+          (t === "dark" ||
+            t === null ||
+            (t === "system" &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches));
+        if (dark) document.documentElement.classList.add("dark");
+      } catch (e) {}
+    })();
+  </script><div id="root">
     <!-- Loading animation: shown until React mounts and replaces #root.
          The hidden .seo block keeps real copy in the DOM for crawlers. -->
     <div class="boot" aria-hidden="true">

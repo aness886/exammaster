@@ -25,6 +25,7 @@ import { Button } from "@/components/ui/button";
 
 import { useAuth } from "@/hooks/use-auth";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { useI18n } from "@/i18n/i18n";
 import { Brand } from "@/components/Brand";
 import { FeedbackTab } from "@/components/FeedbackTab";
@@ -257,27 +258,28 @@ export default function Landing() {
         </a>
 
         <header
-          className="sticky top-0 z-40 border-b border-[rgba(255,255,255,0.08)] bg-[#000000] -xl transition-[box-shadow] duration-100"
+          className="sticky top-0 z-40 border-b border-border bg-background -xl transition-[box-shadow] duration-100"
         >
           <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-3 px-6">
             <div className="flex min-w-0 items-center gap-2">
               <NavDrawer />
               <Brand />
             </div>
-            <nav className="hidden items-center gap-8 text-sm font-medium text-[#A1A1AA] md:flex">
-              <a className="transition-colors duration-100 hover:text-white" href="/dashboard">
+            <nav className="hidden items-center gap-8 text-sm font-medium text-muted-foreground md:flex">
+              <a className="transition-colors duration-100 hover:text-foreground" href="/dashboard">
                 {t.navPractice}
               </a>
-              <a className="transition-colors duration-100 hover:text-white" href="#features">
+              <a className="transition-colors duration-100 hover:text-foreground" href="#features">
                 {t.landingFeatures}
               </a>
-              <a className="transition-colors duration-100 hover:text-white" href="#how">
+              <a className="transition-colors duration-100 hover:text-foreground" href="#how">
                 {t.landingHowNav}
               </a>
             </nav>
             <div className="flex items-center gap-2">
               <span className="hidden sm:flex sm:items-center sm:gap-1">
                 <LanguageSwitcher compact />
+            <ThemeToggle />
                               </span>
               {isAuthenticated ? (
                 <Button asChild size="sm" variant="ghost">
@@ -309,18 +311,18 @@ export default function Landing() {
             </div>
 
             <div className="mx-auto max-w-4xl text-center">
-              <span className="fade-up-start inline-flex items-center rounded-full border border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.05)] px-4 py-1.5 text-xs font-medium text-[#A1A1AA]">
+              <span className="fade-up-start inline-flex items-center rounded-full border border-border bg-secondary px-4 py-1.5 text-xs font-medium text-muted-foreground">
                 {t.landingBadge}
               </span>
 
-              <h1 className="fade-up-start mt-7 text-balance font-bold leading-[1.02] tracking-[-0.04em] text-mega text-white sm:text-[clamp(2.5rem,8vw,4.5rem)]">
+              <h1 className="fade-up-start mt-7 text-balance font-bold leading-[1.02] tracking-[-0.04em] text-mega text-foreground sm:text-[clamp(2.5rem,8vw,4.5rem)]">
                 {t.landingHeroTitle1}{" "}
                 <span className="bg-gradient-to-b from-white to-[#A1A1AA] bg-clip-text text-transparent">
                   {t.landingHeroTitle2}
                 </span>
               </h1>
 
-              <p className="fade-up-start mt-5 max-w-xl mx-auto text-base text-[#A1A1AA] sm:text-lg leading-relaxed">
+              <p className="fade-up-start mt-5 max-w-xl mx-auto text-base text-muted-foreground sm:text-lg leading-relaxed">
                 {t.landingHeroBody}
               </p>
 
@@ -331,15 +333,15 @@ export default function Landing() {
                     <ArrowRight className="ml-2 rtl:-scale-x-100" />
                   </a>
                 </Button>
-                <Button asChild size="lg" variant="outline" className="h-11 rounded-[4px] px-8 text-sm font-medium border-[rgba(255,255,255,0.2)] text-white hover:bg-[rgba(255,255,255,0.1)] hover:border-[rgba(255,255,255,0.3)]">
+                <Button asChild size="lg" variant="outline" className="h-11 rounded-[4px] px-8 text-sm font-medium border-border text-foreground hover:bg-secondary hover:border-border">
                   <a href="/dashboard">{t.heroSecondary}</a>
                 </Button>
               </div>
 
-              <ul className="fade-up-start mt-10 grid gap-3 border-t border-white/8 pt-7 sm:grid-cols-3 text-sm text-zinc-400">
+              <ul className="fade-up-start mt-10 grid gap-3 border-t border-border pt-7 sm:grid-cols-3 text-sm text-muted-foreground">
                 {[t.heroBullet1, t.heroBullet2, t.heroBullet3].map((label) => (
                   <li key={label} className="flex items-center gap-2 justify-center">
-                    <Check className="size-4 shrink-0 text-zinc-500" />
+                    <Check className="size-4 shrink-0 text-muted-foreground" />
                     <span>{label}</span>
                   </li>
                 ))}
@@ -380,10 +382,10 @@ export default function Landing() {
                 <motion.li
                   key={f.title}
                   variants={fadeUp}
-                  className="group relative overflow-hidden rounded-[var(--radius)] border border-white/7 bg-card p-5 transition-all duration-120 hover:border-white/12"
+                  className="group relative overflow-hidden rounded-[var(--radius)] border border-border bg-card p-5 transition-all duration-120 hover:border-border"
                 >
                   <div className="relative flex items-start gap-3.5">
-                    <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-muted-foreground transition-colors group-hover:border-white/15 group-hover:text-foreground">
+                    <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-border bg-secondary text-muted-foreground transition-colors group-hover:border-border group-hover:text-foreground">
                       <f.icon className="size-4" />
                     </div>
                     <div>
@@ -396,17 +398,17 @@ export default function Landing() {
             </motion.ol>
 
             <Reveal className="mt-10">
-              <div className="relative overflow-hidden rounded-[var(--radius)] border border-white/8 bg-card">
+              <div className="relative overflow-hidden rounded-[var(--radius)] border border-border bg-card">
                 <div className="relative grid gap-8 p-8 text-foreground shadow-[var(--shadow-sm)] sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
                   <div>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                       <Sparkles className="size-3 text-muted-foreground" />
                       Premium
                     </span>
                     <h3 className="mt-4 text-title font-semibold tracking-tight">{t.landingPassCardTitle}</h3>
                     <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">{t.landingPassCardBody}</p>
                   </div>
-                  <Button asChild size="lg" className="relative z-10 rounded-md bg-white px-7 text-base text-black shadow-[var(--shadow-md)] hover:bg-white/90 hover:shadow-[var(--shadow-lg)]">
+                  <Button asChild size="lg" className="relative z-10 rounded-md bg-foreground px-7 text-base text-background shadow-[var(--shadow-md)] hover:bg-foreground/90 hover:shadow-[var(--shadow-lg)]">
                     <a href="/auth">
                       {t.landingGetPass}
                       <ArrowRight className="rtl:-scale-x-100" />
@@ -418,7 +420,7 @@ export default function Landing() {
           </section>
 
           {/* ---- how ---- */}
-          <section id="how" className="border-y border-white/7 bg-card/30">
+          <section id="how" className="border-y border-border bg-card/30">
             <div className="mx-auto w-full max-w-5xl scroll-mt-20 px-4 py-14 sm:px-6">
               <Reveal>
                 <h2 className="text-poster font-semibold tracking-[-0.03em]">{t.howTitle}</h2>
@@ -452,7 +454,7 @@ export default function Landing() {
           {/* ---- cta ---- */}
           <section className="mx-auto w-full max-w-5xl px-4 pb-16 sm:px-6">
             <Reveal>
-              <div className="relative overflow-hidden rounded-[var(--radius)] border border-white/8 bg-card p-8 text-foreground sm:p-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-center lg:gap-8">
+              <div className="relative overflow-hidden rounded-[var(--radius)] border border-border bg-card p-8 text-foreground sm:p-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-center lg:gap-8">
                 <div className="relative">
                   <h2 className="text-poster font-semibold tracking-[-0.03em]">{t.landingCtaTitle}</h2>
                   <p className="mt-3 max-w-lg text-pretty text-sm text-muted-foreground">{t.landingCtaBody}</p>
@@ -475,7 +477,7 @@ export default function Landing() {
           </section>
         </main>
 
-        <footer className="border-t border-white/7 py-6">
+        <footer className="border-t border-border py-6">
           <div className="mx-auto flex w-full max-w-5xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6">
             <div>
               <Brand size="sm" />
@@ -484,21 +486,21 @@ export default function Landing() {
             <div className="flex gap-2">
               <a
                 aria-label="Email"
-                className="grid size-8 place-items-center rounded-md border border-white/10 transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
+                className="grid size-8 place-items-center rounded-md border border-border transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
                 href="mailto:anessme6@gmail.com"
               >
                 <Mail className="size-3.5" />
               </a>
               <a
                 aria-label="Phone"
-                className="grid size-8 place-items-center rounded-md border border-white/10 transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
+                className="grid size-8 place-items-center rounded-md border border-border transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
                 href="tel:+213798798022"
               >
                 <Phone className="size-3.5 rtl:-scale-x-100" />
               </a>
               <a
                 aria-label="WhatsApp"
-                className="grid size-8 place-items-center rounded-md border border-white/10 transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
+                className="grid size-8 place-items-center rounded-md border border-border transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
                 href="https://wa.me/213798798022"
                 rel="noreferrer"
                 target="_blank"
