@@ -327,13 +327,13 @@ export default function Landing() {
               </p>
 
               <div className="fade-up-start mt-8 flex flex-wrap items-center justify-center gap-3">
-                <Button asChild size="lg" variant="premium" className="h-11 rounded-[4px] px-8 text-sm font-medium">
+                <Button asChild size="lg" variant="premium" className="h-11 rounded-md px-8 text-sm font-medium">
                   <a href="/dashboard">
                     {t.heroPrimary}
                     <ArrowRight className="ml-2 rtl:-scale-x-100" />
                   </a>
                 </Button>
-                <Button asChild size="lg" variant="outline" className="h-11 rounded-[4px] px-8 text-sm font-medium border-border text-foreground hover:bg-secondary hover:border-border">
+                <Button asChild size="lg" variant="outline" className="h-11 rounded-md px-8 text-sm font-medium border-border text-foreground hover:bg-secondary hover:border-border">
                   <a href="/dashboard">{t.heroSecondary}</a>
                 </Button>
               </div>

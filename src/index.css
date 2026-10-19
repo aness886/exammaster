@@ -5,7 +5,7 @@
 
 /* DO NOT CHANGE */
 @theme inline {
-  --radius: 0.25rem;
+  --radius: 0.75rem;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -99,7 +99,7 @@
 /* CHANGE VALUES FOR THEME */
 :root {
   /* Base radius - Vercel style: subtle rounding */
-  --radius: 0.25rem;
+  --radius: 0.75rem;
 
   /* Vercel-like Palette Redesign - Refined Teal/Blue */
   --brand-primary: #111111;                       /* Near-black for light theme */

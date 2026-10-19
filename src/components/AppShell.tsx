@@ -110,7 +110,7 @@ export function AppShell({
                     className="size-8 text-muted-foreground hover:text-foreground"
                     aria-label={t.account}
                   >
-                    <span className="flex size-6 items-center justify-center rounded-[4px] bg-secondary text-[11px] font-bold text-foreground">
+                    <span className="flex size-6 items-center justify-center rounded-md bg-secondary text-[11px] font-bold text-foreground">
                       {(user?.name ?? user?.email ?? "?").slice(0, 1).toUpperCase()}
                     </span>
                   </Button>
