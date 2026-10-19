@@ -97,7 +97,7 @@ export function NavDrawer() {
     pathname === to || (to !== "/" && pathname.startsWith(`${to}/`));
 
   return (
-    <Sheet>
+    <Sheet modal={false}>
       <SheetTrigger asChild>
         <button
           type="button"
