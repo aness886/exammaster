@@ -260,7 +260,7 @@ export default function Landing() {
         <header
           className="sticky top-0 z-40 border-b border-border bg-background -xl transition-[box-shadow] duration-100"
         >
-          <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-3 px-6">
+          <div className="flex h-14 w-full items-center justify-between gap-3 px-6">
             <div className="flex min-w-0 items-center gap-2">
               <NavDrawer />
               <Brand />
@@ -310,7 +310,7 @@ export default function Landing() {
               <div className="glow-blob glow-blob-blue absolute -bottom-32 -left-32 h-[400px] w-[400px] opacity-5" />
             </div>
 
-            <div className="mx-auto max-w-4xl text-center">
+            <div className="w-full text-center">
               <span className="fade-up-start inline-flex items-center rounded-full border border-border bg-secondary px-4 py-1.5 text-xs font-medium text-muted-foreground">
                 {t.landingBadge}
               </span>
@@ -350,7 +350,7 @@ export default function Landing() {
           </section>
 
           {/* ---- interactive MCQ preview ---- */}
-          <section className="mx-auto w-full max-w-3xl px-4 py-14 sm:px-6">
+          <section className="w-full px-4 py-14 sm:px-6">
             <Reveal>
               <McqDemo />
             </Reveal>
@@ -360,12 +360,12 @@ export default function Landing() {
           <Ticker items={stats} />
 
           {/* ---- stats ---- */}
-          <section className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-6">
+          <section className="w-full px-4 py-12 sm:px-6">
             <RevealGroupRow stats={stats} />
           </section>
 
           {/* ---- features ---- */}
-          <section id="features" className="mx-auto w-full max-w-5xl scroll-mt-20 px-4 py-14 sm:px-6">
+          <section id="features" className="w-full scroll-mt-20 px-4 py-14 sm:px-6">
             <Reveal>
               <h2 className="text-poster font-semibold tracking-[-0.03em]">{t.landingFeaturesTitle}</h2>
               <p className="mt-3 max-w-xl text-pretty text-sm text-muted-foreground sm:text-base">{t.landingFeaturesBody}</p>
@@ -421,7 +421,7 @@ export default function Landing() {
 
           {/* ---- how ---- */}
           <section id="how" className="border-y border-border bg-card/30">
-            <div className="mx-auto w-full max-w-5xl scroll-mt-20 px-4 py-14 sm:px-6">
+            <div className="w-full scroll-mt-20 px-4 py-14 sm:px-6">
               <Reveal>
                 <h2 className="text-poster font-semibold tracking-[-0.03em]">{t.howTitle}</h2>
                 <p className="mt-3 max-w-xl text-pretty text-sm text-muted-foreground sm:text-base">{t.howBody}</p>
@@ -452,7 +452,7 @@ export default function Landing() {
           </section>
 
           {/* ---- cta ---- */}
-          <section className="mx-auto w-full max-w-5xl px-4 pb-16 sm:px-6">
+          <section className="w-full px-4 pb-16 sm:px-6">
             <Reveal>
               <div className="relative overflow-hidden rounded-[var(--radius)] border border-border bg-card p-8 text-foreground sm:p-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-center lg:gap-8">
                 <div className="relative">
@@ -478,7 +478,7 @@ export default function Landing() {
         </main>
 
         <footer className="border-t border-border py-6">
-          <div className="mx-auto flex w-full max-w-5xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6">
+          <div className="flex w-full flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6">
             <div>
               <Brand size="sm" />
               <p className="mt-1.5 text-xs text-muted-foreground">{t.landingFooterTag}</p>
