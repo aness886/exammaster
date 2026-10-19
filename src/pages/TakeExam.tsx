@@ -518,7 +518,7 @@ export default function TakeExam() {
           {t.offlineBanner}
         </div>
       )}
-      <LoadingScreen lines={3} label={`${t.preparingExam}. ${t.dontRefresh}`} />
+      <LoadingScreen label={`${t.preparingExam}. ${t.dontRefresh}`} />
     </>
   );
 

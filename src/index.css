@@ -395,3 +395,28 @@
     transition-duration: 250ms;
   }
 }
+
+/* Trituration loading screen: spinning progress ring + grinding pestle. */
+@layer utilities {
+  .qp-loader-ring {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    animation: qp-loader-spin 1.2s linear infinite;
+  }
+  .qp-loader-pestle {
+    animation: qp-loader-grind 1.6s ease-in-out infinite;
+  }
+  @keyframes qp-loader-spin {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes qp-loader-grind {
+    0%, 100% { transform: rotate(-7deg); }
+    50% { transform: rotate(7deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .qp-loader-ring,
+    .qp-loader-pestle {
+      animation: none;
+    }
+  }
+}

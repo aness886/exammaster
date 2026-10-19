@@ -65,7 +65,7 @@ const NotFound = lazy(routeLoaders.NotFound);
 
 // Simple loading fallback for route transitions
 function RouteLoading() {
-  return <LoadingScreen lines={3} />;
+  return <LoadingScreen />;
 }
 
 /** Cross-fades between routes so navigation feels continuous, not a hard cut. */
