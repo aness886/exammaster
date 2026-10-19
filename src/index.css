@@ -396,61 +396,62 @@
   }
 }
 
-/* Ripple loading screen: concentric frosted discs + brand tile (logo stays
-   painted under the discs; tokens adapt the frost greys to the theme). */
+/* Verbatim ripple loader (user-supplied styled-components source, translated to
+   plain CSS 1:1; scope prefix is containment only, values unchanged) */
 @layer utilities {
-  .qp-ripple {
-    position: relative;
-    width: min(250px, 60vw);
+  .qp-ripple .loader {
+    --size: 250px;
+    --duration: 2s;
+    --logo-color: grey;
+    --background: linear-gradient(0deg, rgba(50, 50, 50, 0.2) 0%, rgba(100, 100, 100, 0.2) 100%);
+    height: var(--size);
     aspect-ratio: 1;
+    position: relative;
   }
-  .qp-box {
+  .qp-ripple .box {
     position: absolute;
+    background: rgba(100, 100, 100, 0.15);
+    background: var(--background);
     border-radius: 50%;
-    background: color-mix(in srgb, var(--muted-foreground) 14%, transparent);
-    border-top: 1px solid color-mix(in srgb, var(--muted-foreground) 55%, transparent);
-    box-shadow: 0 10px 10px color-mix(in srgb, var(--foreground) 25%, transparent);
+    border-top: 1px solid rgba(100, 100, 100, 1);
+    box-shadow: rgba(0, 0, 0, 0.3) 0px 10px 10px -0px;
     backdrop-filter: blur(5px);
-    animation: qp-ripple-scale 2s ease-in-out infinite;
+    animation: ripple var(--duration) infinite ease-in-out;
   }
-  .qp-b1 { inset: 40%; z-index: 5; }
-  .qp-b2 { inset: 30%; z-index: 4; border-top-color: color-mix(in srgb, var(--muted-foreground) 44%, transparent); animation-delay: 0.2s; }
-  .qp-b3 { inset: 20%; z-index: 3; border-top-color: color-mix(in srgb, var(--muted-foreground) 33%, transparent); animation-delay: 0.4s; }
-  .qp-b4 { inset: 10%; z-index: 2; border-top-color: color-mix(in srgb, var(--muted-foreground) 22%, transparent); animation-delay: 0.6s; }
-  .qp-b5 { inset: 0%; z-index: 1; border-top-color: color-mix(in srgb, var(--muted-foreground) 11%, transparent); animation-delay: 0.8s; }
-  .qp-logo {
+  .qp-ripple .box:nth-child(1) { inset: 40%; z-index: 99; }
+  .qp-ripple .box:nth-child(2) { inset: 30%; z-index: 98; border-color: rgba(100, 100, 100, 0.8); animation-delay: 0.2s; }
+  .qp-ripple .box:nth-child(3) { inset: 20%; z-index: 97; border-color: rgba(100, 100, 100, 0.6); animation-delay: 0.4s; }
+  .qp-ripple .box:nth-child(4) { inset: 10%; z-index: 96; border-color: rgba(100, 100, 100, 0.4); animation-delay: 0.6s; }
+  .qp-ripple .box:nth-child(5) { inset: 0%; z-index: 95; border-color: rgba(100, 100, 100, 0.2); animation-delay: 0.8s; }
+  .qp-ripple .logo {
     position: absolute;
     inset: 0;
-    z-index: 0;
     display: grid;
     place-content: center;
-    animation: qp-logo-pulse 2s ease-in-out infinite;
+    padding: 30%;
   }
-  .qp-tile {
-    width: 32%;
-    aspect-ratio: 1;
-    border-radius: 22%;
-    display: block;
-    background: linear-gradient(135deg, oklch(0.5 0.22 270), oklch(0.65 0.2 295));
-    box-shadow: 0 12px 28px -10px oklch(0.65 0.2 295 / 0.55);
-  }
-  .qp-tile svg {
+  .qp-ripple .logo svg {
+    fill: var(--logo-color);
     width: 100%;
-    height: 100%;
-    padding: 9%;
-    display: block;
+    animation: color-change var(--duration) infinite ease-in-out;
   }
-  @keyframes qp-ripple-scale {
-    0%, 100% { transform: scale(1); box-shadow: 0 10px 10px color-mix(in srgb, var(--foreground) 25%, transparent); }
-    50% { transform: scale(1.3); box-shadow: 0 30px 20px color-mix(in srgb, var(--foreground) 18%, transparent); }
+  @keyframes ripple {
+    0%, 100% {
+      transform: scale(1);
+      box-shadow: rgba(0, 0, 0, 0.3) 0px 10px 10px -0px;
+    }
+    50% {
+      transform: scale(1.3);
+      box-shadow: rgba(0, 0, 0, 0.3) 0px 30px 20px -0px;
+    }
   }
-  @keyframes qp-logo-pulse {
-    0%, 100% { opacity: 0.7; }
-    50% { opacity: 1; }
+  @keyframes color-change {
+    0%, 100% { fill: var(--logo-color); }
+    50% { fill: white; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .qp-box,
-    .qp-logo {
+    .qp-ripple .box,
+    .qp-ripple .logo svg {
       animation: none;
     }
   }
