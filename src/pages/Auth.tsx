@@ -132,7 +132,7 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       {/* Top bar */}
-      <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 sm:px-6">
+      <div className="flex items-center justify-between border-b border-border bg-background px-4 py-3 sm:px-6">
         <Brand />
         <div className="flex items-center gap-2">
           <LanguageSwitcher compact />
@@ -298,10 +298,10 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
             {step === "signIn" ? (
               <>
                 <div className="text-center mb-6">
-                  <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
+                  <h1 className="text-2xl font-bold text-foreground mb-2">
                     {t.authGetStarted}
                   </h1>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">
+                  <p className="text-sm text-muted-foreground">
                     {t.authEmailHint}
                   </p>
                 </div>
@@ -312,7 +312,7 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
                       {t.authEmailPlaceholder || "Email"}
                     </label>
                     <div className="inputForm">
-                      <Mail className="ml-2 h-4 w-4 text-slate-400" />
+                      <Mail className="ml-2 h-4 w-4 text-muted-foreground" />
                       <input
                         name="email"
                         type="email"
@@ -329,7 +329,7 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
                       {t.authPasswordPlaceholder || "Password"}
                     </label>
                     <div className="inputForm relative">
-                      <Eye className="ml-2 h-4 w-4 text-slate-400" />
+                      <Eye className="ml-2 h-4 w-4 text-muted-foreground" />
                       <input
                         name="password"
                         type={showPassword ? "text" : "password"}
@@ -343,7 +343,7 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300"
+                        className="absolute right-3 text-muted-foreground hover:text-foreground"
                       >
                         {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                       </button>
@@ -368,10 +368,10 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
                   {/* Divider */}
                   <div className="relative my-4">
                     <div className="absolute inset-0 flex items-center">
-                      <div className="w-full border-t border-slate-200 dark:border-slate-700"></div>
+                      <div className="w-full border-t border-border"></div>
                     </div>
                     <div className="relative flex justify-center text-xs uppercase">
-                      <span className="bg-white dark:bg-[#1a1a1a] px-2 text-slate-500">
+                      <span className="bg-background px-2 text-slate-500">
                         {t.authOr}
                       </span>
                     </div>
@@ -414,12 +414,12 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
             ) : (
               <>
                 <div className="text-center mb-6">
-                  <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
+                  <h1 className="text-2xl font-bold text-foreground mb-2">
                     {t.authCheckEmail}
                   </h1>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">
+                  <p className="text-sm text-muted-foreground">
                     {t.authCodeSent}{" "}
-                    <span className="font-semibold text-slate-900 dark:text-white">
+                    <span className="font-semibold text-foreground">
                       {step.email}
                     </span>
                   </p>
@@ -436,7 +436,7 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
                           key={i}
                           type="text"
                           maxLength={1}
-                          className="w-10 h-12 text-center text-lg font-bold border-2 border-slate-200 dark:border-slate-700 rounded-lg focus:border-blue-500 focus:outline-none dark:bg-slate-800 dark:text-white"
+                          className="w-10 h-12 text-center text-lg font-bold border-2 border-border rounded-lg focus:border-primary focus:outline-none bg-secondary text-foreground"
                           value={otp[i] || ""}
                           onChange={(e) => {
                             const newOtp = otp.split("");
