@@ -147,7 +147,7 @@ export default function Dashboard() {
   const streak = 0; // would need backend stat — placeholder
 
   return (
-    <AppShell width="max-w-5xl" crumbs={[{ label: t.dashboardShort }]}>
+    <AppShell width="w-full" crumbs={[{ label: t.dashboardShort }]}>
       {/* Animated gradient background orbs */}
 
       {/* Premium welcome section */}

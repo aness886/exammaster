@@ -757,7 +757,7 @@ export default function TakeExam() {
             {t.tutorMode} — {t.tutorModeBody}
           </div>
         )}
-        <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-4 sm:px-6">
+        <div className="flex h-14 w-full items-center justify-between px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <Button
               variant="ghost"
@@ -849,7 +849,7 @@ export default function TakeExam() {
         </div>
       </header>
 
-      <main className="relative z-10 mx-auto grid w-full max-w-5xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[1fr_250px]">
+      <main className="relative z-10 grid w-full gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[1fr_250px]">
         <div>
           {viewMode === "slide" ? (
             /* ------------------------------ slide view */

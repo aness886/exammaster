@@ -252,7 +252,7 @@ export default function ModulePage() {
 
   return (
     <AppShell
-      width="max-w-5xl"
+      width="w-full"
       crumbs={[
         { label: t.dashboardShort, to: "/dashboard" },
         ...(data.year ? [{ label: data.year.title, to: `/year/${data.module.yearId}` }] : []),

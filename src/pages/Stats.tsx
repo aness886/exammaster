@@ -20,7 +20,7 @@ export default function Stats() {
 
   return (
     <AppShell
-      width="max-w-5xl"
+      width="w-full"
       crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: t.myStats }]}
     >
       

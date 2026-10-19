@@ -37,7 +37,7 @@ export function AppShell({
   children,
   crumbs,
   headerRight,
-  width = "max-w-6xl",
+  width = "w-full",
   className = "",
 }: {
   children: ReactNode;

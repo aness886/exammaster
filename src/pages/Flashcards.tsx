@@ -34,7 +34,7 @@ export default function Flashcards() {
   };
 
   return (
-    <AppShell width="max-w-3xl" crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: t.flashcards }]}>
+    <AppShell width="w-full" crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: t.flashcards }]}>
       {/* Animated gradient orbs */}
       
       <PageTitle

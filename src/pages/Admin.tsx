@@ -133,7 +133,7 @@ export default function Admin() {
 
   if (!isAdmin) {
     return (
-      <AppShell width="max-w-4xl">
+      <AppShell width="w-full">
         <EmptyState
           art={<AdminArt className="w-full" />}
           title={t.noAdminYet}
@@ -214,7 +214,7 @@ export default function Admin() {
     ms ? new Date(ms).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" }) : "—";
 
   return (
-    <AppShell width="max-w-5xl" crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: t.adminConsole }]}>
+    <AppShell width="w-full" crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: t.adminConsole }]}>
       {/* Animated gradient orbs */}
       
 

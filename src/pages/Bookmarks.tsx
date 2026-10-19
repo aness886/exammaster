@@ -30,7 +30,7 @@ export default function Bookmarks() {
   const items = bookmarks ?? [];
 
   return (
-    <AppShell width="max-w-4xl" crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: t.bookmarks }]}>
+    <AppShell width="w-full" crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: t.bookmarks }]}>
       {/* Animated gradient orbs */}
       
 

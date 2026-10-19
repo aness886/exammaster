@@ -172,7 +172,7 @@ export default function ExamDetail() {
   if (!data || "locked" in data) {
     const locked = data ? "locked" in data : false;
     return (
-      <AppShell width="max-w-4xl">
+      <AppShell width="w-full">
         <div className="flex flex-col items-center justify-center py-20 text-center">
           <LockArt className="w-48" />
           <h1 className="mt-6 text-heading font-semibold">
@@ -225,7 +225,7 @@ export default function ExamDetail() {
 
   return (
     <AppShell
-      width="max-w-4xl"
+      width="w-full"
       crumbs={[
         { label: t.dashboardShort, to: "/dashboard" },
         { label: exam.title },

@@ -52,7 +52,7 @@ export default function Missed() {
 
   return (
     <AppShell
-      width="max-w-4xl"
+      width="w-full"
       crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: t.missedTitle }]}
       >
       {/* Animated gradient orbs */}

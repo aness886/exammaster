@@ -520,7 +520,7 @@ export default function QuestionEditor() {
 
   if (!isAdmin || !exam) {
     return (
-      <AppShell width="max-w-4xl">
+      <AppShell width="w-full">
         <div className="flex flex-col items-center justify-center py-20 text-center">
           <NotFoundArt className="w-64" />
           <h1 className="mt-6 text-heading font-semibold">{t.examNotFound}</h1>
@@ -555,7 +555,7 @@ export default function QuestionEditor() {
 
   return (
     <AppShell
-      width="max-w-4xl"
+      width="w-full"
       crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: exam.title }]}
       headerRight={
         <Button

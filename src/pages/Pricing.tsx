@@ -86,7 +86,7 @@ export default function Pricing() {
 
   return (
     <AppShell
-      width="max-w-3xl"
+      width="w-full"
       crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: t.semesterPass }]}
     >
       {/* Animated gradient orbs */}

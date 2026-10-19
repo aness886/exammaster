@@ -98,7 +98,7 @@ export default function Result() {
 
   if (!data) {
     return (
-      <AppShell width="max-w-4xl">
+      <AppShell width="w-full">
         <div className="flex flex-col items-center justify-center py-20 text-center">
           <h1 className="text-2xl font-semibold">{t.resultNotReady}</h1>
           <p className="mt-2 max-w-sm text-sm text-muted-foreground">{t.resultNotReadyBody}</p>
@@ -225,7 +225,7 @@ export default function Result() {
 
   return (
     <AppShell
-      width="max-w-4xl"
+      width="w-full"
       crumbs={[
         ...(examRef ? [{ label: paperTitle, to: `/exam/${examRef}` }] : [{ label: paperTitle }]),
         { label: t.answerReview },

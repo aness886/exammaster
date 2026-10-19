@@ -82,7 +82,7 @@ export default function YearPage() {
 
   return (
     <AppShell
-      width="max-w-5xl"
+      width="w-full"
       crumbs={[
         { label: t.dashboardShort, to: "/dashboard" },
         { label: data.year.title },

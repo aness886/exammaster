@@ -224,7 +224,7 @@ export default function CreateExam() {
 
   return (
     <AppShell
-      width="max-w-4xl"
+      width="w-full"
       crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: t.createExamTitle }]}
     >
       {/* Animated gradient orbs */}

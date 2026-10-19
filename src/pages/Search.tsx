@@ -53,7 +53,7 @@ export default function SearchPage() {
 
   return (
     <AppShell
-      width="max-w-4xl"
+      width="w-full"
       crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: t.searchTitle }]}
     >
       

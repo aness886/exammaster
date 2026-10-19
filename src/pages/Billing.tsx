@@ -83,7 +83,7 @@ export default function Billing() {
 
   return (
     <AppShell
-      width="max-w-3xl"
+      width="w-full"
       crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: t.yourPass }]}
     >
       {/* Animated gradient orbs */}
