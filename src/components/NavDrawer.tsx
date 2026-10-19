@@ -154,7 +154,7 @@ export function NavDrawer() {
                         key={item.to}
                         to={item.to}
                         className={cn(
-                          "group relative flex items-center gap-3 px-3 py-2 text-sm font-medium transition-colors",
+                          "group relative flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors",
                           active
                             ? "text-primary"
                             : "text-foreground/80 hover:bg-accent/60 hover:text-foreground",
