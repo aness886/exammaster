@@ -15,25 +15,53 @@ import { initAnalytics, track } from "@/lib/analytics";
 import { initMonitoring, captureError } from "@/lib/monitoring";
 
 // Lazy load route components for better code splitting
-const Landing = lazy(() => import("./pages/Landing.tsx"));
-const AuthPage = lazy(() => import("./pages/Auth.tsx"));
-const Dashboard = lazy(() => import("./pages/Dashboard.tsx"));
-const YearPage = lazy(() => import("./pages/YearPage.tsx"));
-const ModulePage = lazy(() => import("./pages/ModulePage.tsx"));
-const QuestionEditor = lazy(() => import("./pages/QuestionEditor.tsx"));
-const CreateExam = lazy(() => import("./pages/CreateExam.tsx"));
-const ExamDetail = lazy(() => import("./pages/ExamDetail.tsx"));
-const TakeExam = lazy(() => import("./pages/TakeExam.tsx"));
-const Result = lazy(() => import("./pages/Result.tsx"));
-const Pricing = lazy(() => import("./pages/Pricing.tsx"));
-const Billing = lazy(() => import("./pages/Billing.tsx"));
-const Bookmarks = lazy(() => import("./pages/Bookmarks.tsx"));
-const Flashcards = lazy(() => import("./pages/Flashcards.tsx"));
-const Missed = lazy(() => import("./pages/Missed.tsx"));
-const SearchPage = lazy(() => import("./pages/Search.tsx"));
-const Admin = lazy(() => import("./pages/Admin.tsx"));
-const Stats = lazy(() => import("./pages/Stats.tsx"));
-const NotFound = lazy(() => import("./pages/NotFound.tsx"));
+const routeLoaders = {
+  Landing: () => import("./pages/Landing.tsx"),
+  AuthPage: () => import("./pages/Auth.tsx"),
+  Dashboard: () => import("./pages/Dashboard.tsx"),
+  YearPage: () => import("./pages/YearPage.tsx"),
+  ModulePage: () => import("./pages/ModulePage.tsx"),
+  QuestionEditor: () => import("./pages/QuestionEditor.tsx"),
+  CreateExam: () => import("./pages/CreateExam.tsx"),
+  ExamDetail: () => import("./pages/ExamDetail.tsx"),
+  TakeExam: () => import("./pages/TakeExam.tsx"),
+  Result: () => import("./pages/Result.tsx"),
+  Pricing: () => import("./pages/Pricing.tsx"),
+  Billing: () => import("./pages/Billing.tsx"),
+  Bookmarks: () => import("./pages/Bookmarks.tsx"),
+  Flashcards: () => import("./pages/Flashcards.tsx"),
+  Missed: () => import("./pages/Missed.tsx"),
+  SearchPage: () => import("./pages/Search.tsx"),
+  Admin: () => import("./pages/Admin.tsx"),
+  Stats: () => import("./pages/Stats.tsx"),
+  NotFound: () => import("./pages/NotFound.tsx"),
+} as const;
+
+const Landing = lazy(routeLoaders.Landing);
+const AuthPage = lazy(routeLoaders.AuthPage);
+const Dashboard = lazy(routeLoaders.Dashboard);
+const YearPage = lazy(routeLoaders.YearPage);
+const ModulePage = lazy(routeLoaders.ModulePage);
+const QuestionEditor = lazy(routeLoaders.QuestionEditor);
+const CreateExam = lazy(routeLoaders.CreateExam);
+const ExamDetail = lazy(routeLoaders.ExamDetail);
+const TakeExam = lazy(routeLoaders.TakeExam);
+const Result = lazy(routeLoaders.Result);
+const Pricing = lazy(routeLoaders.Pricing);
+const Billing = lazy(routeLoaders.Billing);
+const Bookmarks = lazy(routeLoaders.Bookmarks);
+const Flashcards = lazy(routeLoaders.Flashcards);
+const Missed = lazy(routeLoaders.Missed);
+const SearchPage = lazy(routeLoaders.SearchPage);
+const Admin = lazy(routeLoaders.Admin);
+const Stats = lazy(routeLoaders.Stats);
+const NotFound = lazy(routeLoaders.NotFound);
+
+// Warm every lazy route chunk once the browser goes idle: cached lazy() imports
+// resolve instantly, so Suspense never flashes the loading skeleton mid-navigation.
+(window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1500)))(() => {
+  for (const load of Object.values(routeLoaders)) void load().catch(() => {});
+});
 
 // Simple loading fallback for route transitions
 function RouteLoading() {
