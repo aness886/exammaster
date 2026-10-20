@@ -436,7 +436,8 @@
     place-content: center;
     padding: 30%;
   }
-  .qp-ripple .logo svg {
+  .qp-ripple .logo svg,
+  .qp-ripple .logo img {
     width: 100%;
     fill: var(--foreground);
     animation: qp-logo-breathe var(--duration) infinite ease-in-out;
@@ -456,7 +457,8 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .qp-ripple,
-    .qp-ripple .logo svg {
+    .qp-ripple .logo svg,
+  .qp-ripple .logo img {
       opacity: 1;
       animation: none;
       transform: none;
