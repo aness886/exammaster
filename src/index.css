@@ -396,30 +396,25 @@
   }
 }
 
-/* Ripple loader (user's pasted styled-components source, plain CSS) with three
-   motion fixes: single blur layer, opacity-composited shadow sweep, steady
-   centered logo, + short fade-in gate so fast loads never flash. */
+/* Premium ripple loader: hairline ring cascade + breathing brand glyph.
+   Theme-token monochrome that reads cleanly on light AND dark: faint fills,
+   graduated ring borders, soft token shadows, no frost/murk, crisp glyph. */
 @layer utilities {
   .qp-ripple {
     opacity: 0;
     animation: qp-appear 0.25s ease-out 0.15s forwards;
   }
   .qp-ripple .loader {
-    --size: 250px;
     --duration: 2s;
-    --logo-color: grey;
-    --background: linear-gradient(0deg, rgba(50, 50, 50, 0.2) 0%, rgba(100, 100, 100, 0.2) 100%);
-    height: var(--size);
+    height: min(250px, 60vw);
     aspect-ratio: 1;
     position: relative;
   }
   .qp-ripple .box {
     position: absolute;
-    background: rgba(100, 100, 100, 0.15);
-    background: var(--background);
     border-radius: 50%;
-    border-top: 1px solid rgba(100, 100, 100, 1);
-    box-shadow: rgba(0, 0, 0, 0.3) 0px 10px 10px -0px;
+    background: color-mix(in srgb, var(--muted-foreground) 6%, transparent);
+    box-shadow: 0 10px 10px color-mix(in srgb, var(--foreground) 18%, transparent);
     animation: ripple var(--duration) infinite ease-in-out var(--delay, 0s);
   }
   .qp-ripple .box::after {
@@ -427,30 +422,28 @@
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    box-shadow: rgba(0, 0, 0, 0.3) 0px 30px 20px -0px;
+    box-shadow: 0 30px 20px color-mix(in srgb, var(--foreground) 14%, transparent);
     opacity: 0;
     animation: qp-shadow-pulse var(--duration) infinite ease-in-out var(--delay, 0s);
   }
-  .qp-ripple .box:nth-child(1) { inset: 40%; z-index: 99; --delay: 0s; }
-  .qp-ripple .box:nth-child(2) { inset: 30%; z-index: 98; border-color: rgba(100, 100, 100, 0.8); --delay: 0.2s; }
-  .qp-ripple .box:nth-child(3) { inset: 20%; z-index: 97; border-color: rgba(100, 100, 100, 0.6); --delay: 0.4s; }
-  .qp-ripple .box:nth-child(4) { inset: 10%; z-index: 96; border-color: rgba(100, 100, 100, 0.4); --delay: 0.6s; }
-  .qp-ripple .box:nth-child(5) { inset: 0%; z-index: 95; border-color: rgba(100, 100, 100, 0.2); --delay: 0.8s; }
-  /* One blur region only (the full-size disc covers the entire field): five
-     stacked backdrop-filters re-filtering on every scale frame = jank source. */
-  .qp-ripple .box:nth-child(5) { backdrop-filter: blur(5px); }
+  .qp-ripple .box:nth-child(1) { inset: 40%; z-index: 5; border-top: 1.5px solid color-mix(in srgb, var(--muted-foreground) 55%, transparent); --delay: 0s; }
+  .qp-ripple .box:nth-child(2) { inset: 30%; z-index: 4; border-top: 1.5px solid color-mix(in srgb, var(--muted-foreground) 44%, transparent); --delay: 0.2s; }
+  .qp-ripple .box:nth-child(3) { inset: 20%; z-index: 3; border-top: 1.5px solid color-mix(in srgb, var(--muted-foreground) 33%, transparent); --delay: 0.4s; }
+  .qp-ripple .box:nth-child(4) { inset: 10%; z-index: 2; border-top: 1.5px solid color-mix(in srgb, var(--muted-foreground) 22%, transparent); --delay: 0.6s; }
+  .qp-ripple .box:nth-child(5) { inset: 0%; z-index: 1; border-top: 1.5px solid color-mix(in srgb, var(--muted-foreground) 14%, transparent); --delay: 0.8s; }
+  /* Ripple + composited shadow sweep keep all paint off the main thread. */
   .qp-ripple .logo {
     position: absolute;
     inset: 0;
-    z-index: 99;
+    z-index: 6;
     display: grid;
     place-content: center;
     padding: 30%;
   }
   .qp-ripple .logo svg {
-    fill: var(--logo-color);
     width: 100%;
-    animation: color-change var(--duration) infinite ease-in-out;
+    fill: var(--foreground);
+    animation: qp-logo-breathe var(--duration) infinite ease-in-out;
   }
   @keyframes ripple {
     0%, 100% { transform: scale(1); }
@@ -460,25 +453,27 @@
     0%, 100% { opacity: 0; }
     50% { opacity: 1; }
   }
-  @keyframes color-change {
-    0%, 100% { fill: var(--logo-color); }
-    50% { fill: white; }
+  /* Glyph breathes in sync with the ripple instead of grey↔white fill morph. */
+  @keyframes qp-logo-breathe {
+    0%, 100% { opacity: 0.55; transform: scale(0.97); }
+    50% { opacity: 1; transform: scale(1); }
   }
   @keyframes qp-appear {
     to { opacity: 1; }
   }
   @media (prefers-reduced-motion: reduce) {
     .qp-ripple,
-    .qp-ripple .box::after {
+    .qp-ripple .logo svg {
       opacity: 1;
       animation: none;
+      transform: none;
     }
-    .qp-ripple .box,
-    .qp-ripple .logo svg {
+    .qp-ripple .box {
       animation: none;
     }
     .qp-ripple .box::after {
       opacity: 0;
+      animation: none;
     }
   }
 }
