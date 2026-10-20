@@ -21,13 +21,18 @@ export function LoadingScreen({ label }: { label?: string }) {
           <div className="box" />
           <div className="box" />
           <div className="logo" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 52 52" className="svg">
-              <g transform="rotate(-45 26 26)">
-                <rect x="10" y="16" width="32" height="12" rx="6" opacity="0.85" />
-                <rect x="26" y="16" width="16" height="12" opacity="0.85" />
-              </g>
-              <path d="M22 14 h8 v6 h6 v8 h-6 v6 h-8 v-6 h-6 v-8 h6 z" opacity="0.95" />
-              <circle cx="38" cy="38" r="4" />
+            {/* Bowl-of-Hygieia emblem (master: public/brand-emblem.svg); theme-adaptive
+                fills, accent dot is brand-fixed, eye knocks out to the theme background. */}
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="32 26 116 156" className="svg">
+              <path d="M38 142C40 128 40 118 42 108C44 96 50 88 58 82C64 68 62 58 68 48C74 38 86 34 96 36C110 38 118 48 117 58C116 66 112 72 105 75"
+                    fill="none" stroke="var(--foreground)" strokeWidth="10" strokeLinecap="round" />
+              <path d="M109 66C114 70 113 78 108 84C104 88 98 90 95 86C93 83 95 80 98 78C102 74 104 70 104 66Z" fill="var(--foreground)" />
+              <circle cx="106" cy="75" r="2.3" fill="var(--background)" />
+              <circle cx="100" cy="98" r="4.5" fill="#8065B5" />
+              <rect x="56" y="108" width="88" height="10" rx="5" fill="var(--foreground)" />
+              <path d="M63 121C60 143 79 157 100 157C121 157 140 143 137 121Z" fill="var(--foreground)" />
+              <path d="M93 160L89 170L111 170L107 160Z" fill="var(--foreground)" />
+              <rect x="78" y="173" width="44" height="6" rx="3" fill="var(--foreground)" />
             </svg>
           </div>
         </div>
