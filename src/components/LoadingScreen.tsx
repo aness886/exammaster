@@ -12,7 +12,7 @@ export function LoadingScreen({ label }: { label?: string }) {
   const text = label ?? t.loadingPreparing;
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-8 bg-background px-6">
+    <div className="flex min-h-screen flex-col items-center justify-center gap-16 bg-background px-6">
       <div className="qp-ripple" role="progressbar" aria-label={text}>
         <div className="loader">
           <div className="box" />
@@ -21,10 +21,11 @@ export function LoadingScreen({ label }: { label?: string }) {
           <div className="box" />
           <div className="box" />
           <div className="logo" aria-hidden="true">
-            {/* User-supplied circular QuizPharm badge (masters: public/brand-emblem[-dark].svg),
-                loaded as <img>s so the authored art ships byte-exact; dark-authored variant under .dark. */}
-            <img src="/brand-emblem.svg" alt="" className="dark:hidden" />
-            <img src="/brand-emblem-dark.svg" alt="" className="hidden dark:block" />
+            {/* Site-palette teal recolor of the user badge (masters:
+                public/qp-loader-light.svg / public/qp-loader-dark.svg); fresh names
+                also bust the immutable browser cache of the old emblem URLs. */}
+            <img src="/qp-loader-light.svg" alt="" className="dark:hidden" />
+            <img src="/qp-loader-dark.svg" alt="" className="hidden dark:block" />
           </div>
         </div>
       </div>
