@@ -83,10 +83,10 @@ function LogoV1({ size, text, appName, className = "" }: { size: string; text: s
       <motion.span
         whileHover={{ rotate: -6, scale: 1.08 }}
         transition={{ type: "spring", stiffness: 380, damping: 16 }}
-        className={`relative flex ${size} shrink-0 items-center justify-center rounded-full shadow-lg transition-all duration-300`}
+        className={`relative flex ${size} shrink-0 items-center justify-center transition-all duration-300`}
       >
-        {/* Site badge (master: public/brand-emblem.svg) promoted to the brand mark. */}
-        <img src="/brand-emblem.svg" alt="" className="size-full rounded-full" />
+        {/* Site logo (master: public/brand-logo-square.svg) — user rounded-square art. */}
+        <img src="/brand-logo-square.svg" alt="" className="size-full drop-shadow-md" />
       </motion.span>
       <span className={`${text} truncate font-display font-extrabold tracking-tight`}>
         Quiz<span className="text-primary">Pharm</span>
