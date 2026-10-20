@@ -400,10 +400,6 @@
    Theme-token monochrome that reads cleanly on light AND dark: faint fills,
    graduated ring borders, soft token shadows, no frost/murk, crisp glyph. */
 @layer utilities {
-  .qp-ripple {
-    opacity: 0;
-    animation: qp-appear 0.25s ease-out 0.15s forwards;
-  }
   .qp-ripple .loader {
     --duration: 2s;
     height: min(250px, 60vw);
@@ -413,7 +409,7 @@
   .qp-ripple .box {
     position: absolute;
     border-radius: 50%;
-    background: color-mix(in srgb, var(--muted-foreground) 6%, transparent);
+    background: color-mix(in srgb, var(--muted-foreground) 12%, transparent);
     box-shadow: 0 10px 10px color-mix(in srgb, var(--foreground) 18%, transparent);
     animation: ripple var(--duration) infinite ease-in-out var(--delay, 0s);
   }
@@ -426,11 +422,11 @@
     opacity: 0;
     animation: qp-shadow-pulse var(--duration) infinite ease-in-out var(--delay, 0s);
   }
-  .qp-ripple .box:nth-child(1) { inset: 40%; z-index: 5; border-top: 1.5px solid color-mix(in srgb, var(--muted-foreground) 55%, transparent); --delay: 0s; }
-  .qp-ripple .box:nth-child(2) { inset: 30%; z-index: 4; border-top: 1.5px solid color-mix(in srgb, var(--muted-foreground) 44%, transparent); --delay: 0.2s; }
-  .qp-ripple .box:nth-child(3) { inset: 20%; z-index: 3; border-top: 1.5px solid color-mix(in srgb, var(--muted-foreground) 33%, transparent); --delay: 0.4s; }
-  .qp-ripple .box:nth-child(4) { inset: 10%; z-index: 2; border-top: 1.5px solid color-mix(in srgb, var(--muted-foreground) 22%, transparent); --delay: 0.6s; }
-  .qp-ripple .box:nth-child(5) { inset: 0%; z-index: 1; border-top: 1.5px solid color-mix(in srgb, var(--muted-foreground) 14%, transparent); --delay: 0.8s; }
+  .qp-ripple .box:nth-child(1) { inset: 40%; z-index: 5; border-top: 1.5px solid color-mix(in srgb, var(--muted-foreground) 60%, transparent); --delay: 0s; }
+  .qp-ripple .box:nth-child(2) { inset: 30%; z-index: 4; border-top: 1.5px solid color-mix(in srgb, var(--muted-foreground) 50%, transparent); --delay: 0.2s; }
+  .qp-ripple .box:nth-child(3) { inset: 20%; z-index: 3; border-top: 1.5px solid color-mix(in srgb, var(--muted-foreground) 40%, transparent); --delay: 0.4s; }
+  .qp-ripple .box:nth-child(4) { inset: 10%; z-index: 2; border-top: 1.5px solid color-mix(in srgb, var(--muted-foreground) 30%, transparent); --delay: 0.6s; }
+  .qp-ripple .box:nth-child(5) { inset: 0%; z-index: 1; border-top: 1.5px solid color-mix(in srgb, var(--muted-foreground) 20%, transparent); --delay: 0.8s; }
   /* Ripple + composited shadow sweep keep all paint off the main thread. */
   .qp-ripple .logo {
     position: absolute;
@@ -457,9 +453,6 @@
   @keyframes qp-logo-breathe {
     0%, 100% { opacity: 0.55; transform: scale(0.97); }
     50% { opacity: 1; transform: scale(1); }
-  }
-  @keyframes qp-appear {
-    to { opacity: 1; }
   }
   @media (prefers-reduced-motion: reduce) {
     .qp-ripple,
