@@ -435,12 +435,19 @@
     display: grid;
     place-content: center;
     padding: 30%;
+    animation: qp-logo-settle 0.9s cubic-bezier(0.2, 0.7, 0.25, 1) both;
   }
   .qp-ripple .logo svg,
   .qp-ripple .logo img {
     width: 100%;
     fill: var(--foreground);
+    filter: drop-shadow(0 10px 22px color-mix(in srgb, var(--foreground) 18%, transparent));
     animation: qp-logo-breathe var(--duration) infinite ease-in-out;
+  }
+  /* One-time arrival: badge fades in and settles from slightly-above to rest. */
+  @keyframes qp-logo-settle {
+    from { opacity: 0; transform: scale(1.12); }
+    to { opacity: 1; transform: scale(1); }
   }
   @keyframes ripple {
     0%, 100% { transform: scale(1); }
@@ -450,15 +457,17 @@
     0%, 100% { opacity: 0; }
     50% { opacity: 1; }
   }
-  /* Glyph breathes in sync with the ripple instead of grey↔white fill morph. */
+  /* Phase-locked to the ripple: bright when the innermost disc hugs the badge
+     (0%/100%), dimming as the ring expands away (50%). */
   @keyframes qp-logo-breathe {
-    0%, 100% { opacity: 0.55; transform: scale(0.97); }
-    50% { opacity: 1; transform: scale(1); }
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.55; transform: scale(0.97); }
   }
   @media (prefers-reduced-motion: reduce) {
     .qp-ripple,
+    .qp-ripple .logo,
     .qp-ripple .logo svg,
-  .qp-ripple .logo img {
+    .qp-ripple .logo img {
       opacity: 1;
       animation: none;
       transform: none;
