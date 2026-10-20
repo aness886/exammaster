@@ -85,8 +85,10 @@ function LogoV1({ size, text, appName, className = "" }: { size: string; text: s
         transition={{ type: "spring", stiffness: 380, damping: 16 }}
         className={`relative flex ${size} shrink-0 items-center justify-center transition-all duration-300`}
       >
-        {/* Site logo (master: public/brand-logo-square.svg) — user rounded-square art. */}
-        <img src="/brand-logo-square.svg" alt="" className="size-full drop-shadow-md" />
+        {/* Site logo (masters: public/brand-logo-square[-dark].svg) — user rounded-square
+            art with a dark-authored variant toggled under .dark. */}
+        <img src="/brand-logo-square.svg" alt="" className="size-full drop-shadow-md dark:hidden" />
+        <img src="/brand-logo-square-dark.svg" alt="" className="size-full drop-shadow-md hidden dark:block" />
       </motion.span>
       <span className={`${text} truncate font-display font-extrabold tracking-tight`}>
         Quiz<span className="text-primary">Pharm</span>

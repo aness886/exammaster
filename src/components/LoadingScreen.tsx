@@ -21,9 +21,10 @@ export function LoadingScreen({ label }: { label?: string }) {
           <div className="box" />
           <div className="box" />
           <div className="logo" aria-hidden="true">
-            {/* User-supplied circular QuizPharm badge (master: public/brand-emblem.svg),
-                loaded as an <img> so the authored art ships byte-exact. */}
-            <img src="/brand-emblem.svg" alt="" />
+            {/* User-supplied circular QuizPharm badge (masters: public/brand-emblem[-dark].svg),
+                loaded as <img>s so the authored art ships byte-exact; dark-authored variant under .dark. */}
+            <img src="/brand-emblem.svg" alt="" className="dark:hidden" />
+            <img src="/brand-emblem-dark.svg" alt="" className="hidden dark:block" />
           </div>
         </div>
       </div>
