@@ -87,13 +87,13 @@ export function AppShell({
           {/* Desktop nav links - Vercel exact style */}
           <nav className="hidden items-center gap-8 text-sm font-medium text-muted-foreground md:flex">
             <a href="/dashboard" className="transition-colors duration-100 hover:text-foreground">
-              Dashboard
+              {t.dashboardShort}
             </a>
             <a href="#features" className="transition-colors duration-100 hover:text-foreground">
-              Features
+              {t.landingFeatures}
             </a>
             <a href="#how" className="transition-colors duration-100 hover:text-foreground">
-              How it works
+              {t.landingHowNav}
             </a>
           </nav>
 
