@@ -151,10 +151,11 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
             .auth-form {
               display: flex;
               flex-direction: column;
-              gap: 10px;
+              gap: 8px;
               background-color: #ffffff;
-              padding: 30px;
-              width: 450px;
+              padding: 18px;
+              width: 360px;
+              max-width: 92vw;
               border-radius: 20px;
               font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
               box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
@@ -181,7 +182,7 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
             .inputForm {
               border: 1.5px solid #ecedec;
               border-radius: 10px;
-              height: 50px;
+              height: 40px;
               display: flex;
               align-items: center;
               padding-left: 10px;
@@ -211,14 +212,14 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
               outline: none;
             }
             .button-submit {
-              margin: 20px 0 10px 0;
+              margin: 8px 0 6px 0;
               background-color: #151717;
               border: none;
               color: white;
               font-size: 15px;
               font-weight: 500;
               border-radius: 10px;
-              height: 50px;
+              height: 40px;
               cursor: pointer;
               transition: 0.2s ease-in-out;
               display: flex;
@@ -234,9 +235,9 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
               cursor: not-allowed;
             }
             .auth-btn {
-              margin-top: 10px;
+              margin-top: 4px;
               width: 100%;
-              height: 50px;
+              height: 40px;
               border-radius: 10px;
               display: flex;
               justify-content: center;
@@ -297,8 +298,8 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
           <div className="auth-form">
             {step === "signIn" ? (
               <>
-                <div className="text-center mb-6">
-                  <h1 className="text-2xl font-bold text-foreground mb-2">
+                <div className="text-center mb-4">
+                  <h1 className="text-xl font-bold text-foreground mb-1">
                     {t.authGetStarted}
                   </h1>
                   <p className="text-sm text-muted-foreground">
@@ -306,7 +307,7 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
                   </p>
                 </div>
 
-                <form onSubmit={handleEmailSubmit} className="flex flex-col gap-4">
+                <form onSubmit={handleEmailSubmit} className="flex flex-col gap-3">
                   <div className="flex flex-col gap-2">
                     <label className="auth-label">
                       {t.authEmailPlaceholder || "Email"}
@@ -366,7 +367,7 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
                   </button>
 
                   {/* Divider */}
-                  <div className="relative my-4">
+                  <div className="relative my-3">
                     <div className="absolute inset-0 flex items-center">
                       <div className="w-full border-t border-border"></div>
                     </div>
@@ -413,8 +414,8 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
               </>
             ) : (
               <>
-                <div className="text-center mb-6">
-                  <h1 className="text-2xl font-bold text-foreground mb-2">
+                <div className="text-center mb-4">
+                  <h1 className="text-xl font-bold text-foreground mb-1">
                     {t.authCheckEmail}
                   </h1>
                   <p className="text-sm text-muted-foreground">
@@ -425,7 +426,7 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
                   </p>
                 </div>
 
-                <form onSubmit={handleOtpSubmit} className="flex flex-col gap-4">
+                <form onSubmit={handleOtpSubmit} className="flex flex-col gap-3">
                   <input type="hidden" name="email" value={step.email} />
                   <input type="hidden" name="code" value={otp} />
 
