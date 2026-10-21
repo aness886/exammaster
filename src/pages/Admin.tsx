@@ -891,7 +891,7 @@ export default function Admin() {
               {grantYearId === ALL_YEARS ? t.allYearsHint : t.oneYearHint}
             </p>
           </div>
-          <div className="grid grid-cols-4 gap-2">
+          <div className="flex flex-wrap gap-2">
             {[7, 30, 90, 150].map((n) => (
               <button
                 key={n}
@@ -899,8 +899,8 @@ export default function Admin() {
                 onClick={() => setDays(n)}
                 className={
                   days === n
-                    ? "rounded-xl is-selected py-2.5 text-sm font-bold"
-                    : "rounded-xl border border-border py-2.5 text-sm transition-colors hover:bg-accent/50"
+                    ? "rounded-xl is-selected px-4 py-2.5 text-sm font-bold"
+                    : "rounded-xl border border-border px-4 py-2.5 text-sm transition-colors hover:bg-accent/50"
                 }
               >
                 {n}
