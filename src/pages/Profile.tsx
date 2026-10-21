@@ -18,10 +18,10 @@ import { LANGS, LANG_LABELS, type Lang } from "@/i18n/dictionaries";
 /** Palette choices mirror the token overrides in index.css (html[data-theme]). */
 const PALETTES = [
   { id: "violet", deep: "#171B46", mid: "#6254C7", soft: "#A69AF5", key: "paletteViolet" },
-  { id: "teal", deep: "#123B40", mid: "#16877D", soft: "#8BD8C7", key: "paletteTeal" },
   { id: "blue", deep: "#173A70", mid: "#3678D4", soft: "#8EC5FF", key: "paletteBlue" },
   { id: "emerald", deep: "#15372D", mid: "#16865D", soft: "#82D5AC", key: "paletteEmerald" },
-  { id: "indigo", deep: "#29264B", mid: "#6256A5", soft: "#D7B982", key: "paletteIndigo" },
+  { id: "rose", deep: "#4A1D33", mid: "#D84A7A", soft: "#F9AECA", key: "paletteRose" },
+  { id: "amber", deep: "#3E2A10", mid: "#C98A2D", soft: "#F5D08C", key: "paletteAmber" },
 ] as const;
 
 /** Where the student tunes theme, language and account basics. */
