@@ -596,7 +596,7 @@ export default function TakeExam() {
             <Grid3x3 className="size-4 text-primary" />
             {t.navigator}
           </p>
-          <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
+          <span className="rounded-full bg-primary/10 text-center px-2 py-0.5 text-[11px] font-semibold text-primary">
             {interpolate(t.answeredOfTotal, { answered: answeredCount, total: questions.length })}
           </span>
         </div>
