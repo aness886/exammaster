@@ -33,6 +33,7 @@ const routeLoaders = {
   Missed: () => import("./pages/Missed.tsx"),
   SearchPage: () => import("./pages/Search.tsx"),
   Admin: () => import("./pages/Admin.tsx"),
+  Profile: () => import("./pages/Profile.tsx"),
   Stats: () => import("./pages/Stats.tsx"),
   NotFound: () => import("./pages/NotFound.tsx"),
 } as const;
@@ -54,6 +55,7 @@ const Flashcards = lazy(routeLoaders.Flashcards);
 const Missed = lazy(routeLoaders.Missed);
 const SearchPage = lazy(routeLoaders.SearchPage);
 const Admin = lazy(routeLoaders.Admin);
+const Profile = lazy(routeLoaders.Profile);
 const Stats = lazy(routeLoaders.Stats);
 const NotFound = lazy(routeLoaders.NotFound);
 
@@ -339,6 +341,14 @@ createRoot(document.getElementById("root")!).render(
                 element={
                   <RequireAuth>
                     <Admin />
+                  </RequireAuth>
+                }
+              />
+              <Route
+                path="/profile"
+                element={
+                  <RequireAuth>
+                    <Profile />
                   </RequireAuth>
                 }
               />

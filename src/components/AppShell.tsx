@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
-import { ArrowLeft, ChartNoAxesCombined, ShieldCheck, LayoutDashboard, LogOut, Home } from "lucide-react";
+import { ArrowLeft, ChartNoAxesCombined, ShieldCheck, LayoutDashboard, LogOut, Home, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -121,6 +121,12 @@ export function AppShell({
                   </div>
                   <DropdownMenuSeparator className="my-1 bg-[oklch(1_0_0/0.1)]" />
                   <DropdownMenuItem asChild className="gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-secondary">
+                    <Link to="/">
+                      <Home className="size-4" />
+                      {t.appName}
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild className="gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-secondary">
                     <Link to="/dashboard">
                       <LayoutDashboard className="size-4" />
                       {t.dashboard}
@@ -133,9 +139,9 @@ export function AppShell({
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild className="gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-secondary">
-                    <Link to="/">
-                      <Home className="size-4" />
-                      {t.appName}
+                    <Link to="/profile">
+                      <UserRound className="size-4" />
+                      {t.profile}
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator className="my-1 bg-[oklch(1_0_0/0.1)]" />

@@ -627,6 +627,8 @@ const en = {
   unansweredStat: "Unanswered",
 
   // ---------------------------------------------------------------- shared UI
+  profile: "Profile",
+  profileTagline: "Customize your experience",
   signOut: "Sign out",
   home: "Home",
   menu: "Menu",
@@ -1748,6 +1750,8 @@ const fr: Dict = {
   unansweredStat: "Sans réponse",
 
   // ---------------------------------------------------------------- shared UI
+  profile: "Profil",
+  profileTagline: "Personnalisez votre expérience",
   signOut: "Se déconnecter",
   home: "Accueil",
   menu: "Menu",
@@ -2858,6 +2862,8 @@ const ar: Dict = {
   unansweredStat: "بلا إجابة",
 
   // ---------------------------------------------------------------- shared UI
+  profile: "الملف الشخصي",
+  profileTagline: "خصّص تجربتك",
   signOut: "تسجيل الخروج",
   home: "الرئيسية",
   menu: "القائمة",
