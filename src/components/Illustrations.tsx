@@ -154,24 +154,32 @@ export function EmptyShelfArt({ className = "" }: { className?: string }) {
   );
 }
 
+/** Purchase scene: monitor with a shopping cart on screen, stand, and an
+ * overlapping phone with a dollar sign. Ink (currentColor) + card fills keep
+ * it theme-safe; teal/orange accents use chart tokens, the cart basket keeps
+ * its product green. */
 export function TrophyArt({ className = "" }: { className?: string }) {
   return (
-    <Art className={className}>
-      <Sheet band={false}>
-        <path d="M112 78h76v50a38 38 0 0 1-76 0z" fill="var(--primary)" stroke="currentColor" strokeWidth={3} strokeLinejoin="round" />
-        <path d="M112 92h-14a18 18 0 0 0 0 36h14" fill="none" stroke="currentColor" strokeWidth={6} />
-        <path d="M188 92h14a18 18 0 0 1 0 36h-14" fill="none" stroke="currentColor" strokeWidth={6} />
-        <path
-          d="m133 100 10 10 20-22"
-          fill="none"
-          stroke="var(--card)"
-          strokeWidth={7}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <rect x="142" y="166" width="16" height="34" fill="currentColor" />
-        <rect x="110" y="200" width="80" height="15" fill="currentColor" />
-      </Sheet>
+    <Art className={className} viewBox="0 0 512 512">
+      {/* teal band in the screen bottom */}
+      <path d="M48 268 H414 V320 A36 36 0 0 1 378 356 H84 A36 36 0 0 1 48 320 Z" fill="var(--chart-2)" />
+      {/* monitor screen + frame */}
+      <rect x="48" y="56" width="366" height="300" rx="36" fill="var(--card)" />
+      <rect x="48" y="56" width="366" height="300" rx="36" fill="none" stroke="currentColor" strokeWidth={26} />
+      {/* shopping cart */}
+      <path d="M132 148h46l28 92" fill="none" stroke="currentColor" strokeWidth={26} strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M206 240 H348 L322 306 H232 Z" fill="#A5CD39" stroke="currentColor" strokeWidth={26} strokeLinejoin="round" />
+      <circle cx="226" cy="336" r="30" fill="var(--chart-2)" stroke="currentColor" strokeWidth={26} />
+      <circle cx="294" cy="336" r="30" fill="var(--chart-2)" stroke="currentColor" strokeWidth={26} />
+      {/* stand + base */}
+      <path d="M226 356 H286 L270 430 H242 Z" fill="var(--chart-2)" stroke="currentColor" strokeWidth={26} strokeLinejoin="round" />
+      <rect x="188" y="438" width="210" height="20" rx="10" fill="currentColor" />
+      {/* phone with $ */}
+      <rect x="352" y="268" width="116" height="212" rx="28" fill="var(--chart-5)" stroke="currentColor" strokeWidth={26} />
+      <text x="410" y="375" textAnchor="middle" fontSize="92" fontWeight="800" fill="#fff">
+        $
+      </text>
+      <rect x="392" y="456" width="33" height="12" rx="6" fill="currentColor" />
     </Art>
   );
 }
