@@ -189,16 +189,33 @@ export function LockArt({ className = "" }: { className?: string }) {
   );
 }
 
+/** Floating feedback tab: bold support icon — headset, speech bubble with
+ * three dots, boom mic. Ink-only line art (black & white in both themes). */
 export function SupportArt({ className = "" }: { className?: string }) {
   return (
     <Art className={className}>
-      <Sheet band={false}>
-        <path d="M104 178v-24a46 46 0 0 1 92 0v24" fill="none" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
-        <rect x="86" y="170" width="28" height="50" fill="var(--primary)" stroke="currentColor" strokeWidth={3} />
-        <rect x="186" y="170" width="28" height="50" fill="var(--primary)" stroke="currentColor" strokeWidth={3} />
-        <path d="M200 220v8a22 22 0 0 1-22 22h-18" fill="none" stroke="currentColor" strokeWidth={7} strokeLinecap="round" />
-        <circle cx="152" cy="250" r="9" fill="var(--primary)" stroke="currentColor" strokeWidth={3} />
-      </Sheet>
+      <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+        {/* headband */}
+        <path d="M40 150V118A120 120 0 0 1 260 118V150" strokeWidth={20} />
+        {/* earcups */}
+        <rect x="16" y="130" width="48" height="90" rx="24" fill="var(--card)" strokeWidth={18} />
+        <rect x="236" y="130" width="48" height="90" rx="24" fill="var(--card)" strokeWidth={18} />
+        {/* boom mic (capsule fills over the boom end) */}
+        <path d="M260 220V232C260 248 252 256 238 256" strokeWidth={18} />
+        <rect x="196" y="244" width="46" height="26" rx="13" fill="var(--card)" strokeWidth={18} />
+        {/* speech bubble with tail */}
+        <path
+          d="M114 64H186A30 30 0 0 1 216 94V166A30 30 0 0 1 186 196H154L114 246V196A30 30 0 0 1 84 166V94A30 30 0 0 1 114 64Z"
+          fill="var(--card)"
+          strokeWidth={18}
+        />
+        {/* three dots */}
+        <g fill="currentColor" stroke="none">
+          <circle cx="118" cy="130" r="12" />
+          <circle cx="150" cy="130" r="12" />
+          <circle cx="182" cy="130" r="12" />
+        </g>
+      </g>
     </Art>
   );
 }
