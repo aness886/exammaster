@@ -17,11 +17,11 @@ import { LANGS, LANG_LABELS, type Lang } from "@/i18n/dictionaries";
 
 /** Palette choices mirror the token overrides in index.css (html[data-theme]). */
 const PALETTES = [
-  { id: "violet", deep: "#171B46", mid: "#6254C7", soft: "#A69AF5", key: "paletteViolet" },
-  { id: "blue", deep: "#173A70", mid: "#3678D4", soft: "#8EC5FF", key: "paletteBlue" },
-  { id: "emerald", deep: "#15372D", mid: "#16865D", soft: "#82D5AC", key: "paletteEmerald" },
-  { id: "rose", deep: "#4A1D33", mid: "#D84A7A", soft: "#F9AECA", key: "paletteRose" },
-  { id: "amber", deep: "#3E2A10", mid: "#C98A2D", soft: "#F5D08C", key: "paletteAmber" },
+  { id: "violet", deep: "#4C1D95", mid: "#8B5CF6", soft: "#A78BFA", key: "paletteViolet" },
+  { id: "blue", deep: "#1E40AF", mid: "#3B82F6", soft: "#60A5FA", key: "paletteBlue" },
+  { id: "emerald", deep: "#064E3B", mid: "#10B981", soft: "#34D399", key: "paletteEmerald" },
+  { id: "rose", deep: "#881337", mid: "#F43F5E", soft: "#FB7185", key: "paletteRose" },
+  { id: "amber", deep: "#78350F", mid: "#F59E0B", soft: "#FBBF24", key: "paletteAmber" },
 ] as const;
 
 /** Where the student tunes theme, language and account basics. */
