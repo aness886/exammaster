@@ -391,8 +391,25 @@
    0-specificity universal selector, so Tailwind transition-* classes keep their own durations. */
 @media (prefers-reduced-motion: no-preference) {
   *, ::before, ::after {
-    transition-property: background-color, border-color, color, fill, stroke;
-    transition-duration: 250ms;
+    transition-property: background-color, border-color, color, fill, stroke, outline-color, text-decoration-color, caret-color, box-shadow;
+    transition-duration: 300ms;
+    transition-timing-function: var(--ease-smooth);
+  }
+
+  /* Retune the View Transitions API cross-fade (toggle handlers call
+     document.startViewTransition): slightly longer + eased so the swap reads
+     as a dissolve, not a blink. Falls back to the universal transition above
+     in browsers without the API. */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 380ms;
+    animation-timing-function: var(--ease-smooth);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0ms;
   }
 }
 
