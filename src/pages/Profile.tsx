@@ -1,6 +1,5 @@
-import { Check, Monitor, Moon, Sun, UserRound } from "lucide-react";
-import { useTheme } from "next-themes";
-import { withViewTransition } from "@/components/ThemeProvider";
+import { Check, Sun, UserRound } from "lucide-react";
+import { ThemeSwitch } from "@/components/ThemeSwitch";
 import { AppShell, PageTitle } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -12,13 +11,6 @@ import { LANGS, LANG_LABELS, type Lang } from "@/i18n/dictionaries";
 export default function Profile() {
   const { t, lang, setLang } = useI18n();
   const { user } = useAuth();
-  const { theme, setTheme } = useTheme();
-
-  const themes = [
-    { value: "light", label: t.themeLight, icon: Sun },
-    { value: "dark", label: t.themeDark, icon: Moon },
-    { value: "system", label: t.themeSystem, icon: Monitor },
-  ] as const;
 
   return (
     <AppShell width="w-full" crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: t.profile }]}>
@@ -33,22 +25,7 @@ export default function Profile() {
               <Sun className="size-4 text-muted-foreground" />
               {t.theme}
             </div>
-            <div className="flex flex-wrap gap-1.5">
-              {themes.map((option) => (
-                <Button
-                  key={option.value}
-                  variant={theme === option.value ? "secondary" : "outline"}
-                  size="sm"
-                  className="gap-1.5"
-                  aria-pressed={theme === option.value}
-                  onClick={() => withViewTransition(() => setTheme(option.value))}
-                >
-                  <option.icon className="size-3.5" />
-                  {option.label}
-                  {theme === option.value && <Check className="size-3.5 text-primary" strokeWidth={3} />}
-                </Button>
-              ))}
-            </div>
+            <ThemeSwitch />
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 px-5 py-4">
             <div className="flex items-center gap-2.5 text-sm font-medium">
