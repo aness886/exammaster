@@ -145,6 +145,9 @@
             (t === "system" &&
               window.matchMedia("(prefers-color-scheme: dark)").matches));
         if (dark) document.documentElement.classList.add("dark");
+        // Palette must match the key Profile.tsx persists ("palette").
+        var p = localStorage.getItem("palette");
+        if (p) document.documentElement.dataset.theme = p;
       } catch (e) {}
     })();
   </script><div id="root">

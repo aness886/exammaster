@@ -192,6 +192,18 @@
   --sidebar-ring: var(--brand-primary);
 }
 
+/* Palette overrides - selected in Profile > Customization (html[data-theme]). */
+:root[data-theme="violet"] { --brand-primary: #171B46; --primary: #171B46; --ring: #6254C7; }
+.dark[data-theme="violet"] { --brand-primary: #6254C7; --ring: #A69AF5; }
+:root[data-theme="teal"] { --brand-primary: #123B40; --primary: #123B40; --ring: #16877D; }
+.dark[data-theme="teal"] { --brand-primary: #16877D; --ring: #8BD8C7; }
+:root[data-theme="blue"] { --brand-primary: #173A70; --primary: #173A70; --ring: #3678D4; }
+.dark[data-theme="blue"] { --brand-primary: #3678D4; --ring: #8EC5FF; }
+:root[data-theme="emerald"] { --brand-primary: #15372D; --primary: #15372D; --ring: #16865D; }
+.dark[data-theme="emerald"] { --brand-primary: #16865D; --ring: #82D5AC; }
+:root[data-theme="indigo"] { --brand-primary: #29264B; --primary: #29264B; --ring: #6256A5; }
+.dark[data-theme="indigo"] { --brand-primary: #6256A5; --ring: #D7B982; }
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
