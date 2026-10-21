@@ -313,34 +313,34 @@ export function MissedArt({ className = "" }: { className?: string }) {
   );
 }
 
+/** Faithful open-book icon ("this in bookmarks"): yellow back cover slab,
+ * periwinkle pages with a center fold dip, green tile + purple lines on the
+ * left page, purple pill stack on the right, and a pink swallowtail ribbon
+ * hanging past the bottom. Icon colours are kept literal; outlines follow
+ * the theme ink (currentColor). */
 export function BookmarkArt({ className = "" }: { className?: string }) {
-  const reduce = useReducedMotion();
   return (
-    <Art className={className}>
-      <Sheet band={false}>
-        {/* open book */}
-        <rect x="64" y="92" width="172" height="140" fill="var(--card)" stroke="currentColor" strokeWidth={3} />
-        <line x1="150" y1="92" x2="150" y2="232" stroke="currentColor" strokeWidth={3} />
-        <Bars y={118} widths={[52, 40, 48]} h={7} x={80} gap={17} />
-        <Bars y={118} widths={[56, 44]} h={7} x={162} gap={17} />
-        {/* bookmark ribbon drops in, then sways */}
-        <motion.g
-          initial={reduce ? false : { y: -64, opacity: 0 }}
-          animate={reduce ? undefined : { y: 0, opacity: 1 }}
-          transition={reduce ? undefined : { type: "spring", stiffness: 260, damping: 17 }}
-        >
-          <motion.path
-            d="M176 92h30v64l-15-12-15 12z"
-            fill="var(--primary)"
-            stroke="currentColor"
-            strokeWidth={3}
-            strokeLinejoin="round"
-            style={{ transformOrigin: "191px 92px" }}
-            animate={reduce ? undefined : { rotate: [0, 2.5, -2.5, 0] }}
-            transition={reduce ? undefined : { duration: 4, repeat: Infinity, ease: EASE }}
-          />
-        </motion.g>
-      </Sheet>
+    <Art className={className} viewBox="0 0 512 512">
+      {/* yellow back cover slab */}
+      <rect x="64" y="190" width="384" height="292" rx="24" fill="#F9C23C" stroke="currentColor" strokeWidth={22} />
+      {/* pages with a center fold dip */}
+      <path
+        d="M132 130 H380 A24 24 0 0 1 404 154 V318 L256 358 L108 318 V154 A24 24 0 0 1 132 130 Z"
+        fill="#D9E0FF"
+        stroke="currentColor"
+        strokeWidth={22}
+        strokeLinejoin="round"
+      />
+      {/* left page: green tile + purple lines */}
+      <rect x="142" y="196" width="104" height="94" fill="#9FD939" />
+      <rect x="142" y="272" width="118" height="24" rx="12" fill="#8F7BF6" />
+      <rect x="142" y="306" width="92" height="24" rx="12" fill="#8F7BF6" />
+      {/* right page: pill stack */}
+      {[168, 202, 236, 270, 304].map((y) => (
+        <rect key={y} x="344" y={y} width="48" height="24" rx="12" fill="#8F7BF6" />
+      ))}
+      {/* pink swallowtail ribbon */}
+      <path d="M272 118 H336 V500 L304 468 L272 500 Z" fill="#F1828D" />
     </Art>
   );
 }
