@@ -1079,11 +1079,7 @@ export default function TakeExam() {
                   >
                     <CardContent className="py-5">
                       <div className="flex items-start gap-3">
-                        <span
-                          className={`mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl text-sm font-bold text-primary-foreground ${
-                            sel.length > 0 ? "bg-primary" : "bg-muted text-muted-foreground"
-                          }`}
-                        >
+                        <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground text-sm font-bold">
                           {i + 1}
                         </span>
                         <div className="flex-1">
