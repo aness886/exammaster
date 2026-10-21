@@ -345,22 +345,32 @@ export function BookmarkArt({ className = "" }: { className?: string }) {
   );
 }
 
+/** Faithful receipt icon: torn bill with a dollar badge — ink-only, so it
+ * stays black & white in both themes. */
 export function ReceiptArt({ className = "" }: { className?: string }) {
   return (
-    <Art className={className}>
-      <Sheet band={false}>
-        <rect x="98" y="74" width="120" height="164" fill="var(--primary)" />
-        <rect x="90" y="66" width="120" height="164" fill="var(--card)" stroke="currentColor" strokeWidth={3} />
-        <rect x="90" y="66" width="120" height="26" fill="var(--primary)" />
-        <Bars y={112} widths={[88, 64, 80, 56]} h={8} x={106} gap={20} />
-        <rect x="106" y="196" width="88" height="13" fill="currentColor" />
-        <path
-          d="M90 230l15 10 15-10 15 10 15-10 15 10 15-10 15 10 15-10"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={3}
-        />
-      </Sheet>
+    <Art className={className} viewBox="0 0 512 512">
+      {/* torn top tab (bleeds off the top edge) */}
+      <rect x="28" y="-24" width="64" height="176" rx="30" fill="currentColor" />
+      {/* bill body with a zigzag tear */}
+      <path
+        d="M156 16 H436 A28 28 0 0 1 464 44 V424 L435 452 L377 424 L348 452 L290 424 L261 452 L203 424 L174 452 L116 424 V56 A40 40 0 0 1 156 16 Z"
+        fill="currentColor"
+      />
+      {/* punched-out rows */}
+      <g fill="var(--card)">
+        {[64, 124, 184, 244, 304, 364].map((y) => (
+          <rect key={y} x="168" y={y} width="152" height="30" rx="15" />
+        ))}
+        <rect x="352" y="64" width="44" height="30" rx="15" />
+        <rect x="352" y="124" width="44" height="30" rx="15" />
+      </g>
+      {/* dollar badge with a panel-coloured sticker gap */}
+      <circle cx="380" cy="320" r="130" fill="var(--card)" />
+      <circle cx="380" cy="320" r="118" fill="currentColor" />
+      <text x="380" y="372" textAnchor="middle" fontSize="150" fontWeight="800" fill="var(--card)">
+        $
+      </text>
     </Art>
   );
 }
