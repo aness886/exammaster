@@ -21,11 +21,11 @@ export function LoadingScreen({ label }: { label?: string }) {
           <div className="box" />
           <div className="box" />
           <div className="logo" aria-hidden="true">
-            {/* Site-palette teal recolor of the user badge (masters:
-                public/qp-loader-light.svg / public/qp-loader-dark.svg); fresh names
-                also bust the immutable browser cache of the old emblem URLs. */}
-            <img src="/qp-loader-light.svg" alt="" className="dark:hidden" />
-            <img src="/qp-loader-dark.svg" alt="" className="hidden dark:block" />
+            {/* User monochrome emblem (masters:
+                public/qp2-loader-light.png / public/qp2-loader-dark.png); fresh
+                names bust the immutable browser cache of prior emblem URLs. */}
+            <img src="/qp2-loader-light.png" alt="" className="dark:hidden" />
+            <img src="/qp2-loader-dark.png" alt="" className="hidden dark:block" />
           </div>
         </div>
       </div>
