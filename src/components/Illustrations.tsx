@@ -390,20 +390,33 @@ export function SearchArt({ className = "" }: { className?: string }) {
   );
 }
 
-/** Hero composition: layered exam sheets, floating question card, progress
- * ring, result chip, and small science motifs. Floats gently unless the
- * visitor prefers reduced motion. */
+/** Hero composition: layered exam sheet, floating question window, accuracy
+ * ring, result chip, sparkle ticks and the bowl-of-Hygieia mark. Ink-only —
+ * black & white in both themes. The checklist rows are playful toggles
+ * (decorative, same pointer pattern as MissedArt). */
 export function HeroArt({ className = "" }: { className?: string }) {
   const reduce = useReducedMotion();
+  const [checked, setChecked] = useState([true, false, false]);
   const float = (delay = 0) =>
     reduce
       ? undefined
       : { y: [0, -8, 0], transition: { duration: 6, repeat: Infinity, ease: EASE, delay } };
-  const ringC = 2 * Math.PI * 34;
+  const ringC = 2 * Math.PI * 30;
   return (
     <Art className={className} viewBox="0 0 320 300">
+      {/* sparkle ticks */}
+      <motion.g
+        animate={reduce ? undefined : { opacity: [1, 0.25, 1] }}
+        transition={reduce ? undefined : { duration: 2.2, repeat: Infinity }}
+      >
+        <g stroke="currentColor" strokeWidth={5} strokeLinecap="round">
+          <path d="M34 44l14 -10" />
+          <path d="M26 64l10 -4" />
+          <path d="M46 26l6 -12" />
+        </g>
+      </motion.g>
       {/* layered exam sheets */}
-      <rect x="40" y="72" width="150" height="180" rx="12" fill="var(--primary)" opacity={0.16} />
+      <rect x="40" y="72" width="150" height="180" rx="12" fill="currentColor" opacity={0.08} />
       <rect
         x="30"
         y="60"
@@ -414,22 +427,42 @@ export function HeroArt({ className = "" }: { className?: string }) {
         stroke="currentColor"
         strokeWidth={3}
       />
-      <rect x="30" y="60" width="150" height="30" fill="var(--primary)" />
+      <rect x="30" y="60" width="150" height="30" fill="currentColor" />
       <Bars y={112} widths={[96, 70]} h={8} x={50} gap={20} />
+      {/* playful checklist rows — tap to flip the check (decorative) */}
       {[0, 1, 2].map((i) => (
-        <g key={i}>
+        <motion.g
+          key={i}
+          style={{ cursor: reduce ? undefined : "pointer" }}
+          onClick={reduce ? undefined : () => setChecked((c) => c.map((v, j) => (j === i ? !v : v)))}
+          whileHover={reduce ? undefined : { scale: 1.12 }}
+          whileTap={reduce ? undefined : { scale: 0.82 }}
+        >
           <circle
             cx="62"
             cy={162 + i * 26}
             r="8"
-            fill={i === 0 ? "var(--primary)" : "none"}
+            fill={checked[i] ? "currentColor" : "none"}
             stroke="currentColor"
             strokeWidth={3}
           />
+          {checked[i] && (
+            <motion.path
+              d={`m57.5 ${162 + i * 26} l4 4 6-8`}
+              fill="none"
+              stroke="var(--card)"
+              strokeWidth={3}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              initial={reduce ? undefined : { scale: 0, opacity: 0 }}
+              animate={reduce ? undefined : { scale: 1, opacity: 1 }}
+              transition={reduce ? undefined : { type: "spring", stiffness: 380, damping: 18 }}
+            />
+          )}
           <rect x="78" y={158 + i * 26} width={i === 1 ? 84 : 64} height="8" fill="currentColor" opacity={0.7} />
-        </g>
+        </motion.g>
       ))}
-      {/* floating question card */}
+      {/* floating question window */}
       <motion.g animate={float(0.6)}>
         <rect
           x="176"
@@ -441,21 +474,31 @@ export function HeroArt({ className = "" }: { className?: string }) {
           stroke="currentColor"
           strokeWidth={3}
         />
-        <rect x="176" y="36" width="118" height="20" fill="var(--primary)" />
+        <rect x="176" y="36" width="118" height="20" fill="currentColor" />
+        <circle cx="190" cy="46" r="2.5" fill="var(--card)" />
+        <circle cx="198" cy="46" r="2.5" fill="var(--card)" />
+        <circle cx="206" cy="46" r="2.5" fill="var(--card)" />
         <rect x="190" y="68" width="72" height="8" fill="currentColor" opacity={0.75} />
         <rect x="190" y="84" width="48" height="8" fill="currentColor" opacity={0.45} />
-        <rect x="190" y="100" width="90" height="12" rx="6" fill="var(--primary)" opacity={0.85} />
+        {/* atom motif inside the window */}
+        <g fill="none" stroke="currentColor" strokeWidth={2.5}>
+          <ellipse cx="266" cy="88" rx="14" ry="6" />
+          <ellipse cx="266" cy="88" rx="14" ry="6" transform="rotate(60 266 88)" />
+          <ellipse cx="266" cy="88" rx="14" ry="6" transform="rotate(120 266 88)" />
+          <circle cx="266" cy="88" r="2.5" fill="currentColor" stroke="none" />
+        </g>
       </motion.g>
       {/* progress ring */}
       <motion.g animate={float(1.4)}>
         <circle cx="234" cy="188" r="34" fill="var(--card)" stroke="currentColor" strokeWidth={3} />
+        <circle cx="234" cy="188" r="30" fill="none" stroke="currentColor" strokeWidth={7} opacity={0.15} />
         <circle
           cx="234"
           cy="188"
-          r="34"
+          r="30"
           fill="none"
-          stroke="var(--primary)"
-          strokeWidth={9}
+          stroke="currentColor"
+          strokeWidth={7}
           strokeLinecap="round"
           strokeDasharray={`${ringC * 0.72} ${ringC}`}
           transform="rotate(-90 234 188)"
@@ -466,20 +509,21 @@ export function HeroArt({ className = "" }: { className?: string }) {
       </motion.g>
       {/* result chip */}
       <motion.g animate={float(2.1)}>
-        <rect x="168" y="238" width="112" height="32" rx="16" fill="var(--primary)" />
-        <path d="M186 254l7 7 13-14" fill="none" stroke="#fff" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
-        <text x="208" y="261" fontSize="14" fontWeight="700" fill="#fff">
+        <rect x="168" y="238" width="112" height="32" rx="16" fill="currentColor" />
+        <path d="M186 254l7 7 13-14" fill="none" stroke="var(--card)" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
+        <text x="208" y="261" fontSize="14" fontWeight="700" fill="var(--card)">
           18/20
         </text>
       </motion.g>
-      {/* science motifs: flask + atom */}
-      <g stroke="currentColor" strokeWidth={3} fill="none" strokeLinecap="round">
-        <path d="M52 252h28l-6-16 10-18h-36l10 18z" />
-        <ellipse cx="272" cy="70" rx="20" ry="8" />
-        <ellipse cx="272" cy="70" rx="20" ry="8" transform="rotate(60 272 70)" />
-        <ellipse cx="272" cy="70" rx="20" ry="8" transform="rotate(120 272 70)" />
+      {/* bowl of Hygieia (QuizPharm mark) with a leaf */}
+      <g fill="none" stroke="currentColor" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round">
+        <path d="M44 234h52c0 16-11 26-26 26-15 0-26-10-26-26z" />
+        <path d="M70 260v18" />
+        <path d="M54 278h32" />
+        <path d="M70 234c-9-8 7-14 0-22c-7-8 5-14 0-22c-5-7 3-13 6-17" />
+        <circle cx="76" cy="170" r="3" fill="currentColor" stroke="none" />
+        <path d="M104 262c11-1 18-8 19-17c-9 0-17 6-19 17z" fill="currentColor" stroke="none" />
       </g>
-      <circle cx="272" cy="70" r="3.5" fill="var(--primary)" />
     </Art>
   );
 }
