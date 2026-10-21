@@ -8,7 +8,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useAccess } from "@/hooks/use-access";
 import { useI18n, interpolate, formatDZD } from "@/i18n/i18n";
 import { AppShell } from "@/components/AppShell";
-import { TrophyArt } from "@/components/Illustrations";
 import {
   Check,
   CreditCard,
@@ -191,7 +190,7 @@ export default function Pricing() {
         <Card className="card-lift relative overflow-hidden py-0">
           <div aria-hidden className="h-1.5 bg-[image:var(--gradient-primary)]" />
           <CardContent className="px-6 py-8 text-center">
-            <TrophyArt className="mx-auto w-24" />
+            <img src="/qp2-purchase.png" alt="" aria-hidden className="mx-auto w-24 select-none" />
             <p className="mt-1 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
               {selected ? selected.title : t.allAccessPass}
             </p>
