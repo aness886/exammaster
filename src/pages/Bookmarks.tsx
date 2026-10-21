@@ -48,7 +48,7 @@ export default function Bookmarks() {
           </div>
         ) : items.length === 0 ? (
           <EmptyState
-            art={<img src="/qp2-bookmarks.gif" alt="" aria-hidden className="w-full select-none" />}
+            art={<span className="mx-auto block max-w-40 rounded-2xl bg-white p-2"><img src="/qp2-bookmarks.gif" alt="" aria-hidden className="w-full select-none" /></span>}
             title={t.noBookmarks}
             body={t.noteEmpty}
             action={
