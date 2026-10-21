@@ -1337,7 +1337,7 @@ export default function TakeExam() {
           <AlertDialogFooter>
             <AlertDialogCancel>{t.stayOnExam}</AlertDialogCancel>
             <AlertDialogAction
-              onClick={() => navigate("/dashboard", { replace: true })}
+              onClick={() => examId ? navigate(`/exam/${examId}`, { replace: true }) : navigate("/dashboard", { replace: true })}
               className="bg-destructive text-white hover:bg-destructive/90"
             >
               {t.leaveExam}
