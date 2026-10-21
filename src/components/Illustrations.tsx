@@ -189,31 +189,31 @@ export function LockArt({ className = "" }: { className?: string }) {
   );
 }
 
-/** Floating feedback tab: bold support icon — headset, speech bubble with
- * three dots, boom mic. Ink-only line art (black & white in both themes). */
+/** Floating feedback tab: faithful support icon — headset over a speech
+ * bubble with three dots and a boom mic. Ink-only line art replica; the
+ * fills use the panel colour so it stays black & white in both themes. */
 export function SupportArt({ className = "" }: { className?: string }) {
   return (
-    <Art className={className}>
-      <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+    <Art className={className} viewBox="0 0 512 512">
+      <g fill="none" stroke="currentColor" strokeWidth={26} strokeLinecap="round" strokeLinejoin="round">
         {/* headband */}
-        <path d="M40 150V118A120 120 0 0 1 260 118V150" strokeWidth={20} />
+        <path d="M45 214A213 213 0 0 1 467 214" strokeWidth={30} />
         {/* earcups */}
-        <rect x="16" y="130" width="48" height="90" rx="24" fill="var(--card)" strokeWidth={18} />
-        <rect x="236" y="130" width="48" height="90" rx="24" fill="var(--card)" strokeWidth={18} />
-        {/* boom mic (capsule fills over the boom end) */}
-        <path d="M260 220V232C260 248 252 256 238 256" strokeWidth={18} />
-        <rect x="196" y="244" width="46" height="26" rx="13" fill="var(--card)" strokeWidth={18} />
+        <rect x="14" y="205" width="78" height="183" rx="39" fill="var(--card)" />
+        <rect x="420" y="205" width="78" height="183" rx="39" fill="var(--card)" />
+        {/* boom mic + capsule */}
+        <path d="M459 388V432C459 451 445 462 426 462H352" />
+        <rect x="268" y="432" width="84" height="60" rx="30" fill="var(--card)" />
         {/* speech bubble with tail */}
         <path
-          d="M114 64H186A30 30 0 0 1 216 94V166A30 30 0 0 1 186 196H154L114 246V196A30 30 0 0 1 84 166V94A30 30 0 0 1 114 64Z"
+          d="M170 128H340A40 40 0 0 1 380 168V305A40 40 0 0 1 340 345H235L207 398L179 345H170A40 40 0 0 1 130 305V168A40 40 0 0 1 170 128Z"
           fill="var(--card)"
-          strokeWidth={18}
         />
         {/* three dots */}
         <g fill="currentColor" stroke="none">
-          <circle cx="118" cy="130" r="12" />
-          <circle cx="150" cy="130" r="12" />
-          <circle cx="182" cy="130" r="12" />
+          <circle cx="196" cy="237" r="19" />
+          <circle cx="256" cy="237" r="19" />
+          <circle cx="316" cy="237" r="19" />
         </g>
       </g>
     </Art>
