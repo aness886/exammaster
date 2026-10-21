@@ -596,7 +596,7 @@ export default function TakeExam() {
             <Grid3x3 className="size-4 text-primary" />
             {t.navigator}
           </p>
-          <span className="bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
+          <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
             {interpolate(t.answeredOfTotal, { answered: answeredCount, total: questions.length })}
           </span>
         </div>
@@ -619,8 +619,8 @@ export default function TakeExam() {
               onClick={() => setPaletteFilter(f)}
               className={
                 paletteFilter === f
-                  ? "shrink-0 bg-primary/12 px-2.5 py-1 text-[11px] font-semibold text-primary"
-                  : "shrink-0 px-2.5 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-accent/60"
+                  ? "shrink-0 rounded-full bg-primary/12 px-2.5 py-1 text-[11px] font-semibold text-primary"
+                  : "shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-accent/60"
               }
             >
               {f === "all" ? t.filterAll : f === "unanswered" ? t.filterUnanswered : t.filterFlagged}
@@ -651,7 +651,7 @@ export default function TakeExam() {
                         ? "bg-primary/12 text-primary"
                         : isFlagged
                           ? "bg-chart-3/20 text-chart-3"
-                          : "bg-muted text-muted-foreground hover:bg-accent")
+                          : "bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground")
                 }
               >
                 {i + 1}
