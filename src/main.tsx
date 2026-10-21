@@ -34,7 +34,6 @@ const routeLoaders = {
   SearchPage: () => import("./pages/Search.tsx"),
   Admin: () => import("./pages/Admin.tsx"),
   Profile: () => import("./pages/Profile.tsx"),
-  Stats: () => import("./pages/Stats.tsx"),
   NotFound: () => import("./pages/NotFound.tsx"),
 } as const;
 
@@ -56,7 +55,6 @@ const Missed = lazy(routeLoaders.Missed);
 const SearchPage = lazy(routeLoaders.SearchPage);
 const Admin = lazy(routeLoaders.Admin);
 const Profile = lazy(routeLoaders.Profile);
-const Stats = lazy(routeLoaders.Stats);
 const NotFound = lazy(routeLoaders.NotFound);
 
 // Warm every lazy route chunk once the browser goes idle: cached lazy() imports
@@ -330,11 +328,7 @@ createRoot(document.getElementById("root")!).render(
               />
               <Route
                 path="/stats"
-                element={
-                  <RequireAuth>
-                    <Stats />
-                  </RequireAuth>
-                }
+                element={<Navigate to="/profile" replace />}
               />
               <Route
                 path="/admin"

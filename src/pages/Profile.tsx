@@ -1,10 +1,16 @@
 import { useState } from "react";
-import { Check, Palette, Sun, UserRound } from "lucide-react";
+import { Check, ChartNoAxesCombined, Palette, Sun, UserRound } from "lucide-react";
+import { useQuery } from "convex/react";
+import { Link } from "react-router";
+import { api } from "@/convex/_generated/api";
 import { ThemeSwitch } from "@/components/ThemeSwitch";
 import { withViewTransition } from "@/components/ThemeProvider";
 import { AppShell, PageTitle } from "@/components/AppShell";
+import { StudentStatsView } from "@/components/StatsPanels";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { EmptyState, EmptyShelfArt } from "@/components/Illustrations";
 import { useI18n } from "@/i18n/i18n";
 import { useAuth } from "@/hooks/use-auth";
 import { LANGS, LANG_LABELS, type Lang } from "@/i18n/dictionaries";
@@ -22,6 +28,7 @@ const PALETTES = [
 export default function Profile() {
   const { t, lang, setLang } = useI18n();
   const { user } = useAuth();
+  const stats = useQuery(api.stats.getMyStats);
   const [palette, setPalette] = useState<string>(() => document.documentElement.dataset.theme || "");
   const applyPalette = (id: string) => {
     if (id) {
@@ -109,6 +116,40 @@ export default function Profile() {
           </div>
         </CardContent>
       </Card>
+
+      {/* My stats — moved here from the standalone /stats page (redirects to /profile now). */}
+      <div className="mt-8 flex items-center gap-2 text-sm font-semibold text-muted-foreground">
+        <ChartNoAxesCombined className="size-4" />
+        {t.myStats}
+      </div>
+      {stats === undefined ? (
+        <div className="mt-3 space-y-3">
+          <div className="grid gap-3 sm:grid-cols-4">
+            <Skeleton className="h-24 w-full" />
+            <Skeleton className="h-24 w-full" />
+            <Skeleton className="h-24 w-full" />
+            <Skeleton className="h-24 w-full" />
+          </div>
+          <Skeleton className="h-64 w-full" />
+        </div>
+      ) : stats === null ? (
+        <div className="mt-3">
+          <EmptyState
+            art={<EmptyShelfArt className="w-full" />}
+            title={t.myStats}
+            body={t.myStatsBody}
+            action={
+              <Button asChild>
+                <Link to="/dashboard">{t.dashboardShort}</Link>
+              </Button>
+            }
+          />
+        </div>
+      ) : (
+        <div className="mt-3">
+          <StudentStatsView data={stats} />
+        </div>
+      )}
     </AppShell>
   );
 }
