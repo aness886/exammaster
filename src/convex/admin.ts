@@ -327,3 +327,53 @@ export const listAdmins = query({
       }));
   },
 });
+
+/**
+ * Pass prices for every future checkout (single + bulk tiers). Strict on
+ * purpose: whole DZD amounts, tiers ordered best-first, bulk cheaper than
+ * the single price.
+ */
+export const updatePricing = mutation({
+  args: {
+    yearPrice: v.number(),
+    tiers: v.array(v.object({ minSeats: v.number(), unit: v.number() })),
+  },
+  handler: async (ctx, args) => {
+    const adminId = await getAuthUserId(ctx);
+    if (adminId === null) throw new Error("Not signed in");
+    const me = await ctx.db.get(adminId);
+    if (me?.appRole !== "admin") throw new Error("Admin only.");
+
+    const yearPrice = Math.round(args.yearPrice);
+    if (!Number.isFinite(yearPrice) || yearPrice <= 0) {
+      throw new Error("The single pass price must be a positive whole number.");
+    }
+    const tiers = args.tiers
+      .map((t) => ({ minSeats: Math.round(t.minSeats), unit: Math.round(t.unit) }))
+      .sort((a, b) => b.minSeats - a.minSeats);
+    if (
+      tiers.some(
+        (t) =>
+          !Number.isFinite(t.minSeats) ||
+          !Number.isFinite(t.unit) ||
+          t.minSeats < 2 ||
+          t.unit <= 0,
+      )
+    ) {
+      throw new Error("Group tiers need at least 2 seats and a positive whole price.");
+    }
+    if (tiers.some((t, i) => i > 0 && t.minSeats === tiers[i - 1].minSeats)) {
+      throw new Error("Group tiers must have distinct seat minimums.");
+    }
+    if (tiers.length > 0 && tiers[0].unit >= yearPrice) {
+      throw new Error("Bulk prices must be cheaper than the single pass.");
+    }
+
+    const existing = await ctx.db.query("pricing").first();
+    if (existing) {
+      await ctx.db.replace(existing._id, { yearPrice, tiers });
+    } else {
+      await ctx.db.insert("pricing", { yearPrice, tiers });
+    }
+  },
+});

@@ -925,6 +925,10 @@ const en = {
 
   // ----------------------------------------------------------------- revenue
   revenueTab: "Revenue",
+  passPricing: "Pass pricing",
+  passPricingBody: "These are the prices students pay at checkout — one pass per seat, cheaper in bulk.",
+  passSinglePrice: "Single pass price (DZD)",
+  savePrices: "Save prices",
   revenueTotal: "Total revenue",
   revenueAvgTicket: "Average pass",
   revenueSignups: "Students",
@@ -2043,6 +2047,10 @@ const fr: Dict = {
 
   // ----------------------------------------------------------------- revenue
   revenueTab: "Revenus",
+  passPricing: "Tarification des pass",
+  passPricingBody: "Voici les prix payés au paiement — un pass par place, moins cher en gros.",
+  passSinglePrice: "Prix d'un pass (DZD)",
+  savePrices: "Enregistrer les prix",
   revenueTotal: "Revenu total",
   revenueAvgTicket: "Pass moyen",
   revenueSignups: "Étudiants",
@@ -3149,6 +3157,10 @@ const ar: Dict = {
 
   // ----------------------------------------------------------------- revenue
   revenueTab: "المداخيل",
+  passPricing: "تسعير الاشتراكات",
+  passPricingBody: "هذه الأسعار يُحصّلها الطالب عند الدفع — اشتراك واحد لكل مقعد، وأقلّ للكميات.",
+  passSinglePrice: "سعر الاشتراك الواحد (DZD)",
+  savePrices: "حفظ الأسعار",
   revenueTotal: "إجمالي المداخيل",
   revenueAvgTicket: "متوسط الاشتراك",
   revenueSignups: "الطلبة",

@@ -1,5 +1,5 @@
 import { v } from "convex/values";
-import { action, httpAction, query } from "./_generated/server";
+import { action, httpAction, query, type QueryCtx } from "./_generated/server";
 import { api, internal } from "./_generated/api";
 import { getAuthUserId } from "@convex-dev/auth/server";
 import { matchCheckout } from "./paymentMatch"; // ← ADDED
@@ -9,31 +9,41 @@ import { matchCheckout } from "./paymentMatch"; // ← ADDED
 // IMPORTANT: Chargily treats DZD amounts as whole dinars — it has no minor
 // unit for this currency. Sending 35000 renders as "35,000.00 DZD" on the
 // hosted checkout, so every amount here must be a plain dinar figure.
-const YEAR_PRICE = 350; // DZD, same for every year
 const CURRENCY = "dzd";
 const PASS_DAYS = 90; // three months of access per year pass
+
+// Admin-editable prices. Used as-is until the admin saves, and as the
+// fallback while the pricing table is still empty.
+export type PricingConfig = { yearPrice: number; tiers: { minSeats: number; unit: number }[] };
+const DEFAULT_PRICING: PricingConfig = {
+  yearPrice: 350, // DZD, same for every year
+  tiers: [
+    { minSeats: 10, unit: 250 }, // 10+ seats → 250 DZD each
+    { minSeats: 5, unit: 300 }, // 5–9 seats → 300 DZD each
+  ],
+};
+
+/** Site-wide pass prices (the admin console saves them). */
+export async function readPricingConfig(ctx: QueryCtx): Promise<PricingConfig> {
+  const doc = await ctx.db.query("pricing").first();
+  return doc ? { yearPrice: doc.yearPrice, tiers: doc.tiers } : DEFAULT_PRICING;
+}
 
 /** Unix ms a pass bought right now would expire at. */
 function passExpiry(from = Date.now()): number {
   return from + PASS_DAYS * 24 * 60 * 60 * 1000;
 }
 
-/**
- * Group pricing: buying several passes at once is cheaper per seat.
- * [minimum seats, price per seat in DZD]
- */
-const GROUP_TIERS: [number, number][] = [
-  [10, 250], // 10+ seats → 250 DZD each
-  [5, 300], // 5–9 seats → 300 DZD each
-];
-
 /** Price for `seats` passes, applying the best qualifying tier. */
-export function priceForSeats(seats: number): { unit: number; total: number; seats: number } {
+export function priceForSeats(
+  seats: number,
+  pricing: PricingConfig,
+): { unit: number; total: number; seats: number } {
   const n = Math.max(1, Math.min(100, Math.round(seats || 1)));
-  for (const [min, unit] of GROUP_TIERS) {
-    if (n >= min) return { unit, total: unit * n, seats: n };
+  for (const { minSeats, unit } of pricing.tiers) {
+    if (n >= minSeats) return { unit, total: unit * n, seats: n };
   }
-  return { unit: YEAR_PRICE, total: YEAR_PRICE * n, seats: n };
+  return { unit: pricing.yearPrice, total: pricing.yearPrice * n, seats: n };
 }
 
 function chargilySecret() {
@@ -91,7 +101,8 @@ export const createCheckoutSession = action({
     const year = await ctx.runQuery(api.content.getYearTitle, { yearId });
     if (!year) throw new Error("That year no longer exists.");
 
-    const { unit, total, seats } = priceForSeats(args.seats ?? 1);
+    const pricing = await ctx.runQuery(api.payments.getPricingTiers, {});
+    const { unit, total, seats } = priceForSeats(args.seats ?? 1, pricing);
     // Chargily renders its hosted page in whatever locale we pass. Without this
     // it falls back to a mix of Arabic and untranslated English, which reads as
     // broken RTL on the checkout screen.
@@ -143,17 +154,20 @@ export const createCheckoutSession = action({
 /** Group pricing table for the pricing page (no secrets involved). */
 export const getPricingTiers = query({
   args: {},
-  handler: async () => ({
+  handler: async (ctx) => {
+    const pricing = await readPricingConfig(ctx);
     // Every year costs the same, so one number drives the whole pricing page.
-    yearPrice: YEAR_PRICE,
-    passDays: PASS_DAYS,
-    single: { seats: 1, unit: YEAR_PRICE, total: YEAR_PRICE },
-    tiers: GROUP_TIERS.map(([min, unit]) => ({
-      minSeats: min,
-      unit,
-      total: unit * min,
-    })),
-  }),
+    return {
+      yearPrice: pricing.yearPrice,
+      passDays: PASS_DAYS,
+      single: { seats: 1, unit: pricing.yearPrice, total: pricing.yearPrice },
+      tiers: pricing.tiers.map((t) => ({
+        minSeats: t.minSeats,
+        unit: t.unit,
+        total: t.unit * t.minSeats,
+      })),
+    };
+  },
 });
 
 /**

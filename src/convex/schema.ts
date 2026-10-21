@@ -355,6 +355,13 @@ const schema = defineSchema(
       .index("by_user", ["userId"])
       .index("by_session", ["chargilyCheckoutId"])
       .index("by_year", ["yearId"]),
+
+    // Pass prices the admin can edit in the console; an empty table makes
+    // payments.ts fall back to its built-in defaults.
+    pricing: defineTable({
+      yearPrice: v.number(),
+      tiers: v.array(v.object({ minSeats: v.number(), unit: v.number() })),
+    }),
   },
   {
     schemaValidation: false,

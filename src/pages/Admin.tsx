@@ -101,6 +101,10 @@ export default function Admin() {
     api.gamification.getRevenueAnalytics,
     isAdmin ? { days: 30 } : "skip",
   );
+  const pricingTiers = useQuery(api.payments.getPricingTiers);
+  const savePricing = useMutation(api.admin.updatePricing);
+  const [priceDraft, setPriceDraft] = useState<{ single: string; units: string[] } | null>(null);
+  const [savingPrices, setSavingPrices] = useState(false);
   const trashedExams = useQuery(
     api.exams.listTrashedExams,
     isAdmin ? {} : "skip",
@@ -212,6 +216,36 @@ export default function Admin() {
 
   const fmtDate = (ms: number | null) =>
     ms ? new Date(ms).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" }) : "—";
+
+  // Draft-or-live pricing values; the save handler and the inputs share it.
+  const priceReady =
+    priceDraft ??
+    (pricingTiers
+      ? {
+          single: String(pricingTiers.yearPrice),
+          units: pricingTiers.tiers.map((t) => String(t.unit)),
+        }
+      : null);
+
+  const savePrices = async () => {
+    if (!priceReady || !pricingTiers || savingPrices) return;
+    setSavingPrices(true);
+    try {
+      await savePricing({
+        yearPrice: Math.round(Number(priceReady.single)),
+        tiers: pricingTiers.tiers.map((tier, i) => ({
+          minSeats: tier.minSeats,
+          unit: priceReady.units[i] != null ? Math.round(Number(priceReady.units[i])) : tier.unit,
+        })),
+      });
+      toast.success(t.settingsSaved);
+      setPriceDraft(null);
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : String(e));
+    } finally {
+      setSavingPrices(false);
+    }
+  };
 
   return (
     <AppShell width="w-full" crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: t.adminConsole }]}>
@@ -396,6 +430,72 @@ export default function Admin() {
                   <Skeleton className="h-4 w-2/3" />
                 </div>
               )}
+            </CardContent>
+          </Card>
+
+          <Card className="surface-premium mt-5 rounded-2xl border border-border/60 py-0">
+            <CardContent className="py-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="text-sm font-bold">{t.passPricing}</p>
+                  <p className="text-xs text-muted-foreground">{t.passPricingBody}</p>
+                </div>
+              </div>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <div className="grid gap-1.5">
+                  <label className="text-sm font-semibold" htmlFor="price-single">
+                    {t.passSinglePrice}
+                  </label>
+                  <Input
+                    id="price-single"
+                    type="number"
+                    min={1}
+                    step={1}
+                    className="h-10 w-full"
+                    value={priceReady?.single ?? ""}
+                    disabled={!priceReady || savingPrices}
+                    onChange={(e) =>
+                      setPriceDraft({
+                        single: e.target.value,
+                        units: priceReady?.units ?? [],
+                      })
+                    }
+                  />
+                </div>
+                {(pricingTiers?.tiers ?? []).map((tier, i) => (
+                  <div key={tier.minSeats} className="grid gap-1.5">
+                    <label className="text-sm font-semibold" htmlFor={`price-tier-${i}`}>
+                      {interpolate(t.seatsLabel, { n: tier.minSeats })}
+                    </label>
+                    <Input
+                      id={`price-tier-${i}`}
+                      type="number"
+                      min={1}
+                      step={1}
+                      className="h-10 w-full"
+                      value={priceReady?.units[i] ?? ""}
+                      disabled={!priceReady || savingPrices}
+                      onChange={(e) =>
+                        setPriceDraft({
+                          single: priceReady?.single ?? "",
+                          units: (priceReady?.units ?? []).map((u, j) =>
+                            j === i ? e.target.value : u,
+                          ),
+                        })
+                      }
+                    />
+                  </div>
+                ))}
+              </div>
+              <Button
+                className="mt-4"
+                disabled={!priceReady || savingPrices}
+                onClick={() => {
+                  void savePrices();
+                }}
+              >
+                {t.savePrices}
+              </Button>
             </CardContent>
           </Card>
         </section>
