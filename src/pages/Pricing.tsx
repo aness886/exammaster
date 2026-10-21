@@ -190,7 +190,7 @@ export default function Pricing() {
         <Card className="card-lift relative overflow-hidden py-0">
           <div aria-hidden className="h-1.5 bg-[image:var(--gradient-primary)]" />
           <CardContent className="px-6 py-8 text-center">
-            <img src="/qp2-purchase.png" alt="" aria-hidden className="mx-auto w-24 select-none" />
+            <img src="/qp2-purchase.gif" alt="" aria-hidden className="mx-auto w-24 select-none" />
             <p className="mt-1 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
               {selected ? selected.title : t.allAccessPass}
             </p>
