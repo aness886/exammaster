@@ -8,7 +8,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { AppShell, PageTitle } from "@/components/AppShell";
-import { BookmarkArt, EmptyState } from "@/components/Illustrations";
+import { EmptyState } from "@/components/Illustrations";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { useI18n } from "@/i18n/i18n";
 import { Bookmark, Lightbulb, NotebookPen } from "lucide-react";
@@ -48,7 +48,7 @@ export default function Bookmarks() {
           </div>
         ) : items.length === 0 ? (
           <EmptyState
-            art={<BookmarkArt className="w-full" />}
+            art={<img src="/qp2-bookmarks.gif" alt="" aria-hidden className="w-full select-none" />}
             title={t.noBookmarks}
             body={t.noteEmpty}
             action={
