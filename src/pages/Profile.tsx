@@ -153,9 +153,15 @@ export default function Profile() {
     active ? <Check className="size-3.5 text-primary" strokeWidth={3} /> : null;
 
   // Lifted pass validity: whole days until the live pass runs out.
-  const daysLeft = access.accessUntil
-    ? Math.ceil((access.accessUntil - Date.now()) / 86_400_000)
-    : 0;
+  // `access.accessUntil` covers legacy all-years grants only; active year-passes
+  // are in `access.passes`. Use the soonest expiry across all live passes.
+  const daysLeft = (() => {
+    if (access.isAdmin) return null;
+    const soonest = Math.min(...access.passes.map((p) => p.accessUntil));
+    if (!Number.isFinite(soonest)) return null;
+    const d = Math.ceil((soonest - Date.now()) / 86_400_000);
+    return d > 0 ? d : 0;
+  })();
 
   // The user row can finish loading after mount — fill the name input once.
   useEffect(() => {
@@ -408,9 +414,6 @@ export default function Profile() {
               </div>
               <p className="mt-0.5 text-xs font-normal text-muted-foreground">{t.accountSub}</p>
             </div>
-            <div className="flex items-center gap-2">
-              <ThemeSwitch />
-            </div>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 px-5 py-4">
             <div className="flex items-center gap-2.5 text-sm font-medium">
@@ -440,7 +443,7 @@ export default function Profile() {
             <div className="flex flex-wrap items-center gap-2">
               {access.isAdmin ? (
                 <span className="rounded bg-muted px-1.5 py-0.5 text-xs font-bold">{t.passActive}</span>
-              ) : access.accessUntil ? (
+              ) : daysLeft !== null ? (
                 <>
                   <span className="rounded bg-muted px-1.5 py-0.5 text-xs font-bold">{t.passActive}</span>
                   <span className="text-xs text-muted-foreground">
