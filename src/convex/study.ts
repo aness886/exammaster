@@ -45,6 +45,7 @@ export const getPrefs = query({
       examClock: row?.examClock ?? null,
       examFeedback: row?.examFeedback ?? null,
       examMinutes: row?.examMinutes ?? null,
+      startPage: row?.startPage ?? null,
     };
   },
 });
@@ -58,6 +59,7 @@ export const setPrefs = mutation({
     examClock: v.optional(v.union(v.literal("countdown"), v.literal("stopwatch"))),
     examFeedback: v.optional(v.union(v.literal("instant"), v.literal("end"))),
     examMinutes: v.optional(v.number()),
+    startPage: v.optional(v.union(v.literal("dashboard"), v.literal("profile"))),
   },
   handler: async (ctx, args) => {
     const userId = await requireUser(ctx);
@@ -79,6 +81,7 @@ export const setPrefs = mutation({
     if (args.examMinutes !== undefined) {
       patch.examMinutes = Math.max(1, Math.min(600, Math.round(args.examMinutes)));
     }
+    if (args.startPage !== undefined) patch.startPage = args.startPage;
     if (existing) {
       await ctx.db.patch(existing._id, patch);
       return existing._id;
@@ -92,6 +95,7 @@ export const setPrefs = mutation({
       examClock: patch.examClock as "countdown" | "stopwatch" | undefined,
       examFeedback: patch.examFeedback as "instant" | "end" | undefined,
       examMinutes: patch.examMinutes as number | undefined,
+      startPage: patch.startPage as "dashboard" | "profile" | undefined,
     });
   },
 });

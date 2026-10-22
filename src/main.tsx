@@ -187,6 +187,10 @@ function RouteSyncer() {
 initAnalytics();
 initMonitoring();
 
+// Restore the student's text-size choice before first paint (no flash).
+const savedFontScale = localStorage.getItem("fontScale");
+if (savedFontScale) document.documentElement.style.fontSize = savedFontScale;
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <RootErrorBoundary>

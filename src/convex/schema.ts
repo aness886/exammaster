@@ -83,6 +83,8 @@ const schema = defineSchema(
       examClock: v.optional(v.union(v.literal("countdown"), v.literal("stopwatch"))),
       examFeedback: v.optional(v.union(v.literal("instant"), v.literal("end"))),
       examMinutes: v.optional(v.number()),
+      // Which screen the student lands on right after signing in.
+      startPage: v.optional(v.union(v.literal("dashboard"), v.literal("profile"))),
     }).index("by_user", ["userId"]),
 
     // Top level of the content tree: a university year (1st, 2nd, …).

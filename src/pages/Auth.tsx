@@ -1,4 +1,6 @@
 import { useAuth } from "@/hooks/use-auth";
+import { useQuery } from "convex/react";
+import { api } from "@/convex/_generated/api";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeSwitch } from "@/components/ThemeSwitch";
 import { useI18n } from "@/i18n/i18n";
@@ -38,9 +40,12 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
   const { t } = useI18n();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  // The signed-in student's own choice of landing screen wins over the route
+  // default; unsaved students just get /dashboard.
+  const prefs = useQuery(api.study.getPrefs, isAuthenticated ? {} : "skip");
   const redirect = resolveRedirectAfterAuth(
     searchParams.get("returnTo"),
-    redirectAfterAuth,
+    redirectAfterAuth ?? prefs?.startPage ?? undefined,
   );
   const [step, setStep] = useState<"signIn" | { email: string }>("signIn");
   const [otp, setOtp] = useState("");

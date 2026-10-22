@@ -3,6 +3,7 @@ import {
   Check,
   ChartNoAxesCombined,
   Hourglass,
+  LogIn,
   LogOut,
   Palette,
   Presentation,
@@ -10,6 +11,7 @@ import {
   Sun,
   Ticket,
   Timer,
+  Type,
   UserRound,
 } from "lucide-react";
 import { useMutation, useQuery } from "convex/react";
@@ -27,6 +29,20 @@ import { interpolate, useI18n } from "@/i18n/i18n";
 import { useAuth } from "@/hooks/use-auth";
 import { useAccess } from "@/hooks/use-access";
 import { LANGS, LANG_LABELS, type Lang } from "@/i18n/dictionaries";
+
+/** Where the student picks their landing screen after sign-in. */
+const START_PAGES: { id: "dashboard" | "profile" }[] = [
+  { id: "dashboard" },
+  { id: "profile" },
+];
+
+/** Root font-size scale steps — percent strings applied to <html>. */
+const FONT_SCALES = [
+  { label: "textSizeSmall", value: "87.5%" },
+  { label: "textSizeNormal", value: "" },
+  { label: "textSizeLarge", value: "112.5%" },
+  { label: "textSizeXl", value: "125%" },
+] as const;
 
 /** Palette choices mirror the token overrides in index.css (html[data-theme]). */
 const PALETTES = [
@@ -47,6 +63,7 @@ export default function Profile() {
   const saveName = useMutation(api.study.setDisplayName);
   const access = useAccess();
   const [palette, setPalette] = useState<string>(() => document.documentElement.dataset.theme || "");
+  const [fontScale, setFontScale] = useState(() => document.documentElement.style.fontSize || "");
   const [nameInput, setNameInput] = useState(() => user?.name ?? "");
   const [mins, setMins] = useState("");
 
@@ -59,6 +76,7 @@ export default function Profile() {
   const effView = prefs?.examView ?? "slide";
   const effClock = prefs?.examClock ?? "stopwatch";
   const effFeedback = prefs?.examFeedback ?? "end";
+  const effStart = prefs?.startPage ?? "dashboard";
 
   const applyPalette = (id: string) => {
     if (id) {
@@ -69,6 +87,18 @@ export default function Profile() {
       localStorage.removeItem("palette");
     }
     setPalette(id);
+  };
+
+  // Text size scales the whole UI through the root font-size (rem-based).
+  const applyFontScale = (size: string) => {
+    if (size) {
+      document.documentElement.style.fontSize = size;
+      localStorage.setItem("fontScale", size);
+    } else {
+      document.documentElement.style.removeProperty("font-size");
+      localStorage.removeItem("fontScale");
+    }
+    setFontScale(size);
   };
 
   const submitName = () => {
@@ -166,6 +196,48 @@ export default function Profile() {
                   />
                   {t[p.key]}
                   {palette === p.id && <Check className="size-3.5 text-primary" strokeWidth={3} />}
+                </Button>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 px-5 py-4">
+            <div className="flex items-center gap-2.5 text-sm font-medium">
+              <Type className="size-4 text-muted-foreground" />
+              {t.textSize}
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {FONT_SCALES.map((s) => (
+                <Button
+                  key={s.label}
+                  variant={fontScale === s.value ? "secondary" : "outline"}
+                  size="sm"
+                  aria-pressed={fontScale === s.value}
+                  onClick={() => applyFontScale(s.value)}
+                >
+                  {t[s.label]}
+                  {fontScale === s.value && <Check className="size-3.5 text-primary" strokeWidth={3} />}
+                </Button>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 px-5 py-4">
+            <div className="flex items-center gap-2.5 text-sm font-medium">
+              <LogIn className="size-4 text-muted-foreground" />
+              {t.startPage}
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {START_PAGES.map((p) => (
+                <Button
+                  key={p.id}
+                  variant={effStart === p.id ? "secondary" : "outline"}
+                  size="sm"
+                  aria-pressed={effStart === p.id}
+                  onClick={() => void setPrefs({ startPage: p.id })}
+                >
+                  {p.id === "dashboard" ? t.dashboardShort : t.profile}
+                  {effStart === p.id && <Check className="size-3.5 text-primary" strokeWidth={3} />}
                 </Button>
               ))}
             </div>
