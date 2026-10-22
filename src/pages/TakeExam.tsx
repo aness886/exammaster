@@ -841,7 +841,7 @@ export default function TakeExam() {
             {t.tutorMode} — {t.tutorModeBody}
           </div>
         )}
-        <div className="flex h-14 w-full items-center justify-between px-4 sm:px-6">
+        <div className="flex h-12 w-full items-center justify-between gap-2 px-3 sm:h-14 sm:gap-3 sm:px-4">
           <div className="flex min-w-0 items-center gap-3">
             <Button
               variant="ghost"
@@ -1000,7 +1000,7 @@ export default function TakeExam() {
         </div>
       </header>
 
-      <main className="relative z-10 grid w-full gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[1fr_250px]">
+      <main className="relative z-10 grid w-full gap-4 px-3 py-5 sm:gap-6 sm:px-4 sm:py-8 lg:grid-cols-[1fr_250px]">
         <div>
           {viewMode === "slide" ? (
             /* ------------------------------ slide view */
@@ -1042,7 +1042,7 @@ export default function TakeExam() {
                   {flagged.has(current) ? t.flaggedForReview : t.flagForReview}
                 </button>
               </div>
-              <CardContent className="py-6">
+              <CardContent className="px-4 py-6 sm:px-6">
                 <div className="flex flex-wrap items-start gap-3">
                   <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground text-sm font-extrabold">
                     {current + 1}
@@ -1132,7 +1132,7 @@ export default function TakeExam() {
                             {LETTERS[oi]}
                           </span>
                         )}
-                        <span className={isSel ? "font-medium" : ""}>{q.options[oi]}</span>
+                        <span className={isSel ? "font-medium break-words" : "break-words"}>{q.options[oi]}</span>
                         {isKey && <CheckCircle2 className="ms-auto size-4 shrink-0 text-chart-2" />}
                         {isWrongPick && <CircleX className="ms-auto size-4 shrink-0 text-destructive" />}
                       </label>
@@ -1283,7 +1283,7 @@ export default function TakeExam() {
                                   {LETTERS[oi]}
                                 </span>
                               )}
-                              <span className={isSel ? "font-medium" : ""}>{qq.options[oi]}</span>
+                              <span className={isSel ? "font-medium break-words" : "break-words"}>{qq.options[oi]}</span>
                             </label>
                           );
                         })}
