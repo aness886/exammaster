@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils"
 
 function Switch({
   className,
+  children,
   ...props
 }: React.ComponentProps<typeof SwitchPrimitive.Root>) {
   return (
@@ -21,9 +22,11 @@ function Switch({
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
         className={cn(
-          "bg-background dark:data-[state=unchecked]:bg-foreground dark:data-[state=checked]:bg-primary-foreground pointer-events-none block size-4 rounded-full ring-0 transition-transform duration-200 shadow-[1px_1px_0_0_var(--color-foreground)] data-[state=checked]:translate-x-3 data-[state=unchecked]:translate-x-0"
+          "bg-background dark:data-[state=unchecked]:bg-foreground dark:data-[state=checked]:bg-primary-foreground pointer-events-none relative block size-4 rounded-full ring-0 transition-transform duration-200 shadow-[1px_1px_0_0_var(--color-foreground)] data-[state=checked]:translate-x-3 data-[state=unchecked]:translate-x-0"
         )}
-      />
+      >
+        {children}
+      </SwitchPrimitive.Thumb>
     </SwitchPrimitive.Root>
   )
 }

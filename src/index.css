@@ -571,6 +571,15 @@
   }
 }
 
+/* The switch knob must genuinely slide: the unlayered universal cross-fade rule
+   above clobbers the thumb's Tailwind transition-* utilities, leaving translate
+   without a transition so the knob snaps. Scoped type+attribute rule wins over *. */
+span[data-slot='switch-thumb'] {
+  transition-property: translate, transform;
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
+}
+
 /* Premium ripple loader: hairline ring cascade + breathing brand glyph.
    Theme-token monochrome that reads cleanly on light AND dark: faint fills,
    graduated ring borders, soft token shadows, no frost/murk, crisp glyph. */
