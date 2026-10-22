@@ -17,10 +17,7 @@ const PASS_DAYS = 90; // three months of access per year pass
 export type PricingConfig = { yearPrice: number; tiers: { minSeats: number; unit: number }[] };
 const DEFAULT_PRICING: PricingConfig = {
   yearPrice: 350, // DZD, same for every year
-  tiers: [
-    { minSeats: 10, unit: 250 }, // 10+ seats → 250 DZD each
-    { minSeats: 5, unit: 300 }, // 5–9 seats → 300 DZD each
-  ],
+  tiers: [], // group/bulk pricing retired — single pass only
 };
 
 /** Site-wide pass prices (the admin console saves them). */

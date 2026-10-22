@@ -103,7 +103,7 @@ export default function Admin() {
   );
   const pricingTiers = useQuery(api.payments.getPricingTiers);
   const savePricing = useMutation(api.admin.updatePricing);
-  const [priceDraft, setPriceDraft] = useState<{ single: string; units: string[] } | null>(null);
+  const [priceDraft, setPriceDraft] = useState<{ single: string } | null>(null);
   const [savingPrices, setSavingPrices] = useState(false);
   const trashedExams = useQuery(
     api.exams.listTrashedExams,
@@ -219,13 +219,7 @@ export default function Admin() {
 
   // Draft-or-live pricing values; the save handler and the inputs share it.
   const priceReady =
-    priceDraft ??
-    (pricingTiers
-      ? {
-          single: String(pricingTiers.yearPrice),
-          units: pricingTiers.tiers.map((t) => String(t.unit)),
-        }
-      : null);
+    priceDraft ?? (pricingTiers ? { single: String(pricingTiers.yearPrice) } : null);
 
   const savePrices = async () => {
     if (!priceReady || !pricingTiers || savingPrices) return;
@@ -233,10 +227,7 @@ export default function Admin() {
     try {
       await savePricing({
         yearPrice: Math.round(Number(priceReady.single)),
-        tiers: pricingTiers.tiers.map((tier, i) => ({
-          minSeats: tier.minSeats,
-          unit: priceReady.units[i] != null ? Math.round(Number(priceReady.units[i])) : tier.unit,
-        })),
+        tiers: [],
       });
       toast.success(t.settingsSaved);
       setPriceDraft(null);
@@ -454,38 +445,9 @@ export default function Admin() {
                     className="h-10 w-full"
                     value={priceReady?.single ?? ""}
                     disabled={!priceReady || savingPrices}
-                    onChange={(e) =>
-                      setPriceDraft({
-                        single: e.target.value,
-                        units: priceReady?.units ?? [],
-                      })
-                    }
+                    onChange={(e) => setPriceDraft({ single: e.target.value })}
                   />
                 </div>
-                {(pricingTiers?.tiers ?? []).map((tier, i) => (
-                  <div key={tier.minSeats} className="grid gap-1.5">
-                    <label className="text-sm font-semibold" htmlFor={`price-tier-${i}`}>
-                      {interpolate(t.seatsLabel, { n: tier.minSeats })}
-                    </label>
-                    <Input
-                      id={`price-tier-${i}`}
-                      type="number"
-                      min={1}
-                      step={1}
-                      className="h-10 w-full"
-                      value={priceReady?.units[i] ?? ""}
-                      disabled={!priceReady || savingPrices}
-                      onChange={(e) =>
-                        setPriceDraft({
-                          single: priceReady?.single ?? "",
-                          units: (priceReady?.units ?? []).map((u, j) =>
-                            j === i ? e.target.value : u,
-                          ),
-                        })
-                      }
-                    />
-                  </div>
-                ))}
               </div>
               <Button
                 className="mt-4"

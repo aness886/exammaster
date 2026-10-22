@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAccess } from "@/hooks/use-access";
-import { useI18n, interpolate, formatDZD } from "@/i18n/i18n";
+import { useI18n, interpolate } from "@/i18n/i18n";
 import { AppShell } from "@/components/AppShell";
 import {
   Check,
@@ -14,13 +14,10 @@ import {
   GraduationCap,
   Loader2,
   Lock,
-  Minus,
-  Plus,
   ShieldCheck,
   Sparkles,
   Timer,
   TrendingUp,
-  Users,
 } from "lucide-react";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
@@ -34,9 +31,6 @@ export default function Pricing() {
   const tiers = useQuery(api.payments.getPricingTiers);
   const years = useQuery(api.quality.listYears);
 
-  const [groupOpen, setGroupOpen] = useState(false);
-  const [seats, setSeats] = useState(10);
-  const [buying, setBuying] = useState(false);
   const [buyingYear, setBuyingYear] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -52,27 +46,17 @@ export default function Pricing() {
     yearRows.find((y) => !access.hasPassFor(y._id)) ??
     yearRows[0];
 
-  const unit = groupOpen
-    ? [...(tiers?.tiers ?? [])]
-        .sort((a, b) => b.minSeats - a.minSeats)
-        .find((tier) => seats >= tier.minSeats)?.unit ?? SINGLE
-    : SINGLE;
-  const total = unit * seats;
-  const saved = SINGLE * seats - total;
-
-  const buy = async (seatCount: number, yearId: Id<"years">) => {
+  const buy = async (yearId: Id<"years">) => {
     setBuyingYear(String(yearId));
-    if (seatCount > 1) setBuying(true);
     setError(null);
     try {
-      const url = await createCheckout({ seats: seatCount, locale, yearId });
+      const url = await createCheckout({ seats: 1, locale, yearId });
       if (url) window.location.href = url;
       else setError(t.checkoutFailed);
     } catch (err) {
       console.error("Checkout failed:", err);
       const msg = err instanceof Error ? err.message : "";
       setError(msg.includes("not configured") ? t.paymentsNotReady : t.checkoutFailed);
-      setBuying(false);
       setBuyingYear(null);
     }
   };
@@ -227,7 +211,7 @@ export default function Pricing() {
             ) : (
               <div className="mt-8 space-y-3">
                 <Button
-                  onClick={() => void buy(1, selected._id)}
+                  onClick={() => void buy(selected._id)}
                   disabled={buyingYear !== null}
                   className="h-12 w-full gap-2"
                   size="lg"
@@ -271,127 +255,6 @@ export default function Pricing() {
           </CardContent>
         </Card>
       </motion.div>
-
-      {/* ------------------------------------------------- group purchase */}
-      {!access.hasAllYears && selected && !access.hasPassFor(selected._id) && (
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.25 }}
-          className="mx-auto mt-5 max-w-md"
-        >
-          <Card className="py-0">
-            <CardContent className="px-5 py-4">
-              <button
-                type="button"
-                onClick={() => setGroupOpen((o) => !o)}
-                aria-expanded={groupOpen}
-                className="flex w-full items-center gap-3 text-start"
-              >
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <Users className="size-[18px]" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-bold">{t.groupTitle}</span>
-                  <span className="block text-xs text-muted-foreground">
-                    {t.groupSubtitle}
-                  </span>
-                </span>
-                <span className="shrink-0 text-xs font-bold text-chart-2">
-                  {groupOpen ? t.close : t.learnMore}
-                </span>
-              </button>
-
-              {groupOpen && (
-                <div className="mt-4 border-t border-border/60 pt-4">
-                  <p className="mb-3 text-xs text-muted-foreground">
-                    {interpolate(t.groupForYear, { year: selected.title })}
-                  </p>
-                  <div className="flex items-center justify-between rounded-xl border border-border bg-muted/40 p-2">
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      className="size-9"
-                      disabled={seats <= 1}
-                      onClick={() => setSeats((s) => Math.max(1, s - 1))}
-                      aria-label={`${t.seats} -`}
-                    >
-                      <Minus className="size-4" />
-                    </Button>
-                    <div className="text-center">
-                      <span className="block text-2xl font-extrabold tabular-nums leading-none">
-                        {seats}
-                      </span>
-                      <span className="text-[11px] text-muted-foreground">{t.seats}</span>
-                    </div>
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      className="size-9"
-                      disabled={seats >= 100}
-                      onClick={() => setSeats((s) => Math.min(100, s + 1))}
-                      aria-label={`${t.seats} +`}
-                    >
-                      <Plus className="size-4" />
-                    </Button>
-                  </div>
-
-                  <div className="mt-2 grid grid-cols-4 gap-1.5">
-                    {[5, 10, 25, 50].map((n) => (
-                      <button
-                        key={n}
-                        type="button"
-                        onClick={() => setSeats(n)}
-                        className={`rounded-lg border px-2 py-1.5 text-xs font-semibold tabular-nums transition-colors ${
-                          seats === n
-                            ? "border-primary bg-primary/10 text-primary"
-                            : "border-border text-muted-foreground hover:border-primary/40 hover:text-foreground"
-                        }`}
-                      >
-                        {n}
-                      </button>
-                    ))}
-                  </div>
-
-                  <div className="mt-4 flex items-center justify-between text-sm">
-                    <span className="text-muted-foreground">{t.perPassLabel}</span>
-                    <span className="font-semibold tabular-nums">
-                      {interpolate(t.perSeat, { n: String(unit) })}
-                    </span>
-                  </div>
-                  <div className="mt-1.5 flex items-center justify-between">
-                    <span className="text-sm font-semibold">{t.totalLabel}</span>
-                    <span className="text-lg font-extrabold tabular-nums">
-                      {formatDZD(total, locale)}
-                    </span>
-                  </div>
-
-                  {saved > 0 && (
-                    <p className="mt-3 flex items-center justify-center gap-1.5 rounded-lg bg-chart-2/12 px-3 py-2 text-xs font-bold text-chart-2">
-                      <Sparkles className="size-3.5" />
-                      {interpolate(t.savingsLabel, { n: String(saved) })}
-                    </p>
-                  )}
-
-                  <Button
-                    onClick={() => void buy(seats, selected._id)}
-                    disabled={buying}
-                    variant="outline"
-                    className="mt-3 h-11 w-full gap-2"
-                  >
-                    {buying ? (
-                      <Loader2 className="size-4 animate-spin" />
-                    ) : (
-                      <Users className="size-4" />
-                    )}
-                    {interpolate(t.buySeats, { n: seats })}
-                  </Button>
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        </motion.div>
-      )}
 
       {/* --------------------------------------------------------- payment */}
       <p className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
