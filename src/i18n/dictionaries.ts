@@ -308,8 +308,6 @@ const en = {
   concoursFootnote:
     "Every question is dealt at random and the option order is shuffled. The paper auto-submits when the countdown ends.",
   concoursNav: "Concours blanc",
-  printButton: "Print / PDF",
-  printBody: "Print the paper or save it as a PDF.",
   focusMode: "Focus mode",
   focusHint: "Fullscreen, no copy/paste, and a visible tab-switch counter.",
   focusSwitches: "{n} switches",
@@ -1481,8 +1479,6 @@ const fr: Dict = {
   concoursFootnote:
     "Chaque question est tirée au sort et l'ordre des propositions est mélangé. Le sujet est déposé automatiquement à la fin du chrono.",
   concoursNav: "Concours blanc",
-  printButton: "Imprimer / PDF",
-  printBody: "Imprimez le sujet ou enregistrez-le en PDF.",
   focusMode: "Mode concentration",
   focusHint: "Plein écran, pas de copier/coller, et un compteur de changements d'onglet.",
   focusSwitches: "{n} changements",
@@ -2654,8 +2650,6 @@ const ar: Dict = {
   concoursFootnote:
     "كل سؤال يُسحب عشوائيًا ويُخلط ترتيب الخيارات. يُودع الموضوع تلقائيًا عند انتهاء العد.",
   concoursNav: "امتحان تجريبي",
-  printButton: "طباعة / PDF",
-  printBody: "اطبع الموضوع أو احفظه كملف PDF.",
   focusMode: "وضع التركيز",
   focusHint: "ملء الشاشة، دون نسخ/لصق، مع عدّاد لتبديل التبويبات.",
   focusSwitches: "{n} تبديلات",

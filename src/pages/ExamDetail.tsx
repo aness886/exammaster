@@ -30,7 +30,6 @@ import {
   List,
   Play,
   Presentation,
-  Printer,
   RotateCcw,
   Shuffle,
   Sparkles,
@@ -40,7 +39,6 @@ import {
 } from "lucide-react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { Leaderboard } from "@/components/Leaderboard";
-import { printPaper } from "@/lib/print-paper";
 
 /** i18n key for each correction system's short label. */
 const CORRECTION_LABEL_KEYS = {
@@ -63,24 +61,6 @@ export default function ExamDetail() {
     examId ? { examId: examId as Id<"exams"> } : "skip",
   );
   const duplicateExam = useMutation(api.content.duplicateExam);
-
-  // ------------------------------------------------------------ print / PDF
-  // A student prints the stripped paper they already have.
-  const [printMode, setPrintMode] = useState<"none" | "plain">("none");
-  useEffect(() => {
-    if (printMode === "none") return;
-    const live = data && !("locked" in data) ? data : null;
-    if (!live) return;
-    const rows = live.questions.map((q) => ({ prompt: q.prompt, options: q.options, key: [] as number[] }));
-    printPaper({
-      title: live.exam.title,
-      subtitle: interpolate(t.questionsCount, { n: rows.length }),
-      questions: rows,
-      answerKey: rows.map((r) => r.key),
-      withAnswers: false,
-    });
-    setPrintMode("none");
-  }, [printMode, data, t]);
 
   // ------------------------------------------------------ start setup
   // The student picks the layout and sets the countdown right before
@@ -325,19 +305,6 @@ export default function ExamDetail() {
               {t.typeMultiple}
             </span>
           )}
-        </div>
-
-        {/* Print / PDF */}
-        <div className="relative mt-4 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-muted-foreground">{t.printBody}</p>
-          <Button
-            variant="outline"
-            className="gap-2"
-            onClick={() => setPrintMode("plain")}
-          >
-            <Printer className="size-4" />
-            {t.printButton}
-          </Button>
         </div>
 
         {resume && (
