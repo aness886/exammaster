@@ -1065,20 +1065,6 @@ export default function TakeExam() {
                     )}
                   </div>
                   {/* Confidence picker — right of the question heading, above the answers */}
-                {selected.length > 0 && (
-                  <div className="mt-4 flex items-center justify-end gap-3 border-t border-border/60 pt-4">
-                    {revealed && instantResult == null && attempt?.confirmed?.[current] !== true && (
-                      <Button
-                        size="sm"
-                        className="gap-1.5"
-                        onClick={() => confirmCurrent(current)}
-                      >
-                        <Check className="size-3.5" />
-                        {t.confirmAnswer}
-                      </Button>
-                    )}
-                  </div>
-                )}
                   {selected.length > 0 && (
                     <div className="mt-0.5 flex items-center gap-1.5">
                       <span className="text-xs font-medium text-muted-foreground">
@@ -1207,6 +1193,22 @@ export default function TakeExam() {
                       )}
                     </div>
                   </motion.div>
+                )}
+
+                {/* Confirm button — below the answers and feedback panel */}
+                {selected.length > 0 && (
+                  <div className="mt-4 flex items-center justify-end gap-3 border-t border-border/60 pt-4">
+                    {revealed && instantResult == null && attempt?.confirmed?.[current] !== true && (
+                      <Button
+                        size="sm"
+                        className="gap-1.5"
+                        onClick={() => confirmCurrent(current)}
+                      >
+                        <Check className="size-3.5" />
+                        {t.confirmAnswer}
+                      </Button>
+                    )}
+                  </div>
                 )}
 
               </CardContent>
