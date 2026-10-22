@@ -1058,6 +1058,34 @@ export default function TakeExam() {
                   </div>
                 </div>
 
+                {/* Confidence picker — top right, next to the question heading */}
+                {selected.length > 0 && (
+                  <div className="mt-3 flex items-center justify-end gap-1.5">
+                    <span className="text-xs font-medium text-muted-foreground">
+                      {t.confidenceLabel}
+                    </span>
+                    {(["sure", "guess"] as const).map((c) => {
+                      const active = attempt?.confidence?.[current] === c;
+                      return (
+                        <button
+                          key={c}
+                          type="button"
+                          onClick={() => setConfidence(current, c)}
+                          className={
+                            active
+                              ? c === "sure"
+                                ? "bg-chart-2/15 px-2.5 py-1 text-xs font-semibold text-chart-2 ring-1 ring-chart-2/30"
+                                : "bg-chart-3/18 px-2.5 py-1 text-xs font-semibold text-chart-3 ring-1 ring-chart-3/30"
+                              : "border border-border px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/60"
+                          }
+                        >
+                          {c === "sure" ? t.confidenceSure : t.confidenceGuess}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
                 <div className="mt-6 space-y-2.5">
                   {order.map((oi) => {
                     const isSel = selected.includes(oi);
@@ -1162,31 +1190,7 @@ export default function TakeExam() {
 
                 {/* Confidence + bookmark */}
                 {selected.length > 0 && (
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-4">
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-xs font-medium text-muted-foreground">
-                        {t.confidenceLabel}
-                      </span>
-                      {(["sure", "guess"] as const).map((c) => {
-                        const active = attempt?.confidence?.[current] === c;
-                        return (
-                          <button
-                            key={c}
-                            type="button"
-                            onClick={() => setConfidence(current, c)}
-                            className={
-                              active
-                                ? c === "sure"
-                                  ? "bg-chart-2/15 px-2.5 py-1 text-xs font-semibold text-chart-2 ring-1 ring-chart-2/30"
-                                  : "bg-chart-3/18 px-2.5 py-1 text-xs font-semibold text-chart-3 ring-1 ring-chart-3/30"
-                                : "border border-border px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/60"
-                            }
-                          >
-                            {c === "sure" ? t.confidenceSure : t.confidenceGuess}
-                          </button>
-                        );
-                      })}
-                    </div>
+                  <div className="mt-4 flex items-center justify-end gap-3 border-t border-border/60 pt-4">
                     <div className="flex items-center gap-2">
                       {revealed && instantResult == null && attempt?.confirmed?.[current] !== true && (
                         <Button
