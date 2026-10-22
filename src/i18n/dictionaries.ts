@@ -87,7 +87,7 @@ const en = {
     "Your misses are grouped by topic, so you always know what to drill next.",
   landingPassCardTitle: "One pass, every exam",
   landingPassCardBody:
-    "350 DZD once per semester. Unlimited attempts across the whole bank — cheaper than a single textbook.",
+    "{n} DZD once per semester. Unlimited attempts across the whole bank — cheaper than a single textbook.",
   landingGetPass: "Get the pass",
   landingFeaturesTitle: "Everything a timed MCQ drill needs",
   landingFeaturesBody:
@@ -98,7 +98,7 @@ const en = {
   howStep1Body: "Sign up with your email or Google — takes less than a minute.",
   howStep2Title: "Buy the semester pass",
   howStep2Body:
-    "One payment of 350 DZD unlocks every exam for the whole semester. Pay with your CIB or Edahabia card.",
+    "One payment of {n} DZD unlocks every exam for the whole semester. Pay with your CIB or Edahabia card.",
   howStep3Title: "Sit & review",
   howStep3Body:
     "Practice under real exam conditions. Answer, flag, and navigate like the real hall.",
@@ -428,7 +428,7 @@ const en = {
   validThrough: "Valid through",
   goToExams: "Go to exams",
   startingCheckout: "Starting checkout…",
-  buyPass350: "Buy semester pass — 350 DZD",
+  buyPassPrice: "Buy semester pass — {n} DZD",
   checkoutError: "Couldn't start checkout. Please try again.",
   checkoutFailed: "Checkout failed. Please try again.",
   paymentsNotReady:
@@ -677,6 +677,7 @@ const en = {
   backToTop: "Back to top",
   tickerLanguages: "Study languages",
   tickerPass: "One-time semester pass",
+  priceDzd: "{n} DZD",
   tickerTiming: "Exam timing",
   tickerTimingValue: "Real conditions",
   modulesCount: "{n} modules",
@@ -1214,7 +1215,7 @@ const fr: Dict = {
     "Vos erreurs sont regroupées par chapitre pour savoir quoi travailler ensuite.",
   landingPassCardTitle: "Un pass, tous les examens",
   landingPassCardBody:
-    "350 DZD une fois par semestre. Tentatives illimitées sur toute la banque — moins cher qu'un seul manuel.",
+    "{n} DZD une fois par semestre. Tentatives illimitées sur toute la banque — moins cher qu'un seul manuel.",
   landingGetPass: "Obtenir le pass",
   landingFeaturesTitle: "Tout ce qu'il faut pour s'entraîner en conditions réelles",
   landingFeaturesBody:
@@ -1225,7 +1226,7 @@ const fr: Dict = {
   howStep1Body: "Inscrivez-vous avec votre e-mail ou Google — moins d'une minute.",
   howStep2Title: "Achetez le pass semestre",
   howStep2Body:
-    "Un paiement de 350 DZD débloque tous les examens pour tout le semestre. Payez avec votre carte CIB ou Edahabia.",
+    "Un paiement de {n} DZD débloque tous les examens pour tout le semestre. Payez avec votre carte CIB ou Edahabia.",
   howStep3Title: "Passez & révisez",
   howStep3Body:
     "Entraînez-vous en conditions réelles. Répondez, marquez et naviguez comme dans une vraie salle.",
@@ -1562,7 +1563,7 @@ const fr: Dict = {
   validThrough: "Valable jusqu'au",
   goToExams: "Aller aux examens",
   startingCheckout: "Démarrage du paiement…",
-  buyPass350: "Acheter le pass semestre — 350 DZD",
+  buyPassPrice: "Acheter le pass semestre — {n} DZD",
   checkoutError: "Impossible de démarrer le paiement. Veuillez réessayer.",
   checkoutFailed: "Le paiement a échoué. Veuillez réessayer.",
   paymentsNotReady:
@@ -1812,6 +1813,7 @@ const fr: Dict = {
   backToTop: "Haut de page",
   tickerLanguages: "Langues d'étude",
   tickerPass: "Pass semestriel unique",
+  priceDzd: "{n} DZD",
   tickerTiming: "Chronométrage réel",
   tickerTimingValue: "Conditions réelles",
   modulesCount: "{n} modules",
@@ -2348,7 +2350,7 @@ const ar: Dict = {
     "تُجمّع أخطاؤك حسب الموضوع لتعرف دائمًا ما تدرّبه تاليًا.",
   landingPassCardTitle: "باقة واحدة، كل الامتحانات",
   landingPassCardBody:
-    "350 دج مرة واحدة في الفصل. محاولات غير محدودة على البنك كله — أرخص من كتاب واحد.",
+    "{n} دج مرة واحدة في الفصل. محاولات غير محدودة على البنك كله — أرخص من كتاب واحد.",
   landingGetPass: "احصل على الباقة",
   landingFeaturesTitle: "كل ما تحتاجه للتدريب بظروف الامتحان",
   landingFeaturesBody:
@@ -2359,7 +2361,7 @@ const ar: Dict = {
   howStep1Body: "سجّل ببريدك الإلكتروني أو عبر Google — أقل من دقيقة.",
   howStep2Title: "اشترِ باقة الفصل",
   howStep2Body:
-    "دفعة واحدة بـ350 دج تفتح كل الامتحانات طوال الفصل. ادفع ببطاقتك CIB أو الذهبية.",
+    "دفعة واحدة بـ{n} دج تفتح كل الامتحانات طوال الفصل. ادفع ببطاقتك CIB أو الذهبية.",
   howStep3Title: "اختبر وراجع",
   howStep3Body: "تدرّب بظروف الامتحان الحقيقية. أجب، ميّز، وتنقّل كأنك في القاعة.",
   landingCtaTitle: "امتحانك القادم يبدأ بالتدريب",
@@ -2690,7 +2692,7 @@ const ar: Dict = {
   validThrough: "صالحة حتى",
   goToExams: "الذهاب إلى الامتحانات",
   startingCheckout: "جارٍ بدء الدفع…",
-  buyPass350: "شراء باقة الفصل — 350 دج",
+  buyPassPrice: "شراء باقة الفصل — {n} دج",
   checkoutError: "تعذّر بدء الدفع. يرجى المحاولة مرة أخرى.",
   checkoutFailed: "فشل الدفع. يرجى المحاولة مرة أخرى.",
   paymentsNotReady:
@@ -2936,6 +2938,7 @@ const ar: Dict = {
   backToTop: "أعلى الصفحة",
   tickerLanguages: "لغات الدراسة",
   tickerPass: "اشتراك فصل واحد",
+  priceDzd: "{n} دج",
   tickerTiming: "توقيت الامتحان",
   tickerTimingValue: "ظروف حقيقية",
   modulesCount: "{n} وحدة",

@@ -224,7 +224,7 @@ export default function Pricing() {
                   ) : (
                     <>
                       <Lock className="size-4" />
-                      {t.buyPass350}
+                      {interpolate(t.buyPassPrice, { n: String(tiers?.yearPrice ?? 350) })}
                     </>
                   )}
                 </Button>

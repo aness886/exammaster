@@ -21,12 +21,14 @@ import {
   UserPlus,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useQuery } from "convex/react";
+import { api } from "@/convex/_generated/api";
 import { Button } from "@/components/ui/button";
 
 import { useAuth } from "@/hooks/use-auth";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeSwitch } from "@/components/ThemeSwitch";
-import { useI18n } from "@/i18n/i18n";
+import { useI18n, interpolate } from "@/i18n/i18n";
 import { Brand } from "@/components/Brand";
 import { FeedbackTab } from "@/components/FeedbackTab";
 import { NavDrawer } from "@/components/NavDrawer";
@@ -212,6 +214,8 @@ function Ticker({ items }: { items: { label: string; value: string }[] }) {
 export default function Landing() {
   const { isAuthenticated } = useAuth();
   const { t } = useI18n();
+  const tiers = useQuery(api.payments.getPricingTiers);
+  const price = String(tiers?.yearPrice ?? 350);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -234,13 +238,13 @@ export default function Landing() {
 
   const stats = [
     { label: t.tickerLanguages, value: "FR · AR · EN" },
-    { label: t.tickerPass, value: "350 DZD" },
+    { label: t.tickerPass, value: interpolate(t.priceDzd, { n: price }) },
     { label: t.tickerTiming, value: t.tickerTimingValue },
   ];
 
   const steps = [
     { icon: UserPlus, title: t.howStep1Title, body: t.howStep1Body },
-    { icon: CreditCard, title: t.howStep2Title, body: t.howStep2Body },
+    { icon: CreditCard, title: t.howStep2Title, body: interpolate(t.howStep2Body, { n: price }) },
     { icon: ClipboardCheck, title: t.howStep3Title, body: t.howStep3Body },
   ];
 
@@ -406,7 +410,7 @@ export default function Landing() {
                       Premium
                     </span>
                     <h3 className="mt-4 text-title font-semibold tracking-tight">{t.landingPassCardTitle}</h3>
-                    <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">{t.landingPassCardBody}</p>
+                    <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">{interpolate(t.landingPassCardBody, { n: price })}</p>
                   </div>
                   <Button asChild size="lg" className="relative z-10 rounded-md bg-foreground px-7 text-base text-background shadow-[var(--shadow-md)] hover:bg-foreground/90 hover:shadow-[var(--shadow-lg)]">
                     <a href="/auth">

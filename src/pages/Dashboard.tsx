@@ -192,7 +192,7 @@ export default function Dashboard() {
           </div>
           <Button asChild className="gap-2 bg-foreground text-background shadow-lg hover:bg-foreground/90">
             <Link to="/pricing">
-              {t.buyPass350}
+              {interpolate(t.buyPassPrice, { n: String(tiers?.yearPrice ?? 350) })}
               <ArrowRight className="size-4 rtl:rotate-180" />
             </Link>
           </Button>
