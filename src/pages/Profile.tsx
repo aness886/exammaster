@@ -4,7 +4,6 @@ import { useQuery } from "convex/react";
 import { Link } from "react-router";
 import { api } from "@/convex/_generated/api";
 import { ThemeSwitch } from "@/components/ThemeSwitch";
-import { withViewTransition } from "@/components/ThemeProvider";
 import { AppShell, PageTitle } from "@/components/AppShell";
 import { StudentStatsView } from "@/components/StatsPanels";
 import { Button } from "@/components/ui/button";
@@ -89,7 +88,7 @@ export default function Profile() {
                 size="sm"
                 className="gap-1.5"
                 aria-pressed={palette === ""}
-                onClick={() => withViewTransition(() => applyPalette(""))}
+                onClick={() => applyPalette("")}
               >
                 {t.defaultPalette}
                 {palette === "" && <Check className="size-3.5 text-primary" strokeWidth={3} />}
@@ -101,7 +100,7 @@ export default function Profile() {
                   size="sm"
                   className="gap-1.5"
                   aria-pressed={palette === p.id}
-                  onClick={() => withViewTransition(() => applyPalette(p.id))}
+                  onClick={() => applyPalette(p.id)}
                 >
                   <span
                     className="h-4 w-8 rounded-sm"

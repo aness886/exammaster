@@ -1,6 +1,5 @@
 import { Check, Monitor, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
-import { withViewTransition } from "@/components/ThemeProvider";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -39,7 +38,7 @@ export function ThemeToggle() {
         {options.map((option) => (
           <DropdownMenuItem
             key={option.value}
-            onClick={() => withViewTransition(() => setTheme(option.value))}
+            onClick={() => setTheme(option.value)}
             className="flex items-center justify-between gap-2"
           >
             <span className="flex items-center gap-2">

@@ -1,5 +1,4 @@
 import { ThemeProvider as NextThemesProvider } from "next-themes";
-import { flushSync } from "react-dom";
 import type { ReactNode } from "react";
 
 /**
@@ -19,26 +18,3 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   );
 }
 
-/**
- * Cross-fade the whole page on theme change via the View Transitions API
- * (single uniform snapshot fade — no per-element muddiness). flushSync is
- * required inside the capture callback: next-themes applies the <html>
- * class in an effect after commit, so without it the UA snapshots "new"
- * before the DOM changes and the swap reads as a frozen hitch. Falls back
- * to an instant swap where unsupported or for reduced-motion users.
- */
-export function withViewTransition(apply: () => void) {
-  const doc = document as Document & {
-    startViewTransition?: (cb: () => void) => void;
-  };
-  if (
-    doc.startViewTransition &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
-    doc.startViewTransition(() => {
-      flushSync(apply);
-    });
-  } else {
-    apply();
-  }
-}

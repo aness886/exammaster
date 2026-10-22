@@ -554,21 +554,7 @@
     transition-timing-function: var(--ease-smooth);
   }
 
-  /* Retune the View Transitions API cross-fade (toggle handlers call
-     document.startViewTransition): slightly longer + eased so the swap reads
-     as a dissolve, not a blink. Falls back to the universal transition above
-     in browsers without the API. */
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: 380ms;
-    animation-timing-function: var(--ease-smooth);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: 0ms;
-  }
+
 }
 
 /* The switch knob must genuinely slide: the unlayered universal cross-fade rule
