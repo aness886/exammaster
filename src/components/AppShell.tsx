@@ -191,7 +191,7 @@ export function AppShell({
       </motion.main>
 
       <InstallPrompt />
-      <FeedbackTab />
+      {(pathname === "/" || pathname === "/dashboard") && <FeedbackTab />}
     </div>
   );
 }

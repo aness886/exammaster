@@ -541,6 +541,52 @@ export default function Profile() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+
+      {/* Password change: gate the mutation; report success or error via toast/state. */}
+      <AlertDialog open={pwOpen} onOpenChange={(open) => {
+        setPwOpen(open);
+        if (!open) { pwMsg && toast.dismiss(pwMsg); setPwMsg(""); setPwCurrent(""); setPwNew(""); }
+      }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t.privacyChangePasswordTitle}</AlertDialogTitle>
+            <AlertDialogDescription>{t.privacyChangePasswordBody}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <div className="space-y-3">
+            <div>
+              <label className="text-sm leading-none">{t.privacyChangePasswordCurrent}</label>
+              <Input
+                type="password"
+                value={pwCurrent}
+                onChange={(e) => setPwCurrent(e.target.value)}
+                placeholder={t.privacyChangePasswordCurrent}
+                className="mt-1.5"
+                onKeyDown={(e) => e.key === "Enter" && pwCurrent && pwNew && void changePassword({ currentPassword: pwCurrent, newPassword: pwNew })}
+              />
+            </div>
+            <div>
+              <label className="text-sm leading-none">{t.privacyChangePasswordNew}</label>
+              <Input
+                type="password"
+                value={pwNew}
+                onChange={(e) => setPwNew(e.target.value)}
+                placeholder={t.privacyChangePasswordNew}
+                className="mt-1.5"
+                onKeyDown={(e) => e.key === "Enter" && pwCurrent && pwNew && void changePassword({ currentPassword: pwCurrent, newPassword: pwNew })}
+              />
+            </div>
+          </div>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t.privacyKeep}</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={!pwCurrent || !pwNew}
+              onClick={() => void changePassword({ currentPassword: pwCurrent, newPassword: pwNew })}
+            >
+              {t.privacyChangePasswordGo}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </AppShell>
   );
 }
