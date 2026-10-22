@@ -9,7 +9,7 @@ export function ThemeSwitch() {
   const dark = resolvedTheme === "dark";
 
   return (
-    <label className="inline-block">
+    <label className="theme-switch inline-block">
       <input
         type="checkbox"
         className="theme-switch__checkbox"
