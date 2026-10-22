@@ -245,6 +245,9 @@ const schema = defineSchema(
       confidence: v.optional(v.array(v.union(v.literal("sure"), v.literal("guess")))),
       // Per-question confirm-button press: the instant-correction gate.
       confirmed: v.optional(v.array(v.boolean())),
+      // Last question the student was viewing, so a page refresh reopens
+      // the run on the same question instead of the first one.
+      cursor: v.optional(v.number()),
       // How the run was taken: exam (clocked, graded at the end) or
       // practice (untimed, instant feedback).
       mode: v.optional(v.union(v.literal("exam"), v.literal("practice"))),

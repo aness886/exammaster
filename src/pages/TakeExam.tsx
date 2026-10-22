@@ -122,6 +122,7 @@ export default function TakeExam() {
   const startAttempt = useMutation(api.quality.startAttempt);
   const saveConfidence = useMutation(api.quality.saveConfidence);
   const confirmQuestion = useMutation(api.quality.confirmQuestion);
+  const saveCursor = useMutation(api.quality.saveCursor);
   const [attemptId, setAttemptId] = useState<Id<"attempts"> | null>(
     (mockAttemptId as Id<"attempts"> | null) ?? null,
   );
@@ -298,11 +299,25 @@ export default function TakeExam() {
   const maxIndexRef = useRef(maxIndex);
   maxIndexRef.current = maxIndex;
 
-  /** Navigate, clamped to the paper. */
+  /** Navigate, clamped to the paper. Persists the view for refreshes. */
   const goTo = useCallback(
-    (i: number) => setCurrent(Math.max(0, Math.min(maxIndexRef.current, i))),
-    [],
+    (i: number) => {
+      const next = Math.max(0, Math.min(maxIndexRef.current, i));
+      setCurrent(next);
+      if (attemptId) void saveCursor({ attemptId, index: next });
+    },
+    [attemptId, saveCursor],
   );
+
+  // Reopen the run on the question the student was viewing: seed the view
+  // once per mount from the stored cursor (later attempt updates must not
+  // yank the current question).
+  const seededRef = useRef(false);
+  useEffect(() => {
+    if (!attempt || seededRef.current) return;
+    seededRef.current = true;
+    if (typeof attempt.cursor === "number" && attempt.cursor > 0) setCurrent(attempt.cursor);
+  }, [attempt]);
 
   useEffect(() => {
     if (current > maxIndex) setCurrent(maxIndex);
@@ -484,7 +499,11 @@ export default function TakeExam() {
       }
       if (e.key === "ArrowRight" || e.key === "Enter") {
         e.preventDefault();
-        if (i + 1 <= maxIndexRef.current) setCurrent(i + 1);
+        if (i + 1 <= maxIndexRef.current) {
+          const next = i + 1;
+          setCurrent(next);
+          if (attemptId) void saveCursor({ attemptId, index: next });
+        }
         else setReviewOpen(true);
       } else if (e.key === "ArrowLeft") {
         e.preventDefault();

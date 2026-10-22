@@ -707,6 +707,24 @@ export const saveConfidence = mutation({
 });
 
 /**
+ * Remember which question the student is looking at, so a page refresh
+ * reopens the run on the same question instead of the first one.
+ */
+export const saveCursor = mutation({
+  args: { attemptId: v.id("attempts"), index: v.number() },
+  handler: async (ctx, { attemptId, index }) => {
+    const userId = await getAuthUserId(ctx);
+    if (userId === null) throw new Error("Not signed in");
+    const attempt = await ctx.db.get(attemptId);
+    if (!attempt || attempt.userId !== userId) throw new Error("Attempt not found");
+    if (attempt.status !== "in_progress") return;
+    if (index < 0 || index >= attempt.answers.length) throw new Error("Bad question index");
+    if (attempt.cursor === index) return;
+    await ctx.db.patch(attemptId, { cursor: index });
+  },
+});
+
+/**
  * Confirm one question: what the student wrote there stays locked and
  * getPracticeKeys may now release that question's key.
  */
