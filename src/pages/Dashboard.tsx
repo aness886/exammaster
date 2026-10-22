@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/dialog";
 import { AppShell, PageTitle } from "@/components/AppShell";
 import { EmptyShelfArt, EmptyState, HeroArt } from "@/components/Illustrations";
+import { ProgressBoard } from "@/components/ProgressBoard";
 import { useI18n, interpolate } from "@/i18n/i18n";
 import { useAuth } from "@/hooks/use-auth";
 import { useAccess } from "@/hooks/use-access";
@@ -147,6 +148,11 @@ export default function Dashboard() {
     ? Math.round((attempts!.filter((a) => a.submittedAt).reduce((s, a) => s + (a.score ?? 0), 0) / completedAttempts) * 10) / 10
     : 0;
   const streak = 0; // would need backend stat — placeholder
+
+  // Whether the student already completed an exam today (drives the nudge).
+  const todayMs = new Date().setHours(0, 0, 0, 0);
+  const practisedToday =
+    (attempts ?? []).some((a) => a.submittedAt && a.submittedAt >= todayMs) || false;
 
   return (
     <AppShell width="w-full" crumbs={[{ label: t.dashboardShort }]}>
@@ -384,6 +390,7 @@ export default function Dashboard() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      <ProgressBoard practisedToday={practisedToday} />
     </AppShell>
   );
 }
