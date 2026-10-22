@@ -424,12 +424,15 @@ export default function ExamDetail() {
 
       {/* Start dialog — the student picks the layout and the timer. */}
       <Dialog open={setupOpen} onOpenChange={setSetupOpen}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="sm:max-w-2xl">
           <DialogHeader>
             <DialogTitle>{t.setupTitle}</DialogTitle>
             <DialogDescription>{t.setupBody}</DialogDescription>
           </DialogHeader>
 
+          {/* On wide screens the pickers share one row so the dialog reads as
+              a compact horizontal rectangle instead of a tall column. */}
+          <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
               {t.setupView}
@@ -527,12 +530,13 @@ export default function ExamDetail() {
               </>
             )}
           </div>
+          </div>
 
           <div>
             <p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
               {t.setupFeedback}
             </p>
-            <div className="grid gap-2">
+            <div className="grid gap-2 sm:grid-cols-2">
               {(
                 [
                   ["instant", Sparkles, t.setupFeedbackInstant, t.setupFeedbackInstantHint],
