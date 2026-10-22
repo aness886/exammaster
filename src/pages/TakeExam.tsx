@@ -49,6 +49,7 @@ import {
   MessageCircle,
   Phone,
   RotateCcw,
+  SlidersHorizontal,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BookmarkButton } from "@/components/BookmarkButton";
@@ -62,6 +63,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { gradeQuestion } from "@/lib/grading";
 
@@ -98,7 +104,7 @@ export default function TakeExam() {
   const { examId, mock } = useParams<{ examId?: string; mock?: string }>();
   const navigate = useNavigate();
   const { hasAccess, state } = useAccess();
-  const { t } = useI18n();
+  const { t, dir } = useI18n();
   const [searchParams] = useSearchParams();
   const retryWrongParam = searchParams.get("retryWrong");
   // "practice" runs untimed with instant feedback; "exam" is the real thing.
@@ -187,6 +193,12 @@ export default function TakeExam() {
   const [confirmQuit, setConfirmQuit] = useState(false);
   const [reviewOpen, setReviewOpen] = useState(false);
   const [keysOpen, setKeysOpen] = useState(false);
+  // Per-device exam-screen preferences (visual only, attempt data untouched).
+  const [hideClock, setHideClock] = useState(() => localStorage.getItem("qp:hideClock") === "1");
+  const [confirmOnlyUnanswered, setConfirmOnlyUnanswered] = useState(
+    () => localStorage.getItem("qp:confirmSubmit") === "1",
+  );
+  const [reading, setReading] = useState(() => localStorage.getItem("qp:reading") ?? "");
   const reduceMotion = useReducedMotion();
   const [remaining, setRemaining] = useState<number | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -353,6 +365,30 @@ export default function TakeExam() {
     }
   }, [attemptId, navigate, submitAttempt]);
 
+  // Preference setters keep localStorage in step with the state mirrors.
+  const changeHideClock = (next: boolean) => {
+    setHideClock(next);
+    if (next) localStorage.setItem("qp:hideClock", "1");
+    else localStorage.removeItem("qp:hideClock");
+  };
+  const changeConfirmUnanswered = (next: boolean) => {
+    setConfirmOnlyUnanswered(next);
+    if (next) localStorage.setItem("qp:confirmSubmit", "1");
+    else localStorage.removeItem("qp:confirmSubmit");
+  };
+  const applyReading = (mode: string) => {
+    setReading(mode);
+    if (mode) localStorage.setItem("qp:reading", mode);
+    else localStorage.removeItem("qp:reading");
+  };
+
+  // "Confirm before submitting": either always (default) or only when unanswered remain.
+  const requestSubmit = () => {
+    const unanswered = (questions ?? []).length - answeredCount;
+    if (confirmOnlyUnanswered && unanswered === 0) void doSubmit();
+    else setConfirmSubmit(true);
+  };
+
   // Auto-submit when the countdown reaches zero (never for a stopwatch).
   useEffect(() => {
     if (
@@ -497,7 +533,10 @@ export default function TakeExam() {
         }
         return;
       }
-      if (e.key === "ArrowRight" || e.key === "Enter") {
+      // In RTL languages the reading direction is mirrored, so arrows swap.
+      const forwardKey = dir === "rtl" ? "ArrowLeft" : "ArrowRight";
+      const backKey = dir === "rtl" ? "ArrowRight" : "ArrowLeft";
+      if (e.key === forwardKey || e.key === "Enter") {
         e.preventDefault();
         if (i + 1 <= maxIndexRef.current) {
           const next = i + 1;
@@ -505,7 +544,7 @@ export default function TakeExam() {
           if (attemptId) void saveCursor({ attemptId, index: next });
         }
         else setReviewOpen(true);
-      } else if (e.key === "ArrowLeft") {
+      } else if (e.key === backKey) {
         e.preventDefault();
         setCurrent(Math.max(0, i - 1));
       } else if (e.key.toLowerCase() === "f") {
@@ -519,7 +558,7 @@ export default function TakeExam() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [attemptId, attempt?.status, questions?.length]);
+  }, [attemptId, attempt?.status, questions?.length, dir]);
 
   // Redirect once the attempt has been submitted (also covers auto-submit).
   useEffect(() => {
@@ -786,7 +825,11 @@ export default function TakeExam() {
   );
 
   return (
-    <div className="relative min-h-screen bg-background text-foreground overflow-hidden">
+    <div
+      className={`relative min-h-screen bg-background text-foreground overflow-hidden${
+        reading === "sepia" ? " exam-reading-sepia" : reading === "night" ? " exam-reading-night" : ""
+      }`}
+    >
       {/* Animated gradient orbs */}
       
 
@@ -837,7 +880,7 @@ export default function TakeExam() {
             )}
           </div>
           <div className="flex items-center gap-3">
-            {remaining !== null && (
+            {remaining !== null && !hideClock && (
               <div
                 className={
                   timeLow
@@ -856,6 +899,73 @@ export default function TakeExam() {
                 {formatTime(remaining)}
               </div>
             )}
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="size-8 shrink-0 text-muted-foreground"
+                  aria-label={t.examDisplay}
+                >
+                  <SlidersHorizontal className="size-4" />
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent align="end" className="w-60 p-1.5">
+                <div className="flex items-center justify-between gap-2 rounded-md px-2 py-1.5">
+                  <span className="text-xs font-medium text-muted-foreground">{t.examClock}</span>
+                  <div className="flex gap-1">
+                    <Button
+                      size="sm"
+                      variant={hideClock ? "outline" : "secondary"}
+                      onClick={() => changeHideClock(false)}
+                    >
+                      {t.examShow}
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant={hideClock ? "secondary" : "outline"}
+                      onClick={() => changeHideClock(true)}
+                    >
+                      {t.examHide}
+                    </Button>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between gap-2 rounded-md px-2 py-1.5">
+                  <span className="text-xs font-medium text-muted-foreground">{t.examConfirmSubmit}</span>
+                  <div className="flex gap-1">
+                    <Button
+                      size="sm"
+                      variant={confirmOnlyUnanswered ? "outline" : "secondary"}
+                      onClick={() => changeConfirmUnanswered(false)}
+                    >
+                      {t.examConfirmAlways}
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant={confirmOnlyUnanswered ? "secondary" : "outline"}
+                      onClick={() => changeConfirmUnanswered(true)}
+                    >
+                      {t.examConfirmUnanswered}
+                    </Button>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between gap-2 rounded-md px-2 py-1.5">
+                  <span className="text-xs font-medium text-muted-foreground">{t.examReading}</span>
+                  <div className="flex gap-1">
+                    {(["", "sepia", "night"] as const).map((m) => (
+                      <Button
+                        key={m || "default"}
+                        size="sm"
+                        variant={reading === m ? "secondary" : "outline"}
+                        onClick={() => applyReading(m)}
+                      >
+                        {m === "" ? t.readingDefault : m === "sepia" ? t.readingSepia : t.readingNight}
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+              </PopoverContent>
+            </Popover>
             <span
               className="hidden items-center gap-1.5 text-xs font-medium text-muted-foreground sm:flex"
               title={t.autosaveHint}
@@ -1243,7 +1353,7 @@ export default function TakeExam() {
                   <ChevronRight className="size-4 rtl:-scale-x-100" />
                 </Button>
               ) : (
-                <Button onClick={() => setConfirmSubmit(true)} className="gap-1.5">
+                <Button onClick={requestSubmit} className="gap-1.5">
                   <Send className="size-4" />
                   {t.finishExam}
                 </Button>
@@ -1252,7 +1362,7 @@ export default function TakeExam() {
           )}
           {viewMode === "list" && (
             <div className="mt-6 flex justify-center">
-              <Button onClick={() => setConfirmSubmit(true)} size="lg" className="h-12 gap-2 px-8">
+              <Button onClick={requestSubmit} size="lg" className="h-12 gap-2 px-8">
                 <Send className="size-4" />
                 {t.finishExam}
               </Button>

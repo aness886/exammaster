@@ -651,3 +651,45 @@ span[data-slot='switch-thumb'] {
     }
   }
 }
+
+/* Exam-screen reading presets (TakeExam root class). Tokens cascade through
+   the same --background/--foreground chain the theme uses. */
+.exam-reading-sepia {
+  --background: #f6f1e7;
+  --foreground: #3a2e1f;
+  --card: #fdfaf3;
+  --card-foreground: #3a2e1f;
+  --popover: #fdfaf3;
+  --popover-foreground: #3a2e1f;
+  --muted: #ede5d3;
+  --muted-foreground: #7a6a52;
+  --border: #e0d5bd;
+  --input: #e0d5bd;
+  --primary: #8a6d3b;
+  --primary-foreground: #fffdf7;
+  --secondary: #f1e8d2;
+  --secondary-foreground: #3a2e1f;
+  --accent: #f1e8d2;
+  --accent-foreground: #3a2e1f;
+  --ring: #b99b62;
+}
+
+.exam-reading-night {
+  --background: #0b0e14;
+  --foreground: #e6eaf2;
+  --card: #12161f;
+  --card-foreground: #e6eaf2;
+  --popover: #12161f;
+  --popover-foreground: #e6eaf2;
+  --muted: #1a2029;
+  --muted-foreground: #8a93a6;
+  --border: #232b38;
+  --input: #232b38;
+  --primary: #7aa2f7;
+  --primary-foreground: #0b0e14;
+  --secondary: #1a2029;
+  --secondary-foreground: #e6eaf2;
+  --accent: #1a2029;
+  --accent-foreground: #e6eaf2;
+  --ring: #7aa2f7;
+}
