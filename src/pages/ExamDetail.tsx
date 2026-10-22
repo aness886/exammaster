@@ -106,6 +106,8 @@ export default function ExamDetail() {
   // end only (overall mark + every correction at the end).
   const [feedbackChoice, setFeedbackChoice] = useState<"instant" | "end">("end");
   const [minutes, setMinutes] = useState(30);
+  // The student's own global start defaults (profile card) — seeds the dialog.
+  const prefs = useQuery(api.study.getPrefs);
 
   // Seed the start screen from the admin's defaults, then let the student's own
   // last choice win (remembered per browser). Must live above the early returns
@@ -120,6 +122,14 @@ export default function ExamDetail() {
     setViewChoice(s.viewMode === "list" ? "list" : "slide");
     // The admin's instant-feedback flag seeds the student's default choice.
     setFeedbackChoice(s.instantFeedback === true ? "instant" : "end");
+    // The student's own global defaults (profile card) fill any gaps next,
+    // before the per-exam memory gets the final say.
+    if (prefs?.examView) setViewChoice(prefs.examView);
+    if (prefs?.examClock) setTimeChoice(prefs.examClock);
+    if (prefs?.examFeedback) setFeedbackChoice(prefs.examFeedback);
+    if (typeof prefs?.examMinutes === "number" && prefs.examMinutes > 0) {
+      setMinutes(Math.max(1, Math.min(600, Math.round(prefs.examMinutes))));
+    }
     try {
       const saved = JSON.parse(
         window.localStorage.getItem(`qp:setup:${exam._id}`) ?? "null",
@@ -138,7 +148,7 @@ export default function ExamDetail() {
     } catch {
       // A corrupt entry just falls back to the defaults.
     }
-  }, [data]);
+  }, [data, prefs]);
 
   // Remember the setup so the dialog opens on the same choices next time.
   useEffect(() => {

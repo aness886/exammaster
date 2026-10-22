@@ -76,6 +76,13 @@ const schema = defineSchema(
       weeklyGoal: v.optional(v.number()),
       // Default to untimed practice mode when opening an exam.
       defaultPracticeMode: v.optional(v.boolean()),
+      // The student's own start-dialog defaults (profile card). Full values
+      // seed every exam the student starts; null for one field means "leave
+      // the admin's default standing".
+      examView: v.optional(v.union(v.literal("slide"), v.literal("list"))),
+      examClock: v.optional(v.union(v.literal("countdown"), v.literal("stopwatch"))),
+      examFeedback: v.optional(v.union(v.literal("instant"), v.literal("end"))),
+      examMinutes: v.optional(v.number()),
     }).index("by_user", ["userId"]),
 
     // Top level of the content tree: a university year (1st, 2nd, …).

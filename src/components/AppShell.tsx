@@ -117,7 +117,14 @@ export function AppShell({
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-52 border border-border bg-background/95 p-1 backdrop-blur-xl">
                   <div className="px-2 py-1.5 text-xs text-muted-foreground">
-                    {user?.email}
+                    {user?.name ? (
+                      <>
+                        <span className="block truncate font-medium text-foreground">{user.name}</span>
+                        <span className="block truncate">{user.email}</span>
+                      </>
+                    ) : (
+                      user?.email
+                    )}
                   </div>
                   <DropdownMenuSeparator className="my-1 bg-[oklch(1_0_0/0.1)]" />
                   <DropdownMenuItem asChild className="gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-secondary">

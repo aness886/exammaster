@@ -1,6 +1,18 @@
-import { useState } from "react";
-import { Check, ChartNoAxesCombined, Palette, Sun, UserRound } from "lucide-react";
-import { useQuery } from "convex/react";
+import { useEffect, useState } from "react";
+import {
+  Check,
+  ChartNoAxesCombined,
+  Hourglass,
+  LogOut,
+  Palette,
+  Presentation,
+  Sparkles,
+  Sun,
+  Ticket,
+  Timer,
+  UserRound,
+} from "lucide-react";
+import { useMutation, useQuery } from "convex/react";
 import { Link } from "react-router";
 import { api } from "@/convex/_generated/api";
 import { ThemeSwitch } from "@/components/ThemeSwitch";
@@ -8,10 +20,12 @@ import { AppShell, PageTitle } from "@/components/AppShell";
 import { StudentStatsView } from "@/components/StatsPanels";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState, EmptyShelfArt } from "@/components/Illustrations";
-import { useI18n } from "@/i18n/i18n";
+import { interpolate, useI18n } from "@/i18n/i18n";
 import { useAuth } from "@/hooks/use-auth";
+import { useAccess } from "@/hooks/use-access";
 import { LANGS, LANG_LABELS, type Lang } from "@/i18n/dictionaries";
 
 /** Palette choices mirror the token overrides in index.css (html[data-theme]). */
@@ -26,9 +40,26 @@ const PALETTES = [
 /** Where the student tunes theme, language and account basics. */
 export default function Profile() {
   const { t, lang, setLang } = useI18n();
-  const { user } = useAuth();
+  const { user, signOut } = useAuth();
   const stats = useQuery(api.stats.getMyStats);
+  const prefs = useQuery(api.study.getPrefs);
+  const setPrefs = useMutation(api.study.setPrefs);
+  const saveName = useMutation(api.study.setDisplayName);
+  const access = useAccess();
   const [palette, setPalette] = useState<string>(() => document.documentElement.dataset.theme || "");
+  const [nameInput, setNameInput] = useState(() => user?.name ?? "");
+  const [mins, setMins] = useState("");
+
+  // Keep the minutes input in step with the saved default once it loads.
+  useEffect(() => {
+    if (typeof prefs?.examMinutes === "number") setMins(String(prefs.examMinutes));
+  }, [prefs?.examMinutes]);
+
+  // The dialog's own defaults stand when a choice is unset.
+  const effView = prefs?.examView ?? "slide";
+  const effClock = prefs?.examClock ?? "stopwatch";
+  const effFeedback = prefs?.examFeedback ?? "end";
+
   const applyPalette = (id: string) => {
     if (id) {
       document.documentElement.dataset.theme = id;
@@ -39,6 +70,32 @@ export default function Profile() {
     }
     setPalette(id);
   };
+
+  const submitName = () => {
+    const trimmed = nameInput.trim();
+    if (trimmed.length > 0 && trimmed.length <= 60) void saveName({ name: trimmed });
+  };
+
+  const saveMins = () => {
+    const parsed = Math.round(Number(mins.replace(/\D/g, "")));
+    if (Number.isFinite(parsed) && parsed > 0) {
+      void setPrefs({ examMinutes: Math.min(600, parsed) });
+    }
+  };
+
+  const choice = (active: boolean) => (active ? "secondary" : "outline");
+  const check = (active: boolean) =>
+    active ? <Check className="size-3.5 text-primary" strokeWidth={3} /> : null;
+
+  // Lifted pass validity: whole days until the live pass runs out.
+  const daysLeft = access.accessUntil
+    ? Math.ceil((access.accessUntil - Date.now()) / 86_400_000)
+    : 0;
+
+  // The user row can finish loading after mount — fill the name input once.
+  useEffect(() => {
+    if (user?.name && !nameInput) setNameInput(user.name);
+  }, [user?.name, nameInput]);
 
   return (
     <AppShell width="w-full" crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: t.profile }]}>
@@ -112,6 +169,172 @@ export default function Profile() {
                 </Button>
               ))}
             </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* My exam defaults — the student's own seeds for every start dialog. */}
+      <Card className="card-lift mt-5 py-0">
+        <CardContent className="py-0">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+            <div className="text-sm font-medium">
+              <div className="flex items-center gap-2.5">
+                <Presentation className="size-4 text-muted-foreground" />
+                {t.myDefaults}
+              </div>
+              <p className="mt-0.5 text-xs font-normal text-muted-foreground">{t.myDefaultsBody}</p>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              <Button
+                variant={choice(effView === "slide")}
+                size="sm"
+                aria-pressed={effView === "slide"}
+                onClick={() => void setPrefs({ examView: "slide" })}
+              >
+                {t.setupViewSlide}
+                {check(effView === "slide")}
+              </Button>
+              <Button
+                variant={choice(effView === "list")}
+                size="sm"
+                aria-pressed={effView === "list"}
+                onClick={() => void setPrefs({ examView: "list" })}
+              >
+                {t.setupViewList}
+                {check(effView === "list")}
+              </Button>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 px-5 py-4">
+            <div className="flex items-center gap-2.5 text-sm font-medium">
+              <Timer className="size-4 text-muted-foreground" />
+              {t.setupTime}
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              <Button
+                variant={choice(effClock === "countdown")}
+                size="sm"
+                aria-pressed={effClock === "countdown"}
+                onClick={() => void setPrefs({ examClock: "countdown" })}
+              >
+                {t.setupClockCountdown}
+                {check(effClock === "countdown")}
+              </Button>
+              <Button
+                variant={choice(effClock === "stopwatch")}
+                size="sm"
+                aria-pressed={effClock === "stopwatch"}
+                onClick={() => void setPrefs({ examClock: "stopwatch" })}
+              >
+                {t.setupClockStopwatch}
+                {check(effClock === "stopwatch")}
+              </Button>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 px-5 py-4">
+            <div className="flex items-center gap-2.5 text-sm font-medium">
+              <Sparkles className="size-4 text-muted-foreground" />
+              {t.setupFeedback}
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              <Button
+                variant={choice(effFeedback === "instant")}
+                size="sm"
+                aria-pressed={effFeedback === "instant"}
+                onClick={() => void setPrefs({ examFeedback: "instant" })}
+              >
+                {t.setupFeedbackInstant}
+                {check(effFeedback === "instant")}
+              </Button>
+              <Button
+                variant={choice(effFeedback === "end")}
+                size="sm"
+                aria-pressed={effFeedback === "end"}
+                onClick={() => void setPrefs({ examFeedback: "end" })}
+              >
+                {t.setupFeedbackEnd}
+                {check(effFeedback === "end")}
+              </Button>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 px-5 py-4">
+            <div className="flex items-center gap-2.5 text-sm font-medium">
+              <Hourglass className="size-4 text-muted-foreground" />
+              {t.setupMinutes}
+            </div>
+            <Input
+              value={mins}
+              onChange={(e) => setMins(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && saveMins()}
+              onBlur={saveMins}
+              inputMode="numeric"
+              placeholder="30"
+              className="w-20"
+              aria-label={t.setupMinutes}
+            />
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Account: display name, pass status, billing history, sign-out. */}
+      <Card className="card-lift mt-5 py-0">
+        <CardContent className="py-0">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+            <div className="flex items-center gap-2.5 text-sm font-medium">
+              <UserRound className="size-4 text-muted-foreground" />
+              {t.myName}
+            </div>
+            <div className="flex gap-2">
+              <Input
+                value={nameInput}
+                onChange={(e) => setNameInput(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && submitName()}
+                maxLength={60}
+                placeholder={user?.name ?? user?.email ?? ""}
+                className="w-44 sm:w-56"
+                aria-label={t.myName}
+              />
+              <Button variant="outline" size="sm" onClick={submitName}>
+                {t.nameSave}
+              </Button>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 px-5 py-4">
+            <div className="flex items-center gap-2.5 text-sm font-medium">
+              <Ticket className="size-4 text-muted-foreground" />
+              {t.passAndAccount}
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {access.isAdmin ? (
+                <span className="rounded bg-muted px-1.5 py-0.5 text-xs font-bold">{t.passActive}</span>
+              ) : access.accessUntil ? (
+                <>
+                  <span className="rounded bg-muted px-1.5 py-0.5 text-xs font-bold">{t.passActive}</span>
+                  <span className="text-xs text-muted-foreground">
+                    {interpolate(t.passDaysLeft, { n: daysLeft })}
+                  </span>
+                </>
+              ) : (
+                <span className="text-xs text-muted-foreground">{t.passNone}</span>
+              )}
+              <Button asChild variant="outline" size="sm">
+                <Link to="/billing">{t.paymentHistory}</Link>
+              </Button>
+              {!access.hasAccess && !access.isAdmin && (
+                <Button asChild size="sm">
+                  <Link to="/pricing">{t.buySemesterPass}</Link>
+                </Button>
+              )}
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 px-5 py-4">
+            <div className="flex items-center gap-2.5 text-sm font-medium">
+              <LogOut className="size-4 text-muted-foreground" />
+              {t.signOut}
+            </div>
+            <Button variant="outline" size="sm" onClick={() => void signOut()}>
+              {t.signOut}
+            </Button>
           </div>
         </CardContent>
       </Card>

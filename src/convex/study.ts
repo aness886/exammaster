@@ -40,6 +40,11 @@ export const getPrefs = query({
       examDate: row?.examDate ?? null,
       weeklyGoal: row?.weeklyGoal ?? 3,
       defaultPracticeMode: row?.defaultPracticeMode ?? false,
+      // Start-dialog defaults. null = unset, the admin's setting stands.
+      examView: row?.examView ?? null,
+      examClock: row?.examClock ?? null,
+      examFeedback: row?.examFeedback ?? null,
+      examMinutes: row?.examMinutes ?? null,
     };
   },
 });
@@ -49,6 +54,10 @@ export const setPrefs = mutation({
     examDate: v.optional(v.union(v.number(), v.null())),
     weeklyGoal: v.optional(v.number()),
     defaultPracticeMode: v.optional(v.boolean()),
+    examView: v.optional(v.union(v.literal("slide"), v.literal("list"))),
+    examClock: v.optional(v.union(v.literal("countdown"), v.literal("stopwatch"))),
+    examFeedback: v.optional(v.union(v.literal("instant"), v.literal("end"))),
+    examMinutes: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
     const userId = await requireUser(ctx);
@@ -64,6 +73,12 @@ export const setPrefs = mutation({
     if (args.defaultPracticeMode !== undefined) {
       patch.defaultPracticeMode = args.defaultPracticeMode;
     }
+    if (args.examView !== undefined) patch.examView = args.examView;
+    if (args.examClock !== undefined) patch.examClock = args.examClock;
+    if (args.examFeedback !== undefined) patch.examFeedback = args.examFeedback;
+    if (args.examMinutes !== undefined) {
+      patch.examMinutes = Math.max(1, Math.min(600, Math.round(args.examMinutes)));
+    }
     if (existing) {
       await ctx.db.patch(existing._id, patch);
       return existing._id;
@@ -73,7 +88,24 @@ export const setPrefs = mutation({
       examDate: patch.examDate as number | undefined,
       weeklyGoal: patch.weeklyGoal as number | undefined,
       defaultPracticeMode: patch.defaultPracticeMode as boolean | undefined,
+      examView: patch.examView as "slide" | "list" | undefined,
+      examClock: patch.examClock as "countdown" | "stopwatch" | undefined,
+      examFeedback: patch.examFeedback as "instant" | "end" | undefined,
+      examMinutes: patch.examMinutes as number | undefined,
     });
+  },
+});
+
+/** The signed-in student's display name (profile personalization card). */
+export const setDisplayName = mutation({
+  args: { name: v.string() },
+  handler: async (ctx, { name }) => {
+    const userId = await requireUser(ctx);
+    const trimmed = name.trim();
+    if (trimmed.length < 1 || trimmed.length > 60) {
+      throw new Error("The name must be 1-60 characters");
+    }
+    await ctx.db.patch(userId, { name: trimmed });
   },
 });
 
