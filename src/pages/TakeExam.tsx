@@ -911,9 +911,9 @@ export default function TakeExam() {
                 </Button>
               </PopoverTrigger>
               <PopoverContent align="end" className="w-60 p-1.5">
-                <div className="flex items-center justify-between gap-2 rounded-md px-2 py-1.5">
+                <div className="flex flex-col items-start gap-1 rounded-md px-2 py-1.5">
                   <span className="text-xs font-medium text-muted-foreground">{t.examClock}</span>
-                  <div className="flex gap-1">
+                  <div className="flex flex-wrap gap-1">
                     <Button
                       size="sm"
                       variant={hideClock ? "outline" : "secondary"}
@@ -930,9 +930,9 @@ export default function TakeExam() {
                     </Button>
                   </div>
                 </div>
-                <div className="flex items-center justify-between gap-2 rounded-md px-2 py-1.5">
+                <div className="flex flex-col items-start gap-1 rounded-md px-2 py-1.5">
                   <span className="text-xs font-medium text-muted-foreground">{t.examConfirmSubmit}</span>
-                  <div className="flex gap-1">
+                  <div className="flex flex-wrap gap-1">
                     <Button
                       size="sm"
                       variant={confirmOnlyUnanswered ? "outline" : "secondary"}
@@ -949,9 +949,9 @@ export default function TakeExam() {
                     </Button>
                   </div>
                 </div>
-                <div className="flex items-center justify-between gap-2 rounded-md px-2 py-1.5">
+                <div className="flex flex-col items-start gap-1 rounded-md px-2 py-1.5">
                   <span className="text-xs font-medium text-muted-foreground">{t.examReading}</span>
-                  <div className="flex gap-1">
+                  <div className="flex flex-wrap gap-1">
                     {(["", "sepia", "night"] as const).map((m) => (
                       <Button
                         key={m || "default"}
