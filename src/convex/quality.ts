@@ -189,7 +189,11 @@ export const getPracticeKeys = query({
     if (userId === null) return {};
     const attempt = await ctx.db.get(attemptId);
     if (!attempt || attempt.userId !== userId) return {};
-    if (attempt.status !== "in_progress" || attempt.mode !== "practice") return {};
+    if (
+      attempt.status !== "in_progress" ||
+      (attempt.mode !== "practice" && attempt.instantFeedback !== true)
+    )
+      return {};
 
     const ids = attempt.questionIds ?? [];
     const sets = attempt.answerSets ?? [];
@@ -500,6 +504,8 @@ export const startAttempt = mutation({
     viewMode: v.optional(v.union(v.literal("slide"), v.literal("list"))),
     timeMode: v.optional(v.union(v.literal("countdown"), v.literal("stopwatch"))),
     limitMinutes: v.optional(v.number()),
+    // Start-screen choice: correct each answer right away even in exam mode.
+    instantFeedback: v.optional(v.boolean()),
     // Explicit "continue where I left off" from the exam page.
     resumeAttemptId: v.optional(v.id("attempts")),
   },
@@ -510,6 +516,7 @@ export const startAttempt = mutation({
     viewMode,
     timeMode,
     limitMinutes,
+    instantFeedback,
     resumeAttemptId,
   }) => {
     const me = await currentUserDoc(ctx);
@@ -569,12 +576,16 @@ export const startAttempt = mutation({
       .order("desc")
       .first();
     const sameMode = (existing?.mode ?? "exam") === runMode;
+    // Switching the corrections choice starts fresh too — a resumed run keeps
+    // the instant-reveal setting it was started with.
+    const wantInstant = instantFeedback === true;
     const RESUME_WINDOW_MS = 2 * 60_000;
     // A run is only resumed when the student picked the same layout and clock;
     // changing either on the start screen starts a fresh attempt.
     const sameSetup =
       (existing?.viewMode ?? "slide") === chosenView &&
-      (existing?.timeMode ?? "countdown") === chosenTime;
+      (existing?.timeMode ?? "countdown") === chosenTime &&
+      (existing?.instantFeedback === true) === wantInstant;
     // Never resume a run that already carries grading data — otherwise the
     // student would come back to a paper whose answers are revealed.
     const ungraded =
@@ -660,6 +671,7 @@ export const startAttempt = mutation({
       viewMode: chosenView,
       timeMode: chosenTime,
       limitMinutes: chosenLimit,
+      instantFeedback: wantInstant,
     });
   },
 });

@@ -114,6 +114,8 @@ export default function TakeExam() {
   // Opt-in focus mode from the start dialog.
   const focusParam = searchParams.get("focus") === "1";
   const minsParam = Number(searchParams.get("mins") ?? "") || undefined;
+  // Student's start-dialog choice for exam runs: corrections after each answer.
+  const fbParam = searchParams.get("fb") === "instant";
   // A concours run is addressed by its attempt id instead of an exam id, and is
   // already started, so nothing to create here.
   const mockAttemptId = mock ?? null;
@@ -161,6 +163,7 @@ export default function TakeExam() {
       viewMode: runMode === "exam" && !resumeParam ? viewParam : undefined,
       timeMode: runMode === "exam" && !resumeParam ? clockParam : undefined,
       limitMinutes: runMode === "exam" && !resumeParam ? minsParam : undefined,
+      instantFeedback: runMode === "exam" && !resumeParam ? fbParam : undefined,
       resumeAttemptId: resumeParam ? (resumeParam as Id<"attempts">) : undefined,
     })
       .then((id) => {
@@ -557,10 +560,13 @@ export default function TakeExam() {
   const hasMulti = questions.some((qq) => qq.multi === true);
   // Only a finished run locks answers.
   const answersLocked = attempt.status !== "in_progress";
-  // The key is revealed only in practice mode, and only after the student has
-  // actually answered that question — the server hands it over for exactly those
-  // questions (see getPracticeKeys), and it never exists for an exam run.
-  const revealed = instantFeedback && runMode === "practice" && !answersLocked;
+  // The key is revealed only after the student has actually answered a
+  // question — the server hands it over for exactly those questions (see
+  // getPracticeKeys). Practice runs always reveal; an exam run reveals when
+  // the student picked instant correction (snapshotted on the attempt).
+  const revealed =
+    !answersLocked &&
+    (runMode === "practice" ? instantFeedback : attempt.instantFeedback === true);
   const practiceKey = revealed ? practiceKeys?.[current] : undefined;
   // Plain computation (no hook — this file has early returns above).
   let instantResult:

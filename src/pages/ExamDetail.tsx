@@ -102,6 +102,9 @@ export default function ExamDetail() {
   const [setupOpen, setSetupOpen] = useState(false);
   const [timeChoice, setTimeChoice] = useState<"countdown" | "stopwatch">("stopwatch");
   const [focusChoice, setFocusChoice] = useState(false);
+  // Corrections during the run: instant (grade + justification per answer) or
+  // end only (overall mark + every correction at the end).
+  const [feedbackChoice, setFeedbackChoice] = useState<"instant" | "end">("end");
   const [minutes, setMinutes] = useState(30);
 
   // Seed the start screen from the admin's defaults, then let the student's own
@@ -115,15 +118,23 @@ export default function ExamDetail() {
     seededFor.current = exam._id;
     const s = exam.settings ?? {};
     setViewChoice(s.viewMode === "list" ? "list" : "slide");
+    // The admin's instant-feedback flag seeds the student's default choice.
+    setFeedbackChoice(s.instantFeedback === true ? "instant" : "end");
     try {
       const saved = JSON.parse(
         window.localStorage.getItem(`qp:setup:${exam._id}`) ?? "null",
       ) as
-        | { view?: "slide" | "list"; clock?: "countdown" | "stopwatch"; mins?: number }
+        | {
+            view?: "slide" | "list";
+            clock?: "countdown" | "stopwatch";
+            mins?: number;
+            fb?: "instant" | "end";
+          }
         | null;
       if (saved?.view) setViewChoice(saved.view);
       if (saved?.clock) setTimeChoice(saved.clock);
       if (typeof saved?.mins === "number" && saved.mins > 0) setMinutes(saved.mins);
+      if (saved?.fb) setFeedbackChoice(saved.fb);
     } catch {
       // A corrupt entry just falls back to the defaults.
     }
@@ -135,9 +146,9 @@ export default function ExamDetail() {
     if (!exam) return;
     window.localStorage.setItem(
       `qp:setup:${exam._id}`,
-      JSON.stringify({ view: viewChoice, clock: timeChoice, mins: minutes }),
+      JSON.stringify({ view: viewChoice, clock: timeChoice, mins: minutes, fb: feedbackChoice }),
     );
-  }, [data, viewChoice, timeChoice, minutes]);
+  }, [data, viewChoice, timeChoice, minutes, feedbackChoice]);
 
   /** Jump back into an unfinished run instead of dealing a new paper. */
   const continueRun = () => {
@@ -156,6 +167,7 @@ export default function ExamDetail() {
       params.set("clock", timeChoice);
       if (focusChoice) params.set("focus", "1");
       params.set("mins", String(Math.max(1, Math.min(600, minutes || 30))));
+      params.set("fb", feedbackChoice === "instant" ? "instant" : "end");
     }
     const suffix = params.toString() ? `?${params.toString()}` : "";
     navigate(`/take/${examId}${suffix}`);
@@ -215,7 +227,7 @@ export default function ExamDetail() {
     ...(settings.shuffleQuestions || settings.shuffleOptions
       ? [{ icon: Shuffle, label: t.summaryShuffle }]
       : []),
-    settings.instantFeedback
+    feedbackChoice === "instant"
       ? { icon: Sparkles, label: t.feedbackInstant }
       : { icon: EyeOff, label: t.feedbackEnd },
   ];
@@ -514,6 +526,39 @@ export default function ExamDetail() {
                 </div>
               </>
             )}
+          </div>
+
+          <div>
+            <p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
+              {t.setupFeedback}
+            </p>
+            <div className="grid gap-2">
+              {(
+                [
+                  ["instant", Sparkles, t.setupFeedbackInstant, t.setupFeedbackInstantHint],
+                  ["end", EyeOff, t.setupFeedbackEnd, t.setupFeedbackEndHint],
+                ] as const
+              ).map(([value, Icon, label, hint]) => (
+                <button
+                  key={value}
+                  type="button"
+                  onClick={() => setFeedbackChoice(value)}
+                  className={
+                    feedbackChoice === value
+                      ? "flex items-start gap-2 rounded-xl is-selected px-3 py-3 text-sm font-bold text-primary"
+                      : "flex items-start gap-2 rounded-xl border border-border px-3 py-3 text-start text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/50"
+                  }
+                >
+                  <Icon className="mt-0.5 size-4 shrink-0" />
+                  <span className="min-w-0">
+                    {label}
+                    <span className="mt-0.5 block text-xs font-normal leading-relaxed">
+                      {hint}
+                    </span>
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* Focus mode sits in the body, not the footer: as a footer row the
