@@ -1,19 +1,34 @@
 import { useEffect, useState } from "react";
 import {
   Check,
+  Download,
   Hourglass,
+  KeyRound,
   LogIn,
   LogOut,
   Palette,
   Presentation,
+  ShieldCheck,
   Sparkles,
   Sun,
   Ticket,
   Timer,
+  Trash2,
   Type,
   UserRound,
 } from "lucide-react";
-import { useMutation, useQuery } from "convex/react";
+import { useConvex, useQuery, useMutation } from "convex/react";
+import { toast } from "sonner";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Link } from "react-router";
 import { api } from "@/convex/_generated/api";
 import { ThemeSwitch } from "@/components/ThemeSwitch";
@@ -57,6 +72,29 @@ export default function Profile() {
   const setPrefs = useMutation(api.study.setPrefs);
   const saveName = useMutation(api.study.setDisplayName);
   const access = useAccess();
+  // Privacy and security card state.
+  const client = useConvex();
+  const privacy = useQuery(api.privacy.me);
+  const deleteAccount = useMutation(api.privacy.deleteMyAccount);
+  const [exporting, setExporting] = useState(false);
+  const [delOpen, setDelOpen] = useState(false);
+
+  // Export builds the download lazily — nothing loads until the click.
+  const onExport = async () => {
+    const data = await client.query(api.privacy.exportMyData, {});
+    if (!data) {
+      toast.error(t.privacyExport);
+      return;
+    }
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "quizpharm-history.json";
+    link.click();
+    URL.revokeObjectURL(url);
+    toast.success(t.privacyExportDone);
+  };
   const [palette, setPalette] = useState<string>(() => document.documentElement.dataset.theme || "");
   const [fontScale, setFontScale] = useState(() => document.documentElement.style.fontSize || "");
   const [nameInput, setNameInput] = useState(() => user?.name ?? "");
@@ -405,6 +443,93 @@ export default function Profile() {
           </div>
         </CardContent>
       </Card>
+
+      {/* Privacy and security: sign-in method, data export, account deletion. */}
+      <Card className="card-lift mt-5 py-0">
+        <CardContent className="py-0">
+          <div className="px-5 py-4">
+            <div className="flex items-center gap-2 text-sm font-semibold">
+              <ShieldCheck className="size-4 text-muted-foreground" />
+              {t.privacy}
+            </div>
+            <p className="mt-1 text-sm text-muted-foreground">{t.privacyBody}</p>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 px-5 py-4">
+            <div className="flex items-center gap-2.5 text-sm font-medium">
+              <KeyRound className="size-4 text-muted-foreground" />
+              {t.signedInAs}
+            </div>
+            <div className="text-sm">
+              <div className="flex flex-wrap items-center gap-2">
+                <span>
+                  {privacy?.provider === "google"
+                    ? t.accountProviderGoogle
+                    : privacy?.provider === "email"
+                      ? t.accountProviderEmail
+                      : privacy?.provider === "guest"
+                        ? t.accountProviderGuest
+                        : "…"}
+                </span>
+                {privacy?.email && (
+                  <span className="text-xs text-muted-foreground">{privacy.email}</span>
+                )}
+              </div>
+              <p className="text-xs text-muted-foreground">{t.privacyNoPassword}</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 px-5 py-4">
+            <div className="flex items-center gap-2.5 text-sm font-medium">
+              <Download className="size-4 text-muted-foreground" />
+              {t.privacyExport}
+            </div>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={exporting}
+              onClick={() => {
+                setExporting(true);
+                void onExport().finally(() => setExporting(false));
+              }}
+            >
+              {t.privacyExportGo}
+            </Button>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 px-5 py-4">
+            <div className="flex items-center gap-2.5 text-sm font-medium">
+              <Trash2 className="size-4 text-muted-foreground" />
+              {t.privacyDelete}
+            </div>
+            <Button variant="outline" size="sm" onClick={() => setDelOpen(true)}>
+              {t.privacyDeleteGo}
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Deleting an account wipes every user row server-side and signs out. */}
+      <AlertDialog open={delOpen} onOpenChange={setDelOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t.privacyDeleteTitle}</AlertDialogTitle>
+            <AlertDialogDescription>{t.privacyDeleteBody}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t.privacyKeep}</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-white hover:bg-destructive/90"
+              onClick={() => {
+                setDelOpen(false);
+                void deleteAccount().then(() => {
+                  toast.success(t.privacyDeleteDone);
+                  void signOut();
+                });
+              }}
+            >
+              {t.privacyDeleteGo}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </AppShell>
   );
 }

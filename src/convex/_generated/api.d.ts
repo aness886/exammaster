@@ -23,6 +23,7 @@ import type * as notifications from "../notifications.js";
 import type * as paymentMatch from "../paymentMatch.js";
 import type * as payments from "../payments.js";
 import type * as permissions from "../permissions.js";
+import type * as privacy from "../privacy.js";
 import type * as quality from "../quality.js";
 import type * as reminders from "../reminders.js";
 import type * as review from "../review.js";
@@ -54,6 +55,7 @@ declare const fullApi: ApiFromModules<{
   paymentMatch: typeof paymentMatch;
   payments: typeof payments;
   permissions: typeof permissions;
+  privacy: typeof privacy;
   quality: typeof quality;
   reminders: typeof reminders;
   review: typeof review;
