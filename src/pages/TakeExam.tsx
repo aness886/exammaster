@@ -1014,33 +1014,41 @@ export default function TakeExam() {
               >
             <Card className="card-lift overflow-hidden py-0 border border-border bg-card">
               <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-3">
-                <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  <Gauge className="size-3.5" />
-                  {interpolate(t.questionOf, { i: current + 1, n: questions.length })}
-                </span>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setFlagged((prev) => {
-                      const next = new Set(prev);
-                      if (next.has(current)) next.delete(current);
-                      else next.add(current);
-                      return next;
-                    })
-                  }
-                  className={
-                    flagged.has(current)
-                      ? "flex items-center gap-1.5 bg-chart-3/15 px-2.5 py-1 text-xs font-semibold text-chart-3 transition-colors"
-                      : "flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/60"
-                  }
-                >
-                  {flagged.has(current) ? (
-                    <FlagOff className="size-3.5" />
-                  ) : (
-                    <Flag className="size-3.5" />
-                  )}
-                  {flagged.has(current) ? t.flaggedForReview : t.flagForReview}
-                </button>
+                <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-3">
+                  <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                    <Gauge className="size-3.5" />
+                    {interpolate(t.questionOf, { i: current + 1, n: questions.length })}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setFlagged((prev) => {
+                          const next = new Set(prev);
+                          if (next.has(current)) next.delete(current);
+                          else next.add(current);
+                          return next;
+                        })
+                      }
+                      className={
+                        flagged.has(current)
+                          ? "flex items-center gap-1.5 bg-chart-3/15 px-2.5 py-1 text-xs font-semibold text-chart-3 transition-colors"
+                          : "flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/60"
+                      }
+                    >
+                      {flagged.has(current) ? (
+                        <FlagOff className="size-3.5" />
+                      ) : (
+                        <Flag className="size-3.5" />
+                      )}
+                      {flagged.has(current) ? t.flaggedForReview : t.flagForReview}
+                    </button>
+                    <BookmarkButton
+                      questionId={q._id}
+                      examId={mockAttemptId ? undefined : (examData?.exam?._id ?? (q.examId as Id<"exams"> | undefined))}
+                    />
+                  </div>
+                </div>
               </div>
               <CardContent className="px-4 py-6 sm:px-6">
                 <div className="flex flex-wrap items-start gap-3">
@@ -1187,27 +1195,6 @@ export default function TakeExam() {
                   </motion.div>
                 )}
 
-                {/* Confidence + bookmark */}
-                {selected.length > 0 && (
-                  <div className="mt-4 flex items-center justify-end gap-3 border-t border-border/60 pt-4">
-                    <div className="flex items-center gap-2">
-                      {revealed && instantResult == null && attempt?.confirmed?.[current] !== true && (
-                        <Button
-                          size="sm"
-                          className="gap-1.5"
-                          onClick={() => confirmCurrent(current)}
-                        >
-                          <Check className="size-3.5" />
-                          {t.confirmAnswer}
-                        </Button>
-                      )}
-                      <BookmarkButton
-                        questionId={q._id}
-                        examId={mockAttemptId ? undefined : (examData?.exam?._id ?? (q.examId as Id<"exams"> | undefined))}
-                      />
-                    </div>
-                  </div>
-                )}
               </CardContent>
             </Card>
               </motion.div>
