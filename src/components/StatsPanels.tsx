@@ -182,6 +182,30 @@ export function StudentStatsView({ data }: { data: StudentShape | undefined }) {
         </div>
       )}
 
+      {/* every touched module, weakest first */}
+      {(data.mastery?.length ?? 0) > 0 && (
+        <Section title={t.statsMastery}>
+          <div className="space-y-2.5">
+            {data.mastery.map((m) => (
+              <div key={m.moduleId} className="rounded-xl border border-border/60 bg-card/60 p-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="min-w-0 truncate text-sm font-medium">
+                    {m.title}
+                    {m.yearTitle ? (
+                      <span className="text-muted-foreground"> · {m.yearTitle}</span>
+                    ) : null}
+                  </p>
+                  <span className="tabular-nums text-xs text-muted-foreground">{m.pct}%</span>
+                </div>
+                <div className="mt-2">
+                  <AccuracyBar value={m.pct} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </Section>
+      )}
+
       {/* score trend */}
       <Section title={t.statsScoreTrend}>
         <div className="h-56 w-full">

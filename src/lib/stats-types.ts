@@ -103,6 +103,14 @@ export type StudentStats = StudyInsights & {
   byDifficulty: { level: string; seen: number; accuracy: number }[];
   weakestQuestions: { prompt: string; seen: number; correct: number; accuracy: number }[];
   daily: { day: number; attempts: number; avgPct: number; minutes: number }[];
+  /** Per-module mastery breakdown, weakest first (average score across runs). */
+  mastery: {
+    moduleId: string;
+    title: string;
+    yearTitle?: string;
+    pct: number;
+    runs: number;
+  }[];
 };
 
 export type CohortStats = {

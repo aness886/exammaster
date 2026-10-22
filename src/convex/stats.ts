@@ -325,6 +325,16 @@ async function buildStudentStats(
       })),
       { limit: 5 },
     ),
+    // Full per-module picture for the mastery breakdown, weakest first.
+    mastery: [...byModule.values()]
+      .map((m) => ({
+        moduleId: m.moduleId,
+        title: m.title,
+        yearTitle: m.yearTitle,
+        pct: Math.round(m.pctSum / m.runs),
+        runs: m.runs,
+      }))
+      .sort((a, b) => a.pct - b.pct),
     // Recent-form estimate on the /20 scale. `reliable` is false until there
     // are enough graded runs for the number to mean anything.
     prediction: predictMark(
