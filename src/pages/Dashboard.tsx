@@ -16,6 +16,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { ScoreRing } from "@/components/ScoreRing";
 import { AppShell, PageTitle } from "@/components/AppShell";
 import { EmptyShelfArt, EmptyState, HeroArt } from "@/components/Illustrations";
 import { ProgressBoard } from "@/components/ProgressBoard";
@@ -133,6 +134,15 @@ export default function Dashboard() {
 
   const firstName = user?.name?.trim().split(/\s+/)[0] || t.guest;
   const lastAttempt = attempts?.[0];
+  // Last exam score display
+  const lastScore = lastAttempt
+    ? (lastAttempt.earnedPoints && lastAttempt.totalPoints
+        ? Math.round((lastAttempt.earnedPoints / lastAttempt.totalPoints) * 100)
+        : Math.max(0, Math.min(100, Math.round(lastAttempt.score ?? 0))))
+    : null;
+  const lastScoreRaw = lastAttempt
+    ? `${lastAttempt.earnedPoints ?? lastAttempt.score ?? 0}/${lastAttempt.totalPoints ?? 20}`
+    : null;
   const continueTo = lastAttempt
     ? lastAttempt.examId
       ? `/exam/${lastAttempt.examId}`
@@ -212,6 +222,39 @@ export default function Dashboard() {
           <StatCard icon={Target} value={avgScore} label={t.accuracy} accent="teal" />
           <StatCard icon={Trophy} value={completedAttempts} label="Completed" accent="amber" />
           <StatCard icon={Clock} value={streak} label={t.dayStreak.replace("{n}", String(streak))} accent="rose" />
+        </div>
+      )}
+
+      {/* Last exam result */}
+      {lastScore !== null && (
+        <div className="mt-4 mb-6">
+          <Card className="card-lift">
+            <CardContent className="p-5">
+              <div className="flex items-center gap-5">
+                <ScoreRing value={lastScore} size={96} stroke={10}>
+                  <div className="text-center">
+                    <div className="text-lg font-bold leading-none">{lastScore}%</div>
+                    <div className="text-[10px] text-muted-foreground mt-0.5">{lastScoreRaw}</div>
+                  </div>
+                </ScoreRing>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 text-sm font-semibold">
+                    <FlaskConical className="size-4 text-primary" />
+                    {t.lastExam}
+                  </div>
+                  <p className="mt-1 text-xs text-muted-foreground line-clamp-1">
+                    {lastAttempt?.examId ? `Exam #${lastAttempt._id.slice(-6)}` : "Latest attempt"}
+                  </p>
+                  <Button asChild variant="ghost" size="sm" className="mt-2 h-7 gap-1 text-xs">
+                    <Link to={lastAttempt ? `/result/${lastAttempt._id}` : "#"}>
+                      {t.seeResults}
+                      <ChevronRight className="size-3 rtl:rotate-180" />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       )}
 
