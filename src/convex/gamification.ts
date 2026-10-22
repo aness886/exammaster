@@ -163,6 +163,28 @@ export const setDailyReminder = mutation({
   },
 });
 
+// ----------------------------------------------------------------- badges public
+
+/** Whether the student wants their earned badges visible on the leaderboard. */
+export const getBadgesPublic = query({
+  args: {},
+  handler: async (ctx) => {
+    const userId = await getAuthUserId(ctx);
+    if (userId === null) return false;
+    return (await ctx.db.get(userId))?.badgesPublic ?? false;
+  },
+});
+
+/** Toggle whether earned badges are shown publicly on the leaderboard. */
+export const setBadgesPublic = mutation({
+  args: { public: v.boolean() },
+  handler: async (ctx, { public: publicBadge }) => {
+    const userId = await getAuthUserId(ctx);
+    if (userId === null) throw new Error("Not signed in");
+    await ctx.db.patch(userId, { badgesPublic: publicBadge });
+  },
+});
+
 // ------------------------------------------------------ admin revenue charts
 
 /**

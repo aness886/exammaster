@@ -1054,6 +1054,9 @@ const en = {
   privacyDeleteGo: "Delete",
   privacyKeep: "Cancel",
   privacyDeleteDone: "Account deleted.",
+  privacyBadges: "Show badges on leaderboard",
+  privacyBadgesOn: "Visible",
+  privacyBadgesOff: "Hidden",
 
   // ---------------------------------------------------------------- terms
   termsTitle: "Semesters & terms",
@@ -2231,6 +2234,9 @@ const fr: Dict = {
   privacyDeleteGo: "Supprimer",
   privacyKeep: "Annuler",
   privacyDeleteDone: "Compte supprimé.",
+  privacyBadges: "Afficher les badges sur le classement",
+  privacyBadgesOn: "Visible",
+  privacyBadgesOff: "Masqué",
 
   // ---------------------------------------------------------------- terms
   termsTitle: "Semestres et périodes",
@@ -3394,6 +3400,9 @@ const ar: Dict = {
   privacyDeleteGo: "حذف",
   privacyKeep: "إلغاء",
   privacyDeleteDone: "تم حذف الحساب.",
+  privacyBadges: "إظهار الرموز على لوحة التصنيف",
+  privacyBadgesOn: "مرئي",
+  privacyBadgesOff: "مخفي",
 
   // ---------------------------------------------------------------- terms
   termsTitle: "فصول وفترة",

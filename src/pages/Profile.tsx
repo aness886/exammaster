@@ -76,6 +76,8 @@ export default function Profile() {
   const client = useConvex();
   const privacy = useQuery(api.privacy.me);
   const deleteAccount = useMutation(api.privacy.deleteMyAccount);
+  const badgesPublic = useQuery(api.gamification.getBadgesPublic);
+  const setBadgesPublic = useMutation(api.gamification.setBadgesPublic);
   const [exporting, setExporting] = useState(false);
   const [delOpen, setDelOpen] = useState(false);
 
@@ -492,6 +494,19 @@ export default function Profile() {
               }}
             >
               {t.privacyExportGo}
+            </Button>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 px-5 py-4">
+            <div className="flex items-center gap-2.5 text-sm font-medium">
+              <Sparkles className="size-4 text-muted-foreground" />
+              {t.privacyBadges}
+            </div>
+            <Button
+              variant={badgesPublic ? "default" : "outline"}
+              size="sm"
+              onClick={() => void setBadgesPublic({ public: !(badgesPublic ?? false) })}
+            >
+              {badgesPublic ? t.privacyBadgesOn : t.privacyBadgesOff}
             </Button>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 px-5 py-4">

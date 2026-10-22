@@ -65,6 +65,8 @@ const schema = defineSchema(
       ),
       // Earned achievement badges (ids, lowercase). Awarded once, never removed.
       badges: v.optional(v.array(v.string())),
+      // Whether earned badges should appear on the weekly leaderboard.
+      badgesPublic: v.optional(v.boolean()),
     }).index("email", ["email"]), // index for the email. do not remove or modify
 
     // Per-user study settings: real exam date, weekly goal, practice defaults.
