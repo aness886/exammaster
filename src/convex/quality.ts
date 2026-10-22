@@ -767,6 +767,8 @@ export const saveAnswer = mutation({
     if (!attempt || attempt.userId !== userId) throw new Error("Attempt not found");
     if (attempt.status !== "in_progress") return;
     if (index < 0 || index >= attempt.answers.length) throw new Error("Bad question index");
+    // A confirmed answer is locked; later writes to it are refused.
+    if (attempt.confirmed?.[index] === true) return;
 
     const questionIds = attempt.questionIds ?? [];
     const question = questionIds.length ? await ctx.db.get(questionIds[index]) : null;

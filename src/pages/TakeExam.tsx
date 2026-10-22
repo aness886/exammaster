@@ -386,14 +386,19 @@ export default function TakeExam() {
       .finally(() => setSaving(false));
   };
 
+  // A confirmed question is locked — its answer cannot change afterwards.
+  const confirmedAt = (i: number) => attempt?.confirmed?.[i] === true;
+
   const handleSingle = (index: number, choice: number | null) => {
     if (!attemptId || !attempt || attempt.status !== "in_progress") return;
+    if (confirmedAt(index)) return;
     setOptimistic((m) => ({ ...m, [index]: choice == null ? [] : [choice] }));
     persist(index, { choice });
   };
 
   const handleToggleMulti = (index: number, choice: number) => {
     if (!attemptId || !attempt || attempt.status !== "in_progress") return;
+    if (confirmedAt(index)) return;
     const cur = selectionFor(index);
     const next = cur.includes(choice)
       ? cur.filter((c) => c !== choice)
@@ -428,6 +433,7 @@ export default function TakeExam() {
       toast.info(t.nothingToUndo);
       return;
     }
+    if (confirmedAt(last.index)) return;
     const isMulti = questions?.[last.index]?.multi === true;
     const restore =
       last.prev.length === 0
