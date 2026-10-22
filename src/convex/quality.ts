@@ -178,10 +178,10 @@ export const getStudentExam = query({
 });
 
 /**
- * Answer keys for the questions a student has already answered AND confirmed
- * (the sure/guess buttons) in an in-progress run with instant correction —
- * the only moment a key is allowed to reach the client before the paper is
- * graded. Runs without instant correction get nothing here.
+ * Answer keys for the questions a student has answered and confirmed with the
+ * confirm button in an in-progress run with instant correction — the only
+ * moment a key is allowed to reach the client before the paper is graded.
+ * Runs without instant correction get nothing here.
  */
 export const getPracticeKeys = query({
   args: { attemptId: v.id("attempts") },
@@ -207,7 +207,7 @@ export const getPracticeKeys = query({
       { key: number[]; explanation?: string; gradingMode: GradingMode }
     > = {};
     for (let i = 0; i < ids.length; i++) {
-      if ((sets[i] ?? []).length === 0 || attempt.confidence?.[i] == null) continue;
+      if ((sets[i] ?? []).length === 0 || attempt.confirmed?.[i] !== true) continue;
       const q = await ctx.db.get(ids[i]);
       if (!q) continue;
       out[i] = {
@@ -703,6 +703,30 @@ export const saveConfidence = mutation({
     );
     next[index] = confidence;
     await ctx.db.patch(attemptId, { confidence: next as ("sure" | "guess")[] });
+  },
+});
+
+/**
+ * Confirm one question: what the student wrote there stays locked and
+ * getPracticeKeys may now release that question's key.
+ */
+export const confirmQuestion = mutation({
+  args: { attemptId: v.id("attempts"), index: v.number() },
+  handler: async (ctx, { attemptId, index }) => {
+    const userId = await getAuthUserId(ctx);
+    if (userId === null) throw new Error("Not signed in");
+    const attempt = await ctx.db.get(attemptId);
+    if (!attempt || attempt.userId !== userId) throw new Error("Attempt not found");
+    if (attempt.status !== "in_progress") return;
+    if (index < 0 || index >= attempt.answers.length) throw new Error("Bad question index");
+
+    const len = attempt.answers.length;
+    const next: boolean[] = Array.from(
+      { length: len },
+      (_, i) => attempt.confirmed?.[i] === true,
+    );
+    next[index] = true;
+    await ctx.db.patch(attemptId, { confirmed: next });
   },
 });
 

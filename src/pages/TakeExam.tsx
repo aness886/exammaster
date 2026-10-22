@@ -121,6 +121,7 @@ export default function TakeExam() {
   const mockAttemptId = mock ?? null;
   const startAttempt = useMutation(api.quality.startAttempt);
   const saveConfidence = useMutation(api.quality.saveConfidence);
+  const confirmQuestion = useMutation(api.quality.confirmQuestion);
   const [attemptId, setAttemptId] = useState<Id<"attempts"> | null>(
     (mockAttemptId as Id<"attempts"> | null) ?? null,
   );
@@ -136,8 +137,8 @@ export default function TakeExam() {
     api.mock.getAttemptPaper,
     mockAttemptId ? { attemptId: mockAttemptId as Id<"attempts"> } : "skip",
   );
-  // Keys are only ever released for questions answered AND confirmed
-  // (the sure/guess buttons) in practice mode.
+  // Keys are only ever released for questions answered AND confirmed via the
+  // confirm button when the run has instant correction.
   const practiceKeys = useQuery(
     api.quality.getPracticeKeys,
     attemptId ? { attemptId } : "skip",
@@ -414,6 +415,13 @@ export default function TakeExam() {
     void saveConfidence({ attemptId, index, confidence: value });
   };
 
+  // Locks the answer in and flips the instant-correction gate for this
+  // question; sûr/Devine stay pure metadata.
+  const confirmCurrent = (index: number) => {
+    if (!attemptId || !attempt || attempt.status !== "in_progress") return;
+    void confirmQuestion({ attemptId, index });
+  };
+
   const undoLast = () => {
     const last = undoStack[undoStack.length - 1];
     if (!last) {
@@ -561,11 +569,11 @@ export default function TakeExam() {
   const hasMulti = questions.some((qq) => qq.multi === true);
   // Only a finished run locks answers.
   const answersLocked = attempt.status !== "in_progress";
-  // The key is revealed only after the student has answered AND confirmed a
-  // question (the sure/guess buttons) — the server hands it over for exactly
-  // those questions (see getPracticeKeys). Practice runs always reveal; an
-  // exam run reveals when the student picked instant correction (snapshotted
-  // on the attempt).
+  // The key is revealed only after the student has answered a question and
+  // pressed the confirm button — the server hands it over for exactly those
+  // questions (see getPracticeKeys). Practice runs always reveal; an exam run
+  // reveals when the student picked instant correction (snapshotted on the
+  // attempt).
   const revealed =
     !answersLocked &&
     (runMode === "practice" ? instantFeedback : attempt.instantFeedback === true);
@@ -1062,10 +1070,22 @@ export default function TakeExam() {
                         );
                       })}
                     </div>
-                    <BookmarkButton
-                      questionId={q._id}
-                      examId={mockAttemptId ? undefined : (examData?.exam?._id ?? (q.examId as Id<"exams"> | undefined))}
-                    />
+                    <div className="flex items-center gap-2">
+                      {revealed && instantResult == null && attempt?.confirmed?.[current] !== true && (
+                        <Button
+                          size="sm"
+                          className="gap-1.5"
+                          onClick={() => confirmCurrent(current)}
+                        >
+                          <Check className="size-3.5" />
+                          {t.confirmAnswer}
+                        </Button>
+                      )}
+                      <BookmarkButton
+                        questionId={q._id}
+                        examId={mockAttemptId ? undefined : (examData?.exam?._id ?? (q.examId as Id<"exams"> | undefined))}
+                      />
+                    </div>
                   </div>
                 )}
               </CardContent>

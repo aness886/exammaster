@@ -243,12 +243,14 @@ const schema = defineSchema(
       // Per-question self-rated confidence ("sure" | "guess") so review can
       // separate what the student actually knew from what they got lucky on.
       confidence: v.optional(v.array(v.union(v.literal("sure"), v.literal("guess")))),
+      // Per-question confirm-button press: the instant-correction gate.
+      confirmed: v.optional(v.array(v.boolean())),
       // How the run was taken: exam (clocked, graded at the end) or
       // practice (untimed, instant feedback).
       mode: v.optional(v.union(v.literal("exam"), v.literal("practice"))),
       // Exam-mode snapshot of the student's start-screen "Corrections" choice;
-      // when true, getPracticeKeys releases each confirmed (sure/guess)
-      // question's key so the run can grade and justify right after confirming.
+      // when true, getPracticeKeys releases each question's key after the
+      // student explicitly confirms it with the confirm button.
       instantFeedback: v.optional(v.boolean()),
       // Snapshot of the student's start-screen choices: how the paper is laid
       // out and how long their countdown runs.
