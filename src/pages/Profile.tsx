@@ -1,24 +1,8 @@
 import { useEffect, useState } from "react";
-import {
-  Check,
-  Download,
-  Hourglass,
-  KeyRound,
-  LogIn,
-  LogOut,
-  Palette,
-  Presentation,
-  ShieldCheck,
-  Sparkles,
-  Sun,
-  Ticket,
-  Timer,
-  Trash2,
-  Type,
-  UserRound,
-} from "lucide-react";
-import { useConvex, useQuery, useMutation } from "convex/react";
+import { Check, Hourglass, KeyRound, LogIn, LogOut, Palette, Presentation, ShieldCheck, Sparkles, Sun, Ticket, Timer, Trash2, Type, UserRound, Eye, EyeOff } from "lucide-react";
+import { useQuery, useMutation } from "convex/react";
 import { toast } from "sonner";
+import { useLocation } from "react-router";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -73,30 +57,19 @@ export default function Profile() {
   const saveName = useMutation(api.study.setDisplayName);
   const access = useAccess();
   // Privacy and security card state.
-  const client = useConvex();
+  const { pathname } = useLocation();
+  const isHome = pathname === "/" || pathname === "/dashboard";
   const privacy = useQuery(api.privacy.me);
   const deleteAccount = useMutation(api.privacy.deleteMyAccount);
+  const changePassword = useMutation(api.privacy.changePassword);
   const badgesPublic = useQuery(api.gamification.getBadgesPublic);
   const setBadgesPublic = useMutation(api.gamification.setBadgesPublic);
-  const [exporting, setExporting] = useState(false);
   const [delOpen, setDelOpen] = useState(false);
-
-  // Export builds the download lazily — nothing loads until the click.
-  const onExport = async () => {
-    const data = await client.query(api.privacy.exportMyData, {});
-    if (!data) {
-      toast.error(t.privacyExport);
-      return;
-    }
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "quizpharm-history.json";
-    link.click();
-    URL.revokeObjectURL(url);
-    toast.success(t.privacyExportDone);
-  };
+  // Password change dialog state.
+  const [pwOpen, setPwOpen] = useState(false);
+  const [pwCurrent, setPwCurrent] = useState("");
+  const [pwNew, setPwNew] = useState("");
+  const [pwMsg, setPwMsg] = useState<string | null>(null);
   const [palette, setPalette] = useState<string>(() => document.documentElement.dataset.theme || "");
   const [fontScale, setFontScale] = useState(() => document.documentElement.style.fontSize || "");
   const [nameInput, setNameInput] = useState(() => user?.name ?? "");
@@ -358,32 +331,34 @@ export default function Profile() {
               </Button>
             </div>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 px-5 py-4">
-            <div className="flex items-center gap-2.5 text-sm font-medium">
-              <Sparkles className="size-4 text-muted-foreground" />
-              {t.setupFeedback}
+          {isHome && (
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 px-5 py-4">
+              <div className="flex items-center gap-2.5 text-sm font-medium">
+                <Sparkles className="size-4 text-muted-foreground" />
+                {t.setupFeedback}
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                <Button
+                  variant={choice(effFeedback === "instant")}
+                  size="sm"
+                  aria-pressed={effFeedback === "instant"}
+                  onClick={() => void setPrefs({ examFeedback: "instant" })}
+                >
+                  {t.setupFeedbackInstant}
+                  {check(effFeedback === "instant")}
+                </Button>
+                <Button
+                  variant={choice(effFeedback === "end")}
+                  size="sm"
+                  aria-pressed={effFeedback === "end"}
+                  onClick={() => void setPrefs({ examFeedback: "end" })}
+                >
+                  {t.setupFeedbackEnd}
+                  {check(effFeedback === "end")}
+                </Button>
+              </div>
             </div>
-            <div className="flex flex-wrap gap-1.5">
-              <Button
-                variant={choice(effFeedback === "instant")}
-                size="sm"
-                aria-pressed={effFeedback === "instant"}
-                onClick={() => void setPrefs({ examFeedback: "instant" })}
-              >
-                {t.setupFeedbackInstant}
-                {check(effFeedback === "instant")}
-              </Button>
-              <Button
-                variant={choice(effFeedback === "end")}
-                size="sm"
-                aria-pressed={effFeedback === "end"}
-                onClick={() => void setPrefs({ examFeedback: "end" })}
-              >
-                {t.setupFeedbackEnd}
-                {check(effFeedback === "end")}
-              </Button>
-            </div>
-          </div>
+          )}
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 px-5 py-4">
             <div className="flex items-center gap-2.5 text-sm font-medium">
               <Hourglass className="size-4 text-muted-foreground" />
@@ -510,19 +485,11 @@ export default function Profile() {
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 px-5 py-4">
             <div className="flex items-center gap-2.5 text-sm font-medium">
-              <Download className="size-4 text-muted-foreground" />
-              {t.privacyExport}
+              <KeyRound className="size-4 text-muted-foreground" />
+              {t.privacyChangePassword}
             </div>
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={exporting}
-              onClick={() => {
-                setExporting(true);
-                void onExport().finally(() => setExporting(false));
-              }}
-            >
-              {t.privacyExportGo}
+            <Button variant="outline" size="sm" onClick={() => setPwOpen(true)}>
+              {t.privacyChangePasswordGo}
             </Button>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 px-5 py-4">

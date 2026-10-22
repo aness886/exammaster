@@ -1,8 +1,9 @@
 // Privacy tools: tell the student how they are signed in, export everything
 // they produced, and let them wipe their account rows for good.
 
-import { getAuthUserId } from "@convex-dev/auth/server";
+import { getAuthUserId, modifyAccountCredentials, retrieveAccount } from "@convex-dev/auth/server";
 import { query, mutation } from "./_generated/server";
+import { v } from "convex/values";
 
 /**
  * Who is signed in, and how. Passwords do not exist here — sign-in is by
@@ -28,6 +29,30 @@ export const me = query({
           ? "google"
           : "email",
     };
+  },
+});
+
+/** Change the signed-in student's password. Verifies the current password
+ * before updating, then returns true on success. */
+export const changePassword = mutation({
+  args: { currentPassword: v.string(), newPassword: v.string() },
+  handler: async (ctx, { currentPassword, newPassword }) => {
+    const userId = await getAuthUserId(ctx);
+    if (userId === null) throw new Error("Unauth");
+    const user = await ctx.db.get(userId);
+    if (!user?.email) throw new Error("No email");
+
+    const retrieved = await retrieveAccount(ctx as any, {
+      provider: "password",
+      account: { id: user.email, secret: currentPassword },
+    });
+    if (retrieved === null) throw new Error("Invalid password");
+
+    await modifyAccountCredentials(ctx as any, {
+      provider: "password",
+      account: { id: user.email, secret: newPassword },
+    });
+    return true;
   },
 });
 
@@ -119,6 +144,7 @@ export const exportMyData = query({
  */
 export const deleteMyAccount = mutation({
   args: {},
+  returns: v.boolean(),
   handler: async (ctx) => {
     const userId = await getAuthUserId(ctx);
     if (userId === null) return false;
