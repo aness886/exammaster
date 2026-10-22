@@ -136,7 +136,8 @@ export default function TakeExam() {
     api.mock.getAttemptPaper,
     mockAttemptId ? { attemptId: mockAttemptId as Id<"attempts"> } : "skip",
   );
-  // Keys are only ever released for questions already answered in practice mode.
+  // Keys are only ever released for questions answered AND confirmed
+  // (the sure/guess buttons) in practice mode.
   const practiceKeys = useQuery(
     api.quality.getPracticeKeys,
     attemptId ? { attemptId } : "skip",
@@ -560,10 +561,11 @@ export default function TakeExam() {
   const hasMulti = questions.some((qq) => qq.multi === true);
   // Only a finished run locks answers.
   const answersLocked = attempt.status !== "in_progress";
-  // The key is revealed only after the student has actually answered a
-  // question — the server hands it over for exactly those questions (see
-  // getPracticeKeys). Practice runs always reveal; an exam run reveals when
-  // the student picked instant correction (snapshotted on the attempt).
+  // The key is revealed only after the student has answered AND confirmed a
+  // question (the sure/guess buttons) — the server hands it over for exactly
+  // those questions (see getPracticeKeys). Practice runs always reveal; an
+  // exam run reveals when the student picked instant correction (snapshotted
+  // on the attempt).
   const revealed =
     !answersLocked &&
     (runMode === "practice" ? instantFeedback : attempt.instantFeedback === true);

@@ -247,8 +247,8 @@ const schema = defineSchema(
       // practice (untimed, instant feedback).
       mode: v.optional(v.union(v.literal("exam"), v.literal("practice"))),
       // Exam-mode snapshot of the student's start-screen "Corrections" choice;
-      // when true, getPracticeKeys releases each answered question's key so the
-      // run can grade and justify right after every answer.
+      // when true, getPracticeKeys releases each confirmed (sure/guess)
+      // question's key so the run can grade and justify right after confirming.
       instantFeedback: v.optional(v.boolean()),
       // Snapshot of the student's start-screen choices: how the paper is laid
       // out and how long their countdown runs.

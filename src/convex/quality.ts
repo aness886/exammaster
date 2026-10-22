@@ -178,9 +178,10 @@ export const getStudentExam = query({
 });
 
 /**
- * Answer keys for the questions a student has already answered in an in-progress
- * practice run — the only moment a key is allowed to reach the client before the
- * paper is graded. Exam runs get nothing here.
+ * Answer keys for the questions a student has already answered AND confirmed
+ * (the sure/guess buttons) in an in-progress run with instant correction —
+ * the only moment a key is allowed to reach the client before the paper is
+ * graded. Runs without instant correction get nothing here.
  */
 export const getPracticeKeys = query({
   args: { attemptId: v.id("attempts") },
@@ -206,7 +207,7 @@ export const getPracticeKeys = query({
       { key: number[]; explanation?: string; gradingMode: GradingMode }
     > = {};
     for (let i = 0; i < ids.length; i++) {
-      if ((sets[i] ?? []).length === 0) continue;
+      if ((sets[i] ?? []).length === 0 || attempt.confidence?.[i] == null) continue;
       const q = await ctx.db.get(ids[i]);
       if (!q) continue;
       out[i] = {
