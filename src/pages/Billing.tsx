@@ -10,7 +10,8 @@ import { useAccess } from "@/hooks/use-access";
 import { useI18n, formatDZD, interpolate } from "@/i18n/i18n";
 import { AppShell, PageTitle } from "@/components/AppShell";
 import { EmptyState, ReceiptArt } from "@/components/Illustrations";
-import { CheckCircle2, CreditCard, Download, History, Loader2, Sparkles } from "lucide-react";
+import { CheckCircle2, Download, History, Loader2, Sparkles } from "lucide-react";
+import walletArt from "@/assets/wallet.png";
 import { printReceipt } from "@/lib/receipt";
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router";
@@ -131,7 +132,7 @@ export default function Billing() {
           <CardContent className="relative flex flex-wrap items-center justify-between gap-4 py-6">
             <div className="flex items-center gap-3.5">
               <span className="flex size-12 items-center justify-center rounded-md bg-primary text-primary-foreground">
-                <CreditCard className="size-5" />
+                <img src={walletArt} alt="" className="size-5 invert" />
               </span>
               <div>
                 <h2 className="font-bold">{t.semesterPassCard}</h2>
