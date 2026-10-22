@@ -279,7 +279,7 @@ export default function Landing() {
             <div className="flex items-center gap-2">
               <span className="hidden sm:flex sm:items-center sm:gap-1">
                 <LanguageSwitcher compact />
-            <ThemeSwitch className="theme-switch--compact" />
+            <ThemeSwitch />
                               </span>
               {isAuthenticated ? (
                 <Button asChild size="sm" variant="ghost">

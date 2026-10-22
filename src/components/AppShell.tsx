@@ -100,7 +100,7 @@ export function AppShell({
           <div className="flex items-center gap-2">
             <QuickSwitcher />
             <LanguageSwitcher compact />
-            <ThemeSwitch className="theme-switch--compact" />
+            <ThemeSwitch />
                         {isAuthenticated ? (
               <DropdownMenu modal={false}>
                 <DropdownMenuTrigger asChild>

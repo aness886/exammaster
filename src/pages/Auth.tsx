@@ -136,7 +136,7 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
         <Brand />
         <div className="flex items-center gap-2">
           <LanguageSwitcher compact />
-            <ThemeSwitch className="theme-switch--compact" />
+            <ThemeSwitch />
                   </div>
       </div>
 
