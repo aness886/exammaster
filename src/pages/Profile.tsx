@@ -64,7 +64,7 @@ const PALETTES = [
   { id: "amber", deep: "#78350F", mid: "#F59E0B", soft: "#FBBF24", key: "paletteAmber" },
 ] as const;
 
-/** Where the student tunes theme, language and account basics. */
+  /** Where the student tunes theme, language and account basics. */
 export default function Profile() {
   const { t, lang, setLang } = useI18n();
   const { user, signOut } = useAuth();
@@ -164,16 +164,30 @@ export default function Profile() {
 
   return (
     <AppShell width="w-full" crumbs={[{ label: t.dashboardShort, to: "/dashboard" }, { label: t.profile }]}>
-      <PageTitle icon={<UserRound className="size-5" />} title={t.profile} subtitle={t.profileTagline} />
+      <div className="relative mb-8 overflow-hidden rounded-2xl bg-muted p-6 sm:p-8">
+        <div className="absolute inset-0 z-0 bg-[image:var(--gradient-primary)] opacity-5" />
+        <div className="relative z-10 flex flex-wrap items-center gap-6">
+          <div className="flex size-20 items-center justify-center rounded-full bg-background shadow-sm">
+            <UserRound className="size-10 text-muted-foreground" />
+          </div>
+          <div className="flex-1">
+            <PageTitle title={t.profile} subtitle={t.profileTagline} />
+            <p className="mt-1 text-sm text-muted-foreground">{user?.email}</p>
+          </div>
+        </div>
+      </div>
 
-      <p className="mt-2 text-xs text-muted-foreground">{user?.email}</p>
 
+      {/* Theme, language, palette, font size, landing page */}
       <Card className="card-lift mt-5 py-0">
         <CardContent className="py-0">
           <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
-            <div className="flex items-center gap-2.5 text-sm font-medium">
-              <Sun className="size-4 text-muted-foreground" />
-              {t.theme}
+            <div className="text-sm font-medium">
+              <div className="flex items-center gap-2.5">
+                <Palette className="size-4 text-muted-foreground" />
+                {t.customizationHeader}
+              </div>
+              <p className="mt-0.5 text-xs font-normal text-muted-foreground">{t.customizationSub}</p>
             </div>
             <ThemeSwitch />
           </div>
@@ -287,9 +301,9 @@ export default function Profile() {
             <div className="text-sm font-medium">
               <div className="flex items-center gap-2.5">
                 <Presentation className="size-4 text-muted-foreground" />
-                {t.myDefaults}
+                {t.myDefaultsHeader}
               </div>
-              <p className="mt-0.5 text-xs font-normal text-muted-foreground">{t.myDefaultsBody}</p>
+              <p className="mt-0.5 text-xs font-normal text-muted-foreground">{t.myDefaultsSub}</p>
             </div>
             <div className="flex flex-wrap gap-1.5">
               <Button
@@ -387,9 +401,21 @@ export default function Profile() {
       <Card className="card-lift mt-5 py-0">
         <CardContent className="py-0">
           <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+            <div className="text-sm font-medium">
+              <div className="flex items-center gap-2.5">
+                <UserRound className="size-4 text-muted-foreground" />
+                {t.accountHeader}
+              </div>
+              <p className="mt-0.5 text-xs font-normal text-muted-foreground">{t.accountSub}</p>
+            </div>
+            <div className="flex items-center gap-2">
+              <ThemeSwitch />
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 px-5 py-4">
             <div className="flex items-center gap-2.5 text-sm font-medium">
               <UserRound className="size-4 text-muted-foreground" />
-              {t.myName}
+              {t.nameEdit}
             </div>
             <div className="flex gap-2">
               <Input
