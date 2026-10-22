@@ -1160,24 +1160,6 @@ export default function TakeExam() {
                   </motion.div>
                 )}
 
-                {selected.length > 0 && instantResult == null && (
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="mt-4 gap-1.5 text-muted-foreground"
-                    onClick={() => {
-                      pushUndo(current);
-                      if (q.multi === true) {
-                        setOptimistic((m) => ({ ...m, [current]: [] }));
-                        persist(current, { choices: [] });
-                      } else handleSingle(current, null);
-                    }}
-                  >
-                    <Circle className="size-3.5" />
-                    {t.clearAnswer}
-                  </Button>
-                )}
-
                 {/* Confidence + bookmark */}
                 {selected.length > 0 && (
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-4">
