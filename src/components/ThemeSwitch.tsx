@@ -3,13 +3,13 @@ import { withViewTransition } from "@/components/ThemeProvider";
 import { useI18n } from "@/i18n/i18n";
 
 /** Animated day/night switch (Uiverse.io by Galahhad); styles live in index.css. */
-export function ThemeSwitch() {
+export function ThemeSwitch({ className = "" }: { className?: string }) {
   const { resolvedTheme, setTheme } = useTheme();
   const { t } = useI18n();
   const dark = resolvedTheme === "dark";
 
   return (
-    <label className="theme-switch inline-block">
+    <label className={"theme-switch inline-block " + className}>
       <input
         type="checkbox"
         className="theme-switch__checkbox"

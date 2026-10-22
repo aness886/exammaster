@@ -682,6 +682,11 @@
   --circle-transition: .3s cubic-bezier(0, -0.02, 0.35, 1.17);
 }
 
+/* Compact header variant: --toggle-size is the em base that rescales the whole switch. */
+.theme-switch--compact {
+  --toggle-size: 13px;
+}
+
 .theme-switch, .theme-switch *, .theme-switch *::before, .theme-switch *::after {
   -webkit-box-sizing: border-box;
   box-sizing: border-box;

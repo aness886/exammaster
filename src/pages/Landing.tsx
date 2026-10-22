@@ -25,7 +25,7 @@ import { Button } from "@/components/ui/button";
 
 import { useAuth } from "@/hooks/use-auth";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { ThemeSwitch } from "@/components/ThemeSwitch";
 import { useI18n } from "@/i18n/i18n";
 import { Brand } from "@/components/Brand";
 import { FeedbackTab } from "@/components/FeedbackTab";
@@ -279,7 +279,7 @@ export default function Landing() {
             <div className="flex items-center gap-2">
               <span className="hidden sm:flex sm:items-center sm:gap-1">
                 <LanguageSwitcher compact />
-            <ThemeToggle />
+            <ThemeSwitch className="theme-switch--compact" />
                               </span>
               {isAuthenticated ? (
                 <Button asChild size="sm" variant="ghost">
