@@ -65,35 +65,22 @@ export default function ExamDetail() {
   const duplicateExam = useMutation(api.content.duplicateExam);
 
   // ------------------------------------------------------------ print / PDF
-  // A student prints the stripped paper they already have. An admin can ask for
-  // the keyed copy, which is fetched once on demand and printed automatically.
-  const [printMode, setPrintMode] = useState<"none" | "plain" | "keyed">("none");
-  const keyedDocs = useQuery(
-    api.quality.getExam,
-    access.isAdmin && printMode === "keyed" && examId ? { examId: examId as Id<"exams"> } : "skip",
-  );
+  // A student prints the stripped paper they already have.
+  const [printMode, setPrintMode] = useState<"none" | "plain">("none");
   useEffect(() => {
     if (printMode === "none") return;
-    if (printMode === "keyed" && !keyedDocs) return;
     const live = data && !("locked" in data) ? data : null;
     if (!live) return;
-    const rows =
-      printMode === "keyed" && keyedDocs?.questions
-        ? keyedDocs.questions.map((q) => ({
-            prompt: q.prompt,
-            options: q.options,
-            key: q.multi && q.correctIndexes?.length ? q.correctIndexes : [q.correctIndex],
-          }))
-        : live.questions.map((q) => ({ prompt: q.prompt, options: q.options, key: [] as number[] }));
+    const rows = live.questions.map((q) => ({ prompt: q.prompt, options: q.options, key: [] as number[] }));
     printPaper({
       title: live.exam.title,
       subtitle: interpolate(t.questionsCount, { n: rows.length }),
       questions: rows,
       answerKey: rows.map((r) => r.key),
-      withAnswers: printMode === "keyed",
+      withAnswers: false,
     });
     setPrintMode("none");
-  }, [printMode, keyedDocs, data, t]);
+  }, [printMode, data, t]);
 
   // ------------------------------------------------------ start setup
   // The student picks the layout and sets the countdown right before
@@ -346,10 +333,10 @@ export default function ExamDetail() {
           <Button
             variant="outline"
             className="gap-2"
-            onClick={() => setPrintMode(isAdmin ? "keyed" : "plain")}
+            onClick={() => setPrintMode("plain")}
           >
             <Printer className="size-4" />
-            {isAdmin ? t.printWithAnswers : t.printButton}
+            {t.printButton}
           </Button>
         </div>
 
