@@ -520,9 +520,26 @@
    above clobbers the thumb's Tailwind transition-* utilities, leaving translate
    without a transition so the knob snaps. Scoped type+attribute rule wins over *. */
 span[data-slot='switch-thumb'] {
+  view-transition-name: switch-thumb;
   transition-property: translate, transform;
   transition-duration: 200ms;
   transition-timing-function: ease-out;
+}
+
+/* The switch thumb rides its own view-transition group: the page cross-fades
+   while the knob slides as an independent morph, never masked. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: var(--ease-smooth);
+}
+::view-transition-group(switch-thumb) {
+  animation-duration: 200ms;
+  animation-timing-function: ease-out;
+}
+::view-transition-old(switch-thumb),
+::view-transition-new(switch-thumb) {
+  animation: none;
 }
 
 /* Premium ripple loader: hairline ring cascade + breathing brand glyph.

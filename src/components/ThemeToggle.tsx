@@ -8,6 +8,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useI18n } from "@/i18n/i18n";
+import { themeTransition } from "@/lib/theme-transition";
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
@@ -38,7 +39,7 @@ export function ThemeToggle() {
         {options.map((option) => (
           <DropdownMenuItem
             key={option.value}
-            onClick={() => setTheme(option.value)}
+            onClick={() => themeTransition(() => setTheme(option.value))}
             className="flex items-center justify-between gap-2"
           >
             <span className="flex items-center gap-2">

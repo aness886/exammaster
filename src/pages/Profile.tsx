@@ -16,6 +16,7 @@ import {
 import { Link } from "react-router";
 import { api } from "@/convex/_generated/api";
 import { ThemeSwitch } from "@/components/ThemeSwitch";
+import { themeTransition } from "@/lib/theme-transition";
 import { AppShell, PageTitle } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -87,13 +88,15 @@ export default function Profile() {
   const effStart = prefs?.startPage ?? "dashboard";
 
   const applyPalette = (id: string) => {
-    if (id) {
-      document.documentElement.dataset.theme = id;
-      localStorage.setItem("palette", id);
-    } else {
-      document.documentElement.removeAttribute("data-theme");
-      localStorage.removeItem("palette");
-    }
+    themeTransition(() => {
+      if (id) {
+        document.documentElement.dataset.theme = id;
+        localStorage.setItem("palette", id);
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        localStorage.removeItem("palette");
+      }
+    });
     setPalette(id);
   };
 
