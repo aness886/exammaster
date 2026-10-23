@@ -190,10 +190,11 @@ export default function Dashboard() {
               </Button>
             )}
           </div>
-          {/* Light/dark quiz art (public/qp2-hero-*), same theme swap as Brand. */}
+          {/* Light/dark quiz art (public/qp2-hero-*); blend mode melts the PNG's
+              own baked backdrop into the card colour. */}
           <div className="hidden w-40 shrink-0 sm:block">
-            <img src="/qp2-hero-light.png" alt="" className="w-full dark:hidden" />
-            <img src="/qp2-hero-dark.png" alt="" className="hidden w-full dark:block" />
+            <img src="/qp2-hero-light.png" alt="" className="w-full mix-blend-multiply dark:hidden" />
+            <img src="/qp2-hero-dark.png" alt="" className="hidden w-full mix-blend-screen dark:block" />
           </div>
         </div>
       </section>
