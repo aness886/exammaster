@@ -192,7 +192,7 @@ export default function Dashboard() {
           </div>
           {/* Light/dark quiz art (public/qp2-hero-*); blend mode melts the PNG's
               own baked backdrop into the card colour. */}
-          <div className="hidden w-40 shrink-0 sm:block">
+          <div className="hidden w-40 shrink-0 sm:block dark:bg-black">
             <img src="/qp2-hero-light.png" alt="" className="w-full mix-blend-multiply dark:hidden" />
             <img src="/qp2-hero-dark.png" alt="" className="hidden w-full mix-blend-screen dark:block" />
           </div>
