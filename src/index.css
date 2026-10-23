@@ -153,48 +153,54 @@
 }
 
 .dark {
-  /* ─── Vercel-like Dark Theme (Refined Teal/Blue) ─── */
-  --brand-primary: oklch(0.68 0.15 195);        /* Sophisticated Teal */
-  --background: #000000;
-  --foreground: #FFFFFF;
-  --card: #0A0A0A;
-  --card-foreground: #FFFFFF;
-  --popover: #0A0A0A;
-  --popover-foreground: #FFFFFF;
+  /* ─── Layer A: Universal dark surfaces (shared by every palette).
+     Neutral black hierarchy; palettes may NOT tint these — they only add
+     accents (see Layer B blocks below). ─── */
+  --background: #050505;
+  --foreground: #F5F5F5;
+  --card: #101010;
+  --card-foreground: #F5F5F5;
+  --popover: #1B1B1B;
+  --popover-foreground: #F5F5F5;
+  --secondary: #151515;
+  --secondary-foreground: #F5F5F5;
+  --muted: #151515;
+  --muted-foreground: #A3A3A3;
+  --border: #292929;
+  --input: #151515;
+  --destructive: #EF4444;   /* semantic status color — never neutralized */
+
+  /* Surfaces under chrome/navigation: darkest neutral. */
+  --sidebar: #080808;
+  --sidebar-foreground: #F5F5F5;
+  --sidebar-accent: #151515;
+  --sidebar-accent-foreground: #A3A3A3;
+  --sidebar-border: #292929;
+
+  /* ─── Layer B: default palette's accent (teal) — the only colored tokens. ─── */
+  --brand-primary: oklch(0.68 0.15 195);
   --primary: var(--brand-primary);
   --primary-foreground: #FFFFFF;
-  --secondary: oklch(0.14 0 0);
-  --secondary-foreground: #FFFFFF;
-  --muted: oklch(0.18 0 0);
-  --muted-foreground: #A1A1AA;
   --accent: var(--brand-primary);
   --accent-foreground: #FFFFFF;
-  --destructive: #EF4444;
-  --border: rgba(255, 255, 255, 0.08);
-  --input: #171717;
   --ring: var(--brand-primary);
-   
-  /* Chart colors - data visualization */
+  --sidebar-primary: var(--brand-primary);
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-ring: var(--brand-primary);
+
   --chart-1: var(--brand-primary);
   --chart-2: oklch(0.60 0.15 200);
   --chart-3: oklch(0.85 0.14 78);
   --chart-4: var(--brand-accent);
   --chart-5: oklch(0.68 0.18 20);
-   
-  /* Sidebar */
-  --sidebar: #0A0A0A;
-  --sidebar-foreground: #FFFFFF;
-  --sidebar-primary: var(--brand-primary);
-  --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #171717;
-  --sidebar-accent-foreground: #A1A1AA;
-  --sidebar-border: oklch(1 0 0 / 0.08);
-  --sidebar-ring: var(--brand-primary);
 }
 
 /* Palette overrides - selected in Profile > Customization (html[data-theme]).
-   Each palette is a complete theme: surfaces, text, borders and hover accents
-   all derive from the palette's own hue family, in both light and dark. */
+   Two-layer architecture: Layer A (the .dark block above) owns ALL neutral
+   surfaces — black/charcoal hierarchy identical for every palette. Layer B
+   (the dark blocks below) owns ONLY the palette's accents: primary, ring,
+   accent, sidebar-primary/ring and charts (chart-1 inherits brand-primary).
+   Hover/active/focus contrast variants stay on accent tokens. */
 :root[data-theme="violet"] {
   --brand-primary: #4C1D95; --primary: #4C1D95; --ring: #7C3AED;
   --background: #F1EDFB; --foreground: #1E1638; --card: #FFFFFF; --card-foreground: #1E1638;
@@ -206,16 +212,9 @@
   --sidebar: #F1EDFB; --sidebar-foreground: #1E1638; --sidebar-accent: #E9E2F9;
   --sidebar-accent-foreground: #2E2054; --sidebar-border: #D9CFEF;
 }
-.dark[data-theme="violet"] {
+.dark[data-theme="violet"] { /* Layer B: accents only; surfaces inherit Layer A */
   --brand-primary: #8B5CF6; --primary: var(--brand-primary); --ring: #A78BFA;
-  --background: #150E33; --foreground: #F3EFFD; --card: #1E1747; --card-foreground: #F3EFFD;
-  --popover: #1E1747; --popover-foreground: #F3EFFD;
-  --secondary: #2A2158; --secondary-foreground: #F3EFFD;
-  --muted: #2A2158; --muted-foreground: #B3A6E8;
   --accent: var(--brand-primary); --accent-foreground: #FFFFFF;
-  --border: rgba(167, 139, 250, 0.28); --input: #2A2158;
-  --sidebar: #1E1747; --sidebar-foreground: #F3EFFD; --sidebar-accent: #2A2158;
-  --sidebar-accent-foreground: #B3A6E8; --sidebar-border: rgba(167, 139, 250, 0.22);
 }
 :root[data-theme="teal"] {
   --brand-primary: #123B40; --primary: #123B40; --ring: #16877D;
@@ -228,16 +227,9 @@
   --sidebar: #F8FBFA; --sidebar-foreground: #0F2724; --sidebar-accent: #EDF4F2;
   --sidebar-accent-foreground: #0F2724; --sidebar-border: #E0EBE8;
 }
-.dark[data-theme="teal"] {
+.dark[data-theme="teal"] { /* Layer B: accents only; surfaces inherit Layer A */
   --brand-primary: #16877D; --primary: var(--brand-primary); --ring: #8BD8C7;
-  --background: #061210; --foreground: #EFF7F4; --card: #0C1B18; --card-foreground: #EFF7F4;
-  --popover: #0C1B18; --popover-foreground: #EFF7F4;
-  --secondary: #142522; --secondary-foreground: #EFF7F4;
-  --muted: #142522; --muted-foreground: #A3BDB6;
   --accent: var(--brand-primary); --accent-foreground: #FFFFFF;
-  --border: rgba(139, 216, 199, 0.14); --input: #142522;
-  --sidebar: #0C1B18; --sidebar-foreground: #EFF7F4; --sidebar-accent: #142522;
-  --sidebar-accent-foreground: #A3BDB6; --sidebar-border: rgba(139, 216, 199, 0.12);
 }
 :root[data-theme="blue"] {
   --brand-primary: #1E40AF; --primary: #1E40AF; --ring: #2563EB;
@@ -250,16 +242,9 @@
   --sidebar: #EBF1FC; --sidebar-foreground: #10203F; --sidebar-accent: #DCE7F9;
   --sidebar-accent-foreground: #16305E; --sidebar-border: #C8D7EF;
 }
-.dark[data-theme="blue"] {
+.dark[data-theme="blue"] { /* Layer B: accents only; surfaces inherit Layer A */
   --brand-primary: #3B82F6; --primary: var(--brand-primary); --ring: #60A5FA;
-  --background: #0C152E; --foreground: #EAF1FC; --card: #141F41; --card-foreground: #EAF1FC;
-  --popover: #141F41; --popover-foreground: #EAF1FC;
-  --secondary: #1C2B55; --secondary-foreground: #EAF1FC;
-  --muted: #1C2B55; --muted-foreground: #9FB4DE;
   --accent: var(--brand-primary); --accent-foreground: #FFFFFF;
-  --border: rgba(96, 165, 250, 0.28); --input: #1C2B55;
-  --sidebar: #141F41; --sidebar-foreground: #EAF1FC; --sidebar-accent: #1C2B55;
-  --sidebar-accent-foreground: #9FB4DE; --sidebar-border: rgba(96, 165, 250, 0.22);
 }
 :root[data-theme="emerald"] {
   --brand-primary: #064E3B; --primary: #064E3B; --ring: #059669;
@@ -272,16 +257,9 @@
   --sidebar: #E8F6EF; --sidebar-foreground: #0E2A20; --sidebar-accent: #D7EFE3;
   --sidebar-accent-foreground: #0F3B2D; --sidebar-border: #C2E3D1;
 }
-.dark[data-theme="emerald"] {
+.dark[data-theme="emerald"] { /* Layer B: accents only; surfaces inherit Layer A */
   --brand-primary: #10B981; --primary: var(--brand-primary); --ring: #34D399;
-  --background: #062019; --foreground: #EAF7F0; --card: #0B3026; --card-foreground: #EAF7F0;
-  --popover: #0B3026; --popover-foreground: #EAF7F0;
-  --secondary: #104136; --secondary-foreground: #EAF7F0;
-  --muted: #104136; --muted-foreground: #93C9B4;
   --accent: var(--brand-primary); --accent-foreground: #FFFFFF;
-  --border: rgba(52, 211, 153, 0.28); --input: #104136;
-  --sidebar: #0B3026; --sidebar-foreground: #EAF7F0; --sidebar-accent: #104136;
-  --sidebar-accent-foreground: #93C9B4; --sidebar-border: rgba(52, 211, 153, 0.22);
 }
 :root[data-theme="indigo"] {
   --brand-primary: #29264B; --primary: #29264B; --ring: #6256A5;
@@ -294,16 +272,9 @@
   --sidebar: #F9F9FC; --sidebar-foreground: #1C1938; --sidebar-accent: #F0EFF8;
   --sidebar-accent-foreground: #1C1938; --sidebar-border: #E2E1F0;
 }
-.dark[data-theme="indigo"] {
+.dark[data-theme="indigo"] { /* Layer B: accents only; surfaces inherit Layer A */
   --brand-primary: #6256A5; --primary: var(--brand-primary); --ring: #D7B982;
-  --background: #0A0A16; --foreground: #F1F0FA; --card: #121224; --card-foreground: #F1F0FA;
-  --popover: #121224; --popover-foreground: #F1F0FA;
-  --secondary: #1A1A32; --secondary-foreground: #F1F0FA;
-  --muted: #1A1A32; --muted-foreground: #A6A3C4;
   --accent: var(--brand-primary); --accent-foreground: #FFFFFF;
-  --border: rgba(166, 160, 220, 0.14); --input: #1A1A32;
-  --sidebar: #121224; --sidebar-foreground: #F1F0FA; --sidebar-accent: #1A1A32;
-  --sidebar-accent-foreground: #A6A3C4; --sidebar-border: rgba(166, 160, 220, 0.12);
 }
 :root[data-theme="rose"] {
   --brand-primary: #881337; --primary: #881337; --ring: #E11D48;
@@ -316,16 +287,9 @@
   --sidebar: #FBEFF2; --sidebar-foreground: #2B1220; --sidebar-accent: #F6DFE6;
   --sidebar-accent-foreground: #571A30; --sidebar-border: #EFCFDB;
 }
-.dark[data-theme="rose"] {
+.dark[data-theme="rose"] { /* Layer B: accents only; surfaces inherit Layer A */
   --brand-primary: #F43F5E; --primary: var(--brand-primary); --ring: #FB7185;
-  --background: #250B16; --foreground: #FCEDF1; --card: #341221; --card-foreground: #FCEDF1;
-  --popover: #341221; --popover-foreground: #FCEDF1;
-  --secondary: #47192C; --secondary-foreground: #FCEDF1;
-  --muted: #47192C; --muted-foreground: #D196A8;
   --accent: var(--brand-primary); --accent-foreground: #FFFFFF;
-  --border: rgba(251, 113, 133, 0.28); --input: #47192C;
-  --sidebar: #341221; --sidebar-foreground: #FCEDF1; --sidebar-accent: #47192C;
-  --sidebar-accent-foreground: #D196A8; --sidebar-border: rgba(251, 113, 133, 0.22);
 }
 :root[data-theme="amber"] {
   --brand-primary: #78350F; --primary: #78350F; --ring: #D97706;
@@ -338,16 +302,9 @@
   --sidebar: #FBF3E2; --sidebar-foreground: #2C2110; --sidebar-accent: #F4E8CD;
   --sidebar-accent-foreground: #463717; --sidebar-border: #EAD9B4;
 }
-.dark[data-theme="amber"] {
+.dark[data-theme="amber"] { /* Layer B: accents only; surfaces inherit Layer A */
   --brand-primary: #F59E0B; --primary: var(--brand-primary); --ring: #FBBF24;
-  --background: #231A05; --foreground: #FCF5E3; --card: #31240C; --card-foreground: #FCF5E3;
-  --popover: #31240C; --popover-foreground: #FCF5E3;
-  --secondary: #423114; --secondary-foreground: #FCF5E3;
-  --muted: #423114; --muted-foreground: #D0B276;
   --accent: var(--brand-primary); --accent-foreground: #FFFFFF;
-  --border: rgba(251, 191, 36, 0.28); --input: #423114;
-  --sidebar: #31240C; --sidebar-foreground: #FCF5E3; --sidebar-accent: #423114;
-  --sidebar-accent-foreground: #D0B276; --sidebar-border: rgba(251, 191, 36, 0.22);
 }
 
 @layer base {
