@@ -9,12 +9,12 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        /* Vercel primary: solid white on dark, dark text */
+        /* palette primary: solid brand colour in every theme and palette */
         default:
-          "bg-foreground text-background hover:bg-foreground/90 border border-transparent",
-        /* Vercel premium: violet CTA with subtle border */
+          "bg-primary text-primary-foreground hover:bg-primary/90 border border-transparent",
+        /* palette premium: brand CTA with subtle border */
         premium:
-          "bg-violet-600 text-white hover:bg-violet-700 border border-violet-600",
+          "bg-primary text-primary-foreground hover:bg-primary/90 border border-primary",
         destructive:
           "bg-red-600 text-white hover:bg-red-700 border border-transparent",
         /* Vercel outline: transparent with white border on dark */
@@ -24,7 +24,7 @@ const buttonVariants = cva(
           "bg-secondary text-foreground hover:bg-muted border border-border",
         ghost:
           "bg-transparent text-muted-foreground hover:bg-secondary hover:text-foreground",
-        link: "text-violet-400 underline-offset-4 hover:underline bg-transparent border-transparent",
+        link: "text-primary underline-offset-4 hover:underline bg-transparent border-transparent",
       },
       size: {
         default: "h-9 px-4 py-2 has-[>svg]:px-3",

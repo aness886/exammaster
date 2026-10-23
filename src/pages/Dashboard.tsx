@@ -76,10 +76,10 @@ function StatCard({
   accent?: string;
 }) {
   const colorMap: Record<string, string> = {
-    primary: "from-primary/20 to-primary/5 text-primary",
-    teal: "from-teal-400/20 to-cyan-400/5 text-teal-500",
-    amber: "from-amber-400/20 to-orange-400/5 text-amber-500",
-    rose: "from-rose-400/20 to-pink-400/5 text-rose-500",
+    primary: "bg-secondary text-primary",
+    teal: "bg-secondary text-teal-500",
+    amber: "bg-secondary text-amber-500",
+    rose: "bg-secondary text-rose-500",
   };
   return (
     <div className="card-lift rounded-[var(--radius)] border border-border bg-card p-4">
@@ -126,7 +126,7 @@ export default function Dashboard() {
   };
 
   const addYearButton = (
-    <Button size="sm" className="gap-2 bg-primary text-primary-foreground hover:opacity-90">
+    <Button size="sm" className="gap-2 bg-primary text-primary-foreground hover:bg-primary/90">
       <Plus className="size-4" />
       {t.addYear}
     </Button>
@@ -182,7 +182,7 @@ export default function Dashboard() {
             </h1>
             <p className="mt-2 max-w-md text-sm text-muted-foreground">{t.dashboardMotivation}</p>
             {continueTo && (
-              <Button asChild className="mt-5 gap-2 bg-foreground text-background shadow-lg hover:bg-foreground/90">
+              <Button asChild className="mt-5 gap-2 bg-primary text-primary-foreground shadow-lg hover:bg-primary/90">
                 <Link to={continueTo}>
                   {t.continueLearning}
                   <ArrowRight className="size-4 rtl:rotate-180" />
@@ -211,7 +211,7 @@ export default function Dashboard() {
               {interpolate(t.daysOfAccess, { n: String(tiers?.passDays ?? 90) })}
             </p>
           </div>
-          <Button asChild className="gap-2 bg-foreground text-background shadow-lg hover:bg-foreground/90">
+          <Button asChild className="gap-2 bg-primary text-primary-foreground shadow-lg hover:bg-primary/90">
             <Link to="/pricing">
               {interpolate(t.buyPassPrice, { n: String(tiers?.yearPrice ?? 350) })}
               <ArrowRight className="size-4 rtl:rotate-180" />
@@ -339,16 +339,16 @@ export default function Dashboard() {
         </h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {[
-            { to: "/flashcards", label: t.flashcards, icon: CardsIcon, accent: "from-primary/20 to-violet-500/10" },
-            { to: "/missed", label: t.missedNav, icon: TargetIcon, accent: "from-chart-3/20 to-orange-500/10" },
-            { to: "/bookmarks", label: t.bookmarks, icon: BookmarkIcon, accent: "from-chart-4/20 to-pink-500/10" },
-            { to: "/stats", label: t.myStats, icon: GraduationCap, accent: "from-teal-400/20 to-cyan-500/10" },
+            { to: "/flashcards", label: t.flashcards, icon: CardsIcon },
+            { to: "/missed", label: t.missedNav, icon: TargetIcon },
+            { to: "/bookmarks", label: t.bookmarks, icon: BookmarkIcon },
+            { to: "/stats", label: t.myStats, icon: GraduationCap },
           ].map((a) => (
             <Link key={a.to} to={a.to} className="group block">
               <div className={`card-lift relative overflow-hidden rounded-[var(--radius)] border border-border bg-card p-4`}>
                 
                 <div className="relative flex items-center gap-3">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-foreground/10 bg-muted/50 text-primary">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border bg-muted text-primary">
                     <a.icon className="size-5" />
                   </span>
                   <span className="truncate text-sm font-semibold transition-colors group-hover:text-primary">
@@ -384,9 +384,9 @@ export default function Dashboard() {
                   key={a._id}
                   to={`/result/${a._id}`}
                   aria-label={t.viewResult}
-                  className="group flex items-center gap-3 rounded-xl border border-border/60 bg-card/60 p-3 transition-all hover:border-primary/40 hover:bg-card/80 hover:shadow-sm"
+                  className="group flex items-center gap-3 rounded-xl border border-border bg-card p-3 transition-all hover:border-primary/40 hover:shadow-sm"
                 >
-                  <div className={`flex size-9 shrink-0 items-center justify-center rounded-xl ${passed ? "bg-chart-2/10" : "bg-destructive/10"}`}>
+                  <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-secondary">
                     {passed ? (
                       <CheckCircle2 className="size-5 text-chart-2" />
                     ) : (
