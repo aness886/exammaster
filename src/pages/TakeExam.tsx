@@ -1025,12 +1025,11 @@ export default function TakeExam() {
               >
             <Card className="card-lift overflow-hidden py-0 border border-border bg-card">
               <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-3">
-                <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-3">
                   <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                     <Gauge className="size-3.5" />
                     {interpolate(t.questionOf, { i: current + 1, n: questions.length })}
                   </span>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center justify-end gap-2">
                     <button
                       type="button"
                       onClick={() =>
@@ -1058,10 +1057,35 @@ export default function TakeExam() {
                       questionId={q._id}
                       examId={mockAttemptId ? undefined : (examData?.exam?._id ?? (q.examId as Id<"exams"> | undefined))}
                     />
+                    {selected.length > 0 && (
+                      <div className="ms-1 flex items-center gap-1.5 border-s ps-3">
+                        <span className="text-xs font-medium text-muted-foreground">
+                          {t.confidenceLabel}
+                        </span>
+                        {(["sure", "guess"] as const).map((c) => {
+                          const active = attempt?.confidence?.[current] === c;
+                          return (
+                            <button
+                              key={c}
+                              type="button"
+                              onClick={() => setConfidence(current, c)}
+                              className={
+                                active
+                                  ? c === "sure"
+                                    ? "bg-chart-2/15 px-2.5 py-1 text-xs font-semibold text-chart-2 ring-1 ring-chart-2/30"
+                                    : "bg-chart-3/18 px-2.5 py-1 text-xs font-semibold text-chart-3 ring-1 ring-chart-3/30"
+                                  : "border border-border px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/60"
+                              }
+                            >
+                              {c === "sure" ? t.confidenceSure : t.confidenceGuess}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
-                </div>
               </div>
-              <CardContent className="px-4 py-6 sm:px-6">
+              <CardContent className="px-4 py-4 sm:px-6">
                 <div className="flex flex-wrap items-start gap-3">
                   <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground text-sm font-extrabold">
                     {current + 1}
@@ -1075,33 +1099,6 @@ export default function TakeExam() {
                       </p>
                     )}
                   </div>
-                  {/* Confidence picker — right of the question heading, above the answers */}
-                  {selected.length > 0 && (
-                    <div className="mt-0.5 flex items-center gap-1.5">
-                      <span className="text-xs font-medium text-muted-foreground">
-                        {t.confidenceLabel}
-                      </span>
-                      {(["sure", "guess"] as const).map((c) => {
-                        const active = attempt?.confidence?.[current] === c;
-                        return (
-                          <button
-                            key={c}
-                            type="button"
-                            onClick={() => setConfidence(current, c)}
-                            className={
-                              active
-                                ? c === "sure"
-                                  ? "bg-chart-2/15 px-2.5 py-1 text-xs font-semibold text-chart-2 ring-1 ring-chart-2/30"
-                                  : "bg-chart-3/18 px-2.5 py-1 text-xs font-semibold text-chart-3 ring-1 ring-chart-3/30"
-                                : "border border-border px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/60"
-                            }
-                          >
-                            {c === "sure" ? t.confidenceSure : t.confidenceGuess}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )}
                 </div>
 
                 <div className="mt-6 space-y-2.5">
