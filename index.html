@@ -112,7 +112,7 @@
        content in the DOM for crawlers. Dark guard matches the theme script's
        pre-paint class to avoid a white flash before CSS loads. -->
   <style>
-    html.dark body { background: #000; }
+    html.dark body { background-color: var(--background, #000); }
     .seo {
       position: absolute;
       width: 1px;

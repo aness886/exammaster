@@ -198,10 +198,12 @@
 /* Palette overrides - selected in Profile > Customization (html[data-theme]).
    Two-layer architecture: Layer A (the .dark block above) owns ALL neutral
    surfaces — black/charcoal hierarchy identical for every palette. Layer B
-   (the dark blocks below) owns ONLY the palette's accents: primary, ring,
-   accent, sidebar-primary/ring and charts (chart-1 inherits brand-primary).
-   Hover/active/focus contrast variants stay on accent tokens. */
-:root[data-theme="violet"] {
+   (the dark blocks below) owns the palette's accents: primary, ring,
+   accent, sidebar-primary/ring and charts (chart-1 inherits brand-primary),
+   plus ONLY the page background tint (--background). Every other surface
+   stays Layer A neutral, so dark mode reads black under any palette.
+   Light palette blocks carry :not(.dark) so they never fight Layer A. */
+:root[data-theme="violet"]:not(.dark) {
   --brand-primary: #4C1D95; --primary: #4C1D95; --ring: #7C3AED;
   --background: #F1EDFB; --foreground: #1E1638; --card: #FFFFFF; --card-foreground: #1E1638;
   --popover: #FFFFFF; --popover-foreground: #1E1638;
@@ -212,11 +214,11 @@
   --sidebar: #F1EDFB; --sidebar-foreground: #1E1638; --sidebar-accent: #E9E2F9;
   --sidebar-accent-foreground: #2E2054; --sidebar-border: #D9CFEF;
 }
-.dark[data-theme="violet"] { /* Layer B: accents only; surfaces inherit Layer A */
-  --brand-primary: #8B5CF6; --primary: var(--brand-primary); --ring: #A78BFA;
+.dark[data-theme="violet"] { /* accents + page bg tint; other surfaces inherit Layer A */
+  --background: #150E33; --brand-primary: #8B5CF6; --primary: var(--brand-primary); --ring: #A78BFA;
   --accent: var(--brand-primary); --accent-foreground: #FFFFFF;
 }
-:root[data-theme="teal"] {
+:root[data-theme="teal"]:not(.dark) {
   --brand-primary: #123B40; --primary: #123B40; --ring: #16877D;
   --background: #F8FBFA; --foreground: #0F2724; --card: #FFFFFF; --card-foreground: #0F2724;
   --popover: #FFFFFF; --popover-foreground: #0F2724;
@@ -227,11 +229,11 @@
   --sidebar: #F8FBFA; --sidebar-foreground: #0F2724; --sidebar-accent: #EDF4F2;
   --sidebar-accent-foreground: #0F2724; --sidebar-border: #E0EBE8;
 }
-.dark[data-theme="teal"] { /* Layer B: accents only; surfaces inherit Layer A */
-  --brand-primary: #16877D; --primary: var(--brand-primary); --ring: #8BD8C7;
+.dark[data-theme="teal"] { /* accents + page bg tint; other surfaces inherit Layer A */
+  --background: #061210; --brand-primary: #16877D; --primary: var(--brand-primary); --ring: #8BD8C7;
   --accent: var(--brand-primary); --accent-foreground: #FFFFFF;
 }
-:root[data-theme="blue"] {
+:root[data-theme="blue"]:not(.dark) {
   --brand-primary: #1E40AF; --primary: #1E40AF; --ring: #2563EB;
   --background: #EBF1FC; --foreground: #10203F; --card: #FFFFFF; --card-foreground: #10203F;
   --popover: #FFFFFF; --popover-foreground: #10203F;
@@ -242,11 +244,11 @@
   --sidebar: #EBF1FC; --sidebar-foreground: #10203F; --sidebar-accent: #DCE7F9;
   --sidebar-accent-foreground: #16305E; --sidebar-border: #C8D7EF;
 }
-.dark[data-theme="blue"] { /* Layer B: accents only; surfaces inherit Layer A */
-  --brand-primary: #3B82F6; --primary: var(--brand-primary); --ring: #60A5FA;
+.dark[data-theme="blue"] { /* accents + page bg tint; other surfaces inherit Layer A */
+  --background: #0C152E; --brand-primary: #3B82F6; --primary: var(--brand-primary); --ring: #60A5FA;
   --accent: var(--brand-primary); --accent-foreground: #FFFFFF;
 }
-:root[data-theme="emerald"] {
+:root[data-theme="emerald"]:not(.dark) {
   --brand-primary: #064E3B; --primary: #064E3B; --ring: #059669;
   --background: #E8F6EF; --foreground: #0E2A20; --card: #FFFFFF; --card-foreground: #0E2A20;
   --popover: #FFFFFF; --popover-foreground: #0E2A20;
@@ -257,11 +259,11 @@
   --sidebar: #E8F6EF; --sidebar-foreground: #0E2A20; --sidebar-accent: #D7EFE3;
   --sidebar-accent-foreground: #0F3B2D; --sidebar-border: #C2E3D1;
 }
-.dark[data-theme="emerald"] { /* Layer B: accents only; surfaces inherit Layer A */
-  --brand-primary: #10B981; --primary: var(--brand-primary); --ring: #34D399;
+.dark[data-theme="emerald"] { /* accents + page bg tint; other surfaces inherit Layer A */
+  --background: #062019; --brand-primary: #10B981; --primary: var(--brand-primary); --ring: #34D399;
   --accent: var(--brand-primary); --accent-foreground: #FFFFFF;
 }
-:root[data-theme="indigo"] {
+:root[data-theme="indigo"]:not(.dark) {
   --brand-primary: #29264B; --primary: #29264B; --ring: #6256A5;
   --background: #F9F9FC; --foreground: #1C1938; --card: #FFFFFF; --card-foreground: #1C1938;
   --popover: #FFFFFF; --popover-foreground: #1C1938;
@@ -272,11 +274,11 @@
   --sidebar: #F9F9FC; --sidebar-foreground: #1C1938; --sidebar-accent: #F0EFF8;
   --sidebar-accent-foreground: #1C1938; --sidebar-border: #E2E1F0;
 }
-.dark[data-theme="indigo"] { /* Layer B: accents only; surfaces inherit Layer A */
-  --brand-primary: #6256A5; --primary: var(--brand-primary); --ring: #D7B982;
+.dark[data-theme="indigo"] { /* accents + page bg tint; other surfaces inherit Layer A */
+  --background: #0A0A16; --brand-primary: #6256A5; --primary: var(--brand-primary); --ring: #D7B982;
   --accent: var(--brand-primary); --accent-foreground: #FFFFFF;
 }
-:root[data-theme="rose"] {
+:root[data-theme="rose"]:not(.dark) {
   --brand-primary: #881337; --primary: #881337; --ring: #E11D48;
   --background: #FBEFF2; --foreground: #2B1220; --card: #FFFFFF; --card-foreground: #2B1220;
   --popover: #FFFFFF; --popover-foreground: #2B1220;
@@ -287,11 +289,11 @@
   --sidebar: #FBEFF2; --sidebar-foreground: #2B1220; --sidebar-accent: #F6DFE6;
   --sidebar-accent-foreground: #571A30; --sidebar-border: #EFCFDB;
 }
-.dark[data-theme="rose"] { /* Layer B: accents only; surfaces inherit Layer A */
-  --brand-primary: #F43F5E; --primary: var(--brand-primary); --ring: #FB7185;
+.dark[data-theme="rose"] { /* accents + page bg tint; other surfaces inherit Layer A */
+  --background: #250B16; --brand-primary: #F43F5E; --primary: var(--brand-primary); --ring: #FB7185;
   --accent: var(--brand-primary); --accent-foreground: #FFFFFF;
 }
-:root[data-theme="amber"] {
+:root[data-theme="amber"]:not(.dark) {
   --brand-primary: #78350F; --primary: #78350F; --ring: #D97706;
   --background: #FBF3E2; --foreground: #2C2110; --card: #FFFFFF; --card-foreground: #2C2110;
   --popover: #FFFFFF; --popover-foreground: #2C2110;
@@ -302,8 +304,8 @@
   --sidebar: #FBF3E2; --sidebar-foreground: #2C2110; --sidebar-accent: #F4E8CD;
   --sidebar-accent-foreground: #463717; --sidebar-border: #EAD9B4;
 }
-.dark[data-theme="amber"] { /* Layer B: accents only; surfaces inherit Layer A */
-  --brand-primary: #F59E0B; --primary: var(--brand-primary); --ring: #FBBF24;
+.dark[data-theme="amber"] { /* accents + page bg tint; other surfaces inherit Layer A */
+  --background: #231A05; --brand-primary: #F59E0B; --primary: var(--brand-primary); --ring: #FBBF24;
   --accent: var(--brand-primary); --accent-foreground: #FFFFFF;
 }
 
