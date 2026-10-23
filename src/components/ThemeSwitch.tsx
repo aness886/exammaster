@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useI18n } from "@/i18n/i18n";
@@ -9,11 +10,17 @@ export function ThemeSwitch() {
   const { resolvedTheme, setTheme } = useTheme();
   const { t } = useI18n();
   const dark = resolvedTheme === "dark";
+  // Optimistic knob: flip instantly so clicks never wait on the deferred cross-fade.
+  const [checked, setChecked] = useState(dark);
+  useEffect(() => setChecked(dark), [dark]);
 
   return (
     <Switch
-      checked={dark}
-      onCheckedChange={(v) => themeTransition(() => setTheme(v ? "dark" : "light"))}
+      checked={checked}
+      onCheckedChange={(v) => {
+        setChecked(v);
+        themeTransition(() => setTheme(v ? "dark" : "light"));
+      }}
       aria-label={t.theme}
     >
       {/* Icons ride the knob; the thumb keeps its own view-transition group so the page cross-fade never masks the slide. */}
