@@ -225,9 +225,20 @@ export default function TakeExam() {
   const timeMode = (attempt?.timeMode as "countdown" | "stopwatch" | undefined) ?? clockParam;
   const stopwatch = timeMode === "stopwatch";
 
-  const questions = (
+  let questions = (
     mockAttemptId ? mockPaper?.questions : examData?.questions
   ) as Doc<"questions">[] | undefined;
+  // An exam run deals the attempt's own (possibly shuffled or subset) paper:
+  // answers, confirms and instant keys are all keyed by position in
+  // attempt.questionIds, so the display array must follow that same order.
+  const attemptIds = attempt?.questionIds;
+  if (!mockAttemptId && attemptIds && attemptIds.length > 0 && questions) {
+    const byId = new Map(questions.map((q) => [String(q._id), q]));
+    const ordered = attemptIds
+      .map((id) => byId.get(String(id)))
+      .filter(Boolean) as typeof questions;
+    if (ordered.length > 0) questions = ordered;
+  }
   const paperTitle = mockAttemptId ? mockPaper?.title : examData?.exam?.title;
 
   // ---------------------------------------------------------- focus mode
