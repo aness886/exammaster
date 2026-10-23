@@ -1105,7 +1105,7 @@ export default function TakeExam() {
                 </div>
 
                 <div className="mt-6 space-y-2.5">
-                  {order.map((oi) => {
+                  {order.map((oi, pos) => {
                     const isSel = selected.includes(oi);
                     const isKey = !!instantResult && practiceKey!.key.includes(oi);
                     const isWrongPick = !!instantResult && isSel && !isKey;
@@ -1138,19 +1138,28 @@ export default function TakeExam() {
                           q.multi === true ? handleToggleMulti(current, oi) : handleSingle(current, oi);
                         }}
                       >
-                        {q.multi === true ? (
-                          <Checkbox checked={isSel} tabIndex={-1} className="pointer-events-none" />
-                        ) : (
-                          <span
-                            className={
-                              isSel
-                                ? "flex size-7 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground text-xs font-bold"
-                                : "flex size-7 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-card/80 text-xs font-semibold text-muted-foreground"
-                            }
-                          >
-                            {LETTERS[oi]}
-                          </span>
-                        )}
+                        {(() => {
+                          const badge = (
+                            <span
+                              className={
+                                isSel
+                                  ? "flex size-7 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground text-xs font-bold"
+                                  : "flex size-7 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-card/80 text-xs font-semibold text-muted-foreground"
+                              }
+                            >
+                              {LETTERS[pos]}
+                            </span>
+                          );
+                          if (q.multi === true) {
+                            return (
+                              <span className="flex shrink-0 items-center gap-2">
+                                {badge}
+                                <Checkbox checked={isSel} tabIndex={-1} className="pointer-events-none" />
+                              </span>
+                            );
+                          }
+                          return badge;
+                        })()}
                         <span className={isSel ? "font-medium break-words" : "break-words"}>{q.options[oi]}</span>
                         {isKey && <CheckCircle2 className="ms-auto size-4 shrink-0 text-chart-2" />}
                         {isWrongPick && <CircleX className="ms-auto size-4 shrink-0 text-destructive" />}
@@ -1257,7 +1266,7 @@ export default function TakeExam() {
                         </div>
                       </div>
                       <div className="mt-4 space-y-2.5">
-                        {ord.map((oi) => {
+                        {ord.map((oi, pos) => {
                           const isSel = sel.includes(oi);
                           return (
                             <label
@@ -1284,19 +1293,28 @@ export default function TakeExam() {
                                 qq.multi === true ? handleToggleMulti(i, oi) : handleSingle(i, oi);
                               }}
                             >
-                              {qq.multi === true ? (
-                                <Checkbox checked={isSel} tabIndex={-1} className="pointer-events-none" />
-                              ) : (
-                                <span
-                                  className={
-                                    isSel
-                                      ? "flex size-7 shrink-0 items-center justify-center rounded-lg bg-[image:var(--gradient-primary)] text-xs font-bold text-white"
-                                      : "flex size-7 shrink-0 items-center justify-center rounded-lg border border-border bg-muted text-xs font-semibold text-muted-foreground"
-                                  }
-                                >
-                                  {LETTERS[oi]}
-                                </span>
-                              )}
+                              {(() => {
+                                const badge = (
+                                  <span
+                                    className={
+                                      isSel
+                                        ? "flex size-7 shrink-0 items-center justify-center rounded-lg bg-[image:var(--gradient-primary)] text-xs font-bold text-white"
+                                        : "flex size-7 shrink-0 items-center justify-center rounded-lg border border-border bg-muted text-xs font-semibold text-muted-foreground"
+                                    }
+                                  >
+                                    {LETTERS[pos]}
+                                  </span>
+                                );
+                                if (qq.multi === true) {
+                                  return (
+                                    <span className="flex shrink-0 items-center gap-2">
+                                      {badge}
+                                      <Checkbox checked={isSel} tabIndex={-1} className="pointer-events-none" />
+                                    </span>
+                                  );
+                                }
+                                return badge;
+                              })()}
                               <span className={isSel ? "font-medium break-words" : "break-words"}>{qq.options[oi]}</span>
                             </label>
                           );
