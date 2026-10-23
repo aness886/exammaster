@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/dialog";
 import { ScoreRing } from "@/components/ScoreRing";
 import { AppShell, PageTitle } from "@/components/AppShell";
-import { EmptyShelfArt, EmptyState, HeroArt } from "@/components/Illustrations";
+import { EmptyShelfArt, EmptyState } from "@/components/Illustrations";
 import { ProgressBoard } from "@/components/ProgressBoard";
 import { useI18n, interpolate } from "@/i18n/i18n";
 import { useAuth } from "@/hooks/use-auth";
@@ -190,7 +190,11 @@ export default function Dashboard() {
               </Button>
             )}
           </div>
-          <HeroArt className="hidden w-40 shrink-0 sm:block" />
+          {/* Light/dark quiz art (public/qp2-hero-*), same theme swap as Brand. */}
+          <div className="hidden w-40 shrink-0 sm:block">
+            <img src="/qp2-hero-light.png" alt="" className="w-full dark:hidden" />
+            <img src="/qp2-hero-dark.png" alt="" className="hidden w-full dark:block" />
+          </div>
         </div>
       </section>
 
