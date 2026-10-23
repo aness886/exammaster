@@ -41,4 +41,33 @@ describe("themeTransition", () => {
     expect(start).toHaveBeenCalledWith(ran);
     expect(ran).toHaveBeenCalledTimes(1);
   });
+
+  it("coalesces rapid re-toggles into one follow-up cross-fade", async () => {
+    let releaseFirst: () => void = () => {};
+    const firstGate = new Promise<void>((resolve) => {
+      releaseFirst = resolve;
+    });
+    const starts: Array<() => void> = [];
+    const start = vi.fn((cb: () => void) => {
+      starts.push(cb);
+      cb();
+      return { finished: starts.length === 1 ? firstGate : Promise.resolve() };
+    });
+    stubEnv({ reduceMotion: false, start });
+    const ran1 = vi.fn();
+    const ran2 = vi.fn();
+    const ran3 = vi.fn();
+    themeTransition(ran1);
+    themeTransition(ran2);
+    themeTransition(ran3);
+    expect(start).toHaveBeenCalledTimes(1);
+    expect(ran1).toHaveBeenCalledTimes(1);
+    expect(ran2).not.toHaveBeenCalled();
+    expect(ran3).not.toHaveBeenCalled();
+    releaseFirst();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(start).toHaveBeenCalledTimes(2);
+    expect(ran2).not.toHaveBeenCalled();
+    expect(ran3).toHaveBeenCalledTimes(1);
+  });
 });
