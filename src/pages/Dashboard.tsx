@@ -141,7 +141,7 @@ export default function Dashboard() {
         : Math.max(0, Math.min(100, Math.round(lastAttempt.score ?? 0))))
     : null;
   const lastScoreRaw = lastAttempt
-    ? `${lastAttempt.earnedPoints ?? lastAttempt.score ?? 0}/${lastAttempt.totalPoints ?? 20}`
+    ? `${Number((lastAttempt.earnedPoints ?? lastAttempt.score ?? 0).toFixed(1))}/${lastAttempt.totalPoints ?? 20}`
     : null;
   const continueTo = lastAttempt
     ? lastAttempt.examId
