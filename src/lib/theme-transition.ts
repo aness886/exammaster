@@ -9,16 +9,18 @@
 let active = false;
 let queued: (() => void) | null = null;
 
-/** Capture the reveal origin (center of the focused control, viewport center
- *  as fallback) for the ::view-transition clip-path circle in index.css. */
+/** Capture the reveal origin for the ::view-transition clip-path circle in
+ *  index.css: the center of the focused control, falling back to the viewport
+ *  center when the element is unfocused (BODY/HTML) or offscreen — an origin
+ *  outside the viewport would start a circle the user cannot see. */
 function setRevealOrigin() {
   const rect = document.activeElement?.getBoundingClientRect?.();
-  const x = rect
-    ? Math.round(rect.left + rect.width / 2)
-    : Math.round(window.innerWidth / 2);
-  const y = rect
-    ? Math.round(rect.top + rect.height / 2)
-    : Math.round(window.innerHeight / 2);
+  const cx = rect ? rect.left + rect.width / 2 : NaN;
+  const cy = rect ? rect.top + rect.height / 2 : NaN;
+  const visible =
+    cx >= 0 && cx <= window.innerWidth && cy >= 0 && cy <= window.innerHeight;
+  const x = visible ? Math.round(cx) : Math.round(window.innerWidth / 2);
+  const y = visible ? Math.round(cy) : Math.round(window.innerHeight / 2);
   document.documentElement.style.setProperty("--vt-x", String(x));
   document.documentElement.style.setProperty("--vt-y", String(y));
 }

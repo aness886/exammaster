@@ -97,4 +97,18 @@ describe("themeTransition", () => {
     expect(styleSetProperty).toHaveBeenCalledWith("--vt-x", "60");
     expect(styleSetProperty).toHaveBeenCalledWith("--vt-y", "45");
   });
+
+  it("falls back to the viewport center for an offscreen control", () => {
+    const start = vi.fn((cb: () => void) => cb());
+    const ran = vi.fn();
+    const { styleSetProperty } = stubEnv({
+      reduceMotion: false,
+      start,
+      // BODY-like rect: center (495, 1796) — x in-bounds, y far below the 600px viewport
+      rect: { left: 0, top: 0, width: 990, height: 3592 },
+    });
+    themeTransition(ran);
+    expect(styleSetProperty).toHaveBeenCalledWith("--vt-x", "400");
+    expect(styleSetProperty).toHaveBeenCalledWith("--vt-y", "300");
+  });
 });
