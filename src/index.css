@@ -506,14 +506,17 @@
 
 /* Smooth dark/light cross-fade: fade color properties on theme switch.
    0-specificity universal selector, so Tailwind transition-* classes keep their
-   own durations. 180 ms keeps the mid-fade contrast dip (white-on-white text
-   between dark and light palettes) down to a blink on browsers without the
-   View Transitions API, where this rule is the whole experience. */
+   own durations. 220 ms with a symmetric ease crosses smoothly while keeping
+   the mid-fade contrast dip (white-on-white text between dark and light
+   palettes) down to a blink on browsers without the View Transitions API,
+   where this rule is the whole experience. A dedicated curve, not
+   var(--ease-smooth): that token's fast attack reads abrupt on a full-page
+   fade, while cards and clip-reveal still want it. */
 @media (prefers-reduced-motion: no-preference) {
   *, ::before, ::after {
     transition-property: background-color, border-color, color, fill, stroke, outline-color, text-decoration-color, caret-color, box-shadow;
-    transition-duration: 180ms;
-    transition-timing-function: var(--ease-smooth);
+    transition-duration: 220ms;
+    transition-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
   }
 
 
