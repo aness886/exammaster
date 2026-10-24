@@ -506,16 +506,17 @@
 
 /* Smooth dark/light cross-fade: fade color properties on theme switch.
    0-specificity universal selector, so Tailwind transition-* classes keep their
-   own durations. 220 ms with a symmetric ease crosses smoothly while keeping
-   the mid-fade contrast dip (white-on-white text between dark and light
-   palettes) down to a blink on browsers without the View Transitions API,
-   where this rule is the whole experience. A dedicated curve, not
-   var(--ease-smooth): that token's fast attack reads abrupt on a full-page
-   fade, while cards and clip-reveal still want it. */
+   own durations. Text colors finish FAST (140 ms) while surfaces settle at
+   220 ms: text and background otherwise tween through the same mid-gray at
+   the midpoint and text passes through exact invisibility for 2-3 frames
+   (seen as a wiggle on the record). Leading text keeps a safe contrast gap
+   all the way through. A dedicated curve, not var(--ease-smooth): that
+   token's fast attack reads abrupt on a full-page fade, while cards and
+   clip-reveal still want it. */
 @media (prefers-reduced-motion: no-preference) {
   *, ::before, ::after {
-    transition-property: background-color, border-color, color, fill, stroke, outline-color, text-decoration-color, caret-color, box-shadow;
-    transition-duration: 220ms;
+    transition-property: background-color, border-color, box-shadow, color, fill, stroke, outline-color, text-decoration-color, caret-color;
+    transition-duration: 220ms, 220ms, 220ms, 140ms, 140ms, 140ms, 140ms, 140ms, 140ms;
     transition-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
   }
 
@@ -525,10 +526,11 @@
 /* The hero gradient line's visible color lives in background-image, which is
    missing from the universal tween list, so it snaps instantly inside the
    fallback fade while everything else eases - reads as a wiggle on the big
-   heading. Same-shaped gradients cross-fade in Blink; overriding only the
-   property list keeps the 180 ms duration and easing from the universal rule. */
+   heading. Same-shaped gradients cross-fade in Blink; the line is TEXT, not
+   surface, so it runs on the fast 140 ms text clock alongside its neighbors. */
 span.bg-clip-text {
   transition-property: background-image, color;
+  transition-duration: 140ms;
 }
 
 /* The switch knob must genuinely slide: the unlayered universal cross-fade rule
