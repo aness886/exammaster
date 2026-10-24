@@ -519,6 +519,15 @@
 
 }
 
+/* The hero gradient line's visible color lives in background-image, which is
+   missing from the universal tween list, so it snaps instantly inside the
+   fallback fade while everything else eases - reads as a wiggle on the big
+   heading. Same-shaped gradients cross-fade in Blink; overriding only the
+   property list keeps the 180 ms duration and easing from the universal rule. */
+span.bg-clip-text {
+  transition-property: background-image, color;
+}
+
 /* The switch knob must genuinely slide: the unlayered universal cross-fade rule
    above clobbers the thumb's Tailwind transition-* utilities, leaving translate
    without a transition so the knob snaps. Scoped type+attribute rule wins over *. */
