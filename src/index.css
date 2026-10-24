@@ -505,11 +505,14 @@
 }
 
 /* Smooth dark/light cross-fade: fade color properties on theme switch.
-   0-specificity universal selector, so Tailwind transition-* classes keep their own durations. */
+   0-specificity universal selector, so Tailwind transition-* classes keep their
+   own durations. 180 ms keeps the mid-fade contrast dip (white-on-white text
+   between dark and light palettes) down to a blink on browsers without the
+   View Transitions API, where this rule is the whole experience. */
 @media (prefers-reduced-motion: no-preference) {
   *, ::before, ::after {
     transition-property: background-color, border-color, color, fill, stroke, outline-color, text-decoration-color, caret-color, box-shadow;
-    transition-duration: 300ms;
+    transition-duration: 180ms;
     transition-timing-function: var(--ease-smooth);
   }
 
