@@ -1,14 +1,28 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { themeTransition } from "./theme-transition";
 
-// The helper only touches window.matchMedia and document.startViewTransition,
-// so plain global stubs are enough — no DOM environment needed.
+// Plain global stubs are enough — no DOM environment needed. The helper only
+// touches window.matchMedia/window sizes and document.startViewTransition /
+// documentElement / activeElement.
 function stubEnv(opts: {
   reduceMotion: boolean;
   start?: (cb: () => void) => unknown;
+  rect?: { left: number; top: number; width: number; height: number };
 }) {
-  vi.stubGlobal("window", { matchMedia: () => ({ matches: opts.reduceMotion }) });
-  vi.stubGlobal("document", { startViewTransition: opts.start });
+  const styleSetProperty = vi.fn();
+  vi.stubGlobal("window", {
+    matchMedia: () => ({ matches: opts.reduceMotion }),
+    innerWidth: 800,
+    innerHeight: 600,
+  });
+  vi.stubGlobal("document", {
+    startViewTransition: opts.start,
+    documentElement: { style: { setProperty: styleSetProperty } },
+    activeElement: opts.rect
+      ? { getBoundingClientRect: () => opts.rect }
+      : null,
+  });
+  return { styleSetProperty };
 }
 
 afterEach(() => {
@@ -38,7 +52,7 @@ describe("themeTransition", () => {
     stubEnv({ reduceMotion: false, start });
     themeTransition(ran);
     expect(start).toHaveBeenCalledTimes(1);
-    expect(start).toHaveBeenCalledWith(ran);
+    expect(typeof start.mock.calls[0][0]).toBe("function");
     expect(ran).toHaveBeenCalledTimes(1);
   });
 
@@ -69,5 +83,18 @@ describe("themeTransition", () => {
     expect(start).toHaveBeenCalledTimes(2);
     expect(ran2).not.toHaveBeenCalled();
     expect(ran3).toHaveBeenCalledTimes(1);
+  });
+
+  it("expands the reveal from the focused control", () => {
+    const start = vi.fn((cb: () => void) => cb());
+    const ran = vi.fn();
+    const { styleSetProperty } = stubEnv({
+      reduceMotion: false,
+      start,
+      rect: { left: 10, top: 20, width: 100, height: 50 },
+    });
+    themeTransition(ran);
+    expect(styleSetProperty).toHaveBeenCalledWith("--vt-x", "60");
+    expect(styleSetProperty).toHaveBeenCalledWith("--vt-y", "45");
   });
 });

@@ -526,12 +526,28 @@ span[data-slot='switch-thumb'] {
   transition-timing-function: ease-out;
 }
 
-/* The switch thumb rides its own view-transition group: the page cross-fades
-   while the knob slides as an independent morph, never masked. */
+/* The new render expands as a circle from the control that was touched: the
+   old frame holds crisp underneath while the reveal grows — no global dim.
+   Origins land in :root custom properties set by the transition helper. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 160ms;
-  animation-timing-function: var(--ease-smooth);
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 2;
+  animation: clip-reveal 320ms var(--ease-smooth) both;
+}
+@keyframes clip-reveal {
+  from {
+    clip-path: circle(0px at var(--vt-x) var(--vt-y));
+  }
+  to {
+    clip-path: circle(140% at var(--vt-x) var(--vt-y));
+  }
 }
 ::view-transition-group(switch-thumb) {
   animation-duration: 140ms;
